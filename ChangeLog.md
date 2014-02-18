@@ -5,6 +5,7 @@ Changes from 1.0.0.RELEASE
 * [#6](../issues/6)
 * [#9](../issues/9)
 * [#10](../issues/10)
+* [#22](../issues/22)
 
 ### Improvement
 
@@ -19,6 +20,7 @@ Changes from 1.0.0.RELEASE
 * [#6](../issues/6)
 * [#9](../issues/9)
 * [#10](../issues/10)
+* [#22](../issues/22)
 
 ### Improvement
 
