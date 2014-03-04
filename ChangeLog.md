@@ -8,6 +8,7 @@ Changes from 1.0.0.RELEASE
 * [#22](../issues/22)
 
 ### Improvement
+* [#52](../issues/52)
 
 ### Task
 * [#1](../issues/1)
@@ -23,6 +24,7 @@ Changes from 1.0.0.RELEASE
 * [#22](../issues/22)
 
 ### Improvement
+* [#52](../issues/52)
 
 ### New feature
 * [#25](../issues/25)
