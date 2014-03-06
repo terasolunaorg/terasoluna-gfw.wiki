@@ -14,6 +14,7 @@ Changes from 1.0.0.RELEASE
 ### Task
 * [#1](../issues/1)
 * [#5](../issues/5)
+* [#27](../issues/27)
 
 ## Changes in version 1.1.0.RELEASE (Not yet)
 Changes from 1.0.0.RELEASE
@@ -34,6 +35,7 @@ Changes from 1.0.0.RELEASE
 ### Task
 * [#1](../issues/1)
 * [#5](../issues/5)
+* [#27](../issues/27)
 
 ## Changes in version 1.0.0.RELEASE (2013-10-04)
 * First Release
