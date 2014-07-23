@@ -1,8 +1,3 @@
-This page provides information for upgrading to newer versions of the TERASOLUNA Global Framework.
-
-## Currently supported versions
-* 1.0.x (1.0.1.RELEASE)
-
 ## Migrating from 1.0.0 to 1.0.1
 
 ### Overview of migration procedure
