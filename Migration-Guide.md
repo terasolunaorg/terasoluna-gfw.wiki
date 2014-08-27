@@ -9,12 +9,13 @@ Step | Procedure | Maven<br>Multiple Projects | Maven<br>Single Project | Eclips
 2 | Apply the changes in specification of `<t:messagesPanel>` | **Required by case** | **Required by case** | **Required by case**
 3 | Apply the changes in specification of `<t:pagination>` | **Required by case** | **Required by case** | **Required by case**
 4 | Change the message code in dataAccessError.jsp | Optional | \- | \-
-5 | Change the order of import of bean files in xxx-domain.xml | Optional | \- | \-
-6 | Add exception mappings into `ExceptionCodeResolver` | Optional | Optional | Optional
-7 | Add messages of type mismatch | \- | Optional  | Optional 
-8 | Add `<context:property-placeholder>` in spring-mvc.xml | \- | Optional | Optional
-9 | Add dozer.properties | \- | Optional | Optional
-10 | Change URL of Maven repositories| Optional | Optional | Optional
+5 | Change the message code in businessError.jsp | Optional | \- | \-
+6 | Change the order of import of bean files in xxx-domain.xml | Optional | \- | \-
+7 | Add exception mappings into `ExceptionCodeResolver` | Optional | Optional | Optional
+8 | Add messages of type mismatch | \- | Optional  | Optional 
+9 | Add `<context:property-placeholder>` in spring-mvc.xml | \- | Optional | Optional
+10 | Add dozer.properties | \- | Optional | Optional
+11 | Change URL of Maven repositories| Optional | Optional | Optional
 
 * **Required** : This procedure is mandatory.
 * **Required by case** : This procedure is mandatory, if conditions match.
@@ -234,16 +235,32 @@ If your project use wrong error code(`w.xx.fw.9002`) , please change to the corr
 
 * `$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/webapp/WEB-INF/views/common/error/dataAccessError.jsp`.
 
-```jsp
-<!-- omitted -->
-<div class="error">
-    <c:if test="${!empty exceptionCode}">[${f:h(exceptionCode)}]</c:if>
-    <spring:message code="e.xx.fw.9002" /> <!-- ### Need to edit ### -->
-</div>
-<!-- omitted -->
-```
+    ```jsp
+    <!-- omitted -->
+    <div class="error">
+        <c:if test="${!empty exceptionCode}">[${f:h(exceptionCode)}]</c:if>
+        <spring:message code="e.xx.fw.9002" /> <!-- ### Need to edit ### -->
+    </div>
+    <!-- omitted -->
+    ```
 
-### [Step5] Change the order of importing bean files in xxx-domain.xml
+### [Step5] Change the message code in businessError.jsp
+
+Specified message code in businessError.jsp is wrong in partial blank project of 1.0.0.RELEASE. Please see [here](https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/19) about bug information.
+
+If your project use wrong error code(`w.xx.fw.8001`) , please change to the correct message code(`e.xx.fw.8001`) in the following file. 
+
+* `$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/webapp/WEB-INF/views/common/error/businessError.jsp`.
+
+    ```jsp
+    <!-- omitted -->
+    <c:when test="${empty exceptionCode}">
+        <spring:message code="e.xx.fw.8001" /> <!-- ### Need to edit ### -->
+    </c:when>
+    <!-- omitted -->
+    ```
+
+### [Step6] Change the order of importing bean files in xxx-domain.xml
 
 For using `JDBCCodeList`, it should be imported in the following order; since `DataSource` is defined in xxx-infra.xml, while xxx-codelist.xml uses it.
 It does not defined in correct order in partial blank project of 1.0.0.RELEASE. Please see [here](https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/4) about improvement information.
@@ -255,7 +272,7 @@ If it is not defined in the following order in your project, please change the o
 <import resource="classpath:META-INF/spring/xxx-codelist.xml" />
 ```
 
-### [Step6] Add exception mappings into `ExceptionCodeResolver`
+### [Step7] Add exception mappings into `ExceptionCodeResolver`
 
 In `ExceptionCodeResolver`, settings of exception mappings are not enough. Please see [here](https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/13) about bug information.
 
@@ -283,7 +300,7 @@ If settings of exception mappings are not enough, please add the following excep
 <!-- omitted -->
 ```
 
-### [Step7] Add messages of type mismatch
+### [Step8] Add messages of type mismatch
 
 For using a type other than String in form class or in controller's method arguments (`@RequestParam`,`@Pathvariable`,etc..), messages of type mismatch need to be defined in application-messages.properties.
 These are not defined in partial blank project of 1.0.0.RELEASE. Please see [here](https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/7) about improvement information.
@@ -312,7 +329,7 @@ typeMismatch.java.util.Date="{0}" is not a date.
 typeMismatch.java.lang.Enum="{0}" is not a valid value.
 ```
 
-### [Step8] Add `<context:property-placeholder>` in spring-mvc.xml
+### [Step9] Add `<context:property-placeholder>` in spring-mvc.xml
 
 For fetching property values in application layer components, `<context:property-placeholder>` element should be defined in spring-mvc.xml.
 It is not defined in partial blank project of 1.0.0.RELEASE. Please see [here](https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/14) about bug information.
@@ -327,7 +344,7 @@ If it is not defined in your project, please add the following at the top positi
     location="classpath*:/META-INF/spring/*.properties" />
 ```
 
-### [Step9] Add dozer.properties
+### [Step10] Add dozer.properties
 
 If dozer.properties does not exists under classpath, waring log will be output at the application server startup.
 It is not added in partial blank project of 1.0.0.RELEASE. Please see [here](https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/3) about improvement information.
@@ -345,7 +362,7 @@ $YOUR_PROJECT
               - dozer.properties
 ```
 
-### [Step10] Change URL of Maven repositories
+### [Step11] Change URL of Maven repositories
 
 Change the URL of TERASOLUNA Global Framework Maven repository.
 Replace the ip address(`54.248.227.230`) to the host name(`repo.terasoluna.org`) in one of the following files.
