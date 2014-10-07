@@ -1,4 +1,4 @@
-** This page is for only internal use**
+**This page is for only internal use**
 
 ## How to push Github
 
