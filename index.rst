@@ -7,5 +7,6 @@ Contents:
    :maxdepth: 2
    :numbered:
    
+   Migration-Guide-5.0.0
    Migration-Guide
 
