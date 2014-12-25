@@ -1,6 +1,12 @@
 Migrating from 1.0.x to 5.0.0
 ================================================================================
 
+.. only:: html
+
+ .. contents:: 目次
+    :depth: 2
+    :local:
+
 Main changes in 5.0.0
 --------------------------------------------------------------------------------
 
@@ -260,12 +266,12 @@ Migration procedures is as follows.
       - Maven Single Project
       - Eclipse WTP Project
     * - 12.
-      - Update settings to use Jackson 2.x
+      - Update settings to use Jackson 2.4
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 13.
-      - Modify application to use Jackson 2.x
+      - Modify application to use Jackson 2.4
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -285,17 +291,17 @@ Migration procedures is as follows.
       - Maven Single Project
       - Eclipse WTP Project
     * - 14.
-      - Modify settings to use ``ViewResolver`` for Tiles 3
+      - Modify settings to use ``ViewResolver`` for Tiles 3.0
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 15.
-      - Modify tiles setting files to use Tiles 3
+      - Modify tiles setting files to use Tiles 3.0
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 16.
-      - Modify a taglib prefix for Tiles 3 in jsp
+      - Modify a taglib prefix for Tiles 3.0 in jsp
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -559,7 +565,7 @@ Please update TERASOLUNA Global Framework Common Library and dependency librarie
       - **17.0**
       -
 
-**[Procedure's required cases ]**
+**[Procedure's required cases]**
 
 This procedure is required.
 
@@ -623,7 +629,7 @@ Modify settings to use XML namespace for ``ViewResolver``
 
 We recommended to use XML namespace for ``ViewResolver`` that added as new feature of Spring Framework 4.1.
 
-**[Procedure's required cases ]**
+**[Procedure's required cases]**
 
 This procedure is optional. If feel the need to apply, please modify one of the following files.
 
@@ -647,7 +653,7 @@ This procedure is optional. If feel the need to apply, please modify one of the 
         <mvc:definitions location="/WEB-INF/tiles/tiles-definitions.xml" />
     </mvc:tiles-configurer>
 
-**[Old Style]** (For reference)
+**[Legacy Style]** (For reference)
 
 .. code-block:: xml
 
@@ -707,7 +713,7 @@ If use the ``@RestController``,  can omit ``@ResponseBody`` as method annotation
 
     }
 
-**[Old Style]** (For reference)
+**[Legacy Style]** (For reference)
 
 .. code-block:: java
 
@@ -734,7 +740,7 @@ Modify settings of ``CsrfRequestDataValueProcessor``
 Spring Security changed the API specification of ``CsrfRequestDataValueProcessor`` for improving.
 Specifically, create method (factory method) has been removed.
 
-**[Procedure's required cases ]**
+**[Procedure's required cases]**
 
 If match to following cases,
 
@@ -746,7 +752,7 @@ please modify one of the following files.
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
 
-**[New Style]**
+**[New Settings]**
 
 .. code-block:: xml
 
@@ -763,7 +769,7 @@ please modify one of the following files.
     </bean>
 
 
-**[Old Style]** (**Invalid in version 5.0.0 or later**)
+**[Old Settings]** (**Invalid in version 5.0.0 or later**)
 
 .. code-block:: xml
 
@@ -785,7 +791,7 @@ Modify settings to use XML namespace for CSRF (``<sec:csrf>``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 We recommended to use XML namespace for CSRF countermeasures that added as new feature of Spring Security 3.2.
 
-**[Procedure's required cases ]**
+**[Procedure's required cases]**
 
 If match to following cases,
 
@@ -819,7 +825,7 @@ If use the ``<sec:csrf>``, can enable following components for CSRF countermeasu
 
     Details refer to CSRF countermeasures of Development Guideline (`English <http://terasolunaorg.github.io/guideline/5.0.0.RELEASE/en/Security/CSRF.html>`_ or `Japanese <http://terasolunaorg.github.io/guideline/5.0.0.RELEASE/ja/Security/CSRF.html>`_).
 
-**[Old Style]**
+**[Legacy Style]**
 
 e.g ) Settings of blank project for version 1.0.x
 
@@ -879,7 +885,7 @@ Modify to use ``POST`` method at the logout request
 Spring Security changed the logout behavior for improving.
 Specifically, need to use ``POST`` method at the logout request.
 
-**[Procedure's required cases ]**
+**[Procedure's required cases]**
 
 If match to all of following cases,
 
@@ -893,13 +899,13 @@ please modify to use ``POST`` method in jsp or html files that send logout reque
 Modify jsp to use the ``<form:from>`` tag when request using http GET method
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-If specify the ``<form:from method="GET">`` on combination with Spring Security 3.2 and Spring Framework 4,
+If specify the ``<form:from method="GET">`` on combination with Spring Security 3.2 and Spring Framework 4.x,
 has been improved as CSRF token value is not output.
 
 This procedure is optional. If match to all of following cases,
 
-* Case that using CSRF countermeasures of Spring Security
-* Case that using combination with ``<form>`` tag of HTML standard  and ``<spring:nestedPath>`` tag at ``GET`` request
+* Case that have used the CSRF countermeasures of Spring Security
+* Case that have used combination with ``<form>`` tag of HTML standard  and ``<spring:nestedPath>`` tag at ``GET`` request
 
 and if feel the need to apply, please modify to use ``<form:from method="GET">`` at ``GET`` request.
 
@@ -918,7 +924,7 @@ and if feel the need to apply, please modify to use ``<form:from method="GET">``
 
     If omit the method attribute of ``<form:form>`` tag of Spring Framework, ``POST`` method is applied.
 
-**[Old Style]**
+**[Legacy Style]**
 
 .. code-block:: jsp
 
@@ -952,7 +958,7 @@ Modify application to use ``@AuthenticationPrincipal``
 We recommended to use ``@AuthenticationPrincipal`` that added as new feature of Spring Security 3.2,
 if use the ``UserDetails`` in Controller class.
 
-**[Procedure's required cases ]**
+**[Procedure's required cases]**
 
 This procedure is optional. If feel the need to apply, please modify one of the following files and controller classes.
 
@@ -987,7 +993,7 @@ please specify class of assignable to ``org.springframework.security.core.userde
         // ...
     }
 
-**[Old Style]**
+**[Legacy Style]**
 
 .. code-block:: java
 
@@ -1005,10 +1011,12 @@ Modify jsp to use ``<sec:csrfInput>`` tag
 
 In Spring security 3.2, can be used ``<sec:csrfInput>`` tag to embed the CSRF token value as hidden tag.
 
+**[Procedure's required cases]**
+
 This procedure is optional. If match to all of following cases,
 
-* Case that using CSRF countermeasures of Spring Security
-* Case that implements logic to embed the CSRF token value as hidden tag in jsp (not use ``<form:form>`` tag)
+* Case that have used the CSRF countermeasures of Spring Security
+* Case that have implemented a logic to embed the CSRF token value as hidden tag in jsp (not use ``<form:form>`` tag)
 
 and if feel the need to apply, please modify to use ``<sec:csrfInput>``.
 
@@ -1021,7 +1029,7 @@ and if feel the need to apply, please modify to use ``<sec:csrfInput>``.
         <sec:csrfInput />
     </form>
 
-**[Old Style]**
+**[Legacy Style]**
 
 .. code-block:: jsp
 
@@ -1037,10 +1045,12 @@ Modify jsp to use ``<sec:csrfMetaTags>`` tag
 
 In Spring security 3.2, can be used ``<sec:csrfMetaTags>`` tag to embed the CSRF token value as ``<meta>`` tag.
 
+**[Procedure's required cases]**
+
 This procedure is optional. If match to all of following cases,
 
-* Case that using CSRF countermeasures of Spring Security
-* Case that implements logic to embed the CSRF token value as ``<meta>`` tag in jsp
+* Case that have used the CSRF countermeasures of Spring Security
+* Case that have implemented a logic to embed the CSRF token value as ``<meta>`` tag in jsp
 
 and if feel the need to apply, please modify to use ``<sec:csrfMetaTags>``.
 
@@ -1052,7 +1062,22 @@ and if feel the need to apply, please modify to use ``<sec:csrfMetaTags>``.
         <sec:csrfMetaTags />
     </head>
 
-**[Old Style]**
+\
+
+ .. note:: **About name attribute of meta tags**
+
+    If use ``<sec:csrfMetaTags>`` tag,
+    need to attention to the value of the ``name`` attribute of the ``<meta>`` tag. (tags that is outputted using ``<sec:csrfMetaTags>`` is following)
+
+     .. code-block:: jsp
+
+        <meta name="_csrf_parameter" content="_csrf" />
+        <meta name="_csrf_header" content="X-CSRF-TOKEN" />
+        <meta name="_csrf" content="102fbad9-7d4f-42d2-a506-6a47120b5f36" />
+
+    If access to meta tags by the different name from the Javascript , need to modify the JavaScript.
+
+**[Legacy Style]**
 
 .. code-block:: jsp
 
@@ -1063,32 +1088,351 @@ and if feel the need to apply, please modify to use ``<sec:csrfMetaTags>``.
     </head>
 
 
+|
+
+Update settings to use Jackson 2.4
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In Spring Framework 4.1, Jackson 1.x has not been supported.
+So that if use the Jackson, need to modify settings to use classes for Jackson 2.4.
+
+**[Procedure's required cases]**
+
+If match to all of following cases,
+
+* Case that have specified a customized ``MappingJacksonHttpMessageConverter`` into ``<mvc:message-converters>`` tag.
+
+please modify one of the following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
+
+**[New Settings]**
+
+.. code-block:: xml
+
+    <bean id="jsonMessageConverter"
+        class="org.springframework.http.converter.json.MappingJackson2HttpMessageConverter"> <!-- ### Need to edit (Change the class name) ### -->
+        <property name="objectMapper">
+            <bean id="objectMapper" class="com.fasterxml.jackson.databind.ObjectMapper"> <!-- ### Need to edit (Change package name) ### -->
+                <property name="dateFormat">
+                    <bean class="com.fasterxml.jackson.databind.util.StdDateFormat" /> <!-- ### Need to edit (Change package name) ### -->
+                </property>
+            </bean>
+        </property>
+        <!-- ... -->
+    </bean>
+
+    <mvc:annotation-driven>
+        <mvc:message-converters register-defaults="false">
+            <ref bean="jsonMessageConverter" />
+        </mvc:message-converters>
+        <!-- ... -->
+    </mvc:annotation-driven>
+
+\
+
+ .. note::
+
+    **If specify other properties in your application, please modify these if necessary.**
+
+**[Old Settings]** (**Invalid in version 5.0.0 or later**)
+
+.. code-block:: xml
+
+    <bean id="jsonMessageConverter"
+        class="org.springframework.http.converter.json.MappingJacksonHttpMessageConverter">
+        <property name="objectMapper">
+            <bean id="objectMapper" class="org.codehaus.jackson.map.ObjectMapper">
+                <property name="dateFormat">
+                    <bean class="org.codehaus.jackson.map.util.StdDateFormat" />
+                </property>
+            </bean>
+        </property>
+        <!-- ... -->
+    </bean>
+
+    <mvc:annotation-driven>
+        <mvc:message-converters register-defaults="false">
+            <ref bean="jsonMessageConverter" />
+        </mvc:message-converters>
+        <!-- ... -->
+    </mvc:annotation-driven>
+
+|
+
+Modify application to use Jackson 2.4
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In Spring Framework 4.1, Jackson 1.x has not been supported.
+So that if use the Jackson, need to modify application to use classes of Jackson 2.4.
+
+**[Procedure's required cases]**
+
+If match to one of following cases,
+
+* Case that have used annotations of Jackson 1.x to customize the serialization or deserialization
+* Case that have implemented interface(or have extended class) that provided by Jackson 1.x
+
+please modify application code to use classes of Jackson 2.4.
+
+**[Known major changes]** (Changes in content that has been described in guideline)
+
+* Need to change package name (need to change from the root package).
+
+ .. note::
+
+    Root package is following.
+
+    * 1.x : ``org.codehaus``
+    * 2.4 : ``com.fasterxml``
+
+    Incidentally, constitution of subpackages also has a lot changes.
+
+    For examples,
+
+    * ``org.codehaus.jackson.map.ObjectMapper`` -> ``com.fasterxml.jackson.databind.ObjectMapper``
+    * ``org.codehaus.jackson.map.util.StdDateFormat`` -> ``com.fasterxml.jackson.databind.util.StdDateFormat``
+    * more ...
+
+* Need to change to use ``@JsonInclude`` annotation instead of ``@JsonSerialize.include`` (``@JsonSerialize.include`` has been deprecated).
+
+  **[New Style]**
+
+  .. code-block:: java
+
+      @JsonInclude(JsonInclude.Include.NON_NULL) // ### Need to change ###
+      @NotNull
+      @Size(min = 8, max = 32)
+      private String password;
+
+  **[Deprecated Style]**
+
+  .. code-block:: java
+
+      @JsonSerialize(include = Inclusion.NON_NULL)
+      @NotNull
+      @Size(min = 8, max = 32)
+      private String password;
+
+|
+
+Modify settings to use ``ViewResolver`` for Tiles 3.0
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+So that Tiles has been upgraded to 3.0.
+If use the Tiles, need to modify settings to use classes for Tiles 3.0.
+
+**[Procedure's required cases]**
+
+If match to all of following cases,
+
+* Case that have used the Tiles to resolve view
+
+please modify one of the following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
+
+**[New Style]**
+
+Recommend to use the latest style (using with ``<mvc:tiles>`` tag and ``<mvc:tiles-configurer>`` tag).
+
+[Latest style]
+
+.. code-block:: xml
+
+    <mvc:view-resolvers>
+        <!-- ... -->
+        <mvc:tiles /> <!-- ### Need to replace from old settings ### -->
+        <!-- ... -->
+    </mvc:view-resolvers>
+
+    <!-- ### Need to replace from old settings ### -->
+    <mvc:tiles-configurer>
+        <mvc:definitions location="/WEB-INF/tiles/tiles-definitions.xml" />
+    </mvc:tiles-configurer>
+
+or
+
+[Legacy style]
+
+.. code-block:: xml
+
+    <bean
+        class="org.springframework.web.servlet.view.tiles3.TilesViewResolver"> <!-- ### Need to edit ### -->
+        <property name="order" value="1" />
+    </bean>
+
+    <bean class="org.springframework.web.servlet.view.tiles3.TilesConfigurer"> <!-- ### Need to edit ### -->
+        <property name="definitions">
+            <list>
+                <value>/WEB-INF/tiles/tiles-definitions.xml</value>
+            </list>
+        </property>
+    </bean>
+
+**[Old Settings]** (**Invalid in version 5.0.0 or later**)
+
+.. code-block:: xml
+
+    <bean
+        class="org.springframework.web.servlet.view.tiles2.TilesViewResolver">
+        <property name="order" value="1" />
+    </bean>
+
+    <bean class="org.springframework.web.servlet.view.tiles2.TilesConfigurer">
+        <property name="definitions">
+            <list>
+                <value>/WEB-INF/tiles/tiles-definitions.xml</value>
+            </list>
+        </property>
+    </bean>
+
+|
+
+Modify tiles setting files to use Tiles 3.0
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+So that Tiles has been upgraded to 3.0.
+If use the Tiles, need to modify settings to use dtd file for Tiles 3.0.
+
+**[Procedure's required cases]**
+
+If match to all of following cases,
+
+* Case that have used the Tiles to resolve view
+
+please modify one of the following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/webapp/META-INF/tiles/tiles-definitions.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/webapp/META-INF/tiles/tiles-definitions.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/META-INF/tiles/tiles-definitions.xml``
+
+**[New Style]**
+
+.. code-block:: xml
+
+    <?xml version="1.0" encoding="UTF-8" ?>
+    <!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 3.0//EN"
+       "http://tiles.apache.org/dtds/tiles-config_3_0.dtd"> <!-- ### Need to edit ### -->
+
+    <tiles-definitions>
+        <!-- ... -->
+    </tiles-definitions>
+
+**[Old Settings]** (**Invalid in version 5.0.0 or later**)
+
+.. code-block:: xml
+
+    <?xml version="1.0" encoding="UTF-8" ?>
+    <!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 2.1//EN"
+       "http://tiles.apache.org/dtds/tiles-config_2_1.dtd">
+
+    <tiles-definitions>
+        <!-- ... -->
+    </tiles-definitions>
 
 
 |
 
-Update settings to use Jackson 2.x
+Modify a taglib prefix for Tiles 3.0 in jsp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+So that Tiles has been upgraded to 3.0.
+If use the Tiles, need to modify jsp to use jsp tag libraries for Tiles 3.0.
+
+**[Procedure's required cases]**
+
+If match to all of following cases,
+
+* Case that have used the Tiles to resolve view
+* Case that have used the ``<tiles:useAttribute>`` tag
+
+please modify one of the following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/webapp/META-INF/views/common/include.jsp``
+* ``$YOUR_SINGLE_PROJECT/src/main/webapp/META-INF/views/common/include.jsp``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/META-INF/views/common/include.jsp``
+
+**[New Settings]**
+
+.. code-block:: jsp
+
+    <%-- ... --%>
+    <%@ taglib uri="http://tiles.apache.org/tags-tiles" prefix="tiles"%>
+    <%@ taglib uri="http://tiles.apache.org/tags-tiles-extras" prefix="tilesx"%> <!-- ### Need to edit ### -->
+    <%-- ... --%>
+
+**[Old Settings]** (**Invalid in version 5.0.0 or later**)
+
+.. code-block:: jsp
+
+    <%-- ... --%>
+    <%@ taglib uri="http://tiles.apache.org/tags-tiles" prefix="tiles"%>
+    <%-- ... --%>
+
 |
 
-Modify application to use Jackson 2.x
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+And, need to modify jsp to use new jsp tag libraries(``<tilesx:useAttribute>``).
+
+**[After]**
+
+.. code-block:: jsp
+
+    <%-- ... --%>
+    <tilesx:useAttribute id="cssList" name="cssList" classname="java.util.List" /> <!-- ### Need to edit ### -->
+    <%-- ... --%>
+
+**[Before]**
+
+.. code-block:: jsp
+
+    <%-- ... --%>
+    <tiles:useAttribute id="cssList" name="cssList" classname="java.util.List" />
+    <%-- ... --%>
+
 |
 
-Modify settings to use ``ViewResolver`` for Tiles 3
+Modify messages in ``ValidationMessages.properties``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-|
+In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+So that Hibernate Validator has been upgraded to 5.1.
 
-Modify tiles setting files to use Tiles 3
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-|
+Hibernate Validator 5.1 has following changes or bugs into default message.
 
-Modify a taglib prefix for Tiles 3 in jsp
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-|
+* Message definition of ``@DecimalMax`` has been changed (has been modified to use Expression Language)
+* Message definition of ``@DecimalMin`` has been changed (has been modified to use Expression Language)
+* Message definition of new constraints has been added
+* Message definition of new constraints has been included bug (`HV-949 <https://hibernate.atlassian.net/browse/HV-949>`_)
 
-Override default messages in ``ValidationMessages.properties``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**[Procedure's required cases]**
+
+If match to one of following cases,
+
+* Case that have used ``@DecimalMax``
+* Case that have used ``@DecimalMin``
+* Case that will use new constraint after migration
+
+please modify one of the following files.(if not exist file, please add file)
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/ValidationMessages.properties``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/ValidationMessages.properties``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/ValidationMessages.properties``
+
+**[Modification method]**
+
+* Please confirm differences with 4.3 and 5.1.
+* Please apply differences to the your application messages.
+* If use the ``@CreditCardNumber`` or new constraint annotations, please modify message definitions including bug.
+
 |
 
 Replace deprecated API of Bean Validation
