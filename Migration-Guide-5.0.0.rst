@@ -386,17 +386,17 @@ Migration procedures is as follows.
       - Maven Single Project
       - Eclipse WTP Project
     * - 21.
-      - Confirm usage of ``f:u()``
+      - Apply changes in specification of ``f:u()``
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 22.
-      - Confirm usage of ``@ExistInCodeList``
+      - Apply changes in specification of ``@ExistInCodeList``
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 23.
-      - Confirm usage of hidden tags that are output using ``RequestDataValueProcessor``
+      - Apply changes in specification of ``CompositeRequestDataValueProcessor``
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -631,29 +631,35 @@ We recommended to use XML namespace for ``ViewResolver`` that added as new featu
 
 **[Procedure's required cases]**
 
-This procedure is optional. If feel the need to apply, please modify one of the following files.
+This procedure is optional.
+If feel the need to apply, please apply this procedure.
+
+**[Recommended Style]**
+
+Please modify as following.
+
+* Use the ``<mvc:view-resolvers>`` tag
+* Use the ``<mvc:tiles-configurer>`` tag
+
+Please modify one of the following.
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
 
-**[New Style]** (Recommended Style)
-
 .. code-block:: xml
 
-    <!-- ### Need to modify to use <mvc:view-resolvers> tag ### -->
     <mvc:view-resolvers>
         <mvc:bean-name />
         <mvc:tiles />
         <mvc:jsp prefix="/WEB-INF/views/" />
     </mvc:view-resolvers>
 
-    <!-- ### Need to modify to user <mvc:tiles-configurer> tag ### -->
     <mvc:tiles-configurer>
         <mvc:definitions location="/WEB-INF/tiles/tiles-definitions.xml" />
     </mvc:tiles-configurer>
 
-**[Legacy Style]** (For reference)
+**[Legacy Style(For reference)]**
 
 .. code-block:: xml
 
@@ -690,12 +696,14 @@ Modify application to use ``@RestController``
 If develop REST API(RESTful Web Service),
 we recommended to use ``@RestController`` that added as new feature of Spring Framework 4.0. (instead of ``@Controller``).
 
-**[Procedure's required cases ]**
+**[Procedure's required cases]**
 
-This procedure is optional. If feel the need to apply, please modify to use ``@RestController``.
+This procedure is optional.
+If feel the need to apply, please apply this procedure.
 
-**[New Style]** (Recommended Style)
+**[Recommended Style]**
 
+Please modify to use ``@RestController`` instead of ``@Controller`` .
 If use the ``@RestController``,  can omit ``@ResponseBody`` as method annotation.
 
 .. code-block:: java
@@ -713,7 +721,7 @@ If use the ``@RestController``,  can omit ``@ResponseBody`` as method annotation
 
     }
 
-**[Legacy Style]** (For reference)
+**[Legacy Style(For reference)]**
 
 .. code-block:: java
 
@@ -742,17 +750,19 @@ Specifically, create method (factory method) has been removed.
 
 **[Procedure's required cases]**
 
-If match to following cases,
+If match to following cases, please apply this procedure.
 
 * Case that using ``CsrfRequestDataValueProcessor``
 
-please modify one of the following files.
+**[New Settings]**
+
+Please remove ``factory-method`` attribute from bean definition of ``CsrfRequestDataValueProcessor``.
+
+Please modify one of the following files.
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
-
-**[New Settings]**
 
 .. code-block:: xml
 
@@ -760,7 +770,7 @@ please modify one of the following files.
         class="org.terasoluna.gfw.web.mvc.support.CompositeRequestDataValueProcessor">
         <constructor-arg>
             <util:list>
-                <!-- ### Need to remove factory-method="create" ### -->
+                <!-- ### Need to edit(remove factory-method="create") ### -->
                 <bean
                     class="org.springframework.security.web.servlet.support.csrf.CsrfRequestDataValueProcessor" />
                 <!-- ... -->
@@ -769,7 +779,7 @@ please modify one of the following files.
     </bean>
 
 
-**[Old Settings]** (**Invalid in version 5.0.0 or later**)
+**[Invalid Settings in version 5.0.0 or later(For reference)]**
 
 .. code-block:: xml
 
@@ -793,23 +803,24 @@ We recommended to use XML namespace for CSRF countermeasures that added as new f
 
 **[Procedure's required cases]**
 
-If match to following cases,
+If match to following cases, please apply this procedure.
 
 * Case that using CSRF countermeasures of Spring Security
 
-please modify one of the following files.
-
-* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-security.xml``
-* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
-* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
-
 **[New Style]**
 
+Please modify to use ``<sec:csrf>`` .
 If use the ``<sec:csrf>``, can enable following components for CSRF countermeasures.
 
 * ``HttpSessionCsrfTokenRepository``
 * ``CsrfFilter``
 * ``CsrfAuthenticationStrategy``
+
+Please modify one of the following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-security.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
 
 .. code-block:: xml
 
@@ -825,7 +836,7 @@ If use the ``<sec:csrf>``, can enable following components for CSRF countermeasu
 
     Details refer to CSRF countermeasures of Development Guideline (`English <http://terasolunaorg.github.io/guideline/5.0.0.RELEASE/en/Security/CSRF.html>`_ or `Japanese <http://terasolunaorg.github.io/guideline/5.0.0.RELEASE/ja/Security/CSRF.html>`_).
 
-**[Legacy Style]**
+**[Legacy Style(For reference)]**
 
 e.g ) Settings of blank project for version 1.0.x
 
@@ -887,12 +898,14 @@ Specifically, need to use ``POST`` method at the logout request.
 
 **[Procedure's required cases]**
 
-If match to all of following cases,
+If match to all of following cases, please apply this procedure.
 
 * Case that using CSRF countermeasures of Spring Security
 * Case that using ``GET`` method at logout request
 
-please modify to use ``POST`` method in jsp or html files that send logout request.
+**[Modification method]**
+
+Please modify to use ``POST`` method in jsp or html files that send logout request.
 
 |
 
@@ -902,16 +915,20 @@ Modify jsp to use the ``<form:from>`` tag when request using http GET method
 If specify the ``<form:from method="GET">`` on combination with Spring Security 3.2 and Spring Framework 4.x,
 has been improved as CSRF token value is not output.
 
-This procedure is optional. If match to all of following cases,
+**[Procedure's required cases]**
+
+This procedure is optional.
+If match to all of following cases and feel the need to apply, please apply this procedure.
 
 * Case that have used the CSRF countermeasures of Spring Security
 * Case that have used combination with ``<form>`` tag of HTML standard  and ``<spring:nestedPath>`` tag at ``GET`` request
 
-and if feel the need to apply, please modify to use ``<form:from method="GET">`` at ``GET`` request.
-
 **[New Style]**
 
+Please modify to use ``<form:from method="GET">`` at ``GET`` request.
+
 .. code-block:: jsp
+
 
     <!-- ### Need to modify ### -->
     <form:form method="GET" modelAttribute="xxxForm" action="...">
@@ -924,7 +941,7 @@ and if feel the need to apply, please modify to use ``<form:from method="GET">``
 
     If omit the method attribute of ``<form:form>`` tag of Spring Framework, ``POST`` method is applied.
 
-**[Legacy Style]**
+**[Legacy Style(For reference)]**
 
 .. code-block:: jsp
 
@@ -960,15 +977,17 @@ if use the ``UserDetails`` in Controller class.
 
 **[Procedure's required cases]**
 
-This procedure is optional. If feel the need to apply, please modify one of the following files and controller classes.
+This procedure is optional. If feel the need to apply, please apply this procedure.
+
+**[New Style]**
+
+Please add ``AuthenticationPrincipalArgumentResolver`` into ``<mvc:argument-resolvers>`` tag.
+
+Please modify one of the following files.
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
-
-**[New Style]**
-
-In ``spring-mvc.xml``, please add ``AuthenticationPrincipalArgumentResolver`` into ``<mvc:argument-resolvers>`` tag.
 
 .. code-block:: xml
 
@@ -993,7 +1012,7 @@ please specify class of assignable to ``org.springframework.security.core.userde
         // ...
     }
 
-**[Legacy Style]**
+**[Legacy Style(For reference)]**
 
 .. code-block:: java
 
@@ -1013,14 +1032,14 @@ In Spring security 3.2, can be used ``<sec:csrfInput>`` tag to embed the CSRF to
 
 **[Procedure's required cases]**
 
-This procedure is optional. If match to all of following cases,
+This procedure is optional. If match to all of following cases and feel the need to apply, please apply this procedure.
 
 * Case that have used the CSRF countermeasures of Spring Security
 * Case that have implemented a logic to embed the CSRF token value as hidden tag in jsp (not use ``<form:form>`` tag)
 
-and if feel the need to apply, please modify to use ``<sec:csrfInput>``.
-
 **[New Style]**
+
+Please modify to use ``<sec:csrfInput>`` .
 
 .. code-block:: jsp
 
@@ -1029,7 +1048,7 @@ and if feel the need to apply, please modify to use ``<sec:csrfInput>``.
         <sec:csrfInput />
     </form>
 
-**[Legacy Style]**
+**[Legacy Style(For reference)]**
 
 .. code-block:: jsp
 
@@ -1047,14 +1066,14 @@ In Spring security 3.2, can be used ``<sec:csrfMetaTags>`` tag to embed the CSRF
 
 **[Procedure's required cases]**
 
-This procedure is optional. If match to all of following cases,
+This procedure is optional. If match to all of following cases and feel the need to apply, please apply this procedure.
 
 * Case that have used the CSRF countermeasures of Spring Security
 * Case that have implemented a logic to embed the CSRF token value as ``<meta>`` tag in jsp
 
-and if feel the need to apply, please modify to use ``<sec:csrfMetaTags>``.
-
 **[New Style]**
+
+Please modify to use ``<sec:csrfMetaTags>`` .
 
 .. code-block:: jsp
 
@@ -1077,7 +1096,7 @@ and if feel the need to apply, please modify to use ``<sec:csrfMetaTags>``.
 
     If access to meta tags by the different name from the Javascript , need to modify the JavaScript.
 
-**[Legacy Style]**
+**[Legacy Style(For reference)]**
 
 .. code-block:: jsp
 
@@ -1098,26 +1117,31 @@ So that if use the Jackson, need to modify settings to use classes for Jackson 2
 
 **[Procedure's required cases]**
 
-If match to all of following cases,
+If match to following cases, please apply this procedure.
 
 * Case that have specified a customized ``MappingJacksonHttpMessageConverter`` into ``<mvc:message-converters>`` tag.
 
-please modify one of the following files.
+**[New Settings]**
+
+Please modify as following.
+
+* Change the class name of ``HttpMessageConverter``
+* Change the package name of Jackson APIs
+
+Please modify one of the following files.
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
 
-**[New Settings]**
-
 .. code-block:: xml
 
     <bean id="jsonMessageConverter"
-        class="org.springframework.http.converter.json.MappingJackson2HttpMessageConverter"> <!-- ### Need to edit (Change the class name) ### -->
+        class="org.springframework.http.converter.json.MappingJackson2HttpMessageConverter"> <!-- ### Need to edit ### -->
         <property name="objectMapper">
-            <bean id="objectMapper" class="com.fasterxml.jackson.databind.ObjectMapper"> <!-- ### Need to edit (Change package name) ### -->
+            <bean id="objectMapper" class="com.fasterxml.jackson.databind.ObjectMapper"> <!-- ### Need to edit ### -->
                 <property name="dateFormat">
-                    <bean class="com.fasterxml.jackson.databind.util.StdDateFormat" /> <!-- ### Need to edit (Change package name) ### -->
+                    <bean class="com.fasterxml.jackson.databind.util.StdDateFormat" /> <!-- ### Need to edit ### -->
                 </property>
             </bean>
         </property>
@@ -1137,7 +1161,7 @@ please modify one of the following files.
 
     **If specify other properties in your application, please modify these if necessary.**
 
-**[Old Settings]** (**Invalid in version 5.0.0 or later**)
+**[Invalid Settings in version 5.0.0 or later(For reference)]**
 
 .. code-block:: xml
 
@@ -1170,16 +1194,14 @@ So that if use the Jackson, need to modify application to use classes of Jackson
 
 **[Procedure's required cases]**
 
-If match to one of following cases,
+If match to one of following cases, please apply this procedure.
 
 * Case that have used annotations of Jackson 1.x to customize the serialization or deserialization
 * Case that have implemented interface(or have extended class) that provided by Jackson 1.x
 
-please modify application code to use classes of Jackson 2.4.
+Changes in content that has been described in guideline are following.
 
-**[Known major changes]** (Changes in content that has been described in guideline)
-
-* Need to change package name (need to change from the root package).
+* Need to change package name
 
  .. note::
 
@@ -1196,7 +1218,7 @@ please modify application code to use classes of Jackson 2.4.
     * ``org.codehaus.jackson.map.util.StdDateFormat`` -> ``com.fasterxml.jackson.databind.util.StdDateFormat``
     * more ...
 
-* Need to change to use ``@JsonInclude`` annotation instead of ``@JsonSerialize.include`` (``@JsonSerialize.include`` has been deprecated).
+* Need to change to use ``@JsonInclude`` annotation instead of ``@JsonSerialize.include`` (``@JsonSerialize.include`` has been deprecated)
 
   **[New Style]**
 
@@ -1207,7 +1229,7 @@ please modify application code to use classes of Jackson 2.4.
       @Size(min = 8, max = 32)
       private String password;
 
-  **[Deprecated Style]**
+  **[Deprecated Style(For reference)]**
 
   .. code-block:: java
 
@@ -1227,47 +1249,44 @@ If use the Tiles, need to modify settings to use classes for Tiles 3.0.
 
 **[Procedure's required cases]**
 
-If match to all of following cases,
+If match to following cases, please apply this procedure.
 
 * Case that have used the Tiles to resolve view
 
-please modify one of the following files.
+**[Recommended style]**
+
+Please modify to use classes for Tiles 3.0.
+Recommend to use the ``<mvc:tiles>`` tag and ``<mvc:tiles-configurer>`` tag.
+
+Please modify one of the following files.
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
 
-**[New Style]**
-
-Recommend to use the latest style (using with ``<mvc:tiles>`` tag and ``<mvc:tiles-configurer>`` tag).
-
-[Latest style]
-
 .. code-block:: xml
 
     <mvc:view-resolvers>
         <!-- ... -->
-        <mvc:tiles /> <!-- ### Need to replace from old settings ### -->
+        <mvc:tiles /> <!-- ### Need to replace ### -->
         <!-- ... -->
     </mvc:view-resolvers>
 
-    <!-- ### Need to replace from old settings ### -->
+    <!-- ### Need to replace ### -->
     <mvc:tiles-configurer>
         <mvc:definitions location="/WEB-INF/tiles/tiles-definitions.xml" />
     </mvc:tiles-configurer>
 
-or
-
-[Legacy style]
+**[Legacy style(For reference)]**
 
 .. code-block:: xml
 
     <bean
-        class="org.springframework.web.servlet.view.tiles3.TilesViewResolver"> <!-- ### Need to edit ### -->
+        class="org.springframework.web.servlet.view.tiles3.TilesViewResolver">
         <property name="order" value="1" />
     </bean>
 
-    <bean class="org.springframework.web.servlet.view.tiles3.TilesConfigurer"> <!-- ### Need to edit ### -->
+    <bean class="org.springframework.web.servlet.view.tiles3.TilesConfigurer">
         <property name="definitions">
             <list>
                 <value>/WEB-INF/tiles/tiles-definitions.xml</value>
@@ -1275,7 +1294,7 @@ or
         </property>
     </bean>
 
-**[Old Settings]** (**Invalid in version 5.0.0 or later**)
+**[Invalid Settings in version 5.0.0 or later(For reference)]**
 
 .. code-block:: xml
 
@@ -1303,17 +1322,19 @@ If use the Tiles, need to modify settings to use dtd file for Tiles 3.0.
 
 **[Procedure's required cases]**
 
-If match to all of following cases,
+If match to all of following cases, please apply this procedure.
 
 * Case that have used the Tiles to resolve view
 
-please modify one of the following files.
+**[New Settings]**
+
+Please modify to use dtd file for Tiles 3.0.
+
+Please modify one of the following files.
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/webapp/META-INF/tiles/tiles-definitions.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/webapp/META-INF/tiles/tiles-definitions.xml``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/META-INF/tiles/tiles-definitions.xml``
-
-**[New Style]**
 
 .. code-block:: xml
 
@@ -1326,7 +1347,7 @@ please modify one of the following files.
         <!-- ... -->
     </tiles-definitions>
 
-**[Old Settings]** (**Invalid in version 5.0.0 or later**)
+**[Invalid Settings in version 5.0.0 or later(For reference)]**
 
 .. code-block:: xml
 
@@ -1351,39 +1372,29 @@ If use the Tiles, need to modify jsp to use jsp tag libraries for Tiles 3.0.
 
 **[Procedure's required cases]**
 
-If match to all of following cases,
+If match to all of following cases, please apply this procedure.
 
 * Case that have used the Tiles to resolve view
 * Case that have used the ``<tiles:useAttribute>`` tag
 
-please modify one of the following files.
+**[New Style]**
+
+Please add taglib definition of ``tags-tiles-extras`` .
+
+Please modify one of the following files.
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/webapp/META-INF/views/common/include.jsp``
 * ``$YOUR_SINGLE_PROJECT/src/main/webapp/META-INF/views/common/include.jsp``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/META-INF/views/common/include.jsp``
 
-**[New Settings]**
-
 .. code-block:: jsp
 
     <%-- ... --%>
     <%@ taglib uri="http://tiles.apache.org/tags-tiles" prefix="tiles"%>
-    <%@ taglib uri="http://tiles.apache.org/tags-tiles-extras" prefix="tilesx"%> <!-- ### Need to edit ### -->
+    <%@ taglib uri="http://tiles.apache.org/tags-tiles-extras" prefix="tilesx"%> <!-- ### Need to add ### -->
     <%-- ... --%>
-
-**[Old Settings]** (**Invalid in version 5.0.0 or later**)
-
-.. code-block:: jsp
-
-    <%-- ... --%>
-    <%@ taglib uri="http://tiles.apache.org/tags-tiles" prefix="tiles"%>
-    <%-- ... --%>
-
-|
 
 And, need to modify jsp to use new jsp tag libraries(``<tilesx:useAttribute>``).
-
-**[After]**
 
 .. code-block:: jsp
 
@@ -1391,7 +1402,7 @@ And, need to modify jsp to use new jsp tag libraries(``<tilesx:useAttribute>``).
     <tilesx:useAttribute id="cssList" name="cssList" classname="java.util.List" /> <!-- ### Need to edit ### -->
     <%-- ... --%>
 
-**[Before]**
+**[Invalid Style in version 5.0.0 or later(For reference)]**
 
 .. code-block:: jsp
 
@@ -1415,48 +1426,225 @@ Hibernate Validator 5.1 has following changes or bugs into default message.
 
 **[Procedure's required cases]**
 
-If match to one of following cases,
+If match to one of following cases, please apply this procedure.
 
-* Case that have used ``@DecimalMax``
-* Case that have used ``@DecimalMin``
+* Case that have used ``@javax.validation.constraints.DecimalMax``
+* Case that have used ``@javax.validation.constraints.DecimalMin``
 * Case that will use new constraint after migration
 
-please modify one of the following files.(if not exist file, please add file)
+**[Modification method]**
+
+Please perform following.
+
+* Confirm differences with 4.3 and 5.1.
+* Apply differences to the your application messages.
+* If use the ``@CreditCardNumber`` or new constraint annotations, please modify message definitions including bug.
+
+Please modify one of the following files.(if not exist file, please add file)
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/ValidationMessages.properties``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/ValidationMessages.properties``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/ValidationMessages.properties``
 
-**[Modification method]**
-
-* Please confirm differences with 4.3 and 5.1.
-* Please apply differences to the your application messages.
-* If use the ``@CreditCardNumber`` or new constraint annotations, please modify message definitions including bug.
-
 |
 
 Replace deprecated API of Bean Validation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+So that Bean Validation has been upgraded to 1.1.
+
+In Bean Validation 1.1, some APIs has been deprecated.
+So that if use these APIs,
+need to modify application to use added APIs from Bean Validation 1.1.
+
+**[Procedure's required cases]**
+
+If match to one of following cases, please apply this procedure.
+
+* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.addNode(String)``
+* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderDefinedContext.addNode(String)``
+* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderCustomizableContext.addNode(String)``
+* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeContextBuilder.addNode(String)``
+
+**[Modification method]**
+
+Please replaced by added APIs(``addPropertyNode``, ``addBeanNode``, ``addParameterNode``) from Bean Validation 1.1.
+Details of replaced APIs refer to `here <http://docs.jboss.org/hibernate/beanvalidation/spec/1.1/api/deprecated-list.html>`_ .
+
+
 |
 
 Replace deprecated API of Joda Time
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+So that Joda Time has been upgraded to 2.5.
+
+In Joda Time 2.5, some APIs has been deprecated.
+So that if use these APIs,
+need to modify application to use alternative method.
+
+**[Procedure's required cases]**
+
+If match to following cases, please apply this procedure.
+
+* Case that have used ``org.joda.time.DateMidnight``
+
+**[New Style for without the time zone]**
+
+If does not need the time zone, please use the ``org.joda.time.LocalDate`` .
+
+.. code-block:: java
+
+    LocalDate currentLocalDate  = new LocalDate();
+
+**[New Style for with the time zone]**
+
+If need the time zone, please use the ``org.joda.time.DateTime`` that has been set at the start of a day using ``org.joda.time.DateTime.withTimeAtStartOfDay()`` .
+
+.. code-block:: java
+
+    DateTime currentDateTimeAtStartOfDay = new DateTime().withTimeAtStartOfDay();
+
+**[Deprecated Style(For reference)]**
+
+.. code-block:: java
+
+    DateMidnight currentDateMidnight = new DateMidnight();
+
 |
 
 Replace to BasicDataSource of Apache Commons DBCP 2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+So that Apache Commons DBCP has been upgraded to 2.0.
+
+**[Procedure's required cases]**
+
+If match to following cases, please apply this procedure.
+
+* Case that have used ``org.apache.commons.dbcp.BasicDataSource`` as DataSource
+
+**[New Settings]**
+
+Please modify as following.
+
+* Change the package name of ``BasicDataSource`` (``org.apache.commons.dbcp`` -> ``org.apache.commons.dbcp2``)
+* Change the property name to set maximum total number of idle and borrows connections that can be active at the same time (``maxActive`` -> ``maxTotal``)
+* Change the property name to set maximum number of milliseconds that the pool will wait for a connection to be returned before throwing an exception (``maxWait`` -> ``maxWaitMillis``)
+
+Please modify one of the following files.
+
+* $YOUR_MULTIPLE_PROJECT_ROOT/xxx-env/src/main/resources/META-INF/spring/xxx-env.xml
+* $YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/xxx-env.xml
+* $YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/xxx-env.xml
+
+.. code-block:: xml
+
+    <bean id="realDataSource" class="org.apache.commons.dbcp2.BasicDataSource"
+        destroy-method="close"> <!-- ### Need to edit ### -->
+        <property name="driverClassName" value="${database.driverClassName}" />
+        <property name="url" value="${database.url}" />
+        <property name="username" value="${database.username}" />
+        <property name="password" value="${database.password}" />
+        <property name="defaultAutoCommit" value="false" />
+        <property name="maxTotal" value="${cp.maxActive}" /> <!-- ### Need to edit ### -->
+        <property name="maxIdle" value="${cp.maxIdle}" />
+        <property name="minIdle" value="${cp.minIdle}" />
+        <property name="maxWaitMillis" value="${cp.maxWait}" /> <!-- ### Need to edit ### -->
+    </bean>
+
+\
+
+ .. note::
+
+    **If have specified the following properties, please modify these if necessary.**
+
+    * If have specified the ``removeAbandoned`` , please specify ``removeAbandonedOnBorrow`` or ``removeAbandonedOnMaintenance`` or both.
+
+
+**[Invalid Settings in version 5.0.0 or later(For reference)]**
+
+.. code-block:: xml
+
+    <bean id="realDataSource" class="org.apache.commons.dbcp.BasicDataSource"
+        destroy-method="close">
+        <property name="driverClassName" value="${database.driverClassName}" />
+        <property name="url" value="${database.url}" />
+        <property name="username" value="${database.username}" />
+        <property name="password" value="${database.password}" />
+        <property name="defaultAutoCommit" value="false" />
+        <property name="maxActive" value="${cp.maxActive}" />
+        <property name="maxIdle" value="${cp.maxIdle}" />
+        <property name="minIdle" value="${cp.minIdle}" />
+        <property name="maxWait" value="${cp.maxWait}" />
+    </bean>
+
 |
 
-Confirm usage of ``f:u()``
+Apply changes in specification of ``f:u()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In version 5.0.0, changed the specification of ``f:u()`` for the bug fix.
+Please see the `GitHub issues#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_ about bug information.
+With this specification change, it is possible to resolve issue that perform wrong URL encoding in parameter values of query string.
+
+ .. note::
+
+    Until version 1.0.1, ``f:u()`` was EL function to encode the URI string(e.g. ``http://localhost:8080/path?param=value#fragment``).
+
+**[Procedure's required cases]**
+
+If match to one of following cases, please apply this procedure.
+
+* Case that have used to encode the URI string.
+
+**[Modification method]**
+
+Please modify to use JSP tag library following.
+
+* ``<c:url>``
+* ``<spring:url>``
+* Created custom tag library or custom EL function
+
 |
 
-Confirm usage of ``@ExistInCodeList``
+Apply changes in specification of ``@ExistInCodeList``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In version 5.0.0, changed the specification of ``@ExistInCodeList`` 's message key for the bug fix.
+Please see the `GitHub issues#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_ about bug information.
+
+**[Procedure's required cases]**
+
+If match to following cases, please apply this procedure.
+
+* Case that have overridden the ``@ExistInCodeList`` 's default message.
+
+**[New Message Key]**
+
+Please append ``.message`` into ``@ExistInCodeList`` 's message key.
+
+Please modify one of the following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/ValidationMessages.properties``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/ValidationMessages.properties``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/ValidationMessages.properties``
+
+.. code-block:: properties
+
+    org.terasoluna.gfw.common.codelist.ExistInCodeList.message = Custom message for your application
+
+**[Invalid Message Key in version 5.0.0 or later(For reference)]**
+
+.. code-block:: properties
+
+    org.terasoluna.gfw.common.codelist.ExistInCodeList = Custom message for your application
+
 |
 
-Confirm usage of hidden tags that are output using ``RequestDataValueProcessor``
+Apply changes in specification of ``CompositeRequestDataValueProcessor``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In version 5.0.0, changed the specification of ``CompositeRequestDataValueProcessor#getExtraHiddenFields(HttpServletRequest)`` method for the bug fix.
+Please see the `GitHub issues#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_ about bug information.
+
 |
 
 Modify application to use ``ResultMessages.warning()``
