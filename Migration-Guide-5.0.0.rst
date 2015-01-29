@@ -160,6 +160,7 @@ Migration procedures is as follows.
 
 **[General]**
 
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 10 45 15 15 15
@@ -177,6 +178,7 @@ Migration procedures is as follows.
 
 **[Spring Framework]**
 
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 10 45 15 15 15
@@ -400,6 +402,7 @@ Migration procedures is as follows.
 
 Please update TERASOLUNA Server Framework for Java Common Library and dependency libraries.
 
+.. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 35 25 25 15
