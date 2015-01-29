@@ -160,22 +160,15 @@ Migration procedures is as follows.
 
 **[General]**
 
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - | No
-      - | Procedure
-      - | Maven
-        | Multiple
-        | Projects
-      - | Maven
-        | Single
-        | Project
-      - | Eclipse
-        | WTP
-        | Project
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
     * - 1.
       - Update dependency libraries
       - **Required**
@@ -184,22 +177,15 @@ Migration procedures is as follows.
 
 **[Spring Framework]**
 
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - | No
-      - | Procedure
-      - | Maven
-        | Multiple
-        | Projects
-      - | Maven
-        | Single
-        | Project
-      - | Eclipse
-        | WTP
-        | Project
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
     * - 2.
       - Modify settings to use XML namespace for ``ViewResolver``
       - Optional
@@ -218,17 +204,11 @@ Migration procedures is as follows.
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - | No
-      - | Procedure
-      - | Maven
-        | Multiple
-        | Projects
-      - | Maven
-        | Single
-        | Project
-      - | Eclipse
-        | WTP
-        | Project
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
     * - 4.
       - Modify settings of ``CsrfRequestDataValueProcessor``
       - **Required by case**
@@ -277,17 +257,11 @@ Migration procedures is as follows.
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - | No
-      - | Procedure
-      - | Maven
-        | Multiple
-        | Projects
-      - | Maven
-        | Single
-        | Project
-      - | Eclipse
-        | WTP
-        | Project
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
     * - 12.
       - Update settings to use Jackson 2.4
       - **Required by case**
@@ -306,17 +280,11 @@ Migration procedures is as follows.
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - | No
-      - | Procedure
-      - | Maven
-        | Multiple
-        | Projects
-      - | Maven
-        | Single
-        | Project
-      - | Eclipse
-        | WTP
-        | Project
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
     * - 14.
       - Modify settings to use ``ViewResolver`` for Tiles 3.0
       - **Required by case**
@@ -340,17 +308,11 @@ Migration procedures is as follows.
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - | No
-      - | Procedure
-      - | Maven
-        | Multiple
-        | Projects
-      - | Maven
-        | Single
-        | Project
-      - | Eclipse
-        | WTP
-        | Project
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
     * - 17.
       - Override default messages in ``ValidationMessages.properties``
       - **Required by case**
@@ -369,17 +331,11 @@ Migration procedures is as follows.
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - | No
-      - | Procedure
-      - | Maven
-        | Multiple
-        | Projects
-      - | Maven
-        | Single
-        | Project
-      - | Eclipse
-        | WTP
-        | Project
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
     * - 19.
       - Replace deprecated API of Joda Time
       - **Required by case**
@@ -393,17 +349,11 @@ Migration procedures is as follows.
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - | No
-      - | Procedure
-      - | Maven
-        | Multiple
-        | Projects
-      - | Maven
-        | Single
-        | Project
-      - | Eclipse
-        | WTP
-        | Project
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
     * - 20.
       - Replace to BasicDataSource of Apache Commons DBCP 2
       - **Required by case**
@@ -417,17 +367,11 @@ Migration procedures is as follows.
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - | No
-      - | Procedure
-      - | Maven
-        | Multiple
-        | Projects
-      - | Maven
-        | Single
-        | Project
-      - | Eclipse
-        | WTP
-        | Project
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
     * - 21.
       - Apply changes in specification of ``f:u()``
       - **Required by case**
