@@ -24,7 +24,7 @@ Main changes in version 5.0.0 is following.
 
 Applying the Spring Framework 4.1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring Framework 4.1.3.RELEASE.
+In version 5.0.0, has been applied the Spring Framework 4.1.4.RELEASE.
 
 Migration considerations from version 1.0.x(Spring Framework 3.2.x) is following.
 
@@ -34,13 +34,13 @@ Migration considerations from version 1.0.x(Spring Framework 3.2.x) is following
 
  .. note:: **About support MyBatis 2.x**
 
-    In version 5.0.0, MyBatis 2.x's components has been included in `terasoluna-gfw-mybatis2` artifact,
+    In version 5.0.0, MyBatis 2.x's components has been provided as 3rd party library( ``spring-orm-ibatis`` ),
     because MyBatis 2.x has not been supported from Spring Framework 4.
 
 Please refer to "Spring Framework Reference Documentation" about details or other changes.
 
-* `New Features and Enhancements in Spring Framework 4.0 <http://docs.spring.io/spring/docs/4.1.3.RELEASE/spring-framework-reference/html/new-in-4.0.html>`_
-* `New Features and Enhancements in Spring Framework 4.1 <http://docs.spring.io/spring/docs/4.1.3.RELEASE/spring-framework-reference/html/new-in-4.1.html>`_
+* `New Features and Enhancements in Spring Framework 4.0 <http://docs.spring.io/spring/docs/4.1.4.RELEASE/spring-framework-reference/html/new-in-4.0.html>`_
+* `New Features and Enhancements in Spring Framework 4.1 <http://docs.spring.io/spring/docs/4.1.4.RELEASE/spring-framework-reference/html/new-in-4.1.html>`_
 
 
 Applying the Spring Security 3.2
@@ -87,7 +87,7 @@ Migration considerations from version 1.0.x is following.
 * Hibernate Validator has been upgraded form 4.3.1.Final to 5.1.3.Final (Bean Validation has been upgraded from 1.0 to 1.1)
 * Joda-Time has been upgraded from 2.2 to 2.5
 * Apache Commons DBCP has been upgraded form 1.2.2.patch_DBCP264_DBCP372 to 2.0.1
-
+* Hibernate ORM has been upgraded from 4.2.3.Final to 4.3.7.Final (Java Persistence API has been upgrade from 2.0 to 2.1)
 
 Updating libraries that manage at outside the Spring IO Platform
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -95,26 +95,31 @@ In version 5.0.0, has been upgraded some libraries.
 
 Migration considerations from version 1.0.x is nothing.
 
+* Dozer has been upgraded form 5.4.0 to 5.5.1
 
-Fixing bugs of common library
+Fixing bugs of common library components
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In version 5.0.0, has been fixed following bugs of common library 1.0.1.RELEASE.
 
-* default message code in ``@ExistInCodeList`` is not standard form [\ `#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_\ ]
-* ``f:u()`` (EL Function) perform wrong encoding for query parameter [\ `#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_\ ]
-* In ``CompositeRequestDataValueProcessor.getExtraHiddenFields()``, has not control  the output order of the hidden tag [\ `#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_\ ]
+* [\ `#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_\ ] default message code in ``@ExistInCodeList`` is not standard form
+* [\ `#148 <https://github.com/terasolunaorg/terasoluna-gfw/issues/148>`_\ ] ``QueryEscapeUtils`` does not work on Oracle 11g Release2(11.2) later
+* [\ `#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_\ ] ``f:u()`` (EL Function) perform wrong encoding for query parameter
+* [\ `#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_\ ] Modify CompositeRequestDataValueProcessor
+* [\ `#256 <https://github.com/terasolunaorg/terasoluna-gfw/issues/256>`_\ ] ``ValidationMessages.properties`` should not be included in terasoluna-gfw-common
 
-
-Improving the common library
+Improving common library components
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In version 5.0.0, has been improved following feature of common library.
 
-* Support the ``ResultMessages.warning()`` as new message type (``ResultMessages.warn()`` is deprecated) [\ `#24 <https://github.com/terasolunaorg/terasoluna-gfw/issues/24>`_\ ]
-* Support the enum as ``CodeList``  feature [\ `#25 <https://github.com/terasolunaorg/terasoluna-gfw/issues/25>`_\ ]
-* Remove implementation of ``HttpSessionBindingListener`` from ``HttpSessionEventLoggingListener`` [\ `#137 <https://github.com/terasolunaorg/terasoluna-gfw/issues/137>`_\ ]
-* Modify ``RequestDataValueProcessor`` 's implementation classes to work on the Spring 3 and 4 both [\ `#216 <https://github.com/terasolunaorg/terasoluna-gfw/issues/216>`_\ ]
+* [\ `#13 <https://github.com/terasolunaorg/terasoluna-gfw/issues/13>`_\ ] When clicked current page link of pagination, pagination request is submitted
+* [\ `#14 <https://github.com/terasolunaorg/terasoluna-gfw/issues/14>`_\ ] When clicked disabled page link of pagination, moved the top in current page
+* [\ `#24 <https://github.com/terasolunaorg/terasoluna-gfw/issues/24>`_\ ] Support the ``ResultMessages.warning()`` as new message type (``ResultMessages.warn()`` is deprecated)
+* [\ `#25 <https://github.com/terasolunaorg/terasoluna-gfw/issues/25>`_\ ] Support the enum as ``CodeList`` feature
+* [\ `#137 <https://github.com/terasolunaorg/terasoluna-gfw/issues/137>`_\ ] Remove implementation of ``HttpSessionBindingListener`` from ``HttpSessionEventLoggingListener``
+* [\ `#216 <https://github.com/terasolunaorg/terasoluna-gfw/issues/216>`_\ ] Modify ``RequestDataValueProcessor`` 's implementation classes to work on the Spring 3 and 4 both
+* [\ `#224 <https://github.com/terasolunaorg/terasoluna-gfw/issues/224>`_\ ] Separate Joda-Time
 
-Providing the blank project for version 5.0.0
+Providing blank projects for version 5.0.0
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In version 5.0.0, provide following blank projects.
 
@@ -146,7 +151,7 @@ Migration procedures
 
 Migration procedures is as follows.
 
- .. note::
+ .. note:: **Legend**
 
     | **Required** : This procedure is mandatory.
     | **Required by case** : This procedure is mandatory, if conditions match.
@@ -162,16 +167,20 @@ Migration procedures is as follows.
 
     * - | No
       - | Procedure
-      - Maven Multiple Projects
-      - Maven Single Project
-      - Eclipse WTP Project
+      - | Maven
+        | Multiple
+        | Projects
+      - | Maven
+        | Single
+        | Project
+      - | Eclipse
+        | WTP
+        | Project
     * - 1.
-      - Update libraries
+      - Update dependency libraries
       - **Required**
       - **Required**
       - **Required**
-
-|
 
 **[Spring Framework]**
 
@@ -182,9 +191,15 @@ Migration procedures is as follows.
 
     * - | No
       - | Procedure
-      - Maven Multiple Projects
-      - Maven Single Project
-      - Eclipse WTP Project
+      - | Maven
+        | Multiple
+        | Projects
+      - | Maven
+        | Single
+        | Project
+      - | Eclipse
+        | WTP
+        | Project
     * - 2.
       - Modify settings to use XML namespace for ``ViewResolver``
       - Optional
@@ -196,8 +211,6 @@ Migration procedures is as follows.
       - Optional
       - Optional
 
-|
-
 **[Spring Security]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -207,9 +220,15 @@ Migration procedures is as follows.
 
     * - | No
       - | Procedure
-      - Maven Multiple Projects
-      - Maven Single Project
-      - Eclipse WTP Project
+      - | Maven
+        | Multiple
+        | Projects
+      - | Maven
+        | Single
+        | Project
+      - | Eclipse
+        | WTP
+        | Project
     * - 4.
       - Modify settings of ``CsrfRequestDataValueProcessor``
       - **Required by case**
@@ -251,8 +270,6 @@ Migration procedures is as follows.
       - Optional
       - Optional
 
-|
-
 **[Jackson]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -262,9 +279,15 @@ Migration procedures is as follows.
 
     * - | No
       - | Procedure
-      - Maven Multiple Projects
-      - Maven Single Project
-      - Eclipse WTP Project
+      - | Maven
+        | Multiple
+        | Projects
+      - | Maven
+        | Single
+        | Project
+      - | Eclipse
+        | WTP
+        | Project
     * - 12.
       - Update settings to use Jackson 2.4
       - **Required by case**
@@ -276,8 +299,6 @@ Migration procedures is as follows.
       - **Required by case**
       - **Required by case**
 
-|
-
 **[Tiles]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -287,9 +308,15 @@ Migration procedures is as follows.
 
     * - | No
       - | Procedure
-      - Maven Multiple Projects
-      - Maven Single Project
-      - Eclipse WTP Project
+      - | Maven
+        | Multiple
+        | Projects
+      - | Maven
+        | Single
+        | Project
+      - | Eclipse
+        | WTP
+        | Project
     * - 14.
       - Modify settings to use ``ViewResolver`` for Tiles 3.0
       - **Required by case**
@@ -306,8 +333,6 @@ Migration procedures is as follows.
       - **Required by case**
       - **Required by case**
 
-|
-
 **[Bean Validation(Hibernate Validator)]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -317,9 +342,15 @@ Migration procedures is as follows.
 
     * - | No
       - | Procedure
-      - Maven Multiple Projects
-      - Maven Single Project
-      - Eclipse WTP Project
+      - | Maven
+        | Multiple
+        | Projects
+      - | Maven
+        | Single
+        | Project
+      - | Eclipse
+        | WTP
+        | Project
     * - 17.
       - Override default messages in ``ValidationMessages.properties``
       - **Required by case**
@@ -331,8 +362,6 @@ Migration procedures is as follows.
       - **Required by case**
       - **Required by case**
 
-|
-
 **[Joda Time]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -342,16 +371,20 @@ Migration procedures is as follows.
 
     * - | No
       - | Procedure
-      - Maven Multiple Projects
-      - Maven Single Project
-      - Eclipse WTP Project
+      - | Maven
+        | Multiple
+        | Projects
+      - | Maven
+        | Single
+        | Project
+      - | Eclipse
+        | WTP
+        | Project
     * - 19.
       - Replace deprecated API of Joda Time
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
-|
 
 **[Commons DBCP]**
 
@@ -362,16 +395,20 @@ Migration procedures is as follows.
 
     * - | No
       - | Procedure
-      - Maven Multiple Projects
-      - Maven Single Project
-      - Eclipse WTP Project
+      - | Maven
+        | Multiple
+        | Projects
+      - | Maven
+        | Single
+        | Project
+      - | Eclipse
+        | WTP
+        | Project
     * - 20.
       - Replace to BasicDataSource of Apache Commons DBCP 2
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
-|
 
 **[Common Library]**
 
@@ -382,9 +419,15 @@ Migration procedures is as follows.
 
     * - | No
       - | Procedure
-      - Maven Multiple Projects
-      - Maven Single Project
-      - Eclipse WTP Project
+      - | Maven
+        | Multiple
+        | Projects
+      - | Maven
+        | Single
+        | Project
+      - | Eclipse
+        | WTP
+        | Project
     * - 21.
       - Apply changes in specification of ``f:u()``
       - **Required by case**
@@ -408,11 +451,10 @@ Migration procedures is as follows.
 
 |
 
-
-Update libraries
+[Step 1] Update dependency libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Please update TERASOLUNA Global Framework Common Library and dependency libraries.
+Please update TERASOLUNA Server Framework for Java Common Library and dependency libraries.
 
 .. list-table::
     :header-rows: 1
@@ -422,13 +464,13 @@ Please update TERASOLUNA Global Framework Common Library and dependency librarie
       - From version
       - To version
       - Remarks
-    * - TERASOLUNA Global Framework Common Library
+    * - TERASOLUNA Server Framework for Java Common Library
       - 1.0.x.RELEASE
       - **5.0.0.RELEASE**
       -
     * - Spring Framework
       - 3.2.x.RELEASE
-      - **4.1.3.RELEASE**
+      - **4.1.4.RELEASE**
       -
     * - Spring Data Commons
       - 1.6.4.RELEASE
@@ -449,11 +491,11 @@ Please update TERASOLUNA Global Framework Common Library and dependency librarie
     * - Java Persistence API 2.0
       - 1.0.1.Final
       - \-
-      - Removed
+      - Changed
     * - Java Persistence API 2.1
       - \-
       - **1.0.0.Final**
-      - Added(Changed)
+      - Changed
     * - Javassist
       - 3.15.0-GA
       - **3.18.1-GA**
@@ -469,11 +511,11 @@ Please update TERASOLUNA Global Framework Common Library and dependency librarie
     * - Java Transaction API 1.1
       - 1.0.1.Final
       - \-
-      - Removed
+      - Changed
     * - Java Transaction API 1.2
       - \-
       - **1.0.0.Final**
-      - Added(Changed)
+      - Changed
     * - Spring Data JPA
       - 1.4.3.RELEASE
       - **1.7.1.RELEASE**
@@ -496,7 +538,7 @@ Please update TERASOLUNA Global Framework Common Library and dependency librarie
       -
     * - SLF4J
       - 1.7.5
-      - **1.7.7**
+      - **1.7.8**
       -
     * - Jackson
       - 1.9.7
@@ -535,8 +577,7 @@ Please update TERASOLUNA Global Framework Common Library and dependency librarie
       - **3.2.0.GA**
       -
     * - Apache Commons DBCP
-      - 1.2.2
-        .patch_DBCP264
+      - 1.2.2.patch_DBCP264
         _DBCP372
       - **2.0.1**
       -
@@ -564,6 +605,8 @@ Please update TERASOLUNA Global Framework Common Library and dependency librarie
       - 13.0.1
       - **17.0**
       -
+
+|
 
 **[Procedure's required cases]**
 
@@ -624,7 +667,7 @@ Please refer to ":ref:`Update libraries for using Eclipse WTP Project <Migration
 
 |
 
-Modify settings to use XML namespace for ``ViewResolver``
+[Step 2] Modify settings to use XML namespace for ``ViewResolver``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 We recommended to use XML namespace for ``ViewResolver`` that added as new feature of Spring Framework 4.1.
@@ -690,7 +733,7 @@ Please modify one of the following.
 
 |
 
-Modify application to use ``@RestController``
+[Step 3] Modify application to use ``@RestController``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 If develop REST API(RESTful Web Service),
@@ -742,7 +785,7 @@ If use the ``@RestController``,  can omit ``@ResponseBody`` as method annotation
 
 |
 
-Modify settings of ``CsrfRequestDataValueProcessor``
+[Step 4] Modify settings of ``CsrfRequestDataValueProcessor``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security changed the API specification of ``CsrfRequestDataValueProcessor`` for improving.
@@ -797,7 +840,7 @@ Please modify one of the following files.
 
 |
 
-Modify settings to use XML namespace for CSRF (``<sec:csrf>``)
+[Step 5] Modify settings to use XML namespace for CSRF (``<sec:csrf>``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 We recommended to use XML namespace for CSRF countermeasures that added as new feature of Spring Security 3.2.
 
@@ -878,7 +921,7 @@ e.g ) Settings of blank project for version 1.0.x
 
 |
 
-Modify settings of AccessDeniedHandler
+[Step 6] Modify settings of AccessDeniedHandler
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. note::
@@ -890,7 +933,7 @@ Modify settings of AccessDeniedHandler
 
 |
 
-Modify to use ``POST`` method at the logout request
+[Step 7] Modify to use ``POST`` method at the logout request
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security changed the logout behavior for improving.
@@ -909,7 +952,7 @@ Please modify to use ``POST`` method in jsp or html files that send logout reque
 
 |
 
-Modify jsp to use the ``<form:from>`` tag when request using http GET method
+[Step 8] Modify jsp to use the ``<form:from>`` tag when request using http GET method
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 If specify the ``<form:from method="GET">`` on combination with Spring Security 3.2 and Spring Framework 4.x,
@@ -969,7 +1012,7 @@ or
 
 |
 
-Modify application to use ``@AuthenticationPrincipal``
+[Step 9] Modify application to use ``@AuthenticationPrincipal``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 We recommended to use ``@AuthenticationPrincipal`` that added as new feature of Spring Security 3.2,
@@ -1025,7 +1068,7 @@ please specify class of assignable to ``org.springframework.security.core.userde
 
 |
 
-Modify jsp to use ``<sec:csrfInput>`` tag
+[Step 10] Modify jsp to use ``<sec:csrfInput>`` tag
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In Spring security 3.2, can be used ``<sec:csrfInput>`` tag to embed the CSRF token value as hidden tag.
@@ -1059,7 +1102,7 @@ Please modify to use ``<sec:csrfInput>`` .
 
 |
 
-Modify jsp to use ``<sec:csrfMetaTags>`` tag
+[Step 11] Modify jsp to use ``<sec:csrfMetaTags>`` tag
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In Spring security 3.2, can be used ``<sec:csrfMetaTags>`` tag to embed the CSRF token value as ``<meta>`` tag.
@@ -1109,7 +1152,7 @@ Please modify to use ``<sec:csrfMetaTags>`` .
 
 |
 
-Update settings to use Jackson 2.4
+[Step 12] Update settings to use Jackson 2.4
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In Spring Framework 4.1, Jackson 1.x has not been supported.
@@ -1186,7 +1229,7 @@ Please modify one of the following files.
 
 |
 
-Modify application to use Jackson 2.4
+[Step 13] Modify application to use Jackson 2.4
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In Spring Framework 4.1, Jackson 1.x has not been supported.
@@ -1225,8 +1268,6 @@ Changes in content that has been described in guideline are following.
   .. code-block:: java
 
       @JsonInclude(JsonInclude.Include.NON_NULL) // ### Need to change ###
-      @NotNull
-      @Size(min = 8, max = 32)
       private String password;
 
   **[Deprecated Style(For reference)]**
@@ -1234,13 +1275,11 @@ Changes in content that has been described in guideline are following.
   .. code-block:: java
 
       @JsonSerialize(include = Inclusion.NON_NULL)
-      @NotNull
-      @Size(min = 8, max = 32)
       private String password;
 
 |
 
-Modify settings to use ``ViewResolver`` for Tiles 3.0
+[Step 14] Modify settings to use ``ViewResolver`` for Tiles 3.0
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
@@ -1313,7 +1352,7 @@ Please modify one of the following files.
 
 |
 
-Modify tiles setting files to use Tiles 3.0
+[Step 15] Modify tiles setting files to use Tiles 3.0
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
@@ -1363,7 +1402,7 @@ Please modify one of the following files.
 
 |
 
-Modify a taglib prefix for Tiles 3.0 in jsp
+[Step 16] Modify a taglib prefix for Tiles 3.0 in jsp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
@@ -1412,7 +1451,7 @@ And, need to modify jsp to use new jsp tag libraries(``<tilesx:useAttribute>``).
 
 |
 
-Modify messages in ``ValidationMessages.properties``
+[Step 17] Modify messages in ``ValidationMessages.properties``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
 So that Hibernate Validator has been upgraded to 5.1.
@@ -1448,7 +1487,7 @@ Please modify one of the following files.(if not exist file, please add file)
 
 |
 
-Replace deprecated API of Bean Validation
+[Step 18] Replace deprecated API of Bean Validation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
 So that Bean Validation has been upgraded to 1.1.
@@ -1474,7 +1513,7 @@ Details of replaced APIs refer to `here <http://docs.jboss.org/hibernate/beanval
 
 |
 
-Replace deprecated API of Joda Time
+[Step 19] Replace deprecated API of Joda Time
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
 So that Joda Time has been upgraded to 2.5.
@@ -1513,7 +1552,7 @@ If need the time zone, please use the ``org.joda.time.DateTime`` that has been s
 
 |
 
-Replace to BasicDataSource of Apache Commons DBCP 2
+[Step 20] Replace to BasicDataSource of Apache Commons DBCP 2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
 So that Apache Commons DBCP has been upgraded to 2.0.
@@ -1581,7 +1620,7 @@ Please modify one of the following files.
 
 |
 
-Apply changes in specification of ``f:u()``
+[Step 21] Apply changes in specification of ``f:u()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In version 5.0.0, changed the specification of ``f:u()`` for the bug fix.
 Please see the `GitHub issues#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_ about bug information.
@@ -1607,7 +1646,7 @@ Please modify to use JSP tag library following.
 
 |
 
-Apply changes in specification of ``@ExistInCodeList``
+[Step 22] Apply changes in specification of ``@ExistInCodeList``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In version 5.0.0, changed the specification of ``@ExistInCodeList`` 's message key for the bug fix.
 Please see the `GitHub issues#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_ about bug information.
@@ -1640,14 +1679,14 @@ Please modify one of the following files.
 
 |
 
-Apply changes in specification of ``CompositeRequestDataValueProcessor``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 23] Apply changes in specification of ``CompositeRequestDataValueProcessor``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In version 5.0.0, changed the specification of ``CompositeRequestDataValueProcessor#getExtraHiddenFields(HttpServletRequest)`` method for the bug fix.
 Please see the `GitHub issues#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_ about bug information.
 
 |
 
-Modify application to use ``ResultMessages.warning()``
+[Step 24] Modify application to use ``ResultMessages.warning()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 |
@@ -1667,9 +1706,9 @@ from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blan
 
     | **[Table Header]**
 
-    | N : Blank project for none O/R Mapper
-    | J : Blank project for JPA
-    | M2 : Blank project for MyBatis 2
+    | **Non** : Blank project for none O/R Mapper
+    | **JPA** : Blank project for JPA
+    | **MB2** : Blank project for MyBatis 2
 
     | **[Marks]**
 
@@ -1694,10 +1733,10 @@ Update(delete and add) jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/
     * - Library Name
       - Delete File
       - Add File
-      - N
-      - J
-      - M2
-    * - TERASOLUNA Global Framework Common Library
+      - Non
+      - JPA
+      - MB2
+    * - TERASOLUNA Server Framework for Java Common Library
       - terasoluna-gfw-common-1.0.x.RELEASE.jar
       - terasoluna-gfw-common-5.0.0.RELEASE.jar
       - \*
@@ -1735,73 +1774,73 @@ Update(delete and add) jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/
       - \*
     * - Spring Framework
       - spring-aop-3.2.x.RELEASE.jar
-      - spring-aop-4.1.3.RELEASE.jar
+      - spring-aop-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-aspects-3.2.x.RELEASE.jar
-      - spring-aspects-4.1.3.RELEASE.jar
+      - spring-aspects-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-beans-3.2.x.RELEASE.jar
-      - spring-beans-4.1.3.RELEASE.jar
+      - spring-beans-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-context-3.2.x.RELEASE.jar
-      - spring-context-4.1.3.RELEASE.jar
+      - spring-context-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-context-support-3.2.x.RELEASE.jar
-      - spring-context-support-4.1.3.RELEASE.jar
+      - spring-context-support-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-core-3.2.x.RELEASE.jar
-      - spring-core-4.1.3.RELEASE.jar
+      - spring-core-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-expression-3.2.x.RELEASE.jar
-      - spring-expression-4.1.3.RELEASE.jar
+      - spring-expression-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-jdbc-3.2.x.RELEASE.jar
-      - spring-jdbc-4.1.3.RELEASE.jar
+      - spring-jdbc-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-orm-3.2.x.RELEASE.jar
-      - spring-orm-4.1.3.RELEASE.jar
+      - spring-orm-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-tx-3.2.x.RELEASE.jar
-      - spring-tx-4.1.3.RELEASE.jar
+      - spring-tx-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-web-3.2.x.RELEASE.jar
-      - spring-web-4.1.3.RELEASE.jar
+      - spring-web-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
     * -
       - spring-webmvc-3.2.x.RELEASE.jar
-      - spring-webmvc-4.1.3.RELEASE.jar
+      - spring-webmvc-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
@@ -1933,13 +1972,13 @@ Update(delete and add) jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/
       - \*
     * - SLF4J
       - jcl-over-slf4j-1.7.5.jar
-      - jcl-over-slf4j-1.7.7.jar
+      - jcl-over-slf4j-1.7.8.jar
       - \*
       - \*
       - \*
     * -
       - slf4j-api-1.7.5.jar
-      - slf4j-api-1.7.7.jar
+      - slf4j-api-1.7.8.jar
       - \*
       - \*
       - \*
@@ -2130,10 +2169,10 @@ Update(delete and add) source jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/
     * - Library Name
       - Delete File
       - Add File
-      - N
-      - J
-      - M2
-    * - TERASOLUNA Global Framework Common Library
+      - Non
+      - JPA
+      - MB2
+    * - TERASOLUNA Server Framework for Java Common Library
       - terasoluna-gfw-common-1.0.x.RELEASE-sources.jar
       - terasoluna-gfw-common-5.0.0.RELEASE-sources.jar
       - \*
@@ -2171,73 +2210,73 @@ Update(delete and add) source jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/
       - \*
     * - Spring Framework
       - spring-aop-3.2.x.RELEASE-sources.jar
-      - spring-aop-4.1.3.RELEASE-sources.jar
+      - spring-aop-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-aspects-3.2.x.RELEASE-sources.jar
-      - spring-aspects-4.1.3.RELEASE-sources.jar
+      - spring-aspects-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-beans-3.2.x.RELEASE-sources.jar
-      - spring-beans-4.1.3.RELEASE-sources.jar
+      - spring-beans-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-context-3.2.x.RELEASE-sources.jar
-      - spring-context-4.1.3.RELEASE-sources.jar
+      - spring-context-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-context-support-3.2.x.RELEASE-sources.jar
-      - spring-context-support-4.1.3.RELEASE-sources.jar
+      - spring-context-support-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-core-3.2.x.RELEASE-sources.jar
-      - spring-core-4.1.3.RELEASE-sources.jar
+      - spring-core-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-expression-3.2.x.RELEASE-sources.jar
-      - spring-expression-4.1.3.RELEASE-sources.jar
+      - spring-expression-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-jdbc-3.2.x.RELEASE-sources.jar
-      - spring-jdbc-4.1.3.RELEASE-sources.jar
+      - spring-jdbc-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-orm-3.2.x.RELEASE-sources.jar
-      - spring-orm-4.1.3.RELEASE-sources.jar
+      - spring-orm-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-tx-3.2.x.RELEASE-sources.jar
-      - spring-tx-4.1.3.RELEASE-sources.jar
+      - spring-tx-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-web-3.2.x.RELEASE-sources.jar
-      - spring-web-4.1.3.RELEASE-sources.jar
+      - spring-web-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
       - spring-webmvc-3.2.x.RELEASE-sources.jar
-      - spring-webmvc-4.1.3.RELEASE-sources.jar
+      - spring-webmvc-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
@@ -2369,13 +2408,13 @@ Update(delete and add) source jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/
       - \*
     * - SLF4J
       - jcl-over-slf4j-1.7.5-sources.jar
-      - jcl-over-slf4j-1.7.7-sources.jar
+      - jcl-over-slf4j-1.7.8-sources.jar
       - \*
       - \*
       - \*
     * -
       - slf4j-api-1.7.5-sources.jar
-      - slf4j-api-1.7.7-sources.jar
+      - slf4j-api-1.7.8-sources.jar
       - \*
       - \*
       - \*
@@ -2569,10 +2608,10 @@ Update the referenced libraries in all of the following files, using replace str
     * - Library Name
       - Before
       - After
-      - N
-      - J
-      - M2
-    * - TERASOLUNA Global Framework Common Library
+      - Non
+      - JPA
+      - MB2
+    * - TERASOLUNA Server Framework for Java Common Library
       - terasoluna-gfw-common-1.0.x.RELEASE
       - terasoluna-gfw-common-5.0.0.RELEASE
       - \*
@@ -2610,73 +2649,73 @@ Update the referenced libraries in all of the following files, using replace str
       - \*
     * - Spring Framework
       - spring-aop-3.2.x.RELEASE
-      - spring-aop-4.1.3.RELEASE
+      - spring-aop-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-aspects-3.2.x.RELEASE
-      - spring-aspects-4.1.3.RELEASE
+      - spring-aspects-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-beans-3.2.x.RELEASE
-      - spring-beans-4.1.3.RELEASE
+      - spring-beans-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-context-3.2.x.RELEASE
-      - spring-context-4.1.3.RELEASE
+      - spring-context-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-context-support-3.2.x.RELEASE
-      - spring-context-support-4.1.3.RELEASE
+      - spring-context-support-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-core-3.2.x.RELEASE
-      - spring-core-4.1.3.RELEASE
+      - spring-core-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-expression-3.2.x.RELEASE
-      - spring-expression-4.1.3.RELEASE
+      - spring-expression-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-jdbc-3.2.x.RELEASE
-      - spring-jdbc-4.1.3.RELEASE
+      - spring-jdbc-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-orm-3.2.x.RELEASE
-      - spring-orm-4.1.3.RELEASE
+      - spring-orm-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-tx-3.2.x.RELEASE
-      - spring-tx-4.1.3.RELEASE
+      - spring-tx-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-web-3.2.x.RELEASE
-      - spring-web-4.1.3.RELEASE
+      - spring-web-4.1.4.RELEASE
       - \*
       - \*
       - \*
     * -
       - spring-webmvc-3.2.x.RELEASE
-      - spring-webmvc-4.1.3.RELEASE
+      - spring-webmvc-4.1.4.RELEASE
       - \*
       - \*
       - \*
@@ -2772,13 +2811,13 @@ Update the referenced libraries in all of the following files, using replace str
       - \*
     * - SLF4J
       - jcl-over-slf4j-1.7.5
-      - jcl-over-slf4j-1.7.7
+      - jcl-over-slf4j-1.7.8
       - \*
       - \*
       - \*
     * -
       - slf4j-api-1.7.5
-      - slf4j-api-1.7.7
+      - slf4j-api-1.7.8
       - \*
       - \*
       - \*
@@ -2905,9 +2944,9 @@ Delete referenced libraries(following jar files) from the settings of Eclipse WT
 
     * - Library Name
       - Prefix jar file
-      - N
-      - J
-      - M2
+      - Non
+      - JPA
+      - MB2
     * - Java Persistence API 2.0
       - hibernate-jpa-2.0-api-1.0.1.Final
       -
@@ -2982,9 +3021,9 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
 
     * - Library Name
       - Prefix jar file
-      - N
-      - J
-      - M2
+      - Non
+      - JPA
+      - MB2
     * - Java Persistence API 2.1
       - hibernate-jpa-2.1-api-1.0.0.Final
       -
