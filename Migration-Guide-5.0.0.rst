@@ -1673,6 +1673,7 @@ If Eclipse is running, please stop the Eclipse.
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 Update(delete and add) jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/lib``.
 
+.. tabularcolumns:: |p{0.20\linewidth}|p{0.20\linewidth}|p{0.45\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 20 20 45 5 5 5
@@ -2109,6 +2110,7 @@ Update(delete and add) jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 Update(delete and add) source jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/libsrc``.
 
+.. tabularcolumns:: |p{0.20\linewidth}|p{0.20\linewidth}|p{0.45\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 20 20 45 5 5 5
@@ -2548,6 +2550,7 @@ Update the referenced libraries in all of the following files, using replace str
 *  ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
 *  ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
 
+.. tabularcolumns:: |p{0.20\linewidth}|p{0.20\linewidth}|p{0.45\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 20 20 45 5 5 5
@@ -2884,7 +2887,7 @@ Delete referenced libraries(following jar files) from the settings of Eclipse WT
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
 
-
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.55\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 30 55 5 5 5
@@ -2962,6 +2965,7 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
 
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.55\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 30 55 5 5 5
