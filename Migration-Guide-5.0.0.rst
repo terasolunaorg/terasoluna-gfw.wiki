@@ -552,6 +552,10 @@ Please update TERASOLUNA Server Framework for Java Common Library and dependency
       - 13.0.1
       - **17.0**
       -
+    * - Spring ORM for ibatis
+      - \-
+      - **4.1.4_ibatis**
+      - Added
 
 |
 
@@ -2105,6 +2109,12 @@ Update(delete and add) jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/
       - \*
       - \*
       - \*
+    * - Spring ORM for ibatis
+      - spring-orm-ibatis
+      - 4.1.4_ibatis
+      -
+      -
+      - \*
 
 [Step 4]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -2541,6 +2551,12 @@ Update(delete and add) source jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/
       - guava-17.0-sources.jar
       - \*
       - \*
+      - \*
+    * - Spring ORM for ibatis
+      - \-
+      - spring-orm-ibatis-4.1.4_ibatis-sources.jar
+      -
+      -
       - \*
 
 [Step 5]
@@ -3040,6 +3056,11 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
       - \*
       - \*
       - \*
+    * - Spring ORM for ibatis
+      - spring-orm-ibatis-4.1.4_ibatis
+      -
+      -
+      - \*
 
 
 **[Step for all blank projects]**
@@ -3102,3 +3123,12 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
     <classpathentry kind="lib"
         path="src/main/webapp/WEB-INF/lib/jboss-transaction-api_1.2_spec-1.0.0.Final.jar"
         sourcepath="libsrc/jboss-transaction-api_1.2_spec-1.0.0.Final-sources.jar" />
+
+
+**[Step for MyBatis2 blank project only]**
+
+.. code-block:: xml
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/spring-orm-ibatis-4.1.4_ibatis.jar"
+        sourcepath="libsrc/spring-orm-ibatis-4.1.4_ibatis-sources.jar" />
