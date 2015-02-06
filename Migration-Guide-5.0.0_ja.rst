@@ -1,4 +1,4 @@
-Migrating from 1.0.x to 5.0.0
+1.0.x から 5.0.0 への移行について
 ================================================================================
 
 .. only:: html
@@ -7,99 +7,98 @@ Migrating from 1.0.x to 5.0.0
     :depth: 2
     :local:
 
-Main changes in 5.0.0
+5.0.0 での主な変更点
 --------------------------------------------------------------------------------
 
-Main changes in version 5.0.0 is following.
+5.0.0 での主な移行における懸念事項は以下の通り。
 
-* Applying the Spring Framework 4.1
-* Applying the Spring Security 3.2
-* Supporting the MyBatis 3.2 as new feature
-* Applying the Spring IO Platform 1.1 for dependency version control
-* Updating libraries that manage at outside the Spring IO Platform
-* Fixing bugs of common library
-* Improving the common library
-* Providing the blank project for 5.0.0
-* Improving the blank project
+* Spring Framework 4.1を適用した。
+* Spring Security 3.2を適用した。
+* 新機能としてMyBatis 3.2をサポートした。
+* 依存関係のバージョン管理の為にSpring IO Platform 1.1を適用した。
+* Spring IO Platform以外のlibraryを更新した。
+* common libraryのバグを修正した。
+* common libraryを改善した。
+* 5.0.0のblank projectを提供した。
+* blank projectを改善した。
 
-Applying the Spring Framework 4.1
+Spring Framework 4.1の適用
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring Framework 4.1.4.RELEASE.
+5.0.0ではSpring Framework 4.1.4.RELEASEを適用した。
 
-Migration considerations from version 1.0.x(Spring Framework 3.2.x) is following.
+1.0.x(Spring Framework 3.2.x)からの移行における懸念事項は以下の通り。
 
-* Jackson 1.x has not been supported
-* XML namespace for configuring ``ViewResolver`` has been added
-* ``@RestController`` has been added as annotations for building RESTful Web Service
+* Jackson 1.xは未サポート。
+*  ``ViewResolver`` のXML namespaceが追加された。
+* RESTful Web Serviceの為に ``@RestController`` がアノテーションとして追加された。
 
- .. note:: **About support MyBatis 2.x**
+ .. note:: **MyBatis 2.xのサポートについて**
 
-    In version 5.0.0, MyBatis 2.x's components has been provided as 3rd party library( ``spring-orm-ibatis`` ),
-    because MyBatis 2.x has not been supported from Spring Framework 4.
+    MyBatis 2.xはSpring Framework 4では未サポートなので、
+    5.0.0では3rd patryのlibrary( ``spring-orm-ibatis`` )として提供されている。
 
-Please refer to "Spring Framework Reference Documentation" about details or other changes.
+その他詳細な修正内容については、下記のSpring Framework Reference Documentationを参照されたい。
 
 * `New Features and Enhancements in Spring Framework 4.0 <http://docs.spring.io/spring/docs/4.1.4.RELEASE/spring-framework-reference/html/new-in-4.0.html>`_
 * `New Features and Enhancements in Spring Framework 4.1 <http://docs.spring.io/spring/docs/4.1.4.RELEASE/spring-framework-reference/html/new-in-4.1.html>`_
 
 
-Applying the Spring Security 3.2
+Spring Security 3.2の適用
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring Security 3.2.5.RELEASE.
+5.0.0ではSpring Security 3.2.5.RELEASEを適用した。
 
-Migration considerations from version 1.0.x(Spring Security 3.1.x and embed CSRF countermeasures feature of Spring Security 3.2 release candidate version) is following.
+1.0.x(Spring Security 3.1.xとSpring Security 3.2-RC版のCSRF対策機能)からの移行における懸念事項は以下の通り。
 
-* CSRF countermeasures feature has been improved
-* Feature for providing an HTTP headers for enhancing web security has been added
-* ``@AuthenticationPrincipal`` has been added as annotations for integrating with Spring MVC
-* API specification of ``CsrfRequestDataValueProcessor`` has been changed
-* ``CsrfRequestDataValueProcessor`` has been improved for integrating with Spring MVC 4
+* CSRF対策機能が改善された。
+* WEBセキュリティ強化機能がHTTPヘッダーに追加された。
+* Spring MVCと統合する為、``@AuthenticationPrincipal`` が追加された。
+* ``CsrfRequestDataValueProcessor`` のAPI仕様が変更された。
+* Spring MVC 4と統合する為、``CsrfRequestDataValueProcessor`` が改善された。
 
- .. note:: **About CSRF countermeasures feature in version 1.0.x**
+ .. note:: **1.0.xのCSRF対策機能について**
 
-    In version 1.0.x, has embed CSRF countermeasures feature of Spring Security 3.2 release candidate version.
+    1.0.xでは、Spring Security 3.2-RC版のCSRF対策機能が施された。
 
-Please refer to 'Spring Security Reference' about details or other changes.
+その他詳細な修正内容については、下記のSpring Security Referenceを参照されたい。
 
 * `What's new in Spring Security 3.2 <http://docs.spring.io/spring-security/site/docs/3.2.5.RELEASE/reference/htmlsingle/#new>`_
 
-Supporting the MyBatis 3.2
+MyBatis 3.2のサポート
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been supported the MyBatis 3.2.8 as new feature for database access.
+5.0.0ではデータベースアクセスの新機能としてMyBatis 3.2.8をサポートした。
 
-Migration considerations from version 1.0.x is following.
+1.0.xからの移行における懸念事項は以下の通り。
 
-* Maven artifact of MyBatis3(``org.tarasoluna.gfw:tarasoluna-gfw-mybatis3``) has been added
+* MyBatis3のMaven artifact(``org.tarasoluna.gfw：tarasoluna-GFW-mybatis3``)が追加された。
 
- .. note:: **About org.tarasoluna.gfw:tarasoluna-gfw-mybatis3**
+ .. note:: **org.tarasoluna.gfw:tarasoluna-gfw-mybatis3について**
 
-    In version 5.0.0, ``org.tarasoluna.gfw:tarasoluna-gfw-mybatis3`` is artifact to resolve dependency libraries.
-    In other word, it has not provide class files.
+    5.0.0では、 ``org.tarasoluna.gfw:tarasoluna-gfw-mybatis3`` は依存libraryであり、他の設定ではクラスファイルを提供されない。
 
-Applying the Spring IO Platform 1.1
+Spring IO Platform 1.1 の適用
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+5.0.0では依存関係のバージョン管理の為にSpring IO Platform 1.1を適用した。
 
-Migration considerations from version 1.0.x is following.
+1.0.xからの移行における懸念事項は以下の通り。
 
-* Jackson has been upgraded form 1.9.7 to 2.4.4
-* Apache Tiles has been upgraded form 2.2.2 to 3.0.5
-* Hibernate Validator has been upgraded form 4.3.1.Final to 5.1.3.Final (Bean Validation has been upgraded from 1.0 to 1.1)
-* Joda-Time has been upgraded from 2.2 to 2.5
-* Apache Commons DBCP has been upgraded form 1.2.2.patch_DBCP264_DBCP372 to 2.0.1
-* Hibernate ORM has been upgraded from 4.2.3.Final to 4.3.7.Final (Java Persistence API has been upgrade from 2.0 to 2.1)
+* Jacksonが1.9.7から2.4.4に更新された。
+* Apache Tilesが2.2.2から3.0.5に更新された。
+* Hibernate Validatorが4.3.1.Finalから5.1.3.Finalに更新された。(Bean Validationが1.0から1.1に更新された。)
+* Joda-Timeが2.2から2.5に更新された。
+* Apache Commons DBCPが1.2.2.patch_DBCP264_DBCP372から2.0.1に更新された。
+* Hibernate ORMが4.2.3.Finalから4.3.7.Finalに更新された。(Java Persistence APIが2.0から2.1に更新された)
 
-Updating libraries that manage at outside the Spring IO Platform
+Spring IO Platform以外のlibraryの更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been upgraded some libraries.
+5.0.0ではいくつかのlibraryが更新された。
 
-Migration considerations from version 1.0.x is nothing.
+1.0.xからの移行における検討事項は特にない。
 
-* Dozer has been upgraded form 5.4.0 to 5.5.1
+* Dozerが5.4.0から5.5.1に更新された。
 
-Fixing bugs of common library components
+common libraryのバグ修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been fixed following bugs of common library 1.0.1.RELEASE.
+5.0.0ではcommon library 1.0.1.RELEASEの以下のバグを修正した。
 
 * [\ `#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_\ ] default message code in ``@ExistInCodeList`` is not standard form
 * [\ `#148 <https://github.com/terasolunaorg/terasoluna-gfw/issues/148>`_\ ] ``QueryEscapeUtils`` does not work on Oracle 11g Release2(11.2) later
@@ -107,9 +106,9 @@ In version 5.0.0, has been fixed following bugs of common library 1.0.1.RELEASE.
 * [\ `#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_\ ] Modify CompositeRequestDataValueProcessor
 * [\ `#256 <https://github.com/terasolunaorg/terasoluna-gfw/issues/256>`_\ ] ``ValidationMessages.properties`` should not be included in terasoluna-gfw-common
 
-Improving common library components
+common libraryの改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been improved following feature of common library.
+5.0.0ではcommon libraryを以下の改善をした。
 
 * [\ `#13 <https://github.com/terasolunaorg/terasoluna-gfw/issues/13>`_\ ] When clicked current page link of pagination, pagination request is submitted
 * [\ `#14 <https://github.com/terasolunaorg/terasoluna-gfw/issues/14>`_\ ] When clicked disabled page link of pagination, moved the top in current page
@@ -119,25 +118,25 @@ In version 5.0.0, has been improved following feature of common library.
 * [\ `#216 <https://github.com/terasolunaorg/terasoluna-gfw/issues/216>`_\ ] Modify ``RequestDataValueProcessor`` 's implementation classes to work on the Spring 3 and 4 both
 * [\ `#224 <https://github.com/terasolunaorg/terasoluna-gfw/issues/224>`_\ ] Separate Joda-Time
 
-Providing blank projects for version 5.0.0
+5.0.0のblank projectの提供
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, provide following blank projects.
+5.0.0では以下のblank projectを提供した。
 
 * `Maven Multiple Projects (Maven archetype) <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`_ (for actual development)
 * `Maven Single Project (Maven archetype) <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`_
 * `Maven Single Project (Zip file) <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_
 * `Eclipse WTP Project with dependency libraries (Zip file) <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_
 
-Please generate (or download) from following types. (provided per O/R Mapper)
+O/R Mapperは以下から生成(ダウンロード)されたい。
 
 * JPA
 * MyBatis3 (**New type from 5.0.0**)
 * MyBatis2
 * Not depends on O/R Mapper (Single Project only)
 
-Improving the blank project
+blank projectの改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, improve following within blank project.
+5.0.0ではblank projectに以下の改善した。
 
 .. note::
 
@@ -146,19 +145,19 @@ In version 5.0.0, improve following within blank project.
 
 |
 
-Migration procedures
+移行手順
 --------------------------------------------------------------------------------
 
-Migration procedures is as follows.
+移行手順は以下の通り。
 
  .. note:: **Legend**
 
-    | **Required** : This procedure is mandatory.
-    | **Required by case** : This procedure is mandatory, if conditions match.
-    | **Optional** : This procedure is recommended. Perform it if you feel the need.
-    | **-** : This procedure is not required.
+    | **Required** : 必須手順
+    | **Required by case** : 条件付き必須手順
+    | **Optional** : 推奨手順
+    | **-** : 必要なし
 
-**[General]**
+**[全般]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
@@ -171,7 +170,7 @@ Migration procedures is as follows.
       - MavenSingle Project
       - EclipseWTP Project
     * - 1.
-      - Update dependency libraries
+      - 依存libraryを更新する。
       - **Required**
       - **Required**
       - **Required**
@@ -189,12 +188,12 @@ Migration procedures is as follows.
       - MavenSingle Project
       - EclipseWTP Project
     * - 2.
-      - Modify settings to use XML namespace for ``ViewResolver``
+      -  ``ViewResolver`` のXML namespaceを使用する設定に修正する。
       - Optional
       - Optional
       - Optional
     * - 3.
-      - Modify application to use ``@RestController``
+      -  ``@RestController`` を使用するようにアプリケーションを修正する。
       - Optional
       - Optional
       - Optional
@@ -212,42 +211,42 @@ Migration procedures is as follows.
       - MavenSingle Project
       - EclipseWTP Project
     * - 4.
-      - Modify settings of ``CsrfRequestDataValueProcessor``
+      -  ``CsrfRequestDataValueProcessor`` の設定を修正する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 5.
-      - Modify settings to use XML namespace for CSRF (``<sec:csrf>``)
+      - CSRF(``<sec:csrf>``)のXML namespaceを使用する設定に修正する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 6.
-      - Modify settings of ``AccessDeniedHandler``
+      -  ``AccessDeniedHandler`` の設定を修正する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 7.
-      - Modify to use ``POST`` method at the logout request
+      - ログアウトリクエストにて ``POST`` メソッドに修正する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 8.
-      - Modify jsp to use the ``<form:from>`` tag when request using http GET method
+      -  ``GET`` メソッドを使用している場合、 ``<form:from>`` タグにJSPを修正する。
       - Optional
       - Optional
       - Optional
     * - 9.
-      - Modify application to use ``@AuthenticationPrincipal``
+      -  ``@AuthenticationPrincipal`` を使用するようにアプリケーションを修正する。
       - Optional
       - Optional
       - Optional
     * - 10.
-      - Modify jsp to use ``<sec:csrfInput>`` tag
+      -  ``<sec:csrfInput>`` タグを使用するようにJSPを修正する。
       - Optional
       - Optional
       - Optional
     * - 11.
-      - Modify jsp to use ``<sec:csrfMetaTags >`` tag
+      -  ``<sec:csrfMetaTags >`` タグを使用するようにJSPを修正する。
       - Optional
       - Optional
       - Optional
@@ -265,12 +264,12 @@ Migration procedures is as follows.
       - MavenSingle Project
       - EclipseWTP Project
     * - 12.
-      - Update settings to use Jackson 2.4
+      - Jackson 2.4を使用する設定に更新する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 13.
-      - Modify application to use Jackson 2.4
+      - Jackson 2.4を使用するようにアプリケーションを修正する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -288,17 +287,17 @@ Migration procedures is as follows.
       - MavenSingle Project
       - EclipseWTP Project
     * - 14.
-      - Modify settings to use ``ViewResolver`` for Tiles 3.0
+      - Tiles 3.0用の ``ViewResolver`` を使用する設定に修正する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 15.
-      - Modify tiles setting files to use Tiles 3.0
+      - Tiles 3.0を使用する為にtiles設定ファイルを修正する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 16.
-      - Modify a taglib prefix for Tiles 3.0 in jsp
+      - JSPのtaglibをTiles 3.0用に修正する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -316,12 +315,12 @@ Migration procedures is as follows.
       - MavenSingle Project
       - EclipseWTP Project
     * - 17.
-      - Override default messages in ``ValidationMessages.properties``
+      -  ``ValidationMessages.properties`` でdefault messagesをOverrideする。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 18.
-      - Replace deprecated API of Bean Validation
+      - Bean Validationの非推奨APIを置き換える。
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -339,7 +338,7 @@ Migration procedures is as follows.
       - MavenSingle Project
       - EclipseWTP Project
     * - 19.
-      - Replace deprecated API of Joda Time
+      - Joda Timeの非推奨APIを置き換える。
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -357,7 +356,7 @@ Migration procedures is as follows.
       - MavenSingle Project
       - EclipseWTP Project
     * - 20.
-      - Replace to BasicDataSource of Apache Commons DBCP 2
+      - BasicDataSourceのApache Commons DBCP 2を置き換える。
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -375,32 +374,32 @@ Migration procedures is as follows.
       - MavenSingle Project
       - EclipseWTP Project
     * - 21.
-      - Apply changes in specification of ``f:u()``
+      -  ``f:u()`` の仕様変更を適用する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 22.
-      - Apply changes in specification of ``@ExistInCodeList``
+      -  ``@ExistInCodeList`` の仕様変更を適用する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 23.
-      - Apply changes in specification of ``CompositeRequestDataValueProcessor``
+      -  ``CompositeRequestDataValueProcessor`` の仕様変更を適用する。
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 24.
-      - Modify application to use ``ResultMessages.warning()``
+      -  ``ResultMessages.warning()`` を使用するようにアプリケーションを修正する。
       - Optional
       - Optional
       - Optional
 
 |
 
-[Step 1] Update dependency libraries
+[Step 1] 依存libraryの更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Please update TERASOLUNA Server Framework for Java Common Library and dependency libraries.
+TERASOLUNA Server Framework for JavaのCommon Libraryと依存libraryを更新する。
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
@@ -559,19 +558,19 @@ Please update TERASOLUNA Server Framework for Java Common Library and dependency
 
 |
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-This procedure is required.
+この対応は必須。
 
 |
 
-Using Maven Multiple Projects
+Maven Multiple Projectsの場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-This update procedure is for the projects which are generated by using
-`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`_.
+この `mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`_
+を使用して生成したプロジェクトの更新手順はこちらの方法を使用する。
 
-Update pom file in your parent project.
+親プロジェクトのpomファイルを更新する。
 (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
 
 .. code-block:: xml
@@ -586,15 +585,15 @@ Update pom file in your parent project.
 
 |
 
-Using Maven Single Project
+Maven Single Projectの場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+この `mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`_
+を使用して生成したプロジェクト、もしくは
+`release
+site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_
+からダウンロードしたプロジェクトの更新手順はこちらの方法を使用する。
 
-This update procedure is for projects that are generated by using
-`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`_
-or downloaded from the `release
-site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_.
-
-Update pom file in your project. (``$YOUR_SINGLE_PROJECT/pom.xml``)
+プロジェクトのpomファイルを更新する。(``$YOUR_SINGLE_PROJECT/pom.xml``)
 
 .. code-block:: xml
 
@@ -608,34 +607,32 @@ Update pom file in your project. (``$YOUR_SINGLE_PROJECT/pom.xml``)
 
 |
 
-Using Eclipse WTP Project
+Eclipse WTP Projectの場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+この `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_
+からEclipse WTP project用にダウンロードしたプロジェクトの更新手順はこちらの方法を使用する。
 
-This update procedure is for Eclipse WTP project which is downloaded
-from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_.
-
-Please refer to ":ref:`Update libraries for using Eclipse WTP Project <Migration-Guide-5.0.0-Appendix-UpdateLibrariesForUsingEclipseWTPProject>`" about update procedures.
+更新手順については :ref:`Eclipse WTP Projectを使っている場合のlibraryの更新<Migration-Guide-5.0.0-Appendix-UpdateLibrariesForUsingEclipseWTPProject>` を参照されたい。
 
 |
 
-[Step 2] Modify settings to use XML namespace for ``ViewResolver``
+[Step 2] ViewResolverのXML namespaceを使用する設定に修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-We recommended to use XML namespace for ``ViewResolver`` that added as new feature of Spring Framework 4.1.
+Spring Framework 4.1の新機能として追加された ``ViewResolver`` のXML namespaceを使用することを推奨する。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-This procedure is optional.
-If feel the need to apply, please apply this procedure.
+この対応は推奨の為、必要に応じて対応すること。
 
-**[Recommended Style]**
+**[推奨する対応内容]**
 
-Please modify as following.
+以下の通り、修正する。
 
-* Use the ``<mvc:view-resolvers>`` tag
-* Use the ``<mvc:tiles-configurer>`` tag
+*  ``<mvc:view-resolvers>`` タグを使用する。
+*  ``<mvc:tiles-configurer>`` タグを使用する。
 
-Please modify one of the following.
+以下の何れかのファイルを修正する。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
@@ -653,7 +650,7 @@ Please modify one of the following.
         <mvc:definitions location="/WEB-INF/tiles/tiles-definitions.xml" />
     </mvc:tiles-configurer>
 
-**[Legacy Style(For reference)]**
+**[旧バージョン(参考)]**
 
 .. code-block:: xml
 
@@ -684,21 +681,19 @@ Please modify one of the following.
 
 |
 
-[Step 3] Modify application to use ``@RestController``
+[Step 3]  ``@RestController`` を使用するようにアプリケーションを修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-If develop REST API(RESTful Web Service),
-we recommended to use ``@RestController`` that added as new feature of Spring Framework 4.0. (instead of ``@Controller``).
+REST API(RESTful Web Service)を開発する場合、 ``@Controller`` の代わりにSpring Framework 4.1の新機能として追加された ``@RestController`` を使用することを推奨する。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-This procedure is optional.
-If feel the need to apply, please apply this procedure.
+この対応は推奨の為、必要に応じて対応すること。
 
-**[Recommended Style]**
+**[推奨する対応内容]**
 
-Please modify to use ``@RestController`` instead of ``@Controller`` .
-If use the ``@RestController``,  can omit ``@ResponseBody`` as method annotation.
+``@Controller`` の代わりに ``@RestController`` を使用するように修正する。
+``@RestController`` を使用する場合、 ``@ResponseBody`` を省略することが出来る。
 
 .. code-block:: java
 
@@ -715,7 +710,7 @@ If use the ``@RestController``,  can omit ``@ResponseBody`` as method annotation
 
     }
 
-**[Legacy Style(For reference)]**
+**[旧バージョン(参考)]**
 
 .. code-block:: java
 
@@ -736,23 +731,25 @@ If use the ``@RestController``,  can omit ``@ResponseBody`` as method annotation
 
 |
 
-[Step 4] Modify settings of ``CsrfRequestDataValueProcessor``
+[Step 4]  ``CsrfRequestDataValueProcessor`` の設定を修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Security changed the API specification of ``CsrfRequestDataValueProcessor`` for improving.
-Specifically, create method (factory method) has been removed.
+Spring Securityの向上の為に、 ``CsrfRequestDataValueProcessor`` の仕様を変更した。
+具体的な内容は以下の通り。
 
-**[Procedure's required cases]**
+* createメソッド(factoryメソッド)が削除された。
 
-If match to following cases, please apply this procedure.
+**[対応レベル]**
 
-* Case that using ``CsrfRequestDataValueProcessor``
+以下を満たす場合、対応すること。
 
-**[New Settings]**
+*  ``CsrfRequestDataValueProcessor`` を使用している。
 
-Please remove ``factory-method`` attribute from bean definition of ``CsrfRequestDataValueProcessor``.
+**[対応内容]**
 
-Please modify one of the following files.
+``CsrfRequestDataValueProcessor`` のbean定義から ``factory-method`` を削除する。
+
+以下の何れかのファイルを修正する。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
@@ -773,7 +770,7 @@ Please modify one of the following files.
     </bean>
 
 
-**[Invalid Settings in version 5.0.0 or later(For reference)]**
+**[5.0.0以降無効な設定(参考)]**
 
 .. code-block:: xml
 
@@ -791,26 +788,26 @@ Please modify one of the following files.
 
 |
 
-[Step 5] Modify settings to use XML namespace for CSRF (``<sec:csrf>``)
+[Step 5] CSRF(``<sec:csrf>``)のXML namespaceを使用する設定に修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-We recommended to use XML namespace for CSRF countermeasures that added as new feature of Spring Security 3.2.
+Spring Security 3.2の新機能として追加されたCSRF対策のXML namespaceを使用することを推奨する。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to following cases, please apply this procedure.
+以下を満たす場合、対応すること。
 
-* Case that using CSRF countermeasures of Spring Security
+* Spring SecurityのCSR対策を使用している。
 
-**[New Style]**
+**[対応内容]**
 
-Please modify to use ``<sec:csrf>`` .
-If use the ``<sec:csrf>``, can enable following components for CSRF countermeasures.
+``<sec:csrf>`` を使用するように修正する。
+``<sec:csrf>`` を使用すると以下のCSRF対策が有効になる。
 
 * ``HttpSessionCsrfTokenRepository``
 * ``CsrfFilter``
 * ``CsrfAuthenticationStrategy``
 
-Please modify one of the following files.
+以下の何れかのファイルを修正する。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-security.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
@@ -828,11 +825,11 @@ Please modify one of the following files.
 
  .. note::
 
-    Details refer to CSRF countermeasures of Development Guideline (`English <http://terasolunaorg.github.io/guideline/5.0.0.RELEASE/en/Security/CSRF.html>`_ or `Japanese <http://terasolunaorg.github.io/guideline/5.0.0.RELEASE/ja/Security/CSRF.html>`_).
+    詳細はガイドラインのCSRF対策を参照。(`English <http://terasolunaorg.github.io/guideline/5.0.0.RELEASE/en/Security/CSRF.html>`_ または `Japanese <http://terasolunaorg.github.io/guideline/5.0.0.RELEASE/ja/Security/CSRF.html>`_).
 
-**[Legacy Style(For reference)]**
+**[旧バージョン(参考)]**
 
-e.g ) Settings of blank project for version 1.0.x
+e.g ) blank project(1.0.x)の設定
 
 .. code-block:: xml
 
@@ -872,7 +869,7 @@ e.g ) Settings of blank project for version 1.0.x
 
 |
 
-[Step 6] Modify settings of AccessDeniedHandler
+[Step 6] AccessDeniedHandlerの設定を修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. note::
@@ -884,42 +881,43 @@ e.g ) Settings of blank project for version 1.0.x
 
 |
 
-[Step 7] Modify to use ``POST`` method at the logout request
+[Step 7] ログアウトリクエストにて ``POST`` メソッドに修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Security changed the logout behavior for improving.
-Specifically, need to use ``POST`` method at the logout request.
+Spring Securityの向上の為に、ログアウト動作を変更した。
+具体的な内容は以下の通り。
 
-**[Procedure's required cases]**
+* ログアウトリクエストにて ``POST`` メソッドを使用する。
 
-If match to all of following cases, please apply this procedure.
 
-* Case that using CSRF countermeasures of Spring Security
-* Case that using ``GET`` method at logout request
+**[対応レベル]**
 
-**[Modification method]**
+以下を満たす場合、対応すること。
 
-Please modify to use ``POST`` method in jsp or html files that send logout request.
+* Spring SecurityのCSR対策を使用している。
+* ログアウトリクエストにて ``GET`` メソッドを使用している。
+
+**[対応内容]**
+
+ログアウトリクエストを送信するHTMLやJSPファイルを ``POST`` メソッドに修正する。
 
 |
 
-[Step 8] Modify jsp to use the ``<form:from>`` tag when request using http GET method
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 8] ``GET`` メソッドを使用している場合、 ``<form:from>`` タグにJSPを修正する。
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-If specify the ``<form:from method="GET">`` on combination with Spring Security 3.2 and Spring Framework 4.x,
-has been improved as CSRF token value is not output.
+Spring Security 3.2やSpring Framework 4.xにて ``<form:from method="GET">`` を使用している場合、CSRFトークンが自動出力されないように改善した。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-This procedure is optional.
-If match to all of following cases and feel the need to apply, please apply this procedure.
+この対応は推奨の為、以下の全てを満たす場合、必要に応じて対応すること。
 
-* Case that have used the CSRF countermeasures of Spring Security
-* Case that have used combination with ``<form>`` tag of HTML standard  and ``<spring:nestedPath>`` tag at ``GET`` request
+* Spring SecurityのCSR対策を使用している。
+*  ``GET`` メソッドにて、HTMLの ``<form>`` タグと ``<spring:nestedPath>`` タグを組み合わせて使用している。
 
-**[New Style]**
+**[対応内容]**
 
-Please modify to use ``<form:from method="GET">`` at ``GET`` request.
+``GET`` メソッドの使用箇所を ``<form:from method="GET">`` に修正する。
 
 .. code-block:: jsp
 
@@ -933,9 +931,9 @@ Please modify to use ``<form:from method="GET">`` at ``GET`` request.
 
  .. note::
 
-    If omit the method attribute of ``<form:form>`` tag of Spring Framework, ``POST`` method is applied.
+    Spring Frameworkの ``<form:form>`` のmethod属性を省略すると、 ``POST`` メソッドが適応される。
 
-**[Legacy Style(For reference)]**
+**[旧バージョン(参考)]**
 
 .. code-block:: jsp
 
@@ -945,7 +943,7 @@ Please modify to use ``<form:from method="GET">`` at ``GET`` request.
         </spring:nestedPath>
     </form>
 
-or
+または
 
 .. code-block:: jsp
 
@@ -959,25 +957,25 @@ or
 
  .. note::
 
-    If omit the method attribute of ``<form>`` tag of HTML standard, ``GET`` method is applied.
+    HTMLの ``<form>`` のmethod属性を省略すると、 ``GET`` メソッドが適応される。
 
 |
 
-[Step 9] Modify application to use ``@AuthenticationPrincipal``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 9] ``@AuthenticationPrincipal`` を使用するようにアプリケーションを修正する。
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-We recommended to use ``@AuthenticationPrincipal`` that added as new feature of Spring Security 3.2,
-if use the ``UserDetails`` in Controller class.
+Controllerクラスで ``UserDetails`` を使用している場合、Spring Security 3.2の新機能として追加された ``AuthenticationPrincipal`` を使用することを推奨する。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-This procedure is optional. If feel the need to apply, please apply this procedure.
+この対応は推奨の為、必要に応じて対応すること。
 
-**[New Style]**
+**[対応内容]**
 
-Please add ``AuthenticationPrincipalArgumentResolver`` into ``<mvc:argument-resolvers>`` tag.
+``<mvc:argument-resolvers>`` タグの子要素に ``AuthenticationPrincipalArgumentResolver`` を追加する。
 
-Please modify one of the following files.
+
+以下の何れかのファイルを修正する。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
@@ -994,8 +992,7 @@ Please modify one of the following files.
         </mvc:argument-resolvers>
     </mvc:annotation-driven>
 
-In Controller class,
-please specify class of assignable to ``org.springframework.security.core.userdetails.UserDetails`` as method arguments and add ``@AuthenticationPrincipal`` as arguments annotation of ``UserDetails``.
+Controllerクラスではメソッド引数として、 ``org.springframework.security.core.userdetails.UserDetails`` クラスと ``@AuthenticationPrincipal`` アノテーションを指定する。
 
 .. code-block:: java
 
@@ -1006,7 +1003,7 @@ please specify class of assignable to ``org.springframework.security.core.userde
         // ...
     }
 
-**[Legacy Style(For reference)]**
+**[旧バージョン(参考)]**
 
 .. code-block:: java
 
@@ -1019,21 +1016,21 @@ please specify class of assignable to ``org.springframework.security.core.userde
 
 |
 
-[Step 10] Modify jsp to use ``<sec:csrfInput>`` tag
+[Step 10] ``<sec:csrfInput>`` タグを使用するようにJSPを修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In Spring security 3.2, can be used ``<sec:csrfInput>`` tag to embed the CSRF token value as hidden tag.
+Spring security 3.2では、 CSRFトークンがhiddenパラメータで出力される ``<sec:csrfInput>`` タグが使用出来る。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-This procedure is optional. If match to all of following cases and feel the need to apply, please apply this procedure.
+この対応は推奨の為、以下の全てを満たす場合、必要に応じて対応すること。
 
-* Case that have used the CSRF countermeasures of Spring Security
-* Case that have implemented a logic to embed the CSRF token value as hidden tag in jsp (not use ``<form:form>`` tag)
+* Spring SecurityのCSR対策を使用している。
+* JSPに ``<form:form>`` タグを使用しないで、CSRFトークンを出力するロジックを使用している。
 
-**[New Style]**
+**[対応内容]**
 
-Please modify to use ``<sec:csrfInput>`` .
+``<sec:csrfInput>`` を使用するように修正する。
 
 .. code-block:: jsp
 
@@ -1042,7 +1039,7 @@ Please modify to use ``<sec:csrfInput>`` .
         <sec:csrfInput />
     </form>
 
-**[Legacy Style(For reference)]**
+**[旧バージョン(参考)]**
 
 .. code-block:: jsp
 
@@ -1053,21 +1050,21 @@ Please modify to use ``<sec:csrfInput>`` .
 
 |
 
-[Step 11] Modify jsp to use ``<sec:csrfMetaTags>`` tag
+[Step 11] ``<sec:csrfMetaTags >`` タグを使用するようにJSPを修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In Spring security 3.2, can be used ``<sec:csrfMetaTags>`` tag to embed the CSRF token value as ``<meta>`` tag.
+Spring security 3.2では、 ``<meta>`` としてCSRFトークンを出力する ``<sec:csrfMetaTags>`` を使用出来る。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-This procedure is optional. If match to all of following cases and feel the need to apply, please apply this procedure.
+この対応は推奨の為、以下の全てを満たす場合、必要に応じて対応すること。
 
-* Case that have used the CSRF countermeasures of Spring Security
-* Case that have implemented a logic to embed the CSRF token value as ``<meta>`` tag in jsp
+* Spring SecurityのCSR対策を使用している。
+* JSPに ``<meta>`` タグでCSRFトークンを出力するロジックを使用している。
 
-**[New Style]**
+**[対応内容]**
 
-Please modify to use ``<sec:csrfMetaTags>`` .
+``<sec:csrfMetaTags>`` を使用するように修正する。
 
 .. code-block:: jsp
 
@@ -1077,10 +1074,9 @@ Please modify to use ``<sec:csrfMetaTags>`` .
 
 \
 
- .. note:: **About name attribute of meta tags**
+ .. note:: **<meta>タグのname属性について**
 
-    If use ``<sec:csrfMetaTags>`` tag,
-    need to attention to the value of the ``name`` attribute of the ``<meta>`` tag. (tags that is outputted using ``<sec:csrfMetaTags>`` is following)
+    ``<sec:csrfMetaTags>`` を使用する場合、 ``<meta>`` タグのname属性に注意すること。( ``<sec:csrfMetaTags>`` で出力するタグは以下の通り)
 
      .. code-block:: jsp
 
@@ -1088,9 +1084,9 @@ Please modify to use ``<sec:csrfMetaTags>`` .
         <meta name="_csrf_header" content="X-CSRF-TOKEN" />
         <meta name="_csrf" content="102fbad9-7d4f-42d2-a506-6a47120b5f36" />
 
-    If access to meta tags by the different name from the Javascript , need to modify the JavaScript.
+    Javascriptで違ったnameを使用している場合、修正する必要がある。
 
-**[Legacy Style(For reference)]**
+**[旧バージョン(参考)]**
 
 .. code-block:: jsp
 
@@ -1103,26 +1099,26 @@ Please modify to use ``<sec:csrfMetaTags>`` .
 
 |
 
-[Step 12] Update settings to use Jackson 2.4
+[Step 12] Jackson 2.4を使用する設定に更新する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In Spring Framework 4.1, Jackson 1.x has not been supported.
-So that if use the Jackson, need to modify settings to use classes for Jackson 2.4.
+Spring Framework 4.1ではJackson 1.xはサポートしていない。
+その為、Jacksonを使用する場合、Jackson 2.4を使用する設定に修正する必要がある。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to following cases, please apply this procedure.
+以下を満たす場合、対応すること。
 
-* Case that have specified a customized ``MappingJacksonHttpMessageConverter`` into ``<mvc:message-converters>`` tag.
+* ``<mvc:message-converters>`` タグの子要素 ``MappingJacksonHttpMessageConverter`` をカスタマイズして使用している。
 
-**[New Settings]**
+**[対応内容]**
 
-Please modify as following.
+以下の通り、修正する。
 
-* Change the class name of ``HttpMessageConverter``
-* Change the package name of Jackson APIs
+* ``HttpMessageConverter`` のクラス名を変更する。
+* Jackson APIのパッケージ名を変更する。
 
-Please modify one of the following files.
+以下の何れかのファイルを修正する。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
@@ -1153,9 +1149,9 @@ Please modify one of the following files.
 
  .. note::
 
-    **If specify other properties in your application, please modify these if necessary.**
+    **他のプロパティを定義している場合、必要に応じて修正すること。**
 
-**[Invalid Settings in version 5.0.0 or later(For reference)]**
+**[5.0.0以降無効な設定(参考)]**
 
 .. code-block:: xml
 
@@ -1180,31 +1176,30 @@ Please modify one of the following files.
 
 |
 
-[Step 13] Modify application to use Jackson 2.4
+[Step 13]Jackson 2.4を使用するようにアプリケーションを修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Spring Framework 4.1ではJackson 1.xはサポートしていない。
+その為、Jacksonを使用する場合、Jackson 2.4を使用するようにアプリケーションを修正する必要がある。
 
-In Spring Framework 4.1, Jackson 1.x has not been supported.
-So that if use the Jackson, need to modify application to use classes of Jackson 2.4.
+**[対応レベル]**
 
-**[Procedure's required cases]**
+以下の何れかを満たす場合、対応すること。
 
-If match to one of following cases, please apply this procedure.
+* Jackson 1.xをカスタマイズしたアノテーションを使用している。
+* Jackson 1.xのインターフェースを実装、または継承している。
 
-* Case that have used annotations of Jackson 1.x to customize the serialization or deserialization
-* Case that have implemented interface(or have extended class) that provided by Jackson 1.x
+ガイドラインに記載されている変更内容は以下の通り。
 
-Changes in content that has been described in guideline are following.
-
-* Need to change package name
+* パッケージ名を変更する。
 
  .. note::
 
-    Root package is following.
+    Root packageは以下の通り。
 
     * 1.x : ``org.codehaus``
     * 2.4 : ``com.fasterxml``
 
-    Incidentally, constitution of subpackages also has a lot changes.
+    サブパッケージ構成も色々変更されている。
 
     For examples,
 
@@ -1212,16 +1207,16 @@ Changes in content that has been described in guideline are following.
     * ``org.codehaus.jackson.map.util.StdDateFormat`` -> ``com.fasterxml.jackson.databind.util.StdDateFormat``
     * more ...
 
-* Need to change to use ``@JsonInclude`` annotation instead of ``@JsonSerialize.include`` (``@JsonSerialize.include`` has been deprecated)
+* ``@JsonSerialize.include`` の代わりに、``@JsonInclude`` アノテーションを使用する。(``@JsonSerialize.include`` は非推奨)
 
-  **[New Style]**
+  **[対応内容]**
 
   .. code-block:: java
 
       @JsonInclude(JsonInclude.Include.NON_NULL) // ### Need to change ###
       private String password;
 
-  **[Deprecated Style(For reference)]**
+  **[非推奨(参考)]**
 
   .. code-block:: java
 
@@ -1230,25 +1225,24 @@ Changes in content that has been described in guideline are following.
 
 |
 
-[Step 14] Modify settings to use ``ViewResolver`` for Tiles 3.0
+[Step 14] Tiles 3.0用の ``ViewResolver`` を使用する設定に修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Tiles has been upgraded to 3.0.
-If use the Tiles, need to modify settings to use classes for Tiles 3.0.
+5.0.0では、依存関係のバージョン管理の為にSpring IO Platform 1.1.0.RELEASEを適用した。
+その為Tilesは3.0に更新されたので、Tilesを使う場合、Tiles 3.0を使用する設定に修正する必要がある。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to following cases, please apply this procedure.
+以下を満たす場合、対応すること。
 
-* Case that have used the Tiles to resolve view
+* ``TilesViewResolver`` を使用している。
 
-**[Recommended style]**
+**[推奨する対応内容]**
 
-Please modify to use classes for Tiles 3.0.
-Recommend to use the ``<mvc:tiles>`` tag and ``<mvc:tiles-configurer>`` tag.
+Tiles 3.0を使用するように修正する。
+``<mvc:tiles>`` タグや ``<mvc:tiles-configurer>`` タグを使用することを推奨する。
 
-Please modify one of the following files.
+以下の何れかのファイルを修正する。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
@@ -1267,7 +1261,7 @@ Please modify one of the following files.
         <mvc:definitions location="/WEB-INF/tiles/tiles-definitions.xml" />
     </mvc:tiles-configurer>
 
-**[Legacy style(For reference)]**
+**[旧バージョン(参考)]**
 
 .. code-block:: xml
 
@@ -1284,7 +1278,7 @@ Please modify one of the following files.
         </property>
     </bean>
 
-**[Invalid Settings in version 5.0.0 or later(For reference)]**
+**[5.0.0以降無効な設定(参考)]**
 
 .. code-block:: xml
 
@@ -1303,24 +1297,23 @@ Please modify one of the following files.
 
 |
 
-[Step 15] Modify tiles setting files to use Tiles 3.0
+[Step 15] Tiles 3.0を使用する為にtiles設定ファイルを修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Tiles has been upgraded to 3.0.
-If use the Tiles, need to modify settings to use dtd file for Tiles 3.0.
+5.0.0では、依存関係のバージョン管理の為にSpring IO Platform 1.1.0.RELEASEを適用した。
+その為Tilesは3.0に更新されたので、Tilesを使う場合、dtdファイルをTiles 3.0を使用する設定に修正する必要がある。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to all of following cases, please apply this procedure.
+以下の全てを満たす場合、対応すること。
 
-* Case that have used the Tiles to resolve view
+* ``TilesViewResolver`` を使用している。
 
-**[New Settings]**
+**[対応内容]**
 
-Please modify to use dtd file for Tiles 3.0.
+dtdファイルをTiles 3.0を使用するように修正する。
 
-Please modify one of the following files.
+以下の何れかのファイルを修正する。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/webapp/META-INF/tiles/tiles-definitions.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/webapp/META-INF/tiles/tiles-definitions.xml``
@@ -1337,7 +1330,7 @@ Please modify one of the following files.
         <!-- ... -->
     </tiles-definitions>
 
-**[Invalid Settings in version 5.0.0 or later(For reference)]**
+**[5.0.0以降無効な設定(参考)]**
 
 .. code-block:: xml
 
@@ -1353,25 +1346,24 @@ Please modify one of the following files.
 
 |
 
-[Step 16] Modify a taglib prefix for Tiles 3.0 in jsp
+[Step 16] JSPのtaglibをTiles 3.0用に修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Tiles has been upgraded to 3.0.
-If use the Tiles, need to modify jsp to use jsp tag libraries for Tiles 3.0.
+5.0.0では、依存関係のバージョン管理の為にSpring IO Platform 1.1.0.RELEASEを適用した。
+その為Tilesは3.0に更新されたので、Tilesを使う場合、JSPのtaglibをTiles 3.0を使用する設定に修正する必要がある。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to all of following cases, please apply this procedure.
+以下の全てを満たす場合、対応すること。
 
-* Case that have used the Tiles to resolve view
-* Case that have used the ``<tiles:useAttribute>`` tag
+* ``TilesViewResolver`` を使用している。
+* ``<tiles:useAttribute>`` タグを使用している。
 
-**[New Style]**
+**[対応内容]**
 
-Please add taglib definition of ``tags-tiles-extras`` .
+``tags-tiles-extras`` をtaglibに追加する。
 
-Please modify one of the following files.
+以下の何れかのファイルを修正する。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/webapp/META-INF/views/common/include.jsp``
 * ``$YOUR_SINGLE_PROJECT/src/main/webapp/META-INF/views/common/include.jsp``
@@ -1384,7 +1376,7 @@ Please modify one of the following files.
     <%@ taglib uri="http://tiles.apache.org/tags-tiles-extras" prefix="tilesx"%> <!-- ### Need to add ### -->
     <%-- ... --%>
 
-And, need to modify jsp to use new jsp tag libraries(``<tilesx:useAttribute>``).
+JSPを新しいJSPタグ ``<tilesx:useAttribute>`` に修正する。
 
 .. code-block:: jsp
 
@@ -1392,7 +1384,7 @@ And, need to modify jsp to use new jsp tag libraries(``<tilesx:useAttribute>``).
     <tilesx:useAttribute id="cssList" name="cssList" classname="java.util.List" /> <!-- ### Need to edit ### -->
     <%-- ... --%>
 
-**[Invalid Style in version 5.0.0 or later(For reference)]**
+**[5.0.0以降無効な設定(参考)]**
 
 .. code-block:: jsp
 
@@ -1402,35 +1394,35 @@ And, need to modify jsp to use new jsp tag libraries(``<tilesx:useAttribute>``).
 
 |
 
-[Step 17] Modify messages in ``ValidationMessages.properties``
+[Step 17] ``ValidationMessages.properties`` でdefault messagesをOverrideする。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Hibernate Validator has been upgraded to 5.1.
+5.0.0では、依存関係のバージョン管理の為にSpring IO Platform 1.1.0.RELEASEを適用した。
+その為、Hibernate Validatorは5.1に更新された。
 
-Hibernate Validator 5.1 has following changes or bugs into default message.
+Hibernate Validator 5.1には以下の変更か、default messageにバグがある。
 
-* Message definition of ``@DecimalMax`` has been changed (has been modified to use Expression Language)
-* Message definition of ``@DecimalMin`` has been changed (has been modified to use Expression Language)
-* Message definition of new constraints has been added
-* Message definition of new constraints has been included bug (`HV-949 <https://hibernate.atlassian.net/browse/HV-949>`_)
+* ``@DecimalMax`` メッセージ定義の変更した。(Expression Languageを使用するように修正)
+* ``@DecimalMin`` メッセージ定義の変更した。(Expression Languageを使用するように修正)
+* 新しいメッセージ定義を追加した。
+* 新しいメッセージ定義にはバグがある。(`HV-949 <https://hibernate.atlassian.net/browse/HV-949>`_)
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to one of following cases, please apply this procedure.
+以下の何れかを満たす場合、対応すること。
 
-* Case that have used ``@javax.validation.constraints.DecimalMax``
-* Case that have used ``@javax.validation.constraints.DecimalMin``
-* Case that will use new constraint after migration
+* ``@javax.validation.constraints.DecimalMax`` を使用している。
+* ``@javax.validation.constraints.DecimalMin`` を使用している。
+* 移行後の新しいメッセージ定義を使用する。
 
-**[Modification method]**
+**[対応内容]**
 
-Please perform following.
+以下を実施する。
 
-* Confirm differences with 4.3 and 5.1.
-* Apply differences to the your application messages.
-* If use the ``@CreditCardNumber`` or new constraint annotations, please modify message definitions including bug.
+* 4.3と 5.1に違いを確認する。
+* application messagesとの違いを対応する。
+* 新しいアノテーションか ``@CreditCardNumber`` を使用している場合、メッセージ定義を修正する。
 
-Please modify one of the following files.(if not exist file, please add file)
+以下の何れかのファイルを修正する。(ファイルがない場合は追加する)
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/ValidationMessages.properties``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/ValidationMessages.properties``
@@ -1438,64 +1430,62 @@ Please modify one of the following files.(if not exist file, please add file)
 
 |
 
-[Step 18] Replace deprecated API of Bean Validation
+[Step 18] Bean Validationの非推奨APIを置き換える。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Bean Validation has been upgraded to 1.1.
+5.0.0では、依存関係のバージョン管理の為にSpring IO Platform 1.1.0.RELEASEを適用した。
+その為、Bean Validationは1.1に更新された。
 
-In Bean Validation 1.1, some APIs has been deprecated.
-So that if use these APIs,
-need to modify application to use added APIs from Bean Validation 1.1.
+Bean Validation 1.1はいくつかのAPIが非推奨となった。
+その為、それらのAPIを使用している場合、Bean Validation 1.1から追加されたAPIに修正する必要がある。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to one of following cases, please apply this procedure.
+以下の何れかを満たす場合、対応すること。
 
-* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.addNode(String)``
-* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderDefinedContext.addNode(String)``
-* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderCustomizableContext.addNode(String)``
-* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeContextBuilder.addNode(String)``
+* ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.addNode(String)`` を使用している。
+* ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderDefinedContext.addNode(String)`` を使用している。
+* ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderCustomizableContext.addNode(String)`` を使用している。
+* ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeContextBuilder.addNode(String)`` を使用している。
 
-**[Modification method]**
+**[対応内容]**
 
-Please replaced by added APIs(``addPropertyNode``, ``addBeanNode``, ``addParameterNode``) from Bean Validation 1.1.
-Details of replaced APIs refer to `here <http://docs.jboss.org/hibernate/beanvalidation/spec/1.1/api/deprecated-list.html>`_ .
+Bean Validation 1.1から追加されたAPI(``addPropertyNode``, ``addBeanNode``, ``addParameterNode``)に置き換える。
+非推奨となったAPIの詳細は `こちら <http://docs.jboss.org/hibernate/beanvalidation/spec/1.1/api/deprecated-list.html>`_ を参照。
 
 
 |
 
-[Step 19] Replace deprecated API of Joda Time
+[Step 19] Joda Timeの非推奨APIを置き換える。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Joda Time has been upgraded to 2.5.
+5.0.0では、依存関係のバージョン管理の為にSpring IO Platform 1.1.0.RELEASEを適用した。
+その為、Joda Timeは2.5に更新された。
 
-In Joda Time 2.5, some APIs has been deprecated.
-So that if use these APIs,
-need to modify application to use alternative method.
+Joda Time 2.5はいくつかのAPIが非推奨となった。
+その為、それらのAPIを使用している場合、別の方法を使用するようにアプリケーションを変更する必要がある。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to following cases, please apply this procedure.
+以下を満たす場合、対応すること。
 
-* Case that have used ``org.joda.time.DateMidnight``
+* ``org.joda.time.DateMidnight`` を使用している。
 
-**[New Style for without the time zone]**
+**[対応内容 (タイムゾーンを必要としない場合)]**
 
-If does not need the time zone, please use the ``org.joda.time.LocalDate`` .
+``org.joda.time.LocalDate`` を使用する。
 
 .. code-block:: java
 
     LocalDate currentLocalDate  = new LocalDate();
 
-**[New Style for with the time zone]**
+**[対応内容 (タイムゾーンが必要の場合)]**
 
-If need the time zone, please use the ``org.joda.time.DateTime`` that has been set at the start of a day using ``org.joda.time.DateTime.withTimeAtStartOfDay()`` .
+タイムゾーンの開始時刻が取得できる ``org.joda.time.DateTime`` の ``org.joda.time.DateTime.withTimeAtStartOfDay()`` を使用する。
 
 .. code-block:: java
 
     DateTime currentDateTimeAtStartOfDay = new DateTime().withTimeAtStartOfDay();
 
-**[Deprecated Style(For reference)]**
+**[非推奨(参考)]**
 
 .. code-block:: java
 
@@ -1503,26 +1493,26 @@ If need the time zone, please use the ``org.joda.time.DateTime`` that has been s
 
 |
 
-[Step 20] Replace to BasicDataSource of Apache Commons DBCP 2
+[Step 20] BasicDataSourceのApache Commons DBCP 2を置き換える。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Apache Commons DBCP has been upgraded to 2.0.
+5.0.0では、依存関係のバージョン管理の為にSpring IO Platform 1.1.0.RELEASEを適用した。
+その為、Apache Commons DBCPは2.0に更新された。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to following cases, please apply this procedure.
+以下を満たす場合、対応すること。
 
-* Case that have used ``org.apache.commons.dbcp.BasicDataSource`` as DataSource
+* DataSourceに ``org.apache.commons.dbcp.BasicDataSource`` を使用している。
 
-**[New Settings]**
+**[対応内容]**
 
-Please modify as following.
+以下の通り、修正する。
 
-* Change the package name of ``BasicDataSource`` (``org.apache.commons.dbcp`` -> ``org.apache.commons.dbcp2``)
-* Change the property name to set maximum total number of idle and borrows connections that can be active at the same time (``maxActive`` -> ``maxTotal``)
-* Change the property name to set maximum number of milliseconds that the pool will wait for a connection to be returned before throwing an exception (``maxWait`` -> ``maxWaitMillis``)
+* ``BasicDataSource`` のパッケージ名を ``org.apache.commons.dbcp`` から ``org.apache.commons.dbcp2`` に修正する。
+* idle状態とactive状態の同時接続数を設定するプロパティ名を ``maxActive`` から ``maxTotal`` に変更する。
+* connection poolからexceptionをスローするまでの最大wait時間(ミリ秒)を設定するプロパティ名を ``maxWait`` から ``maxWaitMillis`` に変更する。
 
-Please modify one of the following files.
+以下の何れかのファイルを修正する。
 
 * $YOUR_MULTIPLE_PROJECT_ROOT/xxx-env/src/main/resources/META-INF/spring/xxx-env.xml
 * $YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/xxx-env.xml
@@ -1547,12 +1537,12 @@ Please modify one of the following files.
 
  .. note::
 
-    **If have specified the following properties, please modify these if necessary.**
+    **以下のプロパティを使用した場合、必要に応じて修正する**
 
-    * If have specified the ``removeAbandoned`` , please specify ``removeAbandonedOnBorrow`` or ``removeAbandonedOnMaintenance`` or both.
+    * ``removeAbandoned`` を使用している場合、 ``removeAbandonedOnBorrow`` または ``removeAbandonedOnMaintenance`` または両方を使用する。
 
 
-**[Invalid Settings in version 5.0.0 or later(For reference)]**
+**[5.0.0以降無効な設定(参考)]**
 
 .. code-block:: xml
 
@@ -1571,48 +1561,48 @@ Please modify one of the following files.
 
 |
 
-[Step 21] Apply changes in specification of ``f:u()``
+[Step 21] ``f:u()`` の仕様変更を適用する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, changed the specification of ``f:u()`` for the bug fix.
-Please see the `GitHub issues#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_ about bug information.
-With this specification change, it is possible to resolve issue that perform wrong URL encoding in parameter values of query string.
+5.0.0では、バグ修正の為 ``f:u()`` の仕様を変更した。
+バグの詳細は `GitHub issues#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_ を参照のこと。
+この仕様変更で、クエリパラメータに間違ったURLエンコードを行う問題を改修した。
 
  .. note::
 
-    Until version 1.0.1, ``f:u()`` was EL function to encode the URI string(e.g. ``http://localhost:8080/path?param=value#fragment``).
+    1.0.1まで ``f:u()`` はURIをエンコードするEL関数だった。(e.g. ``http://localhost:8080/path?param=value#fragment``).
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to one of following cases, please apply this procedure.
+以下の何れかを満たす場合、対応すること。
 
-* Case that have used to encode the URI string.
+* URIのエンコードを使用している。
 
-**[Modification method]**
+**[対応内容]**
 
-Please modify to use JSP tag library following.
+以下のJSPタグを使うように修正する。
 
 * ``<c:url>``
 * ``<spring:url>``
-* Created custom tag library or custom EL function
+* 作成したカスタムEL関数かカスタムタグライブラリー
 
 |
 
-[Step 22] Apply changes in specification of ``@ExistInCodeList``
+[Step 22] ``@ExistInCodeList`` の仕様変更を適用する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, changed the specification of ``@ExistInCodeList`` 's message key for the bug fix.
-Please see the `GitHub issues#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_ about bug information.
+5.0.0では、バグ修正の為 ``@ExistInCodeList`` のメッセージキーの定義を変更した。
+バグの詳細は `GitHub issues#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_ を参照のこと。
 
-**[Procedure's required cases]**
+**[対応レベル]**
 
-If match to following cases, please apply this procedure.
+以下を満たす場合、対応すること。
 
-* Case that have overridden the ``@ExistInCodeList`` 's default message.
+* ``@ExistInCodeList`` のdefault messagesをOverrideしている。
 
-**[New Message Key]**
+**[対応内容]**
 
-Please append ``.message`` into ``@ExistInCodeList`` 's message key.
+``@ExistInCodeList`` のメッセージキーに ``.message`` を追加する。
 
-Please modify one of the following files.
+以下の何れかのファイルを修正する。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/ValidationMessages.properties``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/ValidationMessages.properties``
@@ -1622,7 +1612,7 @@ Please modify one of the following files.
 
     org.terasoluna.gfw.common.codelist.ExistInCodeList.message = Custom message for your application
 
-**[Invalid Message Key in version 5.0.0 or later(For reference)]**
+**[5.0.0以降無効な設定(参考)]**
 
 .. code-block:: properties
 
@@ -1630,15 +1620,15 @@ Please modify one of the following files.
 
 |
 
-[Step 23] Apply changes in specification of ``CompositeRequestDataValueProcessor``
+[Step 23] ``CompositeRequestDataValueProcessor`` の仕様変更を適用する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, changed the specification of ``CompositeRequestDataValueProcessor#getExtraHiddenFields(HttpServletRequest)`` method for the bug fix.
-Please see the `GitHub issues#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_ about bug information.
+5.0.0では、バグ修正の為 ``CompositeRequestDataValueProcessor#getExtraHiddenFields(HttpServletRequest)`` の仕様を変更した。
+バグの詳細は `GitHub issues#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_ を参照のこと。
 
 |
 
-[Step 24] Modify application to use ``ResultMessages.warning()``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 24] ``ResultMessages.warning()`` を使用するようにアプリケーションを修正する。
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 |
 
@@ -1647,11 +1637,10 @@ Appendix
 
 .. _Migration-Guide-5.0.0-Appendix-UpdateLibrariesForUsingEclipseWTPProject:
 
-Update libraries for using Eclipse WTP Project
+Eclipse WTP Projectを使っている場合のlibraryの更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This update procedure is for Eclipse WTP project which is downloaded
-from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_.
+`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_ からダウンロードされたEclipse WTP projectの更新手順は以下の通り。
 
  .. note:: **Legend**
 
@@ -1663,19 +1652,19 @@ from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blan
 
     | **[Marks]**
 
-    | \* : target for operations
+    | \* : 対応対象
 
 [Step 1]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Download the `Eclipse WTP Project of 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_.
+`Eclipse WTP Project of 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_ からダウンロードする。
 
 [Step 2]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-If Eclipse is running, please stop the Eclipse.
+Eclipseが起動している場合、Eclipseを終了する。
 
 [Step 3]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Update(delete and add) jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/lib``.
+``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/lib`` のjarファイルを更新する(削除して追加する)。
 
 .. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
@@ -2118,7 +2107,7 @@ Update(delete and add) jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/
 
 [Step 4]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Update(delete and add) source jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/libsrc``.
+``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/libsrc`` のsource jarファイルを更新する(削除して追加する)。
 
 .. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
@@ -2561,7 +2550,7 @@ Update(delete and add) source jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/
 
 [Step 5]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Update the referenced libraries in all of the following files, using replace string.
+以下の全てのlibraryの参照を更新する。
 
 *  ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
 *  ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
@@ -2899,7 +2888,7 @@ Update the referenced libraries in all of the following files, using replace str
 
 [Step 6]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Delete referenced libraries(following jar files) from the settings of Eclipse WTP project.
+Eclipse WTP projectから以下のlibraryの参照を削除する。
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
 
@@ -2934,7 +2923,7 @@ Delete referenced libraries(following jar files) from the settings of Eclipse WT
       - \*
       - \*
 
-**[Step for all blank projects]**
+**[全てのblank projectが対象]**
 
 .. code-block:: xml
 
@@ -2954,7 +2943,7 @@ Delete referenced libraries(following jar files) from the settings of Eclipse WT
 
     <!-- omitted -->
 
-**[Step for JPA blank project only]**
+**[JPA blank projectが対象]**
 
 .. code-block:: xml
 
@@ -2977,7 +2966,7 @@ Delete referenced libraries(following jar files) from the settings of Eclipse WT
 
 [Step 7]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Add referenced libraries(following jar files) to the settings of Eclipse WTP project.
+Eclipse WTP projectに以下のlibraryの参照を追加する。
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
 
@@ -3063,7 +3052,7 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
       - \*
 
 
-**[Step for all blank projects]**
+**[全てのblank projectが対象]**
 
 .. code-block:: xml
 
@@ -3104,7 +3093,7 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
         sourcepath="libsrc/tiles-request-jsp-1.0.6-sources.jar" />
 
 
-**[Step for JPA blank project only]**
+**[JPA blank projectが対象]**
 
 .. code-block:: xml
 
@@ -3125,7 +3114,7 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
         sourcepath="libsrc/jboss-transaction-api_1.2_spec-1.0.0.Final-sources.jar" />
 
 
-**[Step for MyBatis2 blank project only]**
+**[MyBatis2 blank projectが対象]**
 
 .. code-block:: xml
 
