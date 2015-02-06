@@ -9,5 +9,5 @@ Migrating Guide
 1.0.x
 --------------------------------------------------------------------------------
 
-* :doc:`1.0.1 to 1.0.2 <Migration-Guide-1.0.2>`
-* :doc:`1.0.0 to 1.0.1 <Migration-Guide-1.0.1>`
+* `1.0.1 to 1.0.2 <Migration-Guide-1.0.2>`_
+* `1.0.0 to 1.0.1 <Migration-Guide-1.0.1>`_
