@@ -10,16 +10,16 @@ Migrating from 1.0.1 to 1.0.2
 Main changes in 1.0.2
 --------------------------------------------------------------------------------
 
-Main changes in version 1.0.2 is following.
+Main changes in version 1.0.2 are following.
 
-* Updating the Spring Framework to 3.2.13
-* Changing specifications of common library for fixing bugs
-* Fixing bugs of the blank project
-* Improving the blank project
+* Updated the Spring Framework to 3.2.13
+* Changed some specifications in common library according to fixing bugs
+* Fixed bugs about blank projects
+* Improved blank projects
 
-Updating the Spring Framework to 3.2.13
+Updated the Spring Framework to 3.2.13
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, has been updated to 3.2.13.RELEASE to fix important bugs of Spring Framework.
+From version 1.0.2, Spring has been updated to 3.2.13.RELEASE to fix important bugs.
 
 * [\ `SPR-12354 <https://jira.spring.io/browse/SPR-12354>`_\ ] Directory traversal with static resource handling (CVE-2014-3625)
 
@@ -27,9 +27,9 @@ In version 1.0.2, has been updated to 3.2.13.RELEASE to fix important bugs of Sp
 
     SPR-12354 has been resolved at 3.2.12.RELEASE.
 
-Changing specifications of common library to fix bugs
+Changed some specifications in common library according to fixing bugs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, has been changed specifications of common library to fix following bugs of common library 1.0.1.RELEASE.
+From version 1.0.2, some specifications in common library have been changed according to fixing the following bugs in 1.0.1.RELEASE.
 
 * [\ `#148 <https://github.com/terasolunaorg/terasoluna-gfw/issues/148>`_\ ] ``QueryEscapeUtils`` does not work on Oracle 11g Release2(11.2) later
 * [\ `#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_\ ] ``f:u()`` (EL Function) perform wrong encoding for query parameter
@@ -37,9 +37,9 @@ In version 1.0.2, has been changed specifications of common library to fix follo
 * [\ `#256 <https://github.com/terasolunaorg/terasoluna-gfw/issues/256>`_\ ] ``ValidationMessages.properties`` should not be included in terasoluna-gfw-common
 
 
-Fixing bugs of the blank project
+Fixed bugs about blank projects
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, has been changed setting files to fix following bugs of blank project 1.0.1.RELEASE.
+From version 1.0.2, some setting files in blank projects have been changed to fix the following bugs in 1.0.1.RELEASE.
 
 **[Application configuration files]**
 
@@ -54,9 +54,9 @@ In version 1.0.2, has been changed setting files to fix following bugs of blank 
 * [\ `multi#59 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/59>`_\ ] findbugs-maven-plugin's configuration parameter is wrong.
 
 
-Improving the blank project
+Improved blank projects
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, has been changed setting files to improve blank project 1.0.1.RELEASE.
+From version 1.0.2, some setting files in blank projects have been improved.
 
 **[Application configuration files]**
 
@@ -73,10 +73,10 @@ In version 1.0.2, has been changed setting files to improve blank project 1.0.1.
 
 |
 
-Migration procedures for 1.0.2
+Migration procedures from 1.0.1 to 1.0.2
 --------------------------------------------------------------------------------
 
-Migration procedures is as follows.
+Migration procedures are as follows.
 
  .. note:: **Legend**
 
@@ -103,7 +103,7 @@ Migration procedures is as follows.
       - **Required**
       - **Required**
 
-**[Fixing bugs of Common Library]**
+**[Bug fix of Common Library]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
@@ -302,48 +302,50 @@ from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blan
 Please refer to ":ref:`Update libraries for using Eclipse WTP Project <Migration-Guide-1.0.2-Appendix-UpdateLibrariesForUsingEclipseWTPProject>`" about update procedures.
 
 
-[Step 2] Apply the changes in specification of ``QueryEscapeUtils``'s methods
+[Step 2] Apply the changes in the specification of ``QueryEscapeUtils``'s methods
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, changed the specification of ``QueryEscapeUtils``'s methods for the bug fix.
+From version 1.0.2, the specification of ``QueryEscapeUtils``'s methods has been changed for the bug fix.
 Please see the `GitHub issues#148 <https://github.com/terasolunaorg/terasoluna-gfw/issues/148>`_ about bug information.
-With this specification change, it is possible to resolve the issue of performing the wrong escaping for wildcard characters of the LIKE phrase in the SQL(or JPQL).
+With this specification change, the wrong escaping issue is resolved for wildcard characters of the LIKE phrase in the SQL(or JPQL).
 
  .. note:: About wildcard characters(escape target characters)
 
-    Until version 1.0.1, wildcard characters is follows:
+    Until version 1.0.1, wildcard characters is as follows:
 
     * ``%`` , ``_`` , ``％`` , ``＿``
 
-    Since version 1.0.2, default wildcard characters is follows:
+    Since version 1.0.2, default wildcard characters is as follows:
 
     * ``%`` , ``_``
 
 
 **[Procedure's required cases]**
 
-If match to all of following cases, please apply this procedure.
+If all of following cases are matched, please apply next modification.
 
 * If using ``QueryEscapeUtils``'s methods to escape the wildcard characters.
-* If using the database of supporting '％' and '＿' as wildcard characters (full width wildcard characters).
+* If using the database supporting '％' and '＿' as wildcard characters (full width wildcard characters). e.g. Oracle 11g.
 
 
 **[Modification method]**
 
 Please modify to use option usage (compatibility option with 1.0.1).
 
-* Fetch a ``LikeConditionEscape`` instance for escaping full width wildcard characters using ``QueryEscapeUtils.withFullWidth()`` method.
+* Get a ``LikeConditionEscape`` instance for escaping full width wildcard characters using ``QueryEscapeUtils.withFullWidth()`` method.
 * Call same signature method with ``QueryEscapeUtils``.
+
+Modified code will be as follows:
 
 .. code-block:: java
 
-    String escapedWord = QueryEscapeUtils.withFullWidth().toLikeCondition(word);
+    String escapedWord = QueryEscapeUtils.withFullWidth().toLikeCondition(query);
 
 
-[Step 3] Apply changes in specification of ``f:u()``
+[Step 3] Apply changes in the specification of ``f:u()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, changed the specification of ``f:u()`` for the bug fix.
+From version 1.0.2, the specification of ``f:u()`` has been changed for the bug fix.
 Please see the `GitHub issues#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_ about bug information.
-With this specification change, it is possible to resolve the issue of performing the wrong URL encoding in parameter values of query string.
+With this specification change, the wrong URL encoding issue is resolved in parameter values of query string.
 
  .. note:: About encode target
 
@@ -352,7 +354,7 @@ With this specification change, it is possible to resolve the issue of performin
 
 **[Procedure's required cases]**
 
-If match to following case, please apply this procedure.
+If the following case is matched, please apply next modification.
 
 * If using to encode the URI string.
 
@@ -370,7 +372,7 @@ Please modify to use JSP tag library following.
 
 [Step 4] Apply the changes in specification of ``CompositeRequestDataValueProcessor``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, changed the specification of ``CompositeRequestDataValueProcessor#getExtraHiddenFields`` 's method for the bug fix.
+From version 1.0.2, the specification of ``CompositeRequestDataValueProcessor#getExtraHiddenFields`` 's method has been changed for the bug fix.
 Please see the `GitHub issues#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_ about bug information.
 
  .. note:: About output order of hidden tags generated by ``RequestDataValueProcessor``
@@ -379,20 +381,20 @@ Please see the `GitHub issues#167 <https://github.com/terasolunaorg/terasoluna-g
 
 **[Procedure's required cases]**
 
-If match to one of following cases, please apply this procedure.
+If match to one of following cases, please apply next modification.
 
 * If accessing hidden tags generated by ``RequestDataValueProcessor`` using the JavaScript.
 * If accessing hidden tags generated by ``RequestDataValueProcessor`` in automated E2E test cases(at Selenium,etc ...).
 
 **[Modification method]**
 
-If has been occurred the problem caused by output order of hidden tag,
+If the problem occurs related to the output order of hidden tag,
 please change the accessing method to the hidden tag generated by ``RequestDataValueProcessor``.
 
 
 [Step 5] Add the ``ValidationMessages.properties`` into your project
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, changed to exclude the ``ValidationMessages.properties`` in terasoluna-gfw-common's jar file for the bug fix.
+From version 1.0.2, the ``ValidationMessages.properties`` has been excluded from terasoluna-gfw-common's jar file for the bug fix.
 Please see the `GitHub issues#256 <https://github.com/terasolunaorg/terasoluna-gfw/issues/256>`_ about bug information.
 
 Related issues are [\ `multi#99 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/99>`_\ ], [\ `single#71 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/75>`_\ ].
@@ -403,7 +405,7 @@ Related issues are [\ `multi#99 <https://github.com/terasolunaorg/terasoluna-gfw
 
 **[Procedure's required cases]**
 
-If match to all of following cases, please apply this procedure.
+If all of following cases are matched, please apply next modification.
 
 * If using ``@ExistInCodeList`` annotation as bean validation.
 * If using ``@ExistInCodeList``'s default message of ``ValidationMessages.properties`` in terasoluna-gfw-common's jar file.
@@ -423,16 +425,16 @@ Please add message definition of ``@ExistInCodeList`` in one of the following fi
 
 [Step 6] Apply the fixes of ``ViewResolver`` setting into ``spring-mvc.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, changed the order setting of the ``BeanNameViewResolver`` to avoid same with ``TilesViewResolver`` and ``BeanNameViewResolver``.
+From version 1.0.2, the order of setting of the ``BeanNameViewResolver`` has been changed to avoid same with ``TilesViewResolver`` and ``BeanNameViewResolver``.
 Please see the `GitHub multi/issues#50 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/50>`_ about bug information.
 
 **[Procedure's required cases]**
 
-If match to all of following cases, please apply this procedure.
+If all of the following cases are matched, please apply next modification.
 
 * If using the Apache Tiles as layout engine
 * If using the ``BeanNameViewResolver``
-* If setting same order with ``TilesViewResolver`` and ``BeanNameViewResolver`` (If does not modified the blank project setting)
+* If setting same order with ``TilesViewResolver`` and ``BeanNameViewResolver`` (if using the blank project setting as it is)
 
 **[Modification method]**
 
@@ -449,13 +451,13 @@ Please change the ``BeanNameViewResolver``'s order to less than ``TilesViewResol
 
 [Step 7] Apply the adding of ``ResultMessagesLoggingInterceptor`` definition into ``xxx-domain.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, added the ``ResultMessagesLoggingInterceptor`` definition in ``xxx-domain.xml``.
+From version 1.0.2, the ``ResultMessagesLoggingInterceptor`` has been added into ``xxx-domain.xml``.
 Please see the `GitHub single/issues#39 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/39>`_ about bug information.
-With this change, it is possible to do logging of Exception that hold a ``ResultMessages``.
+With this change, exceptions that hold a ``ResultMessages`` are logged.
 
 **[Procedure's required cases]**
 
-If match to following case, please apply this procedure.
+If the following case is matched, please apply next modification.
 
 * If using the project generated from single blank project for JPA or MyBatis2
 
@@ -480,13 +482,13 @@ Please add the ``ResultMessagesLoggingInterceptor`` definition in one of the fol
 
 [Step 8] Apply the fixes of ``UserIdMDCPutFilter`` setting into ``spring-security.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, changed the ``UserIdMDCPutFilter`` setting of ``spring-security.xml``.
+From version 1.0.2, changed the ``UserIdMDCPutFilter`` setting of ``spring-security.xml``.
 Please see the `GitHub single/issues#45 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/45>`_ about bug information.
-With this change, it is possible to include the login user name into the log of after finishing Spring Security processing.
+With this change, it becomes possible to include the login user name into the log of after finishing Spring Security processing.
 
 **[Procedure's required cases]**
 
-If match to following case, please apply this procedure.
+If the following case is matched, please apply next modification.
 
 * If using Spring Security as authentication and authorization processing
 
@@ -506,12 +508,12 @@ Please remove the ``removeValue`` property of ``UserIdMDCPutFilter`` from one of
 
 [Step 9] Apply the fixes of ``<distributionManagement>`` setting into ``pom.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, removed the ``<distributionManagement>`` setting (terasolunaorg repositories) from the ``pom.xml``.
+From version 1.0.2, the ``<distributionManagement>`` setting (terasolunaorg repositories) are removed from the ``pom.xml``.
 Please see the `GitHub multi/issues#8 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/8>`_ about bug information.
 
 **[Procedure's required cases]**
 
-This procedure is optional, but recommend to apply this procedure.
+This procedure is optional, but recommend to apply next modification.
 
 **[Modification method]**
 
@@ -538,13 +540,13 @@ Please remove the ``<distributionManagement>`` settings or remove the terasoluna
 
 [Step 10] Apply the fixes of ``<relativePath>`` setting into ``pom.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, added the ``<relativePath />`` setting into ``pom.xml``.
+From version 1.0.2, the ``<relativePath />`` setting has been added into ``pom.xml``.
 Please see the `GitHub multi/issues#36 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/36>`_ and `GitHub single/issues#46 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/46>`_ about bug information.
-With this change, it is possible to avoid the trouble with STS's initial import.
+With this change, the trouble with STS's initial import could be avoided.
 
 **[Procedure's required cases]**
 
-This procedure is optional, but recommend to apply this procedure.
+This procedure is optional, but recommend to apply next modification.
 
 **[Modification method]**
 
@@ -565,12 +567,12 @@ Please add the ``<relativePath />`` element as a child element of ``<parent>`` i
 
 [Step 11] Apply the fixes of findbugs-maven-plugin's setting into ``pom.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, fixed the wrong setting of findbugs-maven-plugin in ``pom.xml``.
+From version 1.0.2, fixed the wrong setting of findbugs-maven-plugin in ``pom.xml``.
 Please see the `GitHub multi/issues#59 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/59>`_ about bug information.
 
 **[Procedure's required cases]**
 
-This procedure is optional. If match to following case, recommend to apply this procedure.
+This procedure is optional. If the following case is matched, recommend to apply next modification.
 
 * If using findbugs-maven-plugin
 
@@ -596,13 +598,13 @@ Please modify findbugs-maven-plugin's setting (element name) in the following fi
 
 [Step 12] Apply the fixes of ``JdbcCodeList`` setting into ``xxx-codelist.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, added the bean definition of ``jdbcTemplate`` for ``JdbcCodeList`` in ``xxx-codelist.xml``.
+From version 1.0.2, added the bean definition of ``jdbcTemplate`` for ``JdbcCodeList`` in ``xxx-codelist.xml``.
 Please see the `GitHub multi/issues#39 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/39>`_ about bug information.
-With this change, it is possible to specify the fetch size to the select statement.
+With this change, it becomes possible to specify the fetch size to the select statement.
 
 **[Procedure's required cases]**
 
-If match to following case, recommend to apply this procedure.
+If the following case is matched, recommend to apply next modification.
 
 * If using a large number of records  as ``JdbcCodeList``
 
@@ -643,13 +645,13 @@ And please perform procedures to apply the abstract bean to the ``JdbcCodeList``
 
 [Step 13] Apply the fixes of code list import settings into xxx-domain.xml
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, changed to use wildcard import to import multiple code list definitions files in ``xxx-domain.xml``.
+From version 1.0.2, wildcard import has been used to import multiple code list definitions files in ``xxx-domain.xml``.
 Please see the `GitHub multi/issues#66 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/66>`_ and `GitHub single/issues#71 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/71>`_ about bug information.
-With this change, it is possible to import multiple files from nested directories.
+With this change, it becomes possible to import multiple files from nested directories.
 
 **[Procedure's required cases]**
 
-This procedure is optional. Please perform this procedure, if feel the need.
+This procedure is optional. Please perform next modification, if feel the need.
 
 **[Modification method]**
 
@@ -666,13 +668,13 @@ Please modify to use wildcard import in one of the following files.
 
 [Step 14] Apply the fixes of ``CodeListInterceptor`` setting into ``spring-mvc.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, added the ``CodeListInterceptor`` definition in ``spring-mvc.xml``.
+From version 1.0.2, ``CodeListInterceptor`` has been added into ``spring-mvc.xml``.
 Please see the `GitHub multi/issues#77 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/77>`_ and `GitHub single/issues#62 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/62>`_ about bug information.
-With this change, it is possible to access ``CodeList`` from View component(e.g. JSP).
+With this change, ``CodeList`` can be accessed from View component(e.g. JSP).
 
 **[Procedure's required cases]**
 
-This procedure is optional. Please perform this procedure, if feel the need.
+This procedure is optional. Please perform next modification, if feel the need.
 
 **[Modification method]**
 
@@ -704,12 +706,12 @@ Please add the ``CodeListInterceptor`` definition in one of the following files.
 
 [Step 15] Apply the fixes of properties setting into ``pom.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, removed the unnecessary property(``<jasperreports.version>``) in ``pom.xml``.
+From version 1.0.2, the unnecessary property(``<jasperreports.version>``) has been removed in ``pom.xml``.
 Please see the `GitHub multi/issues#47 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/47>`_ about bug information.
 
 **[Procedure's required cases]**
 
-This procedure is optional. Please perform this procedure, if feel the need.
+This procedure is optional. Please perform next modification, if feel the need.
 
 **[Modification method]**
 
@@ -734,7 +736,7 @@ Please remove the ``<jasperreports.version>`` element in following file.
 
 [Step 16] Apply the fixes of dependency settings of JDBC driver into ``pom.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, improved the JDBC driver settings in ``pom.xml``.
+From version 1.0.2, the JDBC driver settings has been improved in ``pom.xml``.
 Please see the `GitHub multi/issues#92 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/92>`_ about bug information.
 
 Improvements is follows.
@@ -744,7 +746,7 @@ Improvements is follows.
 
 **[Procedure's required cases]**
 
-This procedure is optional. Please perform this procedure, if feel the need.
+This procedure is optional. Please perform next modification, if feel the need.
 
 **[Modification method]**
 
@@ -843,12 +845,12 @@ At last, please remove the JDBC driver dependency from ``xxx-web/pom.xml``.
 
 [Step 17] Apply the fixes of dependency settings for test into ``pom.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, added dependencies for unit testing in ``pom.xml``.
+From version 1.0.2, dependencies for unit testing has been added in ``pom.xml``.
 Please see the `GitHub single/issues#6 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/6>`_ about bug information.
 
 **[Procedure's required cases]**
 
-This procedure is optional. Please perform this procedure, if feel the need.
+This procedure is optional. Please perform next modification, if feel the need.
 
 **[Modification method]**
 
@@ -919,12 +921,12 @@ Please add dependencies for unit testing in following file.
 
 [Step 18] Apply the fixes of dependency scope settings into ``pom.xml``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 1.0.2, changed dependency scope of JDBC Driver in ``pom.xml``.
+From version 1.0.2, dependency scope of JDBC Driver has been changed in ``pom.xml``.
 Please see the `GitHub single/issues#60 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/60>`_ about bug information.
 
 **[Procedure's required cases]**
 
-This procedure is optional. Please perform this procedure, if feel the need.
+This procedure is optional. Please perform next modification, if feel the need.
 
 **[Modification method]**
 
