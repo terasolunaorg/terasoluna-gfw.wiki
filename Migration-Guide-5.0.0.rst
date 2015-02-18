@@ -14,8 +14,8 @@ Main changes in version 5.0.0 are following.
 
 * Updated the Spring Framework to 4.1
 * Updated the Spring Security to 3.2
-* Updated the library version that manage at the Spring IO Platform 1.1
-* Updated the library version that manage at outside the Spring IO Platform
+* Updated the version of libraries managed by the Spring IO Platform 1.1.1
+* Updated the version of libraries managed outside the Spring IO Platform 1.1.1
 * Added the the MyBatis 3.2 as new feature
 * Changed some specifications in common library according to fixing bugs
 * Changed some specifications in common library according to fixing improvements
@@ -30,7 +30,7 @@ Migration considerations from version 1.0.1(Spring Framework 3.2.10) is followin
 
 * Jackson 1.x has not been supported
 * XML namespace for configuring ``ViewResolver`` has been added
-* ``@RestController`` has been added as annotations for building RESTful Web Service
+* ``@RestController`` has been added as annotations for developing RESTful Web Service
 
 Please refer to "Spring Framework Reference Documentation" about details or other changes.
 
@@ -58,7 +58,7 @@ Please refer to 'Spring Security Reference' about details or other changes.
 
 * `What's new in Spring Security 3.2 <http://docs.spring.io/spring-security/site/docs/3.2.5.RELEASE/reference/htmlsingle/#new>`_
 
-Updated the library version that manage at the Spring IO Platform 1.1
+Updated the version of libraries managed by the Spring IO Platform 1.1.1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the Spring IO Platform 1.1.1.RELEASE has been applied for version control of dependency libraries.
 
@@ -71,7 +71,7 @@ Migration considerations from version 1.0.x is following.
 * Apache Commons DBCP has been updated form 1.2.2.patch_DBCP264_DBCP372 to 2.0.1
 * Hibernate ORM has been updated from 4.2.3.Final to 4.3.7.Final (Java Persistence API has been updated from 2.0 to 2.1)
 
-Updated the library version that manage at outside the Spring IO Platform
+Updated the version of libraries managed outside the Spring IO Platform 1.1.1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, some libraries has been updated.
 
@@ -81,12 +81,19 @@ Added the the MyBatis 3.2 as new feature
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the MyBatis 3.2.8 has been added as new library for database access.
 
-Migration considerations from version 1.0.x is nothing.
+If using the MyBatis3 as the O/R Mapper, please generate a new development project from template blank projects.
+
+* https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank (Recommended)
+* https://github.com/terasolunaorg/terasoluna-gfw-web-blank
 
  .. note:: **About org.tarasoluna.gfw:tarasoluna-gfw-mybatis3**
 
     From version 5.0.0, Maven artifact of MyBatis3(``org.tarasoluna.gfw:tarasoluna-gfw-mybatis3``) has been added to resolve dependency libraries.
-    In other word, it has not provide class files.
+    In other words, it has not provide class files.
+
+ .. warning:: **About the MyBatis2(iBatis)**
+
+    MyBatis2(iBatis) is not supported from version 5.0.0.
 
 Changed some specifications in common library according to fixing bugs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -399,14 +406,21 @@ Migration procedures are as follows.
       - **Required by case**
     * - 29.
       - Modify application to use the ``JodaTimeDateFactory`` instead of the ``DateFactory``
-      - Optional
-      - Optional
-      - Optional
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 [Step 1] Update dependency libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Please update TERASOLUNA Server Framework for Java (5.x) Common Library and dependency libraries.
+
+ .. note::
+
+    If using the MyBatis3 as the O/R Mapper, please generate a new development project from template blank projects. (In other words, migration procedure for MyBatis3 is not providing)
+
+    * https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank (Recommended)
+    * https://github.com/terasolunaorg/terasoluna-gfw-web-blank
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
@@ -551,8 +565,6 @@ Please update TERASOLUNA Server Framework for Java (5.x) Common Library and depe
       - **17.0**
       -
 
-|
-
 **[Procedure's required cases]**
 
 This procedure is required.
@@ -673,8 +685,8 @@ This method is legacy style.
 
 [Step 3] Modify application to use ``@RestController``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.0(From Spring Framework 4.0), the ``@RestController`` has been added for develop the REST API(RESTful Web Service).
-If develop the REST API, we are recommended to use the ``@RestController`` instead of the ``@Controller``.
+From version 5.0.0(From Spring Framework 4.0), the ``@RestController`` has been added for developing the REST API(RESTful Web Service).
+If developing the REST API, we are recommended to use the ``@RestController`` instead of the ``@Controller``.
 
 **[Procedure's required cases]**
 
@@ -684,7 +696,7 @@ Please perform next modification, if feel the need.
 **[Modification method(Recommended style)]**
 
 Please modify to use ``@RestController`` instead of ``@Controller`` .
-When use the ``@RestController``,  can omit the ``@ResponseBody`` as method annotation.
+When using the ``@RestController``, the ``@ResponseBody`` can be omitted as method annotation.
 
 .. code-block:: java
 
@@ -788,7 +800,7 @@ If the following case is matched, please perform next modifications.
 
 **[Modification method]**
 
-* Please modify to use ``<sec:csrf>``. When use the ``<sec:csrf>``, can enable automatically components for CSRF countermeasures.
+* Please modify to use ``<sec:csrf>``. When using the ``<sec:csrf>``, components for CSRF countermeasures is enabled automatically.
 
  * ``HttpSessionCsrfTokenRepository``
  * ``CsrfFilter``
@@ -919,7 +931,7 @@ Please modify to use ``POST`` method in jsp or html files that send logout reque
 [Step 7] Modify jsp to use the ``<form:from>`` tag when request using http GET method
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 3.2 + Spring Framework 4.0), behavior of ``CsrfRequestDataValueProcessor`` has been improved.
-Specifically, when use the ``<form:from method="GET">``, the CSRF token value is not output as hidden tag. (In other word, the CSRF token value is not included in the query string)
+Specifically, when using the ``<form:from method="GET">``, the CSRF token value is not output as hidden tag. (In other words, the CSRF token value is not included in the query string)
 
 **[Procedure's required cases]**
 
@@ -1040,7 +1052,7 @@ From version 5.0.0(From Spring Security 3.2), the ``<sec:csrfInput>`` has been a
 This procedure is optional. Please perform next modification, if all of following cases are matched and feel the need.
 
 * If using the CSRF countermeasures of Spring Security
-* If implements a logic to embed the CSRF token value as hidden tag in jsp (without using ``<form:form>`` tag)
+* If implementing a logic to embed the CSRF token value as hidden tag in jsp (without using ``<form:form>`` tag)
 
 **[Modification method(Recommended Style)]**
 
@@ -1075,7 +1087,7 @@ From version 5.0.0(From Spring Security 3.2), the ``<sec:csrfMetaTags>`` has bee
 This procedure is optional. Please perform next modification, if all of following cases are matched and feel the need.
 
 * If using the CSRF countermeasures of Spring Security
-* If implements a logic to embed the CSRF token value as ``<meta>`` tag in jsp
+* If implementing a logic to embed the CSRF token value as ``<meta>`` tag in jsp
 
 **[Modification method(Recommended Style)]**
 
@@ -1163,7 +1175,7 @@ Please modify one of the following files.
 
  .. note::
 
-    **If specify other properties in your application, please modify these if necessary.**
+    **If specifying other properties in your application, please modify these if necessary.**
 
 **[For reference]**
 
@@ -1195,14 +1207,14 @@ This settings is invalid from 5.0.0.
 [Step 12] Modify application to use Jackson 2.4
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 4.1), Jackson 1.x has not been supported.
-So that if use the Jackson, need to modify application to use classes of Jackson 2.4.
+So if using the Jackson 1.x, modifying application is required to use classes of Jackson 2.4.
 
 **[Procedure's required cases]**
 
-If one of following cases are matched, please perform next modifications.
+If one of following cases is matched, please perform next modifications.
 
 * If using annotations of Jackson 1.x to customize the serialization or deserialization
-* If implements the interface(or extends the class) that provided by Jackson 1.x
+* If implementing the interface(or extends the class) that provided by Jackson 1.x
 
 **[Modification method]**
 
@@ -1427,7 +1439,7 @@ From Tiles 5.1.3, following default message has been changed and has been includ
 
 **[Procedure's required cases]**
 
-If one of following cases are matched, please perform next modifications.
+If one of following cases is matched, please perform next modifications.
 
 * If using the ``@javax.validation.constraints.DecimalMax``
 * If using the ``@javax.validation.constraints.DecimalMin``
@@ -1456,7 +1468,7 @@ From Bean Validation 1.1, some APIs has been deprecated.
 
 **[Procedure's required cases]**
 
-If one of following cases are matched, please perform next modification.
+If one of following cases is matched, please perform next modification.
 
 * If using the ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.addNode(String)``
 * If using the ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderDefinedContext.addNode(String)``
@@ -1662,7 +1674,7 @@ With this specification change, the wrong URL encoding issue is resolved in para
 
 If the following case is matched, please apply next modification.
 
-* If using to encode the URI string.
+* If using to encode the URI string(e.g. ``http://localhost:8080/path?param=value#fragment``).
 
 **[Modification method]**
 
@@ -1689,7 +1701,7 @@ Please see the `GitHub issues#167 <https://github.com/terasolunaorg/terasoluna-g
 
 **[Procedure's required cases]**
 
-If one of following cases are matched, please apply next modification.
+If one of following cases is matched, please apply next modification.
 
 * If accessing hidden tags generated by ``RequestDataValueProcessor`` using the JavaScript.
 * If accessing hidden tags generated by ``RequestDataValueProcessor`` in automated E2E test cases(at Selenium,etc ...).
@@ -1752,7 +1764,7 @@ Please see the `GitHub issues#13 <https://github.com/terasolunaorg/terasoluna-gf
 
 If the following case is matched, please apply next modification.
 
-* When the active page link was clicked, the request for reloading current page need to submit.
+* When the active page link is to be clicked, the request for reloading current page need to submit.
 
 **[Modification method]**
 
@@ -1816,7 +1828,7 @@ This procedure is optional. Please perform next modification, if feel the need.
 
  .. note::
 
-    We are recommended to perform next modification, if your application has not been released to the production environment.
+    Next modification is recommended if your application has not been released to the production environment.
 
 **[Modification method]**
 
@@ -1878,15 +1890,21 @@ With this changes, ``DateFactory`` is become deprecated.
 
  .. note::
 
-    This changes is prepare for supporting the Date/Time API(JSR-310) added from Java 8 in the future.
+    These changes are prepared to support the Date/Time API(JSR-310) added from Java 8 in the future.
 
 **[Procedure's required cases]**
 
-This procedure is optional. Please perform next modifications, if feel the need.
+If the following case is matched, please apply next modification.
+
+* If using the ``DateFactory``
 
  .. note::
 
-    We are recommended to perform next modification, if your application has not been released to the production environment.
+    Deprecated ``DataFactory`` classes will be pruned in the future release.
+
+ .. note::
+
+    Next modification is recommended if your application has not been released to the production environment.
 
 **[Modification method]**
 
@@ -1944,7 +1962,13 @@ Update libraries for using Eclipse WTP Project
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This update procedure is for Eclipse WTP project which is downloaded
-from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_.
+from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_.
+
+ .. note::
+
+    If using the MyBatis3 as the O/R Mapper, please generate a new development project using blank projects for Eclipse WTP. (In other words, migration procedure for MyBatis3 is not providing)
+
+    * https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE
 
  .. note:: **Legend**
 
