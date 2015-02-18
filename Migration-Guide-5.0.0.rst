@@ -1,4 +1,4 @@
-Migrating from 1.0.x to 5.0.0
+Migrating from 1.0.1 to 5.0.0
 ================================================================================
 
 .. only:: html
@@ -10,32 +10,27 @@ Migrating from 1.0.x to 5.0.0
 Main changes in 5.0.0
 --------------------------------------------------------------------------------
 
-Main changes in version 5.0.0 is following.
+Main changes in version 5.0.0 are following.
 
-* Applying the Spring Framework 4.1
-* Applying the Spring Security 3.2
-* Supporting the MyBatis 3.2 as new feature
-* Applying the Spring IO Platform 1.1 for dependency version control
-* Updating libraries that manage at outside the Spring IO Platform
-* Fixing bugs of common library
-* Improving the common library
-* Providing the blank project for 5.0.0
-* Improving the blank project
+* Updated the Spring Framework to 4.1
+* Updated the Spring Security to 3.2
+* Updated the library version that manage at the Spring IO Platform 1.1
+* Updated the library version that manage at outside the Spring IO Platform
+* Added the the MyBatis 3.2 as new feature
+* Changed some specifications in common library according to fixing bugs
+* Changed some specifications in common library according to fixing improvements
+* Added new blank projects for the MyBatis3
+* Improved blank projects
 
-Applying the Spring Framework 4.1
+Updated the Spring Framework to 4.1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring Framework 4.1.4.RELEASE.
+From version 5.0.0, the Spring Framework has been updated to 4.1.4.RELEASE.
 
-Migration considerations from version 1.0.x(Spring Framework 3.2.x) is following.
+Migration considerations from version 1.0.1(Spring Framework 3.2.10) is following.
 
 * Jackson 1.x has not been supported
 * XML namespace for configuring ``ViewResolver`` has been added
 * ``@RestController`` has been added as annotations for building RESTful Web Service
-
- .. note:: **About support MyBatis 2.x**
-
-    In version 5.0.0, MyBatis 2.x's components has been provided as 3rd party library( ``spring-orm-ibatis`` ),
-    because MyBatis 2.x has not been supported from Spring Framework 4.
 
 Please refer to "Spring Framework Reference Documentation" about details or other changes.
 
@@ -43,9 +38,9 @@ Please refer to "Spring Framework Reference Documentation" about details or othe
 * `New Features and Enhancements in Spring Framework 4.1 <http://docs.spring.io/spring/docs/4.1.4.RELEASE/spring-framework-reference/html/new-in-4.1.html>`_
 
 
-Applying the Spring Security 3.2
+Updated the Spring Security to 3.2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring Security 3.2.5.RELEASE.
+From version 5.0.0, the Spring Security has been updated to 3.2.5.RELEASE.
 
 Migration considerations from version 1.0.x(Spring Security 3.1.x and embed CSRF countermeasures feature of Spring Security 3.2 release candidate version) is following.
 
@@ -53,53 +48,49 @@ Migration considerations from version 1.0.x(Spring Security 3.1.x and embed CSRF
 * Feature for providing an HTTP headers for enhancing web security has been added
 * ``@AuthenticationPrincipal`` has been added as annotations for integrating with Spring MVC
 * API specification of ``CsrfRequestDataValueProcessor`` has been changed
-* ``CsrfRequestDataValueProcessor`` has been improved for integrating with Spring MVC 4
+* ``CsrfRequestDataValueProcessor`` has been improved for integrating with Spring MVC
 
  .. note:: **About CSRF countermeasures feature in version 1.0.x**
 
-    In version 1.0.x, has embed CSRF countermeasures feature of Spring Security 3.2 release candidate version.
+    In version 1.0.1, CSRF countermeasures feature of Spring Security 3.2 release candidate version was embedded.
 
 Please refer to 'Spring Security Reference' about details or other changes.
 
 * `What's new in Spring Security 3.2 <http://docs.spring.io/spring-security/site/docs/3.2.5.RELEASE/reference/htmlsingle/#new>`_
 
-Supporting the MyBatis 3.2
+Updated the library version that manage at the Spring IO Platform 1.1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been supported the MyBatis 3.2.8 as new feature for database access.
+From version 5.0.0, the Spring IO Platform 1.1.1.RELEASE has been applied for version control of dependency libraries.
 
 Migration considerations from version 1.0.x is following.
 
-* Maven artifact of MyBatis3(``org.tarasoluna.gfw:tarasoluna-gfw-mybatis3``) has been added
+* Jackson has been updated form 1.9.7 to 2.4.4
+* Apache Tiles has been updated form 2.2.2 to 3.0.5
+* Hibernate Validator has been updated form 4.3.1.Final to 5.1.3.Final (Bean Validation has been updated from 1.0 to 1.1)
+* Joda-Time has been updated from 2.2 to 2.5
+* Apache Commons DBCP has been updated form 1.2.2.patch_DBCP264_DBCP372 to 2.0.1
+* Hibernate ORM has been updated from 4.2.3.Final to 4.3.7.Final (Java Persistence API has been updated from 2.0 to 2.1)
 
- .. note:: **About org.tarasoluna.gfw:tarasoluna-gfw-mybatis3**
-
-    In version 5.0.0, ``org.tarasoluna.gfw:tarasoluna-gfw-mybatis3`` is artifact to resolve dependency libraries.
-    In other word, it has not provide class files.
-
-Applying the Spring IO Platform 1.1
+Updated the library version that manage at outside the Spring IO Platform
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-
-Migration considerations from version 1.0.x is following.
-
-* Jackson has been upgraded form 1.9.7 to 2.4.4
-* Apache Tiles has been upgraded form 2.2.2 to 3.0.5
-* Hibernate Validator has been upgraded form 4.3.1.Final to 5.1.3.Final (Bean Validation has been upgraded from 1.0 to 1.1)
-* Joda-Time has been upgraded from 2.2 to 2.5
-* Apache Commons DBCP has been upgraded form 1.2.2.patch_DBCP264_DBCP372 to 2.0.1
-* Hibernate ORM has been upgraded from 4.2.3.Final to 4.3.7.Final (Java Persistence API has been upgrade from 2.0 to 2.1)
-
-Updating libraries that manage at outside the Spring IO Platform
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been upgraded some libraries.
+From version 5.0.0, some libraries has been updated.
 
 Migration considerations from version 1.0.x is nothing.
 
-* Dozer has been upgraded form 5.4.0 to 5.5.1
-
-Fixing bugs of common library components
+Added the the MyBatis 3.2 as new feature
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been fixed following bugs of common library 1.0.1.RELEASE.
+From version 5.0.0, the MyBatis 3.2.8 has been added as new library for database access.
+
+Migration considerations from version 1.0.x is nothing.
+
+ .. note:: **About org.tarasoluna.gfw:tarasoluna-gfw-mybatis3**
+
+    From version 5.0.0, Maven artifact of MyBatis3(``org.tarasoluna.gfw:tarasoluna-gfw-mybatis3``) has been added to resolve dependency libraries.
+    In other word, it has not provide class files.
+
+Changed some specifications in common library according to fixing bugs
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, some specifications in common library have been changed according to fixing the following bugs in 1.0.1.RELEASE.
 
 * [\ `#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_\ ] default message code in ``@ExistInCodeList`` is not standard form
 * [\ `#148 <https://github.com/terasolunaorg/terasoluna-gfw/issues/148>`_\ ] ``QueryEscapeUtils`` does not work on Oracle 11g Release2(11.2) later
@@ -107,49 +98,28 @@ In version 5.0.0, has been fixed following bugs of common library 1.0.1.RELEASE.
 * [\ `#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_\ ] Modify CompositeRequestDataValueProcessor
 * [\ `#256 <https://github.com/terasolunaorg/terasoluna-gfw/issues/256>`_\ ] ``ValidationMessages.properties`` should not be included in terasoluna-gfw-common
 
-Improving common library components
+Changed some specifications in common library according to fixing improvements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been improved following feature of common library.
+From version 5.0.0, some specifications in common library have been changed according to fixing the following improvements from 1.0.1.RELEASE.
 
 * [\ `#13 <https://github.com/terasolunaorg/terasoluna-gfw/issues/13>`_\ ] When clicked current page link of pagination, pagination request is submitted
 * [\ `#14 <https://github.com/terasolunaorg/terasoluna-gfw/issues/14>`_\ ] When clicked disabled page link of pagination, moved the top in current page
 * [\ `#24 <https://github.com/terasolunaorg/terasoluna-gfw/issues/24>`_\ ] Support the ``ResultMessages.warning()`` as new message type (``ResultMessages.warn()`` is deprecated)
-* [\ `#25 <https://github.com/terasolunaorg/terasoluna-gfw/issues/25>`_\ ] Support the enum as ``CodeList`` feature
-* [\ `#137 <https://github.com/terasolunaorg/terasoluna-gfw/issues/137>`_\ ] Remove implementation of ``HttpSessionBindingListener`` from ``HttpSessionEventLoggingListener``
-* [\ `#216 <https://github.com/terasolunaorg/terasoluna-gfw/issues/216>`_\ ] Modify ``RequestDataValueProcessor`` 's implementation classes to work on the Spring 3 and 4 both
 * [\ `#224 <https://github.com/terasolunaorg/terasoluna-gfw/issues/224>`_\ ] Separate Joda-Time
 
-Providing blank projects for version 5.0.0
+
+Improved blank projects
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, provide following blank projects.
-
-* `Maven Multiple Projects (Maven archetype) <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`_ (for actual development)
-* `Maven Single Project (Maven archetype) <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`_
-* `Maven Single Project (Zip file) <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_
-* `Eclipse WTP Project with dependency libraries (Zip file) <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_
-
-Please generate (or download) from following types. (provided per O/R Mapper)
-
-* JPA
-* MyBatis3 (**New type from 5.0.0**)
-* MyBatis2
-* Not depends on O/R Mapper (Single Project only)
-
-Improving the blank project
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, improve following within blank project.
+From version 5.0.0, blank projects has been fixed the following improvements from 1.0.1.RELEASE.
 
 .. note::
 
     detail write at later
 
-
-|
-
-Migration procedures
+Migration procedures from 1.0.1 to 5.0.0
 --------------------------------------------------------------------------------
 
-Migration procedures is as follows.
+Migration procedures are as follows.
 
  .. note:: **Legend**
 
@@ -222,31 +192,26 @@ Migration procedures is as follows.
       - **Required by case**
       - **Required by case**
     * - 6.
-      - Modify settings of ``AccessDeniedHandler``
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - 7.
       - Modify to use ``POST`` method at the logout request
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 8.
+    * - 7.
       - Modify jsp to use the ``<form:from>`` tag when request using http GET method
       - Optional
       - Optional
       - Optional
-    * - 9.
+    * - 8.
       - Modify application to use ``@AuthenticationPrincipal``
       - Optional
       - Optional
       - Optional
-    * - 10.
+    * - 9.
       - Modify jsp to use ``<sec:csrfInput>`` tag
       - Optional
       - Optional
       - Optional
-    * - 11.
+    * - 10.
       - Modify jsp to use ``<sec:csrfMetaTags >`` tag
       - Optional
       - Optional
@@ -264,12 +229,12 @@ Migration procedures is as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
+    * - 11.
+      - Modify settings to use Jackson 2.4
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - 12.
-      - Update settings to use Jackson 2.4
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - 13.
       - Modify application to use Jackson 2.4
       - **Required by case**
       - **Required by case**
@@ -287,18 +252,18 @@ Migration procedures is as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 14.
+    * - 13.
       - Modify settings to use ``ViewResolver`` for Tiles 3.0
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 15.
+    * - 14.
       - Modify tiles setting files to use Tiles 3.0
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 16.
-      - Modify a taglib prefix for Tiles 3.0 in jsp
+    * - 15.
+      - Modify the taglib prefix for Tiles 3.0 in jsp
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -315,12 +280,12 @@ Migration procedures is as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 17.
+    * - 16.
       - Override default messages in ``ValidationMessages.properties``
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 18.
+    * - 17.
       - Replace deprecated API of Bean Validation
       - **Required by case**
       - **Required by case**
@@ -338,7 +303,7 @@ Migration procedures is as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 19.
+    * - 18.
       - Replace deprecated API of Joda Time
       - **Required by case**
       - **Required by case**
@@ -356,13 +321,13 @@ Migration procedures is as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 20.
-      - Replace to BasicDataSource of Apache Commons DBCP 2
+    * - 19.
+      - Replace to ``BasicDataSource`` of Apache Commons DBCP 2
       - **Required by case**
       - **Required by case**
       - **Required by case**
 
-**[Common Library]**
+**[Bug fix of Common Library]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
@@ -374,33 +339,74 @@ Migration procedures is as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
+    * - 20.
+      - Apply the changes in specification of ``@ExistInCodeList``
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - 21.
-      - Apply changes in specification of ``f:u()``
+      - Apply the changes in specification of ``QueryEscapeUtils``'s methods
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 22.
-      - Apply changes in specification of ``@ExistInCodeList``
+      - Apply the changes in specification of ``f:u()``
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 23.
-      - Apply changes in specification of ``CompositeRequestDataValueProcessor``
+      - Apply the changes in specification of ``CompositeRequestDataValueProcessor``
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 24.
-      - Modify application to use ``ResultMessages.warning()``
-      - Optional
-      - Optional
-      - Optional
+      - Add the ``ValidationMessages.properties`` into your project
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
-|
+**[Improvement of Common Library]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 25.
+      - Apply the changes in specification of active page link
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 26.
+      - Apply the changes in specification of disabled page link
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 27.
+      - Modify application to use the ``ResultMessages.warning()`` instead of the ``ResultMessages.warn()``
+      - Optional
+      - Optional
+      - Optional
+    * - 28.
+      - Add the terasoluna-gfw-jodatime into dependency definition
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 29.
+      - Modify application to use the ``JodaTimeDateFactory`` instead of the ``DateFactory``
+      - Optional
+      - Optional
+      - Optional
 
 [Step 1] Update dependency libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Please update TERASOLUNA Server Framework for Java Common Library and dependency libraries.
+Please update TERASOLUNA Server Framework for Java (5.x) Common Library and dependency libraries.
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
@@ -411,12 +417,12 @@ Please update TERASOLUNA Server Framework for Java Common Library and dependency
       - From version
       - To version
       - Remarks
-    * - TERASOLUNA Server Framework for Java Common Library
-      - 1.0.x.RELEASE
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - 1.0.1.RELEASE
       - **5.0.0.RELEASE**
       -
     * - Spring Framework
-      - 3.2.x.RELEASE
+      - 3.2.10.RELEASE
       - **4.1.4.RELEASE**
       -
     * - Spring Data Commons
@@ -467,14 +473,6 @@ Please update TERASOLUNA Server Framework for Java Common Library and dependency
       - 1.4.3.RELEASE
       - **1.7.1.RELEASE**
       -
-    * - MyBatis 3
-      - \-
-      - **3.2.8**
-      - Added
-    * - MyBatis Spring
-      - \-
-      - **1.2.2**
-      - Added
     * - AspectJ
       - 1.7.4
       - **1.8.4**
@@ -552,10 +550,6 @@ Please update TERASOLUNA Server Framework for Java Common Library and dependency
       - 13.0.1
       - **17.0**
       -
-    * - Spring ORM for ibatis
-      - \-
-      - **4.1.4_ibatis**
-      - Added
 
 |
 
@@ -563,9 +557,7 @@ Please update TERASOLUNA Server Framework for Java Common Library and dependency
 
 This procedure is required.
 
-|
-
-Using Maven Multiple Projects
+[Step 1-1] Using Maven Multiple Projects
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 This update procedure is for the projects which are generated by using
@@ -584,15 +576,13 @@ Update pom file in your parent project.
     </parent>
     <!-- omitted -->
 
-|
-
-Using Maven Single Project
+[Step 1-2] Using Maven Single Project
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 This update procedure is for projects that are generated by using
 `mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`_
 or downloaded from the `release
-site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_.
+site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_.
 
 Update pom file in your project. (``$YOUR_SINGLE_PROJECT/pom.xml``)
 
@@ -608,27 +598,25 @@ Update pom file in your project. (``$YOUR_SINGLE_PROJECT/pom.xml``)
 
 |
 
-Using Eclipse WTP Project
+[Step 1-3] Using Eclipse WTP Project
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 This update procedure is for Eclipse WTP project which is downloaded
-from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_.
+from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_.
 
-Please refer to ":ref:`Update libraries for using Eclipse WTP Project <Migration-Guide-5.0.0-Appendix-UpdateLibrariesForUsingEclipseWTPProject>`" about update procedures.
-
-|
+Please refer to `Update libraries for using Eclipse WTP Project <#update-libraries-for-using-eclipse-wtp-project>`_ about update procedures.
 
 [Step 2] Modify settings to use XML namespace for ``ViewResolver``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-We recommended to use XML namespace for ``ViewResolver`` that added as new feature of Spring Framework 4.1.
+From version 5.0.0(From Spring Framework 4.1), the XML namespace of ``ViewResolver`` definition has been added.
+We are recommended to use XML namespace for define the ``ViewResolver``.
 
 **[Procedure's required cases]**
 
 This procedure is optional.
-If feel the need to apply, please apply this procedure.
+Please perform next modification, if feel the need.
 
-**[Recommended Style]**
+**[Modification method(Recommended style)]**
 
 Please modify as following.
 
@@ -653,7 +641,9 @@ Please modify one of the following.
         <mvc:definitions location="/WEB-INF/tiles/tiles-definitions.xml" />
     </mvc:tiles-configurer>
 
-**[Legacy Style(For reference)]**
+**[Another method(For reference)]**
+
+This method is legacy style.
 
 .. code-block:: xml
 
@@ -681,24 +671,20 @@ Please modify one of the following.
         </property>
     </bean>
 
-
-|
-
 [Step 3] Modify application to use ``@RestController``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-If develop REST API(RESTful Web Service),
-we recommended to use ``@RestController`` that added as new feature of Spring Framework 4.0. (instead of ``@Controller``).
+From version 5.0.0(From Spring Framework 4.0), the ``@RestController`` has been added for develop the REST API(RESTful Web Service).
+If develop the REST API, we are recommended to use the ``@RestController`` instead of the ``@Controller``.
 
 **[Procedure's required cases]**
 
 This procedure is optional.
-If feel the need to apply, please apply this procedure.
+Please perform next modification, if feel the need.
 
-**[Recommended Style]**
+**[Modification method(Recommended style)]**
 
 Please modify to use ``@RestController`` instead of ``@Controller`` .
-If use the ``@RestController``,  can omit ``@ResponseBody`` as method annotation.
+When use the ``@RestController``,  can omit the ``@ResponseBody`` as method annotation.
 
 .. code-block:: java
 
@@ -715,7 +701,9 @@ If use the ``@RestController``,  can omit ``@ResponseBody`` as method annotation
 
     }
 
-**[Legacy Style(For reference)]**
+**[For reference]**
+
+This method is legacy style.
 
 .. code-block:: java
 
@@ -733,24 +721,21 @@ If use the ``@RestController``,  can omit ``@ResponseBody`` as method annotation
 
     }
 
-
-|
-
 [Step 4] Modify settings of ``CsrfRequestDataValueProcessor``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Security changed the API specification of ``CsrfRequestDataValueProcessor`` for improving.
-Specifically, create method (factory method) has been removed.
+From version 5.0.0(From Spring Security 3.2) the API specification of ``CsrfRequestDataValueProcessor`` has been changed.
+Specifically, the ``create`` method (factory method) has been removed.
 
 **[Procedure's required cases]**
 
-If match to following cases, please apply this procedure.
+If the following case is matched, please perform next modification.
 
-* Case that using ``CsrfRequestDataValueProcessor``
+* If using ``CsrfRequestDataValueProcessor``
 
-**[New Settings]**
+**[Modification method]**
 
-Please remove ``factory-method`` attribute from bean definition of ``CsrfRequestDataValueProcessor``.
+Please remove the ``factory-method`` attribute from bean definition of ``CsrfRequestDataValueProcessor``.
 
 Please modify one of the following files.
 
@@ -773,7 +758,9 @@ Please modify one of the following files.
     </bean>
 
 
-**[Invalid Settings in version 5.0.0 or later(For reference)]**
+**[For reference]**
+
+This settings is invalid from 5.0.0.
 
 .. code-block:: xml
 
@@ -789,26 +776,25 @@ Please modify one of the following files.
         </constructor-arg>
     </bean>
 
-|
-
 [Step 5] Modify settings to use XML namespace for CSRF (``<sec:csrf>``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-We recommended to use XML namespace for CSRF countermeasures that added as new feature of Spring Security 3.2.
+From version 5.0.0(From Spring Security 3.2), the XML namespace for the CSRF countermeasures has been added.
 
 **[Procedure's required cases]**
 
-If match to following cases, please apply this procedure.
+If the following case is matched, please perform next modifications.
 
-* Case that using CSRF countermeasures of Spring Security
+* If using CSRF countermeasures of Spring Security
 
-**[New Style]**
+**[Modification method]**
 
-Please modify to use ``<sec:csrf>`` .
-If use the ``<sec:csrf>``, can enable following components for CSRF countermeasures.
+* Please modify to use ``<sec:csrf>``. When use the ``<sec:csrf>``, can enable automatically components for CSRF countermeasures.
 
-* ``HttpSessionCsrfTokenRepository``
-* ``CsrfFilter``
-* ``CsrfAuthenticationStrategy``
+ * ``HttpSessionCsrfTokenRepository``
+ * ``CsrfFilter``
+ * ``CsrfAuthenticationStrategy``
+
+* If handling the CSRF error, please modify or add settings of ``AccessDeniedHandler`` (``<sec:access-denied-handler>``).
 
 Please modify one of the following files.
 
@@ -816,23 +802,65 @@ Please modify one of the following files.
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
 
+(e.g. Settings of blank project for version 5.0.0)
+
 .. code-block:: xml
 
     <sec:http auto-config="true" use-expressions="true">
         <!-- ... -->
         <sec:csrf /> <!-- ### Need to modify ### -->
+        <sec:access-denied-handler ref="accessDeniedHandler"/> <!-- ### If handling the CSRF error, need to modify or add ### -->
         <!-- ... -->
     </sec:http>
+
+    <!-- ... -->
+
+    <!-- ### If handling the CSRF error, need to modify or add ### -->
+    <bean id="accessDeniedHandler"
+        class="org.springframework.security.web.access.DelegatingAccessDeniedHandler">
+        <constructor-arg index="0">
+            <map>
+                <!-- ### Setting for detecting a invalid CSRF token ### -->
+                <entry
+                    key="org.springframework.security.web.csrf.InvalidCsrfTokenException">
+                    <bean
+                        class="org.springframework.security.web.access.AccessDeniedHandlerImpl">
+                        <property name="errorPage"
+                            value="/WEB-INF/views/common/error/invalidCsrfTokenError.jsp" />
+                    </bean>
+                </entry>
+                <!-- ### Setting for detecting a invalid session(if can not load a CSRF token from HttpSession) ### -->
+                <entry
+                    key="org.springframework.security.web.csrf.MissingCsrfTokenException">
+                    <bean
+                        class="org.springframework.security.web.access.AccessDeniedHandlerImpl">
+                        <property name="errorPage"
+                            value="/WEB-INF/views/common/error/missingCsrfTokenError.jsp" />
+                    </bean>
+                </entry>
+            </map>
+        </constructor-arg>
+        <!-- ### Setting for detect a invalid access to protected page ### -->
+        <constructor-arg index="1">
+            <bean
+                class="org.springframework.security.web.access.AccessDeniedHandlerImpl">
+                <property name="errorPage"
+                    value="/WEB-INF/views/common/error/accessDeniedError.jsp" />
+            </bean>
+        </constructor-arg>
+    </bean>
 
 \
 
  .. note::
 
+    Above settings is same settings of blank project for 5.0.0.
+
     Details refer to CSRF countermeasures of Development Guideline (`English <http://terasolunaorg.github.io/guideline/5.0.0.RELEASE/en/Security/CSRF.html>`_ or `Japanese <http://terasolunaorg.github.io/guideline/5.0.0.RELEASE/ja/Security/CSRF.html>`_).
 
-**[Legacy Style(For reference)]**
+**[For reference]**
 
-e.g ) Settings of blank project for version 1.0.x
+This method is legacy style.(e.g. Settings of blank project for version 1.0.1)
 
 .. code-block:: xml
 
@@ -870,59 +898,42 @@ e.g ) Settings of blank project for version 1.0.x
         </constructor-arg>
     </bean>
 
-|
 
-[Step 6] Modify settings of AccessDeniedHandler
+[Step 6] Modify to use ``POST`` method at the logout request
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. note::
-
-    ガイドラインに記載されている方法が最適なのかちょっと怪しい。（気がしている・・）
-
-    セッション管理との連携する時に別の設定方法がありそうなので、
-    そこを見極めた上で以降ガイドを記載する。
-
-|
-
-[Step 7] Modify to use ``POST`` method at the logout request
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Spring Security changed the logout behavior for improving.
-Specifically, need to use ``POST`` method at the logout request.
+From version 5.0.0(From Spring Security 3.2), the specification of logout request has been changed.
+Specifically, need to use the ``POST`` method at the logout request.
 
 **[Procedure's required cases]**
 
-If match to all of following cases, please apply this procedure.
+If all of following cases are matched, please perform next modification.
 
-* Case that using CSRF countermeasures of Spring Security
-* Case that using ``GET`` method at logout request
+* If using CSRF countermeasures of Spring Security
+* If using ``GET`` method at logout request
 
 **[Modification method]**
 
 Please modify to use ``POST`` method in jsp or html files that send logout request.
 
-|
 
-[Step 8] Modify jsp to use the ``<form:from>`` tag when request using http GET method
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-If specify the ``<form:from method="GET">`` on combination with Spring Security 3.2 and Spring Framework 4.x,
-has been improved as CSRF token value is not output.
+[Step 7] Modify jsp to use the ``<form:from>`` tag when request using http GET method
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0(From Spring Security 3.2 + Spring Framework 4.0), behavior of ``CsrfRequestDataValueProcessor`` has been improved.
+Specifically, when use the ``<form:from method="GET">``, the CSRF token value is not output as hidden tag. (In other word, the CSRF token value is not included in the query string)
 
 **[Procedure's required cases]**
 
 This procedure is optional.
-If match to all of following cases and feel the need to apply, please apply this procedure.
+Please perform next modification, if all of following cases are matched and feel the need.
 
-* Case that have used the CSRF countermeasures of Spring Security
-* Case that have used combination with ``<form>`` tag of HTML standard  and ``<spring:nestedPath>`` tag at ``GET`` request
+* If using the CSRF countermeasures of Spring Security
+* If using on combination with ``<form>`` tag of HTML standard  and ``<spring:nestedPath>`` tag at ``GET`` request
 
-**[New Style]**
+**[Modification method]**
 
 Please modify to use ``<form:from method="GET">`` at ``GET`` request.
 
 .. code-block:: jsp
-
 
     <!-- ### Need to modify ### -->
     <form:form method="GET" modelAttribute="xxxForm" action="...">
@@ -933,9 +944,11 @@ Please modify to use ``<form:from method="GET">`` at ``GET`` request.
 
  .. note::
 
-    If omit the method attribute of ``<form:form>`` tag of Spring Framework, ``POST`` method is applied.
+    If omit the method attribute of ``<form:form>`` tag, ``POST`` method is applied.
 
-**[Legacy Style(For reference)]**
+**[For reference]**
+
+This code is legacy style.
 
 .. code-block:: jsp
 
@@ -961,19 +974,16 @@ or
 
     If omit the method attribute of ``<form>`` tag of HTML standard, ``GET`` method is applied.
 
-|
-
-[Step 9] Modify application to use ``@AuthenticationPrincipal``
+[Step 8] Modify application to use ``@AuthenticationPrincipal``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-We recommended to use ``@AuthenticationPrincipal`` that added as new feature of Spring Security 3.2,
-if use the ``UserDetails`` in Controller class.
+From version 5.0.0(From Spring Security 3.2), the ``@AuthenticationPrincipal`` has been added to hand over the ``UserDetails`` to the method of Controller class.
+We are recommended to use the ``@AuthenticationPrincipal``.
 
 **[Procedure's required cases]**
 
-This procedure is optional. If feel the need to apply, please apply this procedure.
+This procedure is optional. Please perform next modifications, if feel the need.
 
-**[New Style]**
+**[Modification method(Recommended Style)]**
 
 Please add ``AuthenticationPrincipalArgumentResolver`` into ``<mvc:argument-resolvers>`` tag.
 
@@ -1006,7 +1016,9 @@ please specify class of assignable to ``org.springframework.security.core.userde
         // ...
     }
 
-**[Legacy Style(For reference)]**
+**[For reference]**
+
+This code is legacy style.
 
 .. code-block:: java
 
@@ -1019,21 +1031,20 @@ please specify class of assignable to ``org.springframework.security.core.userde
 
 |
 
-[Step 10] Modify jsp to use ``<sec:csrfInput>`` tag
+[Step 9] Modify jsp to use ``<sec:csrfInput>`` tag
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-In Spring security 3.2, can be used ``<sec:csrfInput>`` tag to embed the CSRF token value as hidden tag.
+From version 5.0.0(From Spring Security 3.2), the ``<sec:csrfInput>`` has been added to embed the CSRF token value as hidden tag.
 
 **[Procedure's required cases]**
 
-This procedure is optional. If match to all of following cases and feel the need to apply, please apply this procedure.
+This procedure is optional. Please perform next modification, if all of following cases are matched and feel the need.
 
-* Case that have used the CSRF countermeasures of Spring Security
-* Case that have implemented a logic to embed the CSRF token value as hidden tag in jsp (not use ``<form:form>`` tag)
+* If using the CSRF countermeasures of Spring Security
+* If implements a logic to embed the CSRF token value as hidden tag in jsp (without using ``<form:form>`` tag)
 
-**[New Style]**
+**[Modification method(Recommended Style)]**
 
-Please modify to use ``<sec:csrfInput>`` .
+Please modify to use ``<sec:csrfInput>``.
 
 .. code-block:: jsp
 
@@ -1042,7 +1053,9 @@ Please modify to use ``<sec:csrfInput>`` .
         <sec:csrfInput />
     </form>
 
-**[Legacy Style(For reference)]**
+**[For reference]**
+
+This code is legacy style.
 
 .. code-block:: jsp
 
@@ -1053,19 +1066,18 @@ Please modify to use ``<sec:csrfInput>`` .
 
 |
 
-[Step 11] Modify jsp to use ``<sec:csrfMetaTags>`` tag
+[Step 10] Modify jsp to use ``<sec:csrfMetaTags>`` tag
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-In Spring security 3.2, can be used ``<sec:csrfMetaTags>`` tag to embed the CSRF token value as ``<meta>`` tag.
+From version 5.0.0(From Spring Security 3.2), the ``<sec:csrfMetaTags>`` has been added to embed the CSRF token value as ``<meta>`` tag.
 
 **[Procedure's required cases]**
 
-This procedure is optional. If match to all of following cases and feel the need to apply, please apply this procedure.
+This procedure is optional. Please perform next modification, if all of following cases are matched and feel the need.
 
-* Case that have used the CSRF countermeasures of Spring Security
-* Case that have implemented a logic to embed the CSRF token value as ``<meta>`` tag in jsp
+* If using the CSRF countermeasures of Spring Security
+* If implements a logic to embed the CSRF token value as ``<meta>`` tag in jsp
 
-**[New Style]**
+**[Modification method(Recommended Style)]**
 
 Please modify to use ``<sec:csrfMetaTags>`` .
 
@@ -1090,7 +1102,9 @@ Please modify to use ``<sec:csrfMetaTags>`` .
 
     If access to meta tags by the different name from the Javascript , need to modify the JavaScript.
 
-**[Legacy Style(For reference)]**
+**[For reference]**
+
+This code is legacy style.
 
 .. code-block:: jsp
 
@@ -1100,27 +1114,23 @@ Please modify to use ``<sec:csrfMetaTags>`` .
         <meta name="_csrf" content="${f:h(_csrf.token)}"/>
     </head>
 
-
-|
-
-[Step 12] Update settings to use Jackson 2.4
+[Step 11] Update settings to use Jackson 2.4
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-In Spring Framework 4.1, Jackson 1.x has not been supported.
+From version 5.0.0(From Spring Security 4.1), Jackson 1.x has not been supported.
 So that if use the Jackson, need to modify settings to use classes for Jackson 2.4.
 
 **[Procedure's required cases]**
 
-If match to following cases, please apply this procedure.
+If the following case is matched, please perform next modifications.
 
-* Case that have specified a customized ``MappingJacksonHttpMessageConverter`` into ``<mvc:message-converters>`` tag.
+* If customizing the ``MappingJacksonHttpMessageConverter`` into ``<mvc:message-converters>`` tag.
 
-**[New Settings]**
+**[Modification method]**
 
 Please modify as following.
 
-* Change the class name of ``HttpMessageConverter``
-* Change the package name of Jackson APIs
+* Change the class name of ``HttpMessageConverter`` (``MappingJacksonHttpMessageConverter`` -> ``MappingJackson2HttpMessageConverter``)
+* Change the package name of Jackson APIs (``"org.codehaus`` -> ``com.fasterxml``)
 
 Please modify one of the following files.
 
@@ -1155,7 +1165,9 @@ Please modify one of the following files.
 
     **If specify other properties in your application, please modify these if necessary.**
 
-**[Invalid Settings in version 5.0.0 or later(For reference)]**
+**[For reference]**
+
+This settings is invalid from 5.0.0.
 
 .. code-block:: xml
 
@@ -1180,22 +1192,21 @@ Please modify one of the following files.
 
 |
 
-[Step 13] Modify application to use Jackson 2.4
+[Step 12] Modify application to use Jackson 2.4
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-In Spring Framework 4.1, Jackson 1.x has not been supported.
+From version 5.0.0(From Spring Security 4.1), Jackson 1.x has not been supported.
 So that if use the Jackson, need to modify application to use classes of Jackson 2.4.
 
 **[Procedure's required cases]**
 
-If match to one of following cases, please apply this procedure.
+If one of following cases are matched, please perform next modifications.
 
-* Case that have used annotations of Jackson 1.x to customize the serialization or deserialization
-* Case that have implemented interface(or have extended class) that provided by Jackson 1.x
+* If using annotations of Jackson 1.x to customize the serialization or deserialization
+* If implements the interface(or extends the class) that provided by Jackson 1.x
 
-Changes in content that has been described in guideline are following.
+**[Modification method]**
 
-* Need to change package name
+Please modify to use classes of Jackson 2.4.
 
  .. note::
 
@@ -1212,41 +1223,40 @@ Changes in content that has been described in guideline are following.
     * ``org.codehaus.jackson.map.util.StdDateFormat`` -> ``com.fasterxml.jackson.databind.util.StdDateFormat``
     * more ...
 
-* Need to change to use ``@JsonInclude`` annotation instead of ``@JsonSerialize.include`` (``@JsonSerialize.include`` has been deprecated)
+Please modify to use ``@JsonInclude`` annotation instead of ``@JsonSerialize.include`` (``@JsonSerialize.include`` has been deprecated)
 
-  **[New Style]**
+.. code-block:: java
 
-  .. code-block:: java
+     @JsonInclude(JsonInclude.Include.NON_NULL) // ### Need to change ###
+     private String password;
 
-      @JsonInclude(JsonInclude.Include.NON_NULL) // ### Need to change ###
-      private String password;
 
-  **[Deprecated Style(For reference)]**
+**[For reference]**
 
-  .. code-block:: java
+This code is deprecated style from 5.0.0.
 
-      @JsonSerialize(include = Inclusion.NON_NULL)
-      private String password;
+.. code-block:: java
+
+     @JsonSerialize(include = Inclusion.NON_NULL)
+     private String password;
 
 |
 
-[Step 14] Modify settings to use ``ViewResolver`` for Tiles 3.0
+[Step 13] Modify settings to use ``ViewResolver`` for Tiles 3.0
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Tiles has been upgraded to 3.0.
-If use the Tiles, need to modify settings to use classes for Tiles 3.0.
+From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
+So that Tiles has been upgraded to 3.0.5.
 
 **[Procedure's required cases]**
 
-If match to following cases, please apply this procedure.
+If the following case is matched, please perform next modifications.
 
-* Case that have used the Tiles to resolve view
+* If using the Tiles to resolve view
 
-**[Recommended style]**
+**[Modification method(Recommended Style)]**
 
 Please modify to use classes for Tiles 3.0.
-Recommend to use the ``<mvc:tiles>`` tag and ``<mvc:tiles-configurer>`` tag.
+We are recommended to use the ``<mvc:tiles>`` tag and ``<mvc:tiles-configurer>`` tag.
 
 Please modify one of the following files.
 
@@ -1267,7 +1277,10 @@ Please modify one of the following files.
         <mvc:definitions location="/WEB-INF/tiles/tiles-definitions.xml" />
     </mvc:tiles-configurer>
 
-**[Legacy style(For reference)]**
+
+**[Another method(For reference)]**
+
+This settings is legacy style.
 
 .. code-block:: xml
 
@@ -1284,7 +1297,9 @@ Please modify one of the following files.
         </property>
     </bean>
 
-**[Invalid Settings in version 5.0.0 or later(For reference)]**
+**[For reference]**
+
+This settings is invalid form 5.0.0.
 
 .. code-block:: xml
 
@@ -1301,22 +1316,20 @@ Please modify one of the following files.
         </property>
     </bean>
 
-|
 
-[Step 15] Modify tiles setting files to use Tiles 3.0
+[Step 14] Modify tiles setting files to use Tiles 3.0
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Tiles has been upgraded to 3.0.
-If use the Tiles, need to modify settings to use dtd file for Tiles 3.0.
+From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
+So that Tiles has been upgraded to 3.0.5.
+From Tiles 3.0, dtd file has been updated.
 
 **[Procedure's required cases]**
 
-If match to all of following cases, please apply this procedure.
+If the following case is matched, please perform next modification.
 
-* Case that have used the Tiles to resolve view
+* If using the Tiles to resolve view
 
-**[New Settings]**
+**[Modification method]**
 
 Please modify to use dtd file for Tiles 3.0.
 
@@ -1337,7 +1350,9 @@ Please modify one of the following files.
         <!-- ... -->
     </tiles-definitions>
 
-**[Invalid Settings in version 5.0.0 or later(For reference)]**
+**[For reference]**
+
+This settings is invalid from 5.0.0.
 
 .. code-block:: xml
 
@@ -1351,23 +1366,20 @@ Please modify one of the following files.
     </tiles-definitions>
 
 
-|
-
-[Step 16] Modify a taglib prefix for Tiles 3.0 in jsp
+[Step 15] Modify a taglib prefix for Tiles 3.0 in jsp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Tiles has been upgraded to 3.0.
-If use the Tiles, need to modify jsp to use jsp tag libraries for Tiles 3.0.
+From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
+So that Tiles has been upgraded to 3.0.5.
+From Tiles 3.0, ``tags-tiles-extras`` has been added as jsp tag library.
 
 **[Procedure's required cases]**
 
-If match to all of following cases, please apply this procedure.
+If all of following cases are matched, please perform next modification.
 
-* Case that have used the Tiles to resolve view
-* Case that have used the ``<tiles:useAttribute>`` tag
+* If using the Tiles to resolve view
+* If using the ``<tiles:useAttribute>`` tag
 
-**[New Style]**
+**[Modification method]**
 
 Please add taglib definition of ``tags-tiles-extras`` .
 
@@ -1384,7 +1396,7 @@ Please modify one of the following files.
     <%@ taglib uri="http://tiles.apache.org/tags-tiles-extras" prefix="tilesx"%> <!-- ### Need to add ### -->
     <%-- ... --%>
 
-And, need to modify jsp to use new jsp tag libraries(``<tilesx:useAttribute>``).
+And, need to modify jsp to use new jsp tag library(``<tilesx:useAttribute>``).
 
 .. code-block:: jsp
 
@@ -1392,7 +1404,9 @@ And, need to modify jsp to use new jsp tag libraries(``<tilesx:useAttribute>``).
     <tilesx:useAttribute id="cssList" name="cssList" classname="java.util.List" /> <!-- ### Need to edit ### -->
     <%-- ... --%>
 
-**[Invalid Style in version 5.0.0 or later(For reference)]**
+**[For reference]**
+
+This code is invalid from 5.0.0.
 
 .. code-block:: jsp
 
@@ -1400,14 +1414,11 @@ And, need to modify jsp to use new jsp tag libraries(``<tilesx:useAttribute>``).
     <tiles:useAttribute id="cssList" name="cssList" classname="java.util.List" />
     <%-- ... --%>
 
-|
-
-[Step 17] Modify messages in ``ValidationMessages.properties``
+[Step 16] Modify messages in ``ValidationMessages.properties``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
-So that Hibernate Validator has been upgraded to 5.1.
-
-Hibernate Validator 5.1 has following changes or bugs into default message.
+From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
+So that Hibernate Validator has been upgraded to 5.1.3.
+From Tiles 5.1.3, following default message has been changed and has been included bug (`HV-949 <https://hibernate.atlassian.net/browse/HV-949>`_).
 
 * Message definition of ``@DecimalMax`` has been changed (has been modified to use Expression Language)
 * Message definition of ``@DecimalMin`` has been changed (has been modified to use Expression Language)
@@ -1416,15 +1427,15 @@ Hibernate Validator 5.1 has following changes or bugs into default message.
 
 **[Procedure's required cases]**
 
-If match to one of following cases, please apply this procedure.
+If one of following cases are matched, please perform next modifications.
 
-* Case that have used ``@javax.validation.constraints.DecimalMax``
-* Case that have used ``@javax.validation.constraints.DecimalMin``
-* Case that will use new constraint after migration
+* If using the ``@javax.validation.constraints.DecimalMax``
+* If using the ``@javax.validation.constraints.DecimalMin``
+* If will use new constraint after migration
 
 **[Modification method]**
 
-Please perform following.
+Please perform follows:
 
 * Confirm differences with 4.3 and 5.1.
 * Apply differences to the your application messages.
@@ -1436,50 +1447,40 @@ Please modify one of the following files.(if not exist file, please add file)
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/ValidationMessages.properties``
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/ValidationMessages.properties``
 
-|
 
-[Step 18] Replace deprecated API of Bean Validation
+[Step 17] Replace deprecated API of Bean Validation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
 So that Bean Validation has been upgraded to 1.1.
-
-In Bean Validation 1.1, some APIs has been deprecated.
-So that if use these APIs,
-need to modify application to use added APIs from Bean Validation 1.1.
+From Bean Validation 1.1, some APIs has been deprecated.
 
 **[Procedure's required cases]**
 
-If match to one of following cases, please apply this procedure.
+If one of following cases are matched, please perform next modification.
 
-* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.addNode(String)``
-* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderDefinedContext.addNode(String)``
-* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderCustomizableContext.addNode(String)``
-* Case that have used ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeContextBuilder.addNode(String)``
+* If using the ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.addNode(String)``
+* If using the ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderDefinedContext.addNode(String)``
+* If using the ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeBuilderCustomizableContext.addNode(String)``
+* If using the ``javax.validation.ConstraintValidatorContext.ConstraintViolationBuilder.NodeContextBuilder.addNode(String)``
 
 **[Modification method]**
 
-Please replaced by added APIs(``addPropertyNode``, ``addBeanNode``, ``addParameterNode``) from Bean Validation 1.1.
+Please replaced to added APIs(``addPropertyNode``, ``addBeanNode``, ``addParameterNode``) from Bean Validation 1.1.
 Details of replaced APIs refer to `here <http://docs.jboss.org/hibernate/beanvalidation/spec/1.1/api/deprecated-list.html>`_ .
 
-
-|
-
-[Step 19] Replace deprecated API of Joda Time
+[Step 18] Replace deprecated API of Joda Time
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
 So that Joda Time has been upgraded to 2.5.
-
-In Joda Time 2.5, some APIs has been deprecated.
-So that if use these APIs,
-need to modify application to use alternative method.
+From Bean Validation 1.1, some APIs has been deprecated.
 
 **[Procedure's required cases]**
 
-If match to following cases, please apply this procedure.
+If the following case is matched, please perform next modification.
 
-* Case that have used ``org.joda.time.DateMidnight``
+* If using the ``org.joda.time.DateMidnight``
 
-**[New Style for without the time zone]**
+**[Modification method]**
 
 If does not need the time zone, please use the ``org.joda.time.LocalDate`` .
 
@@ -1487,7 +1488,7 @@ If does not need the time zone, please use the ``org.joda.time.LocalDate`` .
 
     LocalDate currentLocalDate  = new LocalDate();
 
-**[New Style for with the time zone]**
+or
 
 If need the time zone, please use the ``org.joda.time.DateTime`` that has been set at the start of a day using ``org.joda.time.DateTime.withTimeAtStartOfDay()`` .
 
@@ -1495,26 +1496,26 @@ If need the time zone, please use the ``org.joda.time.DateTime`` that has been s
 
     DateTime currentDateTimeAtStartOfDay = new DateTime().withTimeAtStartOfDay();
 
-**[Deprecated Style(For reference)]**
+**[For reference]**
+
+This code is deprecated style from 5.0.0.
 
 .. code-block:: java
 
     DateMidnight currentDateMidnight = new DateMidnight();
 
-|
-
-[Step 20] Replace to BasicDataSource of Apache Commons DBCP 2
+[Step 19] Replace to ``BasicDataSource`` of Apache Commons DBCP 2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, has been applied the Spring IO Platform 1.1.0.RELEASE for dependency version control.
+From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
 So that Apache Commons DBCP has been upgraded to 2.0.
 
 **[Procedure's required cases]**
 
-If match to following cases, please apply this procedure.
+If the following case is matched, please perform next modification.
 
-* Case that have used ``org.apache.commons.dbcp.BasicDataSource`` as DataSource
+* If using the ``org.apache.commons.dbcp.BasicDataSource``
 
-**[New Settings]**
+**[Modification method]**
 
 Please modify as following.
 
@@ -1547,12 +1548,14 @@ Please modify one of the following files.
 
  .. note::
 
-    **If have specified the following properties, please modify these if necessary.**
+    **If using the following properties, please modify these if necessary.**
 
-    * If have specified the ``removeAbandoned`` , please specify ``removeAbandonedOnBorrow`` or ``removeAbandonedOnMaintenance`` or both.
+    * If using the ``removeAbandoned`` , please specify ``removeAbandonedOnBorrow`` or ``removeAbandonedOnMaintenance`` or both.
 
 
-**[Invalid Settings in version 5.0.0 or later(For reference)]**
+**[For reference]**
+
+This settings is invalid from 5.0.0.
 
 .. code-block:: xml
 
@@ -1569,46 +1572,18 @@ Please modify one of the following files.
         <property name="maxWait" value="${cp.maxWait}" />
     </bean>
 
-|
-
-[Step 21] Apply changes in specification of ``f:u()``
+[Step 20] Apply changes in specification of ``@ExistInCodeList``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, changed the specification of ``f:u()`` for the bug fix.
-Please see the `GitHub issues#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_ about bug information.
-With this specification change, it is possible to resolve issue that perform wrong URL encoding in parameter values of query string.
-
- .. note::
-
-    Until version 1.0.1, ``f:u()`` was EL function to encode the URI string(e.g. ``http://localhost:8080/path?param=value#fragment``).
-
-**[Procedure's required cases]**
-
-If match to one of following cases, please apply this procedure.
-
-* Case that have used to encode the URI string.
-
-**[Modification method]**
-
-Please modify to use JSP tag library following.
-
-* ``<c:url>``
-* ``<spring:url>``
-* Created custom tag library or custom EL function
-
-|
-
-[Step 22] Apply changes in specification of ``@ExistInCodeList``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, changed the specification of ``@ExistInCodeList`` 's message key for the bug fix.
+From version 5.0.0, the specification of ``@ExistInCodeList`` 's message key has been changed for the bug fix.
 Please see the `GitHub issues#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_ about bug information.
 
 **[Procedure's required cases]**
 
-If match to following cases, please apply this procedure.
+If the following case is matched, please apply next modification.
 
-* Case that have overridden the ``@ExistInCodeList`` 's default message.
+* If overriding the ``@ExistInCodeList`` 's default message.
 
-**[New Message Key]**
+**[Modification method]**
 
 Please append ``.message`` into ``@ExistInCodeList`` 's message key.
 
@@ -1622,7 +1597,9 @@ Please modify one of the following files.
 
     org.terasoluna.gfw.common.codelist.ExistInCodeList.message = Custom message for your application
 
-**[Invalid Message Key in version 5.0.0 or later(For reference)]**
+**[For reference]**
+
+This settings is invalid from 5.0.0.
 
 .. code-block:: properties
 
@@ -1630,15 +1607,331 @@ Please modify one of the following files.
 
 |
 
-[Step 23] Apply changes in specification of ``CompositeRequestDataValueProcessor``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In version 5.0.0, changed the specification of ``CompositeRequestDataValueProcessor#getExtraHiddenFields(HttpServletRequest)`` method for the bug fix.
-Please see the `GitHub issues#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_ about bug information.
+[Step 21] Apply the changes in the specification of ``QueryEscapeUtils``'s methods
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the specification of ``QueryEscapeUtils``'s methods has been changed for the bug fix.
+Please see the `GitHub issues#148 <https://github.com/terasolunaorg/terasoluna-gfw/issues/148>`_ about bug information.
+With this specification change, the wrong escaping issue is resolved for wildcard characters of the LIKE phrase in the SQL(or JPQL).
+
+ .. note:: About wildcard characters(escape target characters)
+
+    Until version 1.0.1, wildcard characters is as follows:
+
+    * ``%`` , ``_`` , ``％`` , ``＿``
+
+    Since version 5.0.0, default wildcard characters is as follows:
+
+    * ``%`` , ``_``
+
+
+**[Procedure's required cases]**
+
+If all of following cases are matched, please apply next modification.
+
+* If using ``QueryEscapeUtils``'s methods to escape the wildcard characters.
+* If using the database supporting '％' and '＿' as wildcard characters (full width wildcard characters). e.g. Oracle 11g.
+
+
+**[Modification method]**
+
+Please modify to use option usage (compatibility option with 1.0.1).
+
+* Get a ``LikeConditionEscape`` instance for escaping full width wildcard characters using ``QueryEscapeUtils.withFullWidth()`` method.
+* Call same signature method with ``QueryEscapeUtils``.
+
+Modified code will be as follows:
+
+.. code-block:: java
+
+    String escapedWord = QueryEscapeUtils.withFullWidth().toLikeCondition(query);
 
 |
 
-[Step 24] Modify application to use ``ResultMessages.warning()``
+[Step 22] Apply changes in specification of ``f:u()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the specification of ``f:u()`` has been changed for the bug fix.
+Please see the `GitHub issues#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_ about bug information.
+With this specification change, the wrong URL encoding issue is resolved in parameter values of query string.
+
+ .. note:: About encode target
+
+    * Until version 1.0.1, ``f:u()`` was EL function to encode the URI string(e.g. ``http://localhost:8080/path?param=value#fragment``).
+    * Since version 1.0.2, ``f:u()`` is EL function to encode the request parameter values.
+
+**[Procedure's required cases]**
+
+If the following case is matched, please apply next modification.
+
+* If using to encode the URI string.
+
+**[Modification method]**
+
+Please modify to use JSP tag library following.
+
+* ``<c:url>``
+* ``<spring:url>``
+
+.. code-block:: jsp
+
+    <a href="<c:url value="${url}" />">Link Name</a>
+
+
+|
+
+[Step 23] Apply the changes in specification of ``CompositeRequestDataValueProcessor``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the specification of ``CompositeRequestDataValueProcessor#getExtraHiddenFields`` 's method has been changed for the bug fix.
+Please see the `GitHub issues#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_ about bug information.
+
+ .. note:: About output order of hidden tags generated by ``RequestDataValueProcessor``
+
+    With this specification change, there is a possibility that output order of hidden tags generated by ``RequestDataValueProcessor`` (CSRF token, Transaction token, etc...) is changed.
+
+**[Procedure's required cases]**
+
+If one of following cases are matched, please apply next modification.
+
+* If accessing hidden tags generated by ``RequestDataValueProcessor`` using the JavaScript.
+* If accessing hidden tags generated by ``RequestDataValueProcessor`` in automated E2E test cases(at Selenium,etc ...).
+
+**[Modification method]**
+
+If the problem occurs related to the output order of hidden tag,
+please change the accessing method to the hidden tag generated by ``RequestDataValueProcessor``.
+
+|
+
+[Step 24] Add the ``ValidationMessages.properties`` into your project
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the ``ValidationMessages.properties`` has been excluded from terasoluna-gfw-common's jar file for the bug fix.
+Please see the `GitHub issues#256 <https://github.com/terasolunaorg/terasoluna-gfw/issues/256>`_ about bug information.
+
+Related issues are [\ `multi#99 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/99>`_\ ], [\ `single#75 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/75>`_\ ].
+
+ .. note:: About displayed message
+
+    With this change, there is a possibility that ``@ExistInCodeList``'s default message is not displayed (instead of, message key is displayed).
+
+**[Procedure's required cases]**
+
+If all of following cases are matched, please apply next modification.
+
+* If using ``@ExistInCodeList`` annotation as bean validation.
+* If using ``@ExistInCodeList``'s default message of ``ValidationMessages.properties`` in terasoluna-gfw-common's jar file.
+
+**[Modification method]**
+
+Please add message definition of ``@ExistInCodeList`` in one of the following files. (If not exist the file in your project, please add the file into your project)
+
+* ``YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/ValidationMessages.properties``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/ValidationMessages.properties``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/ValidationMessages.properties``
+
+.. code-block:: properties
+
+    org.terasoluna.gfw.common.codelist.ExistInCodeList.message = Does not exist in {codeListId}
+
+|
+
+[Step 25] Apply the changes in specification of active page link
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the specification of active page link(current page link) has been changed for the improvement of ``<pagination>`` tag.
+Please see the `GitHub issues#13 <https://github.com/terasolunaorg/terasoluna-gfw/issues/13>`_ about improvement information.
+
+ .. note:: About specification of active page link
+
+    Until version 1.0.1, specification is as follows:
+
+    * Active link was enabled. This means that the request for reloading current page was submitted when click the active page link.
+
+    Since version 5.0.0, specification is as follows:
+
+    * Active link is disabled. This means that the request for reloading current page does not submitted when click the active page link.
+
+**[Procedure's required cases]**
+
+If the following case is matched, please apply next modification.
+
+* When the active page link was clicked, the request for reloading current page need to submit.
+
+**[Modification method]**
+
+Please set the ``enableLinkOfCurrentPage="true"`` into the ``<pagination>`` tag to enable the active page link.
+
+.. code-block:: jsp
+
+    <t:pagination
+        page="${page}"
+        enableLinkOfCurrentPage="true" /> <!-- ### Need to set the 'enableLinkOfCurrentPage' attribute ### -->
+
+|
+
+[Step 26] Apply the changes in specification of disabled page link
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the specification of disabled page link has been changed for the improvement of ``<pagination>`` tag.
+Please see the `GitHub issues#14 <https://github.com/terasolunaorg/terasoluna-gfw/issues/14>`_ about improvement information.
+
+ .. note:: About specification of disabled page link
+
+    Until version 1.0.1, specification is as follows:
+
+    * Had set a ``"#"`` into disabled link's href. This means that the page position was moved to top of current page when click the disabled page link.
+
+    Since version 5.0.0, specification is as follows:
+
+    * Has set a ``"javascript:void(0)"`` into disabled link's href. This means that the page position does not moved to top of current page when click the disabled page link.
+
+**[Procedure's required cases]**
+
+If the following case is matched, please apply next modification.
+
+* If the measures to resolve this behavior(e.g. using JavaScript) is applied already into your application.
+
+**[Modification method]**
+
+Please set the ``disabledHref="#"`` into the ``<pagination>`` tag to apply the same behavior with the version 1.0.1.
+
+.. code-block:: jsp
+
+    <t:pagination
+        page="${page}"
+        disabledHref="#" /> <!-- ### Need to set the 'disabledHref' attribute ### -->
+
+\
+
+ .. note::
+
+    If the measures of your application is same with 5.0.0(if had set a ``disabledHref="javascript:void(0)"`` into the ``<pagination>`` tag), we are recommended to remove the measures of your application.
+
+|
+
+[Step 27] Modify application to use the ``ResultMessages.warning()`` instead of the ``ResultMessages.warn()``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the ``ResultMessages.warning()`` method has been added instead of the ``ResultMessages.warn()`` method for support compatible with `the alert component of the Bootstrap <http://getbootstrap.com/components/#alerts>`_.
+With this changes, ``ResultMessages.warn()`` is become deprecated method.
+
+**[Procedure's required cases]**
+
+This procedure is optional. Please perform next modification, if feel the need.
+
+ .. note::
+
+    We are recommended to perform next modification, if your application has not been released to the production environment.
+
+**[Modification method]**
+
+Please modify application to use the the ``ResultMessages.warning()`` instead of the ``ResultMessages.warn()``. And please modify css files if necessary.
+
+
+[Step 28] Add the terasoluna-gfw-jodatime into dependency definition
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the terasoluna-gfw-jodatime has been added instead for providing components that depend on the Joda Time. (for separating components that depend on the Joda Time from the terasoluna-gfw-common)
+
+**[Procedure's required cases]**
+
+If the following case is matched, please apply next modification.
+
+* If using the ``DateFactory``
+
+**[Modification method]**
+
+Please add terasoluna-gfw-jodatime artifact into dependency definition in following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/pom.xml``
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
+
+``pom.xml`` (Maven project only)
+
+.. code-block:: xml
+
+    <!-- ### Need to add ### -->
+    <dependency>
+        <groupId>org.terasoluna.gfw</groupId>
+        <artifactId>terasoluna-gfw-jodatime</artifactId>
+    </dependency>
+
+``.classpath`` (WTP project only)
+
+.. code-block:: xml
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/terasoluna-gfw-jodatime-5.0.0.RELEASE.jar"
+        sourcepath="libsrc/terasoluna-gfw-jodatime-5.0.0.RELEASE-sources.jar" /> <!-- ### Need to add ### -->
+
+
+``build.xml`` (WTP project only)
+
+.. code-block:: xml
+
+    <path id="build.classpath">
+        <!-- ... -->
+        <pathelement location="${lib.dir}/terasoluna-gfw-jodatime-5.0.0.RELEASE.jar"/> <!-- ### Need to add ### -->
+        <!-- ... -->
+    </path>
+
+[Step 29] Modify application to use the ``JodaTimeDateFactory`` instead of the ``DateFactory``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the ``JodaTimeDateFactory`` has been added instead of the ``DateFactory`` for separating components that depend on the Joda Time from the terasoluna-gfw-common.
+With this changes, ``DateFactory`` is become deprecated.
+
+ .. note::
+
+    This changes is prepare for supporting the Date/Time API(JSR-310) added from Java 8 in the future.
+
+**[Procedure's required cases]**
+
+This procedure is optional. Please perform next modifications, if feel the need.
+
+ .. note::
+
+    We are recommended to perform next modification, if your application has not been released to the production environment.
+
+**[Modification method]**
+
+Please modify application to use the the ``JodaTimeDateFactory`` has been added instead of the ``DateFactory``.
+
+Java file :
+
+.. code-block:: java
+
+    public class XxxServiceImpl implements XxxService {
+        @Inject
+        JodaTimeDateFactory dateFactory; // ### Need to edit###
+        // ...
+    }
+
+Bean definition file :
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/src/main/resources/META-INF/spring/xxx-env.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/xxx-env.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/xxx-env.xml``
+
+.. code-block:: xml
+
+    <bean id="dateFactory"
+        class="org.terasoluna.gfw.common.date.jodatime.DefaultJodaTimeDateFactory" /> <!-- ### Need to edit ### -->
+
+.. tabularcolumns:: |p{0.50\linewidth}|p{0.50\linewidth}|
+.. list-table:: **Correspondence table for replace class**
+    :header-rows: 1
+    :widths: 50 50
+
+    * - 1.0.1 (Deprecated APIs)
+      - 5.0.0 (Recommended APIs)
+    * - | org.terasoluna.gfw.common.date.
+        | DefaultDateFactory
+      - | org.terasoluna.gfw.common.date.jodatime.
+        | DefaultJodaTimeDateFactory
+    * - | org.terasoluna.gfw.common.date.
+        | JdbcAdjustedDateFactory
+      - | org.terasoluna.gfw.common.date.jodatime.
+        | JdbcAdjustedJodaTimeDateFactory
+    * - | org.terasoluna.gfw.common.date.
+        | JdbcFixedDateFactory
+      - | org.terasoluna.gfw.common.date.jodatime.
+        | JdbcFixedJodaTimeDateFactory
 
 |
 
@@ -1658,8 +1951,8 @@ from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blan
     | **[Table Header]**
 
     | **Non** : Blank project for none O/R Mapper
+    | **MB3** : Blank project for MyBatis 3
     | **JPA** : Blank project for JPA
-    | **MB2** : Blank project for MyBatis 2
 
     | **[Marks]**
 
@@ -1686,434 +1979,428 @@ Update(delete and add) jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/
       - Delete File
       - Add File
       - Non
+      - MB3
       - JPA
-      - MB2
-    * - TERASOLUNA Server Framework for Java Common Library
-      - terasoluna-gfw-common-1.0.x.RELEASE.jar
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - terasoluna-gfw-common-1.0.1.RELEASE.jar
       - terasoluna-gfw-common-5.0.0.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-web-1.0.x.RELEASE.jar
+      - terasoluna-gfw-web-1.0.1.RELEASE.jar
       - terasoluna-gfw-web-5.0.0.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-security-core-1.0.x.RELEASE.jar
+      - terasoluna-gfw-security-core-1.0.1.RELEASE.jar
       - terasoluna-gfw-security-core-5.0.0.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-security-web-1.0.x.RELEASE.jar
+      - terasoluna-gfw-security-web-1.0.1.RELEASE.jar
       - terasoluna-gfw-security-web-5.0.0.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-jpa-1.0.x.RELEASE.jar
+      - terasoluna-gfw-jpa-1.0.1.RELEASE.jar
       - terasoluna-gfw-jpa-5.0.0.RELEASE.jar
       -
+      - \-
       - \*
-      -
     * -
-      - terasoluna-gfw-mybatis2-1.0.x.RELEASE.jar
-      - terasoluna-gfw-mybatis2-5.0.0.RELEASE.jar
-      -
-      -
+      - \-
+      - terasoluna-gfw-jodatime-5.0.0.RELEASE.jar
+      - \*
+      - \-
       - \*
     * - Spring Framework
-      - spring-aop-3.2.x.RELEASE.jar
+      - spring-aop-3.2.10.RELEASE.jar
       - spring-aop-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-aspects-3.2.x.RELEASE.jar
+      - spring-aspects-3.2.10.RELEASE.jar
       - spring-aspects-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-beans-3.2.x.RELEASE.jar
+      - spring-beans-3.2.10.RELEASE.jar
       - spring-beans-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-context-3.2.x.RELEASE.jar
+      - spring-context-3.2.10.RELEASE.jar
       - spring-context-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-context-support-3.2.x.RELEASE.jar
+      - spring-context-support-3.2.10.RELEASE.jar
       - spring-context-support-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-core-3.2.x.RELEASE.jar
+      - spring-core-3.2.10.RELEASE.jar
       - spring-core-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-expression-3.2.x.RELEASE.jar
+      - spring-expression-3.2.10.RELEASE.jar
       - spring-expression-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-jdbc-3.2.x.RELEASE.jar
+      - spring-jdbc-3.2.10.RELEASE.jar
       - spring-jdbc-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-orm-3.2.x.RELEASE.jar
+      - spring-orm-3.2.10.RELEASE.jar
       - spring-orm-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-tx-3.2.x.RELEASE.jar
+      - spring-tx-3.2.10.RELEASE.jar
       - spring-tx-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-web-3.2.x.RELEASE.jar
+      - spring-web-3.2.10.RELEASE.jar
       - spring-web-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-webmvc-3.2.x.RELEASE.jar
+      - spring-webmvc-3.2.10.RELEASE.jar
       - spring-webmvc-4.1.4.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Spring Data Commons
       - spring-data-commons-1.6.4.RELEASE.jar
       - spring-data-commons-1.9.1.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Spring Security
       - spring-security-acl-3.1.4.RELEASE.jar
       - spring-security-acl-3.2.5.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-config-3.1.4.RELEASE.jar
       - spring-security-config-3.2.5.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-core-3.1.4.RELEASE.jar
       - spring-security-core-3.2.5.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-taglibs-3.1.4.RELEASE.jar
       - spring-security-taglibs-3.2.5.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-web-3.1.4.RELEASE.jar
       - spring-security-web-3.2.5.RELEASE.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Hibernate
       - hibernate-core-4.2.3.Final.jar
       - hibernate-core-4.3.7.Final.jar
       -
+      - \-
       - \*
-      -
     * -
       - hibernate-entitymanager-4.2.3.Final.jar
       - hibernate-entitymanager-4.3.7.Final.jar
       -
+      - \-
       - \*
-      -
     * - Hibernate Commons Annotations
       - hibernate-commons-annotations-4.0.2.Final.jar
       - hibernate-commons-annotations-4.0.5.Final.jar
       -
+      - \-
       - \*
-      -
     * - Java Persistence API 2.0
       - hibernate-jpa-2.0-api-1.0.1.Final.jar
       - \-
       -
+      - \-
       - \*
-      -
     * - Java Persistence API 2.1
       - \-
       - hibernate-jpa-2.1-api-1.0.0.Final.jar
       -
+      - \-
       - \*
-      -
     * - Javassist
       - javassist-api-3.15.0-GA.jar
       - javassist-api-3.18.1-GA.jar
       -
+      - \-
       - \*
-      -
     * - Java Annotation Indexer
       - \-
       - jandex-1.1.0.Final.jar
       -
+      - \-
       - \*
-      -
     * - JBoss Logging I18n Annotations
       - \-
       - jboss-logging-annotations-1.2.0.Final.jar
       -
+      - \-
       - \*
-      -
     * - Java Transaction API 1.1
       - jboss-transaction-api_1.1_spec-1.0.1.Final.jar
       - \-
       -
+      - \-
       - \*
-      -
     * - Java Transaction API 1.2
       - \-
       - jboss-transaction-api_1.2_spec-1.0.0.Final.jar
       -
+      - \-
       - \*
-      -
     * - Spring Data JPA
       - spring-data-jpa-1.4.3.RELEASE.jar
       - spring-data-jpa-1.7.1.RELEASE.jar
       -
+      - \-
       - \*
-      -
     * - AspectJ
       - aspectjrt-1.7.4.jar
       - aspectjrt-1.8.4.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - aspectjweaver-1.7.4.jar
       - aspectjweaver-1.8.4.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Logback
       - logback-classic-1.0.13.jar
       - logback-classic-1.1.2.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - logback-core-1.0.13.jar
       - logback-core-1.1.2.jar
       - \*
-      - \*
+      - \-
       - \*
     * - SLF4J
       - jcl-over-slf4j-1.7.5.jar
       - jcl-over-slf4j-1.7.8.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - slf4j-api-1.7.5.jar
       - slf4j-api-1.7.8.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Jackson
       - jackson-core-asl-1.9.7.jar
       - \-
       - \*
-      - \*
+      - \-
       - \*
     * -
       - jackson-mapper-asl-1.9.7.jar
       - \-
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - jackson-annotations-2.4.4.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - jackson-core-2.4.4.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - jackson-databind-2.4.4.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - jackson-datatype-joda-2.4.4.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Bean Validation API
       - validation-api-1.0.0.GA.jar
       - validation-api-1.1.0.Final.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Hibernate Validator
       - hibernate-validator-4.3.1.Final.jar
       - hibernate-validator-5.1.3.Final.jar
       - \*
-      - \*
+      - \-
       - \*
     * - JBoss Logging 3
       - jboss-logging-3.1.0.GA.jar
       - jboss-logging-3.1.3.GA.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Apache Commons BeanUtils
       - commons-beanutils-1.8.3.jar
       - commons-beanutils-1.9.2.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Dozer
       - dozer-5.4.0.jar
       - dozer-5.5.1.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - dozer-spring-5.5.1.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Apache Commons Lang
       - commons-lang3-3.1.jar
       - commons-lang3-3.3.2.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Joda Time
       - joda-time-2.2.jar
       - joda-time-2.5.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Jadira Usertype
       - usertype.core-3.0.0.GA.jar
       - usertype.core-3.2.0.GA.jar
       -
+      - \-
       - \*
-      -
     * -
       - usertype.spi-3.0.0.GA.jar
       - usertype.spi-3.2.0.GA.jar
       -
+      - \-
       - \*
-      -
     * - Apache Commons DBCP
       - commons-dbcp-1.2.2
         .patch_DBCP264_DBCP372.jar
       - commons-dbcp2-2.0.1.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Apache Commons Pool
       - commons-pool-1.6.jar
       - commons-pool2-2.2.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Commons Digester
       - commons-digester-2.0.jar
       - commons-digester-2.1.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Tiles
       - tiles-api-2.2.2.jar
       - tiles-api-3.0.5.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-core-2.2.2.jar
       - tiles-core-3.0.5.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-jsp-2.2.2.jar
       - tiles-jsp-3.0.5.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-servlet-2.2.2.jar
       - tiles-servlet-3.0.5.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-template-2.2.2.jar
       - tiles-template-3.0.5.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Tiles Autotag Core
       - \-
       - tiles-autotag-core-runtime-1.1.0.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Tiles Request
       - \-
       - tiles-request-servlet-1.0.6.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - tiles-request-api-1.0.6.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - tiles-request-jsp-1.0.6.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Guava
       - guava-13.0.1.jar
       - guava-17.0.jar
       - \*
-      - \*
-      - \*
-    * - Spring ORM for ibatis
-      - spring-orm-ibatis
-      - 4.1.4_ibatis
-      -
-      -
+      - \-
       - \*
 
 [Step 4]
@@ -2129,434 +2416,428 @@ Update(delete and add) source jar files in ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/
       - Delete File
       - Add File
       - Non
+      - MB3
       - JPA
-      - MB2
-    * - TERASOLUNA Server Framework for Java Common Library
-      - terasoluna-gfw-common-1.0.x.RELEASE-sources.jar
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - terasoluna-gfw-common-1.0.1.RELEASE-sources.jar
       - terasoluna-gfw-common-5.0.0.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-web-1.0.x.RELEASE-sources.jar
+      - terasoluna-gfw-web-1.0.1.RELEASE-sources.jar
       - terasoluna-gfw-web-5.0.0.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-security-core-1.0.x.RELEASE-sources.jar
+      - terasoluna-gfw-security-core-1.0.1.RELEASE-sources.jar
       - terasoluna-gfw-security-core-5.0.0.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-security-web-1.0.x.RELEASE-sources.jar
+      - terasoluna-gfw-security-web-1.0.1.RELEASE-sources.jar
       - terasoluna-gfw-security-web-5.0.0.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-jpa-1.0.x.RELEASE-sources.jar
+      - terasoluna-gfw-jpa-1.0.1.RELEASE-sources.jar
       - terasoluna-gfw-jpa-5.0.0.RELEASE-sources.jar
       -
+      - \-
       - \*
-      -
     * -
-      - terasoluna-gfw-mybatis2-1.0.x.RELEASE-sources.jar
-      - terasoluna-gfw-mybatis2-5.0.0.RELEASE-sources.jar
-      -
-      -
+      - \-
+      - terasoluna-gfw-jodatime-5.0.0.RELEASE-sources.jar
+      - \*
+      - \-
       - \*
     * - Spring Framework
-      - spring-aop-3.2.x.RELEASE-sources.jar
+      - spring-aop-3.2.10.RELEASE-sources.jar
       - spring-aop-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-aspects-3.2.x.RELEASE-sources.jar
+      - spring-aspects-3.2.10.RELEASE-sources.jar
       - spring-aspects-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-beans-3.2.x.RELEASE-sources.jar
+      - spring-beans-3.2.10.RELEASE-sources.jar
       - spring-beans-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-context-3.2.x.RELEASE-sources.jar
+      - spring-context-3.2.10.RELEASE-sources.jar
       - spring-context-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-context-support-3.2.x.RELEASE-sources.jar
+      - spring-context-support-3.2.10.RELEASE-sources.jar
       - spring-context-support-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-core-3.2.x.RELEASE-sources.jar
+      - spring-core-3.2.10.RELEASE-sources.jar
       - spring-core-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-expression-3.2.x.RELEASE-sources.jar
+      - spring-expression-3.2.10.RELEASE-sources.jar
       - spring-expression-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-jdbc-3.2.x.RELEASE-sources.jar
+      - spring-jdbc-3.2.10.RELEASE-sources.jar
       - spring-jdbc-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-orm-3.2.x.RELEASE-sources.jar
+      - spring-orm-3.2.10.RELEASE-sources.jar
       - spring-orm-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-tx-3.2.x.RELEASE-sources.jar
+      - spring-tx-3.2.10.RELEASE-sources.jar
       - spring-tx-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-web-3.2.x.RELEASE-sources.jar
+      - spring-web-3.2.10.RELEASE-sources.jar
       - spring-web-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-webmvc-3.2.x.RELEASE-sources.jar
+      - spring-webmvc-3.2.10.RELEASE-sources.jar
       - spring-webmvc-4.1.4.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Spring Data Commons
       - spring-data-commons-1.6.4.RELEASE-sources.jar
       - spring-data-commons-1.9.1.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Spring Security
       - spring-security-acl-3.1.4.RELEASE-sources.jar
       - spring-security-acl-3.2.5.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-config-3.1.4.RELEASE-sources.jar
       - spring-security-config-3.2.5.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-core-3.1.4.RELEASE-sources.jar
       - spring-security-core-3.2.5.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-taglibs-3.1.4.RELEASE-sources.jar
       - spring-security-taglibs-3.2.5.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-web-3.1.4.RELEASE-sources.jar
       - spring-security-web-3.2.5.RELEASE-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Hibernate
       - hibernate-core-4.2.3.Final-sources.jar
       - hibernate-core-4.3.7.Final-sources.jar
       -
+      - \-
       - \*
-      -
     * -
       - hibernate-entitymanager-4.2.3.Final-sources.jar
       - hibernate-entitymanager-4.3.7.Final-sources.jar
       -
+      - \-
       - \*
-      -
     * - Hibernate Commons Annotations
       - hibernate-commons-annotations-4.0.2.Final-sources.jar
       - hibernate-commons-annotations-4.0.5.Final-sources.jar
       -
+      - \-
       - \*
-      -
     * - Java Persistence API 2.0
       - hibernate-jpa-2.0-api-1.0.1.Final-sources.jar
       - \-
       -
+      - \-
       - \*
-      -
     * - Java Persistence API 2.1
       - \-
       - hibernate-jpa-2.1-api-1.0.0.Final-sources.jar
       -
+      - \-
       - \*
-      -
     * - Javassist
       - javassist-api-3.15.0-GA-sources.jar
       - javassist-api-3.18.1-GA-sources.jar
       -
+      - \-
       - \*
-      -
     * - Java Annotation Indexer
       - \-
       - jandex-1.1.0.Final-sources.jar
       -
+      - \-
       - \*
-      -
     * - JBoss Logging I18n Annotations
       - \-
       - jboss-logging-annotations-1.2.0.Final-sources.jar
       -
+      - \-
       - \*
-      -
     * - Java Transaction API 1.1
       - jboss-transaction-api_1.1_spec-1.0.1.Final-sources.jar
       - \-
       -
+      - \-
       - \*
-      -
     * - Java Transaction API 1.2
       - \-
       - jboss-transaction-api_1.2_spec-1.0.0.Final-sources.jar
       -
+      - \-
       - \*
-      -
     * - Spring Data JPA
       - spring-data-jpa-1.4.3.RELEASE-sources.jar
       - spring-data-jpa-1.7.1.RELEASE-sources.jar
       -
+      - \-
       - \*
-      -
     * - AspectJ
       - aspectjrt-1.7.4-sources.jar
       - aspectjrt-1.8.4-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - aspectjweaver-1.7.4-sources.jar
       - aspectjweaver-1.8.4-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Logback
       - logback-classic-1.0.13-sources.jar
       - logback-classic-1.1.2-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - logback-core-1.0.13-sources.jar
       - logback-core-1.1.2-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - SLF4J
       - jcl-over-slf4j-1.7.5-sources.jar
       - jcl-over-slf4j-1.7.8-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - slf4j-api-1.7.5-sources.jar
       - slf4j-api-1.7.8-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Jackson
       - jackson-core-asl-1.9.7-sources.jar
       - \-
       - \*
-      - \*
+      - \-
       - \*
     * -
       - jackson-mapper-asl-1.9.7-sources.jar
       - \-
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - jackson-annotations-2.4.4-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - jackson-core-2.4.4-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - jackson-databind-2.4.4-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - jackson-datatype-joda-2.4.4-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Bean Validation API
       - validation-api-1.0.0.GA-sources.jar
       - validation-api-1.1.0.Final-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Hibernate Validator
       - hibernate-validator-4.3.1.Final-sources.jar
       - hibernate-validator-5.1.3.Final-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - JBoss Logging 3
       - jboss-logging-3.1.0.GA-sources.jar
       - jboss-logging-3.1.3.GA-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Apache Commons BeanUtils
       - commons-beanutils-1.8.3-sources.jar
       - commons-beanutils-1.9.2-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Dozer
       - dozer-5.4.0-sources.jar
       - dozer-5.5.1-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - dozer-spring-5.5.1-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Apache Commons Lang
       - commons-lang3-3.1-sources.jar
       - commons-lang3-3.3.2-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Joda Time
       - joda-time-2.2-sources.jar
       - joda-time-2.5-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Jadira Usertype
       - usertype.core-3.0.0.GA-sources.jar
       - usertype.core-3.2.0.GA-sources.jar
       -
+      - \-
       - \*
-      -
     * -
       - usertype.spi-3.0.0.GA-sources.jar
       - usertype.spi-3.2.0.GA-sources.jar
       -
+      - \-
       - \*
-      -
     * - Apache Commons DBCP
       - commons-dbcp-1.2.2
         .patch_DBCP264_DBCP372-sources.jar
       - commons-dbcp2-2.0.1-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Apache Commons Pool
       - commons-pool-1.6-sources.jar
       - commons-pool2-2.2-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Commons Digester
       - commons-digester-2.0-sources.jar
       - commons-digester-2.1-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Tiles
       - tiles-api-2.2.2-sources.jar
       - tiles-api-3.0.5-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-core-2.2.2-sources.jar
       - tiles-core-3.0.5-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-jsp-2.2.2-sources.jar
       - tiles-jsp-3.0.5-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-servlet-2.2.2-sources.jar
       - tiles-servlet-3.0.5-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-template-2.2.2-sources.jar
       - tiles-template-3.0.5-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Tiles Autotag Core
       - \-
       - tiles-autotag-core-runtime-1.1.0-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Tiles Request
       - \-
       - tiles-request-servlet-1.0.6-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - tiles-request-api-1.0.6-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * -
       - \-
       - tiles-request-jsp-1.0.6-sources.jar
       - \*
-      - \*
+      - \-
       - \*
     * - Guava
       - guava-13.0.1-sources.jar
       - guava-17.0-sources.jar
       - \*
-      - \*
-      - \*
-    * - Spring ORM for ibatis
       - \-
-      - spring-orm-ibatis-4.1.4_ibatis-sources.jar
-      -
-      -
       - \*
 
 [Step 5]
@@ -2575,326 +2856,320 @@ Update the referenced libraries in all of the following files, using replace str
       - Before
       - After
       - Non
+      - MB3
       - JPA
-      - MB2
-    * - TERASOLUNA Server Framework for Java Common Library
-      - terasoluna-gfw-common-1.0.x.RELEASE
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - terasoluna-gfw-common-1.0.1.RELEASE
       - terasoluna-gfw-common-5.0.0.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-web-1.0.x.RELEASE
+      - terasoluna-gfw-web-1.0.1.RELEASE
       - terasoluna-gfw-web-5.0.0.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-security-core-1.0.x.RELEASE
+      - terasoluna-gfw-security-core-1.0.1.RELEASE
       - terasoluna-gfw-security-core-5.0.0.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-security-web-1.0.x.RELEASE
+      - terasoluna-gfw-security-web-1.0.1.RELEASE
       - terasoluna-gfw-security-web-5.0.0.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - terasoluna-gfw-jpa-1.0.x.RELEASE
+      - terasoluna-gfw-jpa-1.0.1.RELEASE
       - terasoluna-gfw-jpa-5.0.0.RELEASE
       -
-      - \*
-      -
-    * -
-      - terasoluna-gfw-mybatis2-1.0.x.RELEASE
-      - terasoluna-gfw-mybatis2-5.0.0.RELEASE
-      -
-      -
+      - \-
       - \*
     * - Spring Framework
-      - spring-aop-3.2.x.RELEASE
+      - spring-aop-3.2.10.RELEASE
       - spring-aop-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-aspects-3.2.x.RELEASE
+      - spring-aspects-3.2.10.RELEASE
       - spring-aspects-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-beans-3.2.x.RELEASE
+      - spring-beans-3.2.10.RELEASE
       - spring-beans-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-context-3.2.x.RELEASE
+      - spring-context-3.2.10.RELEASE
       - spring-context-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-context-support-3.2.x.RELEASE
+      - spring-context-support-3.2.10.RELEASE
       - spring-context-support-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-core-3.2.x.RELEASE
+      - spring-core-3.2.10.RELEASE
       - spring-core-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-expression-3.2.x.RELEASE
+      - spring-expression-3.2.10.RELEASE
       - spring-expression-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-jdbc-3.2.x.RELEASE
+      - spring-jdbc-3.2.10.RELEASE
       - spring-jdbc-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-orm-3.2.x.RELEASE
+      - spring-orm-3.2.10.RELEASE
       - spring-orm-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-tx-3.2.x.RELEASE
+      - spring-tx-3.2.10.RELEASE
       - spring-tx-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-web-3.2.x.RELEASE
+      - spring-web-3.2.10.RELEASE
       - spring-web-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
-      - spring-webmvc-3.2.x.RELEASE
+      - spring-webmvc-3.2.10.RELEASE
       - spring-webmvc-4.1.4.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * - Spring Data Commons
       - spring-data-commons-1.6.4.RELEASE
       - spring-data-commons-1.9.1.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * - Spring Security
       - spring-security-acl-3.1.4.RELEASE
       - spring-security-acl-3.2.5.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-config-3.1.4.RELEASE
       - spring-security-config-3.2.5.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-core-3.1.4.RELEASE
       - spring-security-core-3.2.5.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-taglibs-3.1.4.RELEASE
       - spring-security-taglibs-3.2.5.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * -
       - spring-security-web-3.1.4.RELEASE
       - spring-security-web-3.2.5.RELEASE
       - \*
-      - \*
+      - \-
       - \*
     * - Hibernate
       - hibernate-core-4.2.3.Final
       - hibernate-core-4.3.7.Final
       -
+      - \-
       - \*
-      -
     * -
       - hibernate-entitymanager-4.2.3.Final
       - hibernate-entitymanager-4.3.7.Final
       -
+      - \-
       - \*
-      -
     * - Hibernate Commons Annotations
       - hibernate-commons-annotations-4.0.2.Final
       - hibernate-commons-annotations-4.0.5.Final
       -
+      - \-
       - \*
-      -
     * - Javassist
       - javassist-api-3.15.0-GA
       - javassist-api-3.18.1-GA
       -
+      - \-
       - \*
-      -
     * - Spring Data JPA
       - spring-data-jpa-1.4.3.RELEASE
       - spring-data-jpa-1.7.1.RELEASE
       -
+      - \-
       - \*
-      -
     * - AspectJ
       - aspectjrt-1.7.4
       - aspectjrt-1.8.4
       - \*
-      - \*
+      - \-
       - \*
     * -
       - aspectjweaver-1.7.4
       - aspectjweaver-1.8.4
       - \*
-      - \*
+      - \-
       - \*
     * - Logback
       - logback-classic-1.0.13
       - logback-classic-1.1.2
       - \*
-      - \*
+      - \-
       - \*
     * -
       - logback-core-1.0.13
       - logback-core-1.1.2
       - \*
-      - \*
+      - \-
       - \*
     * - SLF4J
       - jcl-over-slf4j-1.7.5
       - jcl-over-slf4j-1.7.8
       - \*
-      - \*
+      - \-
       - \*
     * -
       - slf4j-api-1.7.5
       - slf4j-api-1.7.8
       - \*
-      - \*
+      - \-
       - \*
     * - Bean Validation API
       - validation-api-1.0.0.GA
       - validation-api-1.1.0.Final
       - \*
-      - \*
+      - \-
       - \*
     * - Hibernate Validator
       - hibernate-validator-4.3.1.Final
       - hibernate-validator-5.1.3.Final
       - \*
-      - \*
+      - \-
       - \*
     * - JBoss Logging 3
       - jboss-logging-3.1.0.GA
       - jboss-logging-3.1.3.GA
       - \*
-      - \*
+      - \-
       - \*
     * - Apache Commons BeanUtils
       - commons-beanutils-1.8.3
       - commons-beanutils-1.9.2
       - \*
-      - \*
+      - \-
       - \*
     * - Dozer
       - dozer-5.4.0
       - dozer-5.5.1
       - \*
-      - \*
+      - \-
       - \*
     * - Apache Commons Lang
       - commons-lang3-3.1
       - commons-lang3-3.3.2
       - \*
-      - \*
+      - \-
       - \*
     * - Joda Time
       - joda-time-2.2
       - joda-time-2.5
       - \*
-      - \*
+      - \-
       - \*
     * - Jadira Usertype
       - usertype.core-3.0.0.GA
       - usertype.core-3.2.0.GA
       -
+      - \-
       - \*
-      -
     * -
       - usertype.spi-3.0.0.GA
       - usertype.spi-3.2.0.GA
       -
+      - \-
       - \*
-      -
     * - Apache Commons DBCP
       - commons-dbcp-1.2.2
         .patch_DBCP264_DBCP372
       - commons-dbcp2-2.0.1
       - \*
-      - \*
+      - \-
       - \*
     * - Apache Commons Pool
       - commons-pool-1.6
       - commons-pool2-2.2
       - \*
-      - \*
+      - \-
       - \*
     * - Commons Digester
       - commons-digester-2.0
       - commons-digester-2.1
       - \*
-      - \*
+      - \-
       - \*
     * - Tiles
       - tiles-api-2.2.2
       - tiles-api-3.0.5
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-core-2.2.2
       - tiles-core-3.0.5
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-jsp-2.2.2
       - tiles-jsp-3.0.5
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-servlet-2.2.2
       - tiles-servlet-3.0.5
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-template-2.2.2
       - tiles-template-3.0.5
       - \*
-      - \*
+      - \-
       - \*
     * - Guava
       - guava-13.0.1
       - guava-17.0
       - \*
-      - \*
+      - \-
       - \*
 
 [Step 6]
@@ -2902,6 +3177,7 @@ Update the referenced libraries in all of the following files, using replace str
 Delete referenced libraries(following jar files) from the settings of Eclipse WTP project.
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
 
 .. tabularcolumns:: |p{0.30\linewidth}|p{0.55\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
@@ -2911,30 +3187,32 @@ Delete referenced libraries(following jar files) from the settings of Eclipse WT
     * - Library Name
       - Prefix jar file
       - Non
+      - MB3
       - JPA
-      - MB2
     * - Java Persistence API 2.0
       - hibernate-jpa-2.0-api-1.0.1.Final
       -
+      - \-
       - \*
-      -
     * - Java Transaction API 1.1
       - jboss-transaction-api_1.1_spec-1.0.1.Final
       -
+      - \-
       - \*
-      -
     * - Jackson
       - jackson-core-asl-1.9.7
       - \*
-      - \*
+      - \-
       - \*
     * -
       - jackson-mapper-asl-1.9.7
       - \*
-      - \*
+      - \-
       - \*
 
 **[Step for all blank projects]**
+
+``.classpath``
 
 .. code-block:: xml
 
@@ -2954,7 +3232,23 @@ Delete referenced libraries(following jar files) from the settings of Eclipse WT
 
     <!-- omitted -->
 
+``build.xml``
+
+.. code-block:: xml
+
+    <!-- ### Need to delete following classpath entries ### -->
+
+    <path id="build.classpath">
+        <!-- ... -->
+        <pathelement location="${lib.dir}/jackson-core-asl-1.9.7.jar"/>
+        <pathelement location="${lib.dir}/jackson-mapper-asl-1.9.7.jar"/>
+        <!-- ... -->
+    </path>
+
+
 **[Step for JPA blank project only]**
+
+``.classpath``
 
 .. code-block:: xml
 
@@ -2974,12 +3268,26 @@ Delete referenced libraries(following jar files) from the settings of Eclipse WT
 
     <!-- omitted -->
 
+``build.xml``
+
+.. code-block:: xml
+
+    <!-- ### Need to delete following classpath entries ### -->
+
+    <path id="build.classpath">
+        <!-- ... -->
+        <pathelement location="${lib.dir}/hibernate-jpa-2.0-api-1.0.1.Final.jar"/>
+        <!-- ... -->
+        <pathelement location="${lib.dir}/jboss-transaction-api_1.1_spec-1.0.1.Final.jar"/>
+        <!-- ... -->
+    </path>
 
 [Step 7]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 Add referenced libraries(following jar files) to the settings of Eclipse WTP project.
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
 
 .. tabularcolumns:: |p{0.30\linewidth}|p{0.55\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
@@ -2989,83 +3297,93 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
     * - Library Name
       - Prefix jar file
       - Non
+      - MB3
       - JPA
-      - MB2
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - terasoluna-gfw-jodatime-5.0.0.RELEASE
+      - \*
+      - \-
+      - \*
     * - Java Persistence API 2.1
       - hibernate-jpa-2.1-api-1.0.0.Final
       -
+      - \-
       - \*
+    * - Java Persistence API 2.1
+      - hibernate-jpa-2.1-api-1.0.0.Final
       -
+      - \-
+      - \*
     * - Java Annotation Indexer
       - jandex-1.1.0.Final
       -
+      - \-
       - \*
-      -
     * - JBoss Logging I18n Annotations
       - jboss-logging-annotations-1.2.0.Final
       -
+      - \-
       - \*
-      -
     * - Java Transaction API 1.2
       - jboss-transaction-api_1.2_spec-1.0.0.Final
       -
+      - \-
       - \*
-      -
     * - Jackson
       - jackson-annotations-2.4.4
       - \*
-      - \*
+      - \-
       - \*
     * -
       - jackson-core-2.4.4
       - \*
-      - \*
+      - \-
       - \*
     * -
       - jackson-databind-2.4.4
       - \*
-      - \*
+      - \-
       - \*
     * -
       - jackson-datatype-joda-2.4.4
       - \*
-      - \*
+      - \-
       - \*
     * - Dozer
       - dozer-spring-5.5.1
       - \*
-      - \*
+      - \-
       - \*
     * - Tiles Autotag Core
       - tiles-autotag-core-runtime-1.1.0
       - \*
-      - \*
+      - \-
       - \*
     * - Tiles Request
       - tiles-request-servlet-1.0.6
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-request-api-1.0.6
       - \*
-      - \*
+      - \-
       - \*
     * -
       - tiles-request-jsp-1.0.6
       - \*
+      - \-
       - \*
-      - \*
-    * - Spring ORM for ibatis
-      - spring-orm-ibatis-4.1.4_ibatis
-      -
-      -
-      - \*
-
 
 **[Step for all blank projects]**
 
+``.classpath``
+
 .. code-block:: xml
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/terasoluna-gfw-jodatime-5.0.0.RELEASE.jar"
+        sourcepath="libsrc/terasoluna-gfw-jodatime-5.0.0.RELEASE-sources.jar" />
 
     <classpathentry kind="lib"
         path="src/main/webapp/WEB-INF/lib/jackson-annotations-2.4.4.jar"
@@ -3103,8 +3421,31 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
         path="src/main/webapp/WEB-INF/lib/tiles-request-jsp-1.0.6.jar"
         sourcepath="libsrc/tiles-request-jsp-1.0.6-sources.jar" />
 
+``build.xml``
+
+.. code-block:: xml
+
+    <!-- ### Need to delete following classpath entries ### -->
+
+    <path id="build.classpath">
+        <!-- ... -->
+        <pathelement location="${lib.dir}/terasoluna-gfw-jodatime-5.0.0.RELEASE.jar"/>
+        <pathelement location="${lib.dir}/jackson-annotations-2.4.4.jar"/>
+        <pathelement location="${lib.dir}/jackson-core-2.4.4.jar"/>
+        <pathelement location="${lib.dir}/jackson-databind-2.4.4.jar"/>
+        <pathelement location="${lib.dir}/jackson-datatype-joda-2.4.4.jar"/>
+        <pathelement location="${lib.dir}/dozer-spring-5.5.1.jar"/>
+        <pathelement location="${lib.dir}/tiles-autotag-core-runtime-1.1.0.jar"/>
+        <pathelement location="${lib.dir}/tiles-request-servlet-1.0.6.jar"/>
+        <pathelement location="${lib.dir}/tiles-request-api-1.0.6.jar"/>
+        <pathelement location="${lib.dir}/tiles-request-jsp-1.0.6.jar"/>
+        <!-- ... -->
+    </path>
+
 
 **[Step for JPA blank project only]**
+
+``.classpath``
 
 .. code-block:: xml
 
@@ -3125,10 +3466,17 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
         sourcepath="libsrc/jboss-transaction-api_1.2_spec-1.0.0.Final-sources.jar" />
 
 
-**[Step for MyBatis2 blank project only]**
+``build.xml``
 
 .. code-block:: xml
 
-    <classpathentry kind="lib"
-        path="src/main/webapp/WEB-INF/lib/spring-orm-ibatis-4.1.4_ibatis.jar"
-        sourcepath="libsrc/spring-orm-ibatis-4.1.4_ibatis-sources.jar" />
+    <!-- ### Need to delete following classpath entries ### -->
+
+    <path id="build.classpath">
+        <!-- ... -->
+        <pathelement location="${lib.dir}/hibernate-jpa-2.1-api-1.0.0.Final.jar"/>
+        <pathelement location="${lib.dir}/jandex-1.1.0.Final.jar"/>
+        <pathelement location="${lib.dir}/jboss-logging-annotations-1.2.0.Final.jar"/>
+        <pathelement location="${lib.dir}/jboss-transaction-api_1.2_spec-1.0.0.Final.jar"/>
+        <!-- ... -->
+    </path>
