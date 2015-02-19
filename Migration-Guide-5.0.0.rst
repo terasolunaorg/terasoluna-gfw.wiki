@@ -204,21 +204,31 @@ Migration procedures are as follows.
       - **Required by case**
       - **Required by case**
     * - 7.
-      - Modify jsp to use the ``<form:from>`` tag when request using http GET method
+      - Modify settings to use XML namespace for Concurrent Session Control (``<sec:concurrency-control>``)
       - Optional
       - Optional
       - Optional
     * - 8.
-      - Modify application to use ``@AuthenticationPrincipal``
-      - Optional
-      - Optional
-      - Optional
+      - Replace deprecated API of Spring Security
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - 9.
-      - Modify jsp to use ``<sec:csrfInput>`` tag
+      - Modify jsp to use the ``<form:from>`` tag when request using http GET method
       - Optional
       - Optional
       - Optional
     * - 10.
+      - Modify application to use ``@AuthenticationPrincipal``
+      - Optional
+      - Optional
+      - Optional
+    * - 11.
+      - Modify jsp to use ``<sec:csrfInput>`` tag
+      - Optional
+      - Optional
+      - Optional
+    * - 12.
       - Modify jsp to use ``<sec:csrfMetaTags >`` tag
       - Optional
       - Optional
@@ -236,12 +246,12 @@ Migration procedures are as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 11.
+    * - 13.
       - Modify settings to use Jackson 2.4
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 12.
+    * - 14.
       - Modify application to use Jackson 2.4
       - **Required by case**
       - **Required by case**
@@ -259,17 +269,17 @@ Migration procedures are as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 13.
+    * - 15.
       - Modify settings to use ``ViewResolver`` for Tiles 3.0
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 14.
+    * - 16.
       - Modify tiles setting files to use Tiles 3.0
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 15.
+    * - 17.
       - Modify the taglib prefix for Tiles 3.0 in jsp
       - **Required by case**
       - **Required by case**
@@ -287,12 +297,12 @@ Migration procedures are as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 16.
+    * - 18.
       - Override default messages in ``ValidationMessages.properties``
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 17.
+    * - 19.
       - Replace deprecated API of Bean Validation
       - **Required by case**
       - **Required by case**
@@ -310,7 +320,7 @@ Migration procedures are as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 18.
+    * - 20.
       - Replace deprecated API of Joda Time
       - **Required by case**
       - **Required by case**
@@ -328,7 +338,7 @@ Migration procedures are as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 19.
+    * - 21.
       - Replace to ``BasicDataSource`` of Apache Commons DBCP 2
       - **Required by case**
       - **Required by case**
@@ -346,27 +356,27 @@ Migration procedures are as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 20.
+    * - 22.
       - Apply the changes in specification of ``@ExistInCodeList``
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 21.
+    * - 23.
       - Apply the changes in specification of ``QueryEscapeUtils``'s methods
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 22.
+    * - 24.
       - Apply the changes in specification of ``f:u()``
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 23.
+    * - 25.
       - Apply the changes in specification of ``CompositeRequestDataValueProcessor``
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 24.
+    * - 26.
       - Add the ``ValidationMessages.properties`` into your project
       - **Required by case**
       - **Required by case**
@@ -384,27 +394,27 @@ Migration procedures are as follows.
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 25.
+    * - 27.
       - Apply the changes in specification of active page link
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 26.
+    * - 28.
       - Apply the changes in specification of disabled page link
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 27.
+    * - 29.
       - Modify application to use the ``ResultMessages.warning()`` instead of the ``ResultMessages.warn()``
       - Optional
       - Optional
       - Optional
-    * - 28.
+    * - 30.
       - Add the terasoluna-gfw-jodatime into dependency definition
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 29.
+    * - 31.
       - Modify application to use the ``JodaTimeDateFactory`` instead of the ``DateFactory``
       - **Required by case**
       - **Required by case**
@@ -684,7 +694,7 @@ This method is legacy style.
 [Step 3] Modify application to use ``@RestController``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Framework 4.0), the ``@RestController`` has been added for developing the REST API(RESTful Web Service).
-If developing the REST API, the ``@RestController`` instead of the ``@Controller`` is recommended to use.
+If developing the REST API, the ``@RestController`` is recommended to use instead of the ``@Controller``.
 
 **[Procedure's required cases]**
 
@@ -926,7 +936,173 @@ If all of following cases are matched, please perform next modification.
 Please modify to use ``POST`` method in jsp or html files that send logout request.
 
 
-[Step 7] Modify jsp to use the ``<form:from>`` tag when request using http GET method
+[Step 7] Modify settings to use XML namespace for Concurrent Session Control (``<sec:concurrency-control>``)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the XML namespace for Concurrent Session Control (``<sec:concurrency-control>``) is recommended to use.
+
+**[Procedure's required cases]**
+
+This procedure is optional, but recommend to apply next modification.
+Please perform next modification, if all of following cases are matched and feel the need.
+
+* If using Concurrent Session Control of Spring Security
+* If defining components for Concurrent Session Control without using ``<sec:concurrency-control>`` tag
+
+**[Modification method(Recommended style)]**
+
+Please modify to use ``<sec:concurrency-control>`` tag. When using the ``<sec:concurrency-control>``, components for Concurrent Session Control is enabled automatically.
+
+* ``ConcurrentSessionFilter``
+* ``SessionRegistryImpl``
+* ``ConcurrentSessionControlAuthenticationStrategy``
+* ``RegisterSessionAuthenticationStrategy``
+* (``SessionFixationProtectionStrategy`` or ``ChangeSessionIdAuthenticationStrategy``)
+
+ .. note::
+
+    The ``ConcurrentSessionControlStrategy`` is deprecated from Spring Security 3.2.
+    The ``ConcurrentSessionControlStrategy`` has been separated to the ``ConcurrentSessionControlAuthenticationStrategy`` and ``RegisterSessionAuthenticationStrategy``.
+
+.. code-block:: xml
+
+    <sec:http auto-config="true" >
+        <sec:session-management>
+            <sec:concurrency-control error-if-maximum-exceeded="true" />
+        </sec:session-management>
+    </sec:http>
+
+**[For reference]**
+
+This settings is legacy style.
+
+ .. warning::
+
+    The ``ConcurrentSessionControlStrategy`` is deprecated from Spring Security 3.2.
+    If defining components for Concurrent Session Control without using ``<sec:concurrency-control>`` tag after migrating, "[Step 7] Replace deprecated API of Spring Security" is required.
+
+    This settings has been applied "[Step 7] Replace deprecated API of Spring Security".
+
+.. code-block:: xml
+
+    <sec:http auto-config="true" >
+        <!-- omitted -->
+        <sec:custom-filter
+            position="CONCURRENT_SESSION_FILTER" ref="concurrencyFilter" />
+        <sec:session-management
+            session-authentication-strategy-ref="sessionAuthenticationStrategy" />
+        <!-- omitted -->
+    </sec:http>
+
+    <bean id="sessionRegistry"
+        class="org.springframework.security.core.session.SessionRegistryImpl" />
+
+    <bean id="concurrencyFilter"
+       class="org.springframework.security.web.session.ConcurrentSessionFilter">
+       <constructor-arg index="0" ref="sessionRegistry" />
+    </bean>
+
+    <bean id="sessionAuthenticationStrategy"
+        class="org.springframework.security.web.authentication.session.CompositeSessionAuthenticationStrategy">
+        <constructor-arg index="0">
+            <list>
+                <!-- omitted -->
+                <bean class="org.springframework.security.web.authentication.session.ConcurrentSessionControlAuthenticationStrategy">
+                    <constructor-arg index="0" ref="sessionRegistry" />
+                    <property name="exceptionIfMaximumExceeded" value="true" />
+                </bean>
+                <bean class="org.springframework.security.web.authentication.session.SessionFixationProtectionStrategy" />
+                <bean class="org.springframework.security.web.authentication.session.RegisterSessionAuthenticationStrategy">
+                    <constructor-arg index="0" ref="sessionRegistry" />
+                </bean>
+                <!-- omitted -->
+            </list>
+        </constructor-arg>
+    </bean>
+
+    <!-- omitted -->
+
+
+[Step 8] Replace deprecated API of Spring Security
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0(Spring Security 3.2), The ``ConcurrentSessionControlStrategy`` is deprecated.
+
+ .. note::
+
+    The ``ConcurrentSessionControlStrategy`` is deprecated from Spring Security 3.2.
+    The ``ConcurrentSessionControlStrategy`` has been separated to the ``ConcurrentSessionControlAuthenticationStrategy`` and ``RegisterSessionAuthenticationStrategy``.
+
+ .. note::
+
+    The XML namespace for Concurrent Session Control (``<sec:concurrency-control>``) is recommended to use instead of this procedure.
+    For detail, please refer to migration procedure of "[Step 7] Modify settings to use XML namespace for Concurrent Session Control (``<sec:concurrency-control>``)".
+
+**[Procedure's required cases]**
+
+If the following case is matched, please perform next modification.
+
+* If using Concurrent Session Control of Spring Security
+* If defining components for Concurrent Session Control without using ``<sec:concurrency-control>`` tag after migrating
+
+**[Modification method]**
+
+Please modify to use the ``ConcurrentSessionControlAuthenticationStrategy`` and ``RegisterSessionAuthenticationStrategy`` instead of the ``ConcurrentSessionControlStrategy``.
+
+ .. note::
+
+    Please define the ``SessionFixationProtectionStrategy`` at between ``ConcurrentSessionControlAuthenticationStrategy`` and ``RegisterSessionAuthenticationStrategy``.
+
+.. code-block:: xml
+
+    <!-- omitted -->
+
+    <bean id="sessionAuthenticationStrategy"
+        class="org.springframework.security.web.authentication.session.CompositeSessionAuthenticationStrategy">
+        <constructor-arg index="0">
+            <list>
+                <!-- omitted -->
+                <bean class="org.springframework.security.web.authentication.session.ConcurrentSessionControlAuthenticationStrategy">
+                    <constructor-arg index="0" ref="sessionRegistry" />
+                    <property name="exceptionIfMaximumExceeded" value="true" />
+                </bean>
+                <bean class="org.springframework.security.web.authentication.session.SessionFixationProtectionStrategy" />
+                <bean class="org.springframework.security.web.authentication.session.RegisterSessionAuthenticationStrategy">
+                    <constructor-arg index="0" ref="sessionRegistry" />
+                </bean>
+                <!-- omitted -->
+            </list>
+        </constructor-arg>
+    </bean>
+
+    <!-- omitted -->
+
+
+**[For reference(Deprecated style)]**
+
+This settings is deprecated style.
+
+.. code-block:: xml
+
+
+    <!-- omitted -->
+
+    <bean id="sessionAuthenticationStrategy"
+        class="org.springframework.security.web.authentication.session.CompositeSessionAuthenticationStrategy">
+        <constructor-arg index="0">
+            <list>
+                <!-- omitted -->
+                <bean class="org.springframework.security.web.authentication.session.ConcurrentSessionControlStrategy">
+                    <constructor-arg index="0" ref="sessionRegistry" />
+                    <property name="exceptionIfMaximumExceeded" value="true" />
+                </bean>
+                <!-- omitted -->
+            </list>
+        </constructor-arg>
+    </bean>
+
+    <!-- omitted -->
+
+
+[Step 9] Modify jsp to use the ``<form:from>`` tag when request using http GET method
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 3.2 + Spring Framework 4.0), behavior of ``CsrfRequestDataValueProcessor`` has been improved.
 Specifically, when using the ``<form:from method="GET">``, the CSRF token value is not output as hidden tag. (In other words, the CSRF token value is not included in the query string)
@@ -984,7 +1160,7 @@ or
 
     If omit the method attribute of ``<form>`` tag of HTML standard, ``GET`` method is applied.
 
-[Step 8] Modify application to use ``@AuthenticationPrincipal``
+[Step 10] Modify application to use ``@AuthenticationPrincipal``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 3.2), the ``@AuthenticationPrincipal`` has been added to hand over the ``UserDetails`` to the method of Controller class.
 the ``@AuthenticationPrincipal`` is recommended to use.
@@ -1039,7 +1215,7 @@ This code is legacy style.
         // ...
     }
 
-[Step 9] Modify jsp to use ``<sec:csrfInput>`` tag
+[Step 11] Modify jsp to use ``<sec:csrfInput>`` tag
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 3.2), the ``<sec:csrfInput>`` has been added to embed the CSRF token value as hidden tag.
 
@@ -1072,7 +1248,7 @@ This code is legacy style.
         <input type="hidden" name="${f:h(_csrf.parameterName)}" value="${f:h(_csrf.token)}"/>
     </form>
 
-[Step 10] Modify jsp to use ``<sec:csrfMetaTags>`` tag
+[Step 12] Modify jsp to use ``<sec:csrfMetaTags>`` tag
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 3.2), the ``<sec:csrfMetaTags>`` has been added to embed the CSRF token value as ``<meta>`` tag.
 
@@ -1120,7 +1296,7 @@ This code is legacy style.
         <meta name="_csrf" content="${f:h(_csrf.token)}"/>
     </head>
 
-[Step 11] Update settings to use Jackson 2.4
+[Step 13] Update settings to use Jackson 2.4
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 4.1), Jackson 1.x has not been supported.
 So that if use the Jackson, need to modify settings to use classes for Jackson 2.4.
@@ -1196,7 +1372,7 @@ This settings is invalid from 5.0.0.
         <!-- ... -->
     </mvc:annotation-driven>
 
-[Step 12] Modify application to use Jackson 2.4
+[Step 14] Modify application to use Jackson 2.4
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 4.1), Jackson 1.x has not been supported.
 So if using the Jackson 1.x, modifying application is required to use classes of Jackson 2.4.
@@ -1244,7 +1420,7 @@ This code is deprecated style from 5.0.0.
      @JsonSerialize(include = Inclusion.NON_NULL)
      private String password;
 
-[Step 13] Modify settings to use ``ViewResolver`` for Tiles 3.0
+[Step 15] Modify settings to use ``ViewResolver`` for Tiles 3.0
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
 So that Tiles has been upgraded to 3.0.5.
@@ -1319,7 +1495,7 @@ This settings is invalid form 5.0.0.
     </bean>
 
 
-[Step 14] Modify tiles setting files to use Tiles 3.0
+[Step 16] Modify tiles setting files to use Tiles 3.0
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
 So that Tiles has been upgraded to 3.0.5.
@@ -1368,7 +1544,7 @@ This settings is invalid from 5.0.0.
     </tiles-definitions>
 
 
-[Step 15] Modify a taglib prefix for Tiles 3.0 in jsp
+[Step 17] Modify a taglib prefix for Tiles 3.0 in jsp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
 So that Tiles has been upgraded to 3.0.5.
@@ -1416,7 +1592,7 @@ This code is invalid from 5.0.0.
     <tiles:useAttribute id="cssList" name="cssList" classname="java.util.List" />
     <%-- ... --%>
 
-[Step 16] Modify messages in ``ValidationMessages.properties``
+[Step 18] Modify messages in ``ValidationMessages.properties``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
 So that Hibernate Validator has been upgraded to 5.1.3.
@@ -1450,7 +1626,7 @@ Please modify one of the following files.(if not exist file, please add file)
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/ValidationMessages.properties``
 
 
-[Step 17] Replace deprecated API of Bean Validation
+[Step 19] Replace deprecated API of Bean Validation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
 So that Bean Validation has been upgraded to 1.1.
@@ -1470,7 +1646,7 @@ If one of following cases is matched, please perform next modification.
 Please replaced to added APIs(``addPropertyNode``, ``addBeanNode``, ``addParameterNode``) from Bean Validation 1.1.
 Details of replaced APIs refer to `here <http://docs.jboss.org/hibernate/beanvalidation/spec/1.1/api/deprecated-list.html>`_ .
 
-[Step 18] Replace deprecated API of Joda Time
+[Step 20] Replace deprecated API of Joda Time
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
 So that Joda Time has been upgraded to 2.5.
@@ -1506,7 +1682,7 @@ This code is deprecated style from 5.0.0.
 
     DateMidnight currentDateMidnight = new DateMidnight();
 
-[Step 19] Replace to ``BasicDataSource`` of Apache Commons DBCP 2
+[Step 21] Replace to ``BasicDataSource`` of Apache Commons DBCP 2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
 So that Apache Commons DBCP has been upgraded to 2.0.
@@ -1574,7 +1750,7 @@ This settings is invalid from 5.0.0.
         <property name="maxWait" value="${cp.maxWait}" />
     </bean>
 
-[Step 20] Apply changes in specification of ``@ExistInCodeList``
+[Step 22] Apply changes in specification of ``@ExistInCodeList``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the specification of ``@ExistInCodeList`` 's message key has been changed for the bug fix.
 Please see the `GitHub issues#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_ about bug information.
@@ -1607,7 +1783,7 @@ This settings is invalid from 5.0.0.
 
     org.terasoluna.gfw.common.codelist.ExistInCodeList = Custom message for your application
 
-[Step 21] Apply the changes in the specification of ``QueryEscapeUtils``'s methods
+[Step 23] Apply the changes in the specification of ``QueryEscapeUtils``'s methods
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the specification of ``QueryEscapeUtils``'s methods has been changed for the bug fix.
 Please see the `GitHub issues#148 <https://github.com/terasolunaorg/terasoluna-gfw/issues/148>`_ about bug information.
@@ -1645,7 +1821,7 @@ Modified code will be as follows:
 
     String escapedWord = QueryEscapeUtils.withFullWidth().toLikeCondition(query);
 
-[Step 22] Apply changes in specification of ``f:u()``
+[Step 24] Apply changes in specification of ``f:u()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the specification of ``f:u()`` has been changed for the bug fix.
 Please see the `GitHub issues#149 <https://github.com/terasolunaorg/terasoluna-gfw/issues/149>`_ about bug information.
@@ -1673,7 +1849,7 @@ Please modify to use JSP tag library following.
 
     <a href="<c:url value="${url}" />">Link Name</a>
 
-[Step 23] Apply the changes in specification of ``CompositeRequestDataValueProcessor``
+[Step 25] Apply the changes in specification of ``CompositeRequestDataValueProcessor``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the specification of ``CompositeRequestDataValueProcessor#getExtraHiddenFields`` 's method has been changed for the bug fix.
 Please see the `GitHub issues#167 <https://github.com/terasolunaorg/terasoluna-gfw/issues/167>`_ about bug information.
@@ -1694,7 +1870,7 @@ If one of following cases is matched, please apply next modification.
 If the problem occurs related to the output order of hidden tag,
 please change the accessing method to the hidden tag generated by ``RequestDataValueProcessor``.
 
-[Step 24] Add the ``ValidationMessages.properties`` into your project
+[Step 26] Add the ``ValidationMessages.properties`` into your project
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the ``ValidationMessages.properties`` has been excluded from terasoluna-gfw-common's jar file for the bug fix.
 Please see the `GitHub issues#256 <https://github.com/terasolunaorg/terasoluna-gfw/issues/256>`_ about bug information.
@@ -1724,7 +1900,7 @@ Please add message definition of ``@ExistInCodeList`` in one of the following fi
 
     org.terasoluna.gfw.common.codelist.ExistInCodeList.message = Does not exist in {codeListId}
 
-[Step 25] Apply the changes in specification of active page link
+[Step 27] Apply the changes in specification of active page link
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the specification of active page link(current page link) has been changed for the improvement of ``<pagination>`` tag.
 Please see the `GitHub issues#13 <https://github.com/terasolunaorg/terasoluna-gfw/issues/13>`_ about improvement information.
@@ -1755,7 +1931,7 @@ Please set the ``enableLinkOfCurrentPage="true"`` into the ``<pagination>`` tag 
         page="${page}"
         enableLinkOfCurrentPage="true" /> <!-- ### Need to set the 'enableLinkOfCurrentPage' attribute ### -->
 
-[Step 26] Apply the changes in specification of disabled page link
+[Step 28] Apply the changes in specification of disabled page link
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the specification of disabled page link has been changed for the improvement of ``<pagination>`` tag.
 Please see the `GitHub issues#14 <https://github.com/terasolunaorg/terasoluna-gfw/issues/14>`_ about improvement information.
@@ -1792,7 +1968,7 @@ Please set the ``disabledHref="#"`` into the ``<pagination>`` tag to apply the s
 
     If the measures of your application is same with 5.0.0(if had set a ``disabledHref="javascript:void(0)"`` into the ``<pagination>`` tag), the measures of your application is recommended to remove.
 
-[Step 27] Modify application to use the ``ResultMessages.warning()`` instead of the ``ResultMessages.warn()``
+[Step 29] Modify application to use the ``ResultMessages.warning()`` instead of the ``ResultMessages.warn()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the ``ResultMessages.warning()`` method has been added instead of the ``ResultMessages.warn()`` method for support compatible with `the alert component of the Bootstrap <http://getbootstrap.com/components/#alerts>`_.
 With this changes, ``ResultMessages.warn()`` is become deprecated method.
@@ -1810,7 +1986,7 @@ This procedure is optional. Please perform next modification, if feel the need.
 Please modify application to use the the ``ResultMessages.warning()`` instead of the ``ResultMessages.warn()``. And please modify css files if necessary.
 
 
-[Step 28] Add the terasoluna-gfw-jodatime into dependency definition
+[Step 30] Add the terasoluna-gfw-jodatime into dependency definition
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the terasoluna-gfw-jodatime has been added instead for providing components that depend on the Joda Time. (for separating components that depend on the Joda Time from the terasoluna-gfw-common)
 
@@ -1858,7 +2034,7 @@ Please add terasoluna-gfw-jodatime artifact into dependency definition in follow
         <!-- ... -->
     </path>
 
-[Step 29] Modify application to use the ``JodaTimeDateFactory`` instead of the ``DateFactory``
+[Step 31] Modify application to use the ``JodaTimeDateFactory`` instead of the ``DateFactory``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the ``JodaTimeDateFactory`` has been added instead of the ``DateFactory`` for separating components that depend on the Joda Time from the terasoluna-gfw-common.
 With this changes, ``DateFactory`` is become deprecated.
@@ -3479,3 +3655,4 @@ Add referenced libraries(following jar files) to the settings of Eclipse WTP pro
         <pathelement location="${lib.dir}/jboss-transaction-api_1.2_spec-1.0.0.Final.jar"/>
         <!-- ... -->
     </path>
+   
