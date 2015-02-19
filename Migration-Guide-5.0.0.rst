@@ -942,13 +942,13 @@ From version 5.0.0, the XML namespace for Concurrent Session Control (``<sec:con
 
 **[Procedure's required cases]**
 
-This procedure is optional, but recommend to apply next modification.
+This procedure is optional, but recommend to apply.
 Please perform next modification, if all of following cases are matched and feel the need.
 
 * If using Concurrent Session Control of Spring Security
 * If defining components for Concurrent Session Control without using ``<sec:concurrency-control>`` tag
 
-**[Modification method(Recommended style)]**
+**[Modification method]**
 
 Please modify to use ``<sec:concurrency-control>`` tag. When using the ``<sec:concurrency-control>``, components for Concurrent Session Control is enabled automatically.
 
@@ -973,14 +973,12 @@ Please modify to use ``<sec:concurrency-control>`` tag. When using the ``<sec:co
 
 **[For reference]**
 
-This settings is legacy style.
+This settings is legacy style and deprecated style(e.g. Configuration method that is described into the development guideline for 1.0.1).
 
  .. warning::
 
     The ``ConcurrentSessionControlStrategy`` is deprecated from Spring Security 3.2.
     If defining components for Concurrent Session Control without using ``<sec:concurrency-control>`` tag after migrating, "[Step 8] Replace deprecated API of Spring Security" is required.
-
-    This settings has been applied "[Step 8] Replace deprecated API of Spring Security".
 
 .. code-block:: xml
 
@@ -1006,13 +1004,9 @@ This settings is legacy style.
         <constructor-arg index="0">
             <list>
                 <!-- omitted -->
-                <bean class="org.springframework.security.web.authentication.session.ConcurrentSessionControlAuthenticationStrategy">
+                <bean class="org.springframework.security.web.authentication.session.ConcurrentSessionControlStrategy">
                     <constructor-arg index="0" ref="sessionRegistry" />
                     <property name="exceptionIfMaximumExceeded" value="true" />
-                </bean>
-                <bean class="org.springframework.security.web.authentication.session.SessionFixationProtectionStrategy" />
-                <bean class="org.springframework.security.web.authentication.session.RegisterSessionAuthenticationStrategy">
-                    <constructor-arg index="0" ref="sessionRegistry" />
                 </bean>
                 <!-- omitted -->
             </list>
@@ -1033,12 +1027,11 @@ From version 5.0.0(Spring Security 3.2), The ``ConcurrentSessionControlStrategy`
 
  .. note::
 
-    The XML namespace for Concurrent Session Control (``<sec:concurrency-control>``) is recommended to use instead of this procedure.
-    For detail, please refer to migration procedure of "[Step 7] Modify settings to use XML namespace for Concurrent Session Control (``<sec:concurrency-control>``)".
+    If applying procedure of "[Step 7] Modify settings to use XML namespace for Concurrent Session Control (``<sec:concurrency-control>``)", please skip this procedure.
 
 **[Procedure's required cases]**
 
-If the following case is matched, please perform next modification.
+If all of following cases are matched, please perform next modification.
 
 * If using Concurrent Session Control of Spring Security
 * If defining components for Concurrent Session Control without using ``<sec:concurrency-control>`` tag after migrating
@@ -1076,12 +1069,11 @@ Please modify to use the ``ConcurrentSessionControlAuthenticationStrategy`` and 
     <!-- omitted -->
 
 
-**[For reference(Deprecated style)]**
+**[For reference]**
 
-This settings is deprecated style.
+This settings is deprecated style(e.g. Configuration method that is described into the development guideline for 1.0.1).
 
 .. code-block:: xml
-
 
     <!-- omitted -->
 
