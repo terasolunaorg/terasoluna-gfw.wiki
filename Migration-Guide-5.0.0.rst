@@ -81,7 +81,7 @@ Added the the MyBatis 3.2 as new feature
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the MyBatis 3.2.8 has been added as new library for database access.
 
-If using the MyBatis3 as the O/R Mapper, please generate a new development project from template blank projects.
+If using the MyBatis3 as the O/R Mapper, please generate a new development project from template projects.
 
 * https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank (Recommended)
 * https://github.com/terasolunaorg/terasoluna-gfw-web-blank
@@ -417,7 +417,7 @@ Please update TERASOLUNA Server Framework for Java (5.x) Common Library and depe
 
  .. note::
 
-    If using the MyBatis3 as the O/R Mapper, please generate a new development project from template blank projects. (In other words, migration procedure for MyBatis3 is not providing)
+    If using the MyBatis3 as the O/R Mapper, please generate a new development project from template projects. (In other words, migration procedure for MyBatis3 is not provided)
 
     * https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank (Recommended)
     * https://github.com/terasolunaorg/terasoluna-gfw-web-blank
@@ -608,8 +608,6 @@ Update pom file in your project. (``$YOUR_SINGLE_PROJECT/pom.xml``)
     </parent>
     <!-- omitted -->
 
-|
-
 [Step 1-3] Using Eclipse WTP Project
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
@@ -621,7 +619,7 @@ Please refer to `Update libraries for using Eclipse WTP Project <#update-librari
 [Step 2] Modify settings to use XML namespace for ``ViewResolver``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Framework 4.1), the XML namespace of ``ViewResolver`` definition has been added.
-We are recommended to use XML namespace for define the ``ViewResolver``.
+XML namespace for define the ``ViewResolver`` is recommended to use.
 
 **[Procedure's required cases]**
 
@@ -686,7 +684,7 @@ This method is legacy style.
 [Step 3] Modify application to use ``@RestController``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Framework 4.0), the ``@RestController`` has been added for developing the REST API(RESTful Web Service).
-If developing the REST API, we are recommended to use the ``@RestController`` instead of the ``@Controller``.
+If developing the REST API, the ``@RestController`` instead of the ``@Controller`` is recommended to use.
 
 **[Procedure's required cases]**
 
@@ -989,7 +987,7 @@ or
 [Step 8] Modify application to use ``@AuthenticationPrincipal``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 3.2), the ``@AuthenticationPrincipal`` has been added to hand over the ``UserDetails`` to the method of Controller class.
-We are recommended to use the ``@AuthenticationPrincipal``.
+the ``@AuthenticationPrincipal`` is recommended to use.
 
 **[Procedure's required cases]**
 
@@ -1041,8 +1039,6 @@ This code is legacy style.
         // ...
     }
 
-|
-
 [Step 9] Modify jsp to use ``<sec:csrfInput>`` tag
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 3.2), the ``<sec:csrfInput>`` has been added to embed the CSRF token value as hidden tag.
@@ -1075,8 +1071,6 @@ This code is legacy style.
         <%-- ... --%>
         <input type="hidden" name="${f:h(_csrf.parameterName)}" value="${f:h(_csrf.token)}"/>
     </form>
-
-|
 
 [Step 10] Modify jsp to use ``<sec:csrfMetaTags>`` tag
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1202,8 +1196,6 @@ This settings is invalid from 5.0.0.
         <!-- ... -->
     </mvc:annotation-driven>
 
-|
-
 [Step 12] Modify application to use Jackson 2.4
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 4.1), Jackson 1.x has not been supported.
@@ -1252,8 +1244,6 @@ This code is deprecated style from 5.0.0.
      @JsonSerialize(include = Inclusion.NON_NULL)
      private String password;
 
-|
-
 [Step 13] Modify settings to use ``ViewResolver`` for Tiles 3.0
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the Spring IO Platform 1.1.0.RELEASE has been applied for version control of dependency libraries.
@@ -1268,7 +1258,7 @@ If the following case is matched, please perform next modifications.
 **[Modification method(Recommended Style)]**
 
 Please modify to use classes for Tiles 3.0.
-We are recommended to use the ``<mvc:tiles>`` tag and ``<mvc:tiles-configurer>`` tag.
+The ``<mvc:tiles>`` tag and ``<mvc:tiles-configurer>`` tag is recommended to use.
 
 Please modify one of the following files.
 
@@ -1617,8 +1607,6 @@ This settings is invalid from 5.0.0.
 
     org.terasoluna.gfw.common.codelist.ExistInCodeList = Custom message for your application
 
-|
-
 [Step 21] Apply the changes in the specification of ``QueryEscapeUtils``'s methods
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the specification of ``QueryEscapeUtils``'s methods has been changed for the bug fix.
@@ -1657,8 +1645,6 @@ Modified code will be as follows:
 
     String escapedWord = QueryEscapeUtils.withFullWidth().toLikeCondition(query);
 
-|
-
 [Step 22] Apply changes in specification of ``f:u()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the specification of ``f:u()`` has been changed for the bug fix.
@@ -1668,13 +1654,13 @@ With this specification change, the wrong URL encoding issue is resolved in para
  .. note:: About encode target
 
     * Until version 1.0.1, ``f:u()`` was EL function to encode the URI string(e.g. ``http://localhost:8080/path?param=value#fragment``).
-    * Since version 1.0.2, ``f:u()`` is EL function to encode the request parameter values.
+    * Since version 5.0.0(and 1.0.2), ``f:u()`` is EL function to encode the request parameter values.
 
 **[Procedure's required cases]**
 
 If the following case is matched, please apply next modification.
 
-* If using to encode the URI string(e.g. ``http://localhost:8080/path?param=value#fragment``).
+* If using ``f:u()`` to encode the URI string(e.g. ``http://localhost:8080/path?param=value#fragment``).
 
 **[Modification method]**
 
@@ -1686,9 +1672,6 @@ Please modify to use JSP tag library following.
 .. code-block:: jsp
 
     <a href="<c:url value="${url}" />">Link Name</a>
-
-
-|
 
 [Step 23] Apply the changes in specification of ``CompositeRequestDataValueProcessor``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1710,8 +1693,6 @@ If one of following cases is matched, please apply next modification.
 
 If the problem occurs related to the output order of hidden tag,
 please change the accessing method to the hidden tag generated by ``RequestDataValueProcessor``.
-
-|
 
 [Step 24] Add the ``ValidationMessages.properties`` into your project
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1743,8 +1724,6 @@ Please add message definition of ``@ExistInCodeList`` in one of the following fi
 
     org.terasoluna.gfw.common.codelist.ExistInCodeList.message = Does not exist in {codeListId}
 
-|
-
 [Step 25] Apply the changes in specification of active page link
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the specification of active page link(current page link) has been changed for the improvement of ``<pagination>`` tag.
@@ -1764,7 +1743,7 @@ Please see the `GitHub issues#13 <https://github.com/terasolunaorg/terasoluna-gf
 
 If the following case is matched, please apply next modification.
 
-* When the active page link is to be clicked, the request for reloading current page need to submit.
+* If reloading the current page is required when the active page link is clicked.
 
 **[Modification method]**
 
@@ -1775,8 +1754,6 @@ Please set the ``enableLinkOfCurrentPage="true"`` into the ``<pagination>`` tag 
     <t:pagination
         page="${page}"
         enableLinkOfCurrentPage="true" /> <!-- ### Need to set the 'enableLinkOfCurrentPage' attribute ### -->
-
-|
 
 [Step 26] Apply the changes in specification of disabled page link
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1813,9 +1790,7 @@ Please set the ``disabledHref="#"`` into the ``<pagination>`` tag to apply the s
 
  .. note::
 
-    If the measures of your application is same with 5.0.0(if had set a ``disabledHref="javascript:void(0)"`` into the ``<pagination>`` tag), we are recommended to remove the measures of your application.
-
-|
+    If the measures of your application is same with 5.0.0(if had set a ``disabledHref="javascript:void(0)"`` into the ``<pagination>`` tag), the measures of your application is recommended to remove.
 
 [Step 27] Modify application to use the ``ResultMessages.warning()`` instead of the ``ResultMessages.warn()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1966,7 +1941,7 @@ from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blan
 
  .. note::
 
-    If using the MyBatis3 as the O/R Mapper, please generate a new development project using blank projects for Eclipse WTP. (In other words, migration procedure for MyBatis3 is not providing)
+    If using the MyBatis3 as the O/R Mapper, please generate a new development project using blank projects for Eclipse WTP. (In other words, migration procedure for MyBatis3 is not provided)
 
     * https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE
 
