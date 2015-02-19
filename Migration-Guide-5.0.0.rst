@@ -978,9 +978,9 @@ This settings is legacy style.
  .. warning::
 
     The ``ConcurrentSessionControlStrategy`` is deprecated from Spring Security 3.2.
-    If defining components for Concurrent Session Control without using ``<sec:concurrency-control>`` tag after migrating, "[Step 7] Replace deprecated API of Spring Security" is required.
+    If defining components for Concurrent Session Control without using ``<sec:concurrency-control>`` tag after migrating, "[Step 8] Replace deprecated API of Spring Security" is required.
 
-    This settings has been applied "[Step 7] Replace deprecated API of Spring Security".
+    This settings has been applied "[Step 8] Replace deprecated API of Spring Security".
 
 .. code-block:: xml
 
