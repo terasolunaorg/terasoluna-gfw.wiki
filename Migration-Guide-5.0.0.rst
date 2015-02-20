@@ -91,6 +91,8 @@ If using the MyBatis3 as the O/R Mapper, please generate a new development proje
     From version 5.0.0, Maven artifact of MyBatis3(``org.tarasoluna.gfw:tarasoluna-gfw-mybatis3``) has been added to resolve dependency libraries.
     In other words, it has not provide class files.
 
+\
+
  .. warning:: **About the MyBatis2(iBatis)**
 
     MyBatis2(iBatis) is not supported from version 5.0.0.
@@ -1024,6 +1026,8 @@ From version 5.0.0(Spring Security 3.2), The ``ConcurrentSessionControlStrategy`
 
     The ``ConcurrentSessionControlStrategy`` is deprecated from Spring Security 3.2.
     The ``ConcurrentSessionControlStrategy`` has been separated to the ``ConcurrentSessionControlAuthenticationStrategy`` and ``RegisterSessionAuthenticationStrategy``.
+
+\
 
  .. note::
 
@@ -2045,6 +2049,8 @@ If the following case is matched, please apply next modification.
 
     Deprecated ``DataFactory`` classes will be pruned in the future release.
 
+\
+
  .. note::
 
     Next modification is recommended if your application has not been released to the production environment.
@@ -2112,6 +2118,8 @@ from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blan
     If using the MyBatis3 as the O/R Mapper, please generate a new development project using blank projects for Eclipse WTP. (In other words, migration procedure for MyBatis3 is not provided)
 
     * https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE
+
+\
 
  .. note:: **Legend**
 
