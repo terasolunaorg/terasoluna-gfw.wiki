@@ -527,8 +527,8 @@ Migration procedures are as follows.
     * - 42.
       - Apply the changes of parent ``pom.xml`` (single)
       - \-
-      - **Required**
-      - **Required**
+      - Optional
+      - \-
     * - 43.
       - Apply the fixes of dependency settings for test into ``pom.xml``
       - \-
@@ -2486,10 +2486,138 @@ Please add the ``CodeListInterceptor`` definition in one of the following files.
 
 [Step 40] Apply the changes of parent ``pom.xml`` (multi)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the Spring IO Platform 1.1.1.RELEASE has been applied for version control of dependency libraries.
+With this change, build setting has been changed in the blank project.
 
- .. todo::
+**[Procedure's required cases]**
 
-     Under writing.
+Part of this procedure is required.
+
+**[Modification method]**
+
+Please apply changes of blank project.
+
+
+[Step 40-1] ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+ .. note::
+
+    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+
+    * Select the "Files changed" tab
+    * Click the "32 changed files" link (open file list)
+    * Click the "pom.xml" link (Move to the file diff)
+
+
+Please remove ``<build>/<extensions>/<extension>`` settings if unnecessary. (Optional)
+
+  * ``org.apache.maven.archetype:archetype-packaging``
+  * ``org.apache.maven.wagon:wagon-ssh``
+  * ``org.apache.maven.archetype:archetype-packaging``
+
+Please remove ``<build>/<pluginManagement>`` settings if unnecessary. (Optional)
+
+  * ``org.apache.maven.plugins:maven-compiler-plugin``
+
+Please remove ``<reporting>`` settings if unnecessary. (Optional)
+
+  * ``org.apache.maven.plugins:maven-checkstyle-plugin``
+  * ``org.apache.maven.plugins:maven-javadoc-plugin``
+  * ``org.apache.maven.plugins:maven-project-info-reports-plugin``
+  * ``org.apache.maven.plugins:maven-resources-plugin``
+  * ``org.apache.maven.plugins:maven-site-plugin``
+  * ``org.apache.maven.plugins:maven-surefire-report-plugin``
+  * ``org.apache.maven.plugins:maven-jxr-plugin``
+  * ``org.codehaus.mojo:emma-maven-plugin``
+  * ``org.codehaus.mojo:findbugs-maven-plugin``
+
+Please remove `dependencies managed by the Spring IO Platform <http://docs.spring.io/platform/docs/1.1.1.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_ from ``<dependencyManagement>``. (Optional)
+
+  * ``org.apache.tomcat:tomcat-servlet-api``
+  * ``org.apache.tomcat:tomcat-jsp-api``
+  * etc ...
+
+Please remove unnecessary property from ``<properties>`` settings. (Optional)
+
+
+[Step 40-2] ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/pom.xml``
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+ .. note::
+
+    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+
+    * Select the "Files changed" tab
+    * Click the "32 changed files" link (open file list)
+    * Click the "projectName-domain/pom.xml" link (Move to the file diff)
+
+Please change to use the ``org.mockito:mockito-core`` (**Required**)
+
+* ``org.mockito:mockito-all`` -> ``org.mockito:mockito-core``
+
+Please add new library for unit testing into ``<dependencies>`` settings. (**Required by case**)
+
+* ``org.apache.tomcat.embed:tomcat-embed-el:test`` (If testing the Bean Validation, this library is required)
+
+.. code-block:: xml
+
+    <dependency>
+        <groupId>org.apache.tomcat.embed</groupId>
+        <artifactId>tomcat-embed-el</artifactId>
+        <scope>test</scope>
+    </dependency>
+
+Please specify scope into dependency settings. (**Required by case**)
+
+* If using library at unit testing only, the ``test`` scope is required.
+* If using library provided by application server, the ``provided`` scope is required.
+* If using library at application runtime, the ``runtime`` scope is required.
+
+[Step 40-3] ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-env/pom.xml``
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+ .. note::
+
+    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+
+    * Select the "Files changed" tab
+    * Click the "32 changed files" link (open file list)
+    * Click the "projectName-env/pom.xml" link (Move to the file diff)
+
+Please remove ``<build>/<plugins>`` settings if unnecessary. (Optional)
+
+  * ``org.apache.maven.plugins:maven-eclipse-plugin``
+
+
+[Step 40-4] ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/pom.xml``
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+ .. note::
+
+    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+
+    * Select the "Files changed" tab
+    * Click the "32 changed files" link (open file list)
+    * Click the "projectName-web/pom.xml" link (Move to the file diff)
+
+Please add new library for unit testing into ``<dependencies>`` settings. (**Required by case**)
+
+* ``org.apache.tomcat.embed:tomcat-embed-el:test`` (If testing the Bean Validation, this library is required)
+
+.. code-block:: xml
+
+    <dependency>
+        <groupId>org.apache.tomcat.embed</groupId>
+        <artifactId>tomcat-embed-el</artifactId>
+        <scope>test</scope>
+    </dependency>
+
+Please specify scope into dependency settings. (**Required by case**)
+
+* If using library at unit testing only, the ``test`` scope is required.
+* If using library provided by application server, the ``provided`` scope is required.
+* If using library at application runtime, the ``runtime`` scope is required.
 
 
 [Step 41] Apply the fixes of dependency settings of JDBC driver into ``pom.xml``
@@ -2604,7 +2732,7 @@ At last, please remove the JDBC driver dependency from ``xxx-web/pom.xml``.
 [Step 42] Apply the changes of parent ``pom.xml`` (single)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0, the Spring IO Platform 1.1.1.RELEASE has been applied for version control of dependency libraries.
-With this change, dependency setting has been changed in the blank project.
+With this change, build setting has been changed in the blank project.
 
 **[Procedure's required cases]**
 
