@@ -2603,10 +2603,33 @@ At last, please remove the JDBC driver dependency from ``xxx-web/pom.xml``.
 
 [Step 42] Apply the changes of parent ``pom.xml`` (single)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the Spring IO Platform 1.1.1.RELEASE has been applied for version control of dependency libraries.
+With this change, dependency setting has been changed in the blank project.
 
- .. todo::
+**[Procedure's required cases]**
 
-     Under writing.
+This procedure is optional. Please perform next modification, if feel the need.
+
+**[Modification method]**
+
+Please remove the version tag from `dependency managed by the Spring IO Platform <http://docs.spring.io/platform/docs/1.1.1.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_ in following file.
+
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+
+e.g.)
+
+.. code-block:: xml
+
+    <dependency>
+        <!-- omit -->
+
+        <groupId>org.apache.tomcat</groupId>
+        <artifactId>tomcat-jsp-api</artifactId>
+        <!-- ### Remove version tag ### -->
+        <scope>provided</scope>
+
+        <!-- omit -->
+    </dependency>
 
 
 [Step 43] Apply the fixes of dependency settings for test into ``pom.xml``
