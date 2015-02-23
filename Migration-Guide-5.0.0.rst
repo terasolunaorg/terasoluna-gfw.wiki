@@ -20,6 +20,7 @@ Main changes in version 5.0.0 are following.
 * Changed some specifications in common library according to fixing bugs
 * Changed some specifications in common library according to fixing improvements
 * Added new blank projects for the MyBatis3
+* Fixed bugs about blank projects
 * Improved blank projects
 
 Updated the Spring Framework to 4.1
@@ -116,14 +117,40 @@ From version 5.0.0, some specifications in common library have been changed acco
 * [\ `#24 <https://github.com/terasolunaorg/terasoluna-gfw/issues/24>`_\ ] Support the ``ResultMessages.warning()`` as new message type (``ResultMessages.warn()`` is deprecated)
 * [\ `#224 <https://github.com/terasolunaorg/terasoluna-gfw/issues/224>`_\ ] Separate Joda-Time
 
+Fixed bugs about blank projects
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, some setting files in blank projects have been changed to fix the following bugs in 1.0.1.RELEASE.
+
+**[Application configuration files]**
+
+* [\ `multi#50 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/50>`_\ ] ``TilesViewResolver`` and ``BeanNameViewResolver`` is same order(priority)
+* [\ `single#39 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/39>`_\ ] ``ResultMessagesLoggingInterceptor`` does not define in domain.xml
+* [\ `single#45 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/45>`_\ ] Remove ``removeValue`` settings in ``UserIdMDCPutFilter``
+
+**[Project configuration files(POM,etc...)]**
+
+* [\ `multi#8 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/8>`_\ ] "distributionManagement" element seems unnecessary.
+* [\ `multi#36 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/36>`_\ ] [\ `single#46 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/46>`_\ ] Add ``<relativePath />`` in ``pom.xm``
+
 
 Improved blank projects
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.0, blank projects has been fixed the following improvements from 1.0.1.RELEASE.
+From version 5.0.0, some setting files in blank projects have been improved.
 
-.. note::
+**[Application configuration files]**
 
-    detail write at later
+* [\ `multi#39 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/39>`_\ ] Add bean definition of ``jdbcTemplate`` for ``JdbcCodeList``
+* [\ `multi#66 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/66>`_\ ] [\ `single#71 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/71>`_\ ] Support wildcard codelistfiles import
+* [\ `multi#77 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/77>`_\ ] [\ `single#62 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/62>`_\ ] Support ``CodeListInterceptor``
+
+**[Project configuration files(POM,etc...)]**
+
+* [\ `multi#76 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/76>`_\ ] Modify scope of artifact dependency
+* [\ `multi#78 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/78>`_\ ] Polish parent pom.xml
+* [\ `multi#92 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/92>`_\ ] Improve JDBC driver dependency settings
+* [\ `single#6 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/6>`_\ ] add dependencies to support unit test!
+* [\ `single#60 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/60>`_\ ] Modify scope of artifact dependency
+
 
 Migration procedures from 1.0.1 to 5.0.0
 --------------------------------------------------------------------------------
@@ -421,6 +448,98 @@ Migration procedures are as follows.
       - **Required by case**
       - **Required by case**
       - **Required by case**
+
+**[Fixing bugs of Blank project]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 32.
+      - Apply the fixes of ``ViewResolver`` setting into ``spring-mvc.xml``
+      - **Required by case**
+      - \-
+      - \-
+    * - 33.
+      - Apply the adding of ``ResultMessagesLoggingInterceptor`` setting into ``xxx-domain.xml``
+      - \-
+      - **Required by case**
+      - **Required by case**
+    * - 34.
+      - Apply the fixes of ``UserIdMDCPutFilter`` setting into ``spring-security.xml``
+      - \-
+      - **Required by case**
+      - **Required by case**
+    * - 35.
+      - Apply the fixes of ``<distributionManagement>`` setting into ``pom.xml``
+      - Optional
+      - \-
+      - \-
+    * - 36.
+      - Apply the fixes of ``<relativePath>`` setting into ``pom.xml``
+      - Optional
+      - Optional
+      - \-
+
+**[Improving Blank project]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 37.
+      - Apply the fixes of ``JdbcCodeList`` setting into ``xxx-codelist.xml``
+      - Optional
+      - Optional
+      - Optional
+    * - 38.
+      - Apply the fixes of code list import setting into ``xxx-domain.xml``
+      - Optional
+      - Optional
+      - Optional
+    * - 39.
+      - Apply the fixes of ``CodeListInterceptor`` setting into ``spring-mvc.xml``
+      - Optional
+      - Optional
+      - Optional
+    * - 40.
+      - Apply the changes of parent ``pom.xml`` (multi)
+      - **Required**
+      - \-
+      - \-
+    * - 41.
+      - Apply the fixes of dependency settings of JDBC driver into ``pom.xml``
+      - Optional
+      - \-
+      - \-
+    * - 42.
+      - Apply the changes of parent ``pom.xml`` (single)
+      - \-
+      - Optional
+      - \-
+    * - 43.
+      - Apply the fixes of dependency settings for test into ``pom.xml``
+      - \-
+      - Optional
+      - Optional
+    * - 44.
+      - Apply the fixes of dependency scope settings into ``pom.xml``
+      - \-
+      - Optional
+      - \-
+
 
 [Step 1] Update dependency libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2099,6 +2218,671 @@ Bean definition file :
         | JdbcFixedDateFactory
       - | org.terasoluna.gfw.common.date.jodatime.
         | JdbcFixedJodaTimeDateFactory
+
+
+[Step 32] Apply the fixes of ``ViewResolver`` setting into ``spring-mvc.xml``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the order of setting of the ``BeanNameViewResolver`` has been changed to avoid same with ``TilesViewResolver`` and ``BeanNameViewResolver``.
+Please see the `GitHub multi/issues#50 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/50>`_ about bug information.
+
+ .. note::
+
+    If applying procedure of "[Step 2] Modify settings to use XML namespace for ``ViewResolver``", please skip this procedure.
+
+    Definition order is follows:
+
+     .. code-block:: xml
+
+        <mvc:view-resolvers>
+            <mvc:bean-name />
+            <mvc:tiles />
+            <mvc:jsp prefix="/WEB-INF/views/" />
+        </mvc:view-resolvers>
+
+**[Procedure's required cases]**
+
+If all of the following cases are matched, please apply next modification.
+
+* If using the Apache Tiles as layout engine
+* If using the ``BeanNameViewResolver``
+* If setting same order with ``TilesViewResolver`` and ``BeanNameViewResolver`` (if using the blank project setting as it is)
+
+**[Modification method]**
+
+Please change the ``BeanNameViewResolver``'s order to less than ``TilesViewResolver``'s order in the following file.
+
+* ``YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
+
+.. code-block:: xml
+
+    <bean class="org.springframework.web.servlet.view.BeanNameViewResolver">
+        <property name="order" value="0" /> <!-- ### Need to edit value attribute ### -->
+    </bean>
+
+
+[Step 33] Apply the adding of ``ResultMessagesLoggingInterceptor`` definition into ``xxx-domain.xml``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the ``ResultMessagesLoggingInterceptor`` has been added into ``xxx-domain.xml``.
+Please see the `GitHub single/issues#39 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/39>`_ about bug information.
+With this change, exceptions that hold a ``ResultMessages`` are logged.
+
+**[Procedure's required cases]**
+
+If the following case is matched, please apply next modification.
+
+* If using the project generated from single blank project for JPA
+
+**[Modification method]**
+
+Please add the ``ResultMessagesLoggingInterceptor`` definition in one of the following files.
+
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/xxx-domain.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/xxx-domain.xml``
+
+.. code-block:: xml
+
+    <bean id="resultMessagesLoggingInterceptor"
+        class="org.terasoluna.gfw.common.exception.ResultMessagesLoggingInterceptor">
+        <property name="exceptionLogger" ref="exceptionLogger" />
+    </bean>
+    <aop:config>
+        <aop:advisor advice-ref="resultMessagesLoggingInterceptor"
+            pointcut="@within(org.springframework.stereotype.Service)" />
+    </aop:config>
+
+
+[Step 34] Apply the fixes of ``UserIdMDCPutFilter`` setting into ``spring-security.xml``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, changed the ``UserIdMDCPutFilter`` setting of ``spring-security.xml``.
+Please see the `GitHub single/issues#45 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/45>`_ about bug information.
+With this change, it becomes possible to include the login user name into the log of after finishing Spring Security processing.
+
+**[Procedure's required cases]**
+
+If the following case is matched, please apply next modification.
+
+* If using Spring Security as authentication and authorization processing
+
+**[Modification method]**
+
+Please remove the ``removeValue`` property of ``UserIdMDCPutFilter`` from one of the following files.
+
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
+
+.. code-block:: xml
+
+    <bean id="userIdMDCPutFilter" class="org.terasoluna.gfw.security.web.logging.UserIdMDCPutFilter">
+        <!-- ### Need to remove the 'removeValue' property ### -->
+    </bean>
+
+
+[Step 35] Apply the fixes of ``<distributionManagement>`` setting into ``pom.xml``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 1.0.2, the ``<distributionManagement>`` setting (terasolunaorg repositories) are removed from the ``pom.xml``.
+Please see the `GitHub multi/issues#8 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/8>`_ about bug information.
+
+**[Procedure's required cases]**
+
+This procedure is optional, but recommend to apply next modification.
+
+**[Modification method]**
+
+Please remove the ``<distributionManagement>`` settings or remove the terasolunaorg repositories(``terasoluna-gfw-releases``, ``terasoluna-gfw-snapshots``) from ``<distributionManagement>`` setting of the following file.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
+
+.. code-block:: xml
+
+    <distributionManagement>
+        <!-- ### Need to remove terasolunaorg repositories ### -->
+        <!--
+        <repository>
+            <id>terasoluna-gfw-releases</id>
+            <url>http://repo.terasoluna.org/nexus/content/repositories/terasoluna-gfw-releases/</url>
+        </repository>
+        <snapshotRepository>
+            <id>terasoluna-gfw-snapshots</id>
+            <url>http://repo.terasoluna.org/nexus/content/repositories/terasoluna-gfw-snapshots/</url>
+        </snapshotRepository>
+        -->
+    </distributionManagement>
+
+
+[Step 36] Apply the fixes of ``<relativePath>`` setting into ``pom.xml``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the ``<relativePath />`` setting has been added into ``pom.xml``.
+Please see the `GitHub multi/issues#36 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/36>`_ and `GitHub single/issues#46 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/46>`_ about bug information.
+With this change, the trouble with STS's initial import could be avoided.
+
+**[Procedure's required cases]**
+
+This procedure is optional, but recommend to apply next modification.
+
+**[Modification method]**
+
+Please add the ``<relativePath />`` element as a child element of ``<parent>`` into one of the following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+
+.. code-block:: xml
+
+    <parent>
+        <groupId>org.terasoluna.gfw</groupId>
+        <artifactId>terasoluna-gfw-parent</artifactId>
+        <version>5.0.0.RELEASE</version>
+        <relativePath /> <!-- ### Need to add ### -->
+    </parent>
+
+
+[Step 37] Apply the fixes of ``JdbcCodeList`` setting into ``xxx-codelist.xml``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the bean definition of ``jdbcTemplate`` for ``JdbcCodeList`` has been added in ``xxx-codelist.xml``.
+Please see the `GitHub multi/issues#39 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/39>`_ about bug information.
+With this change, it becomes possible to specify the fetch size to the select statement.
+
+**[Procedure's required cases]**
+
+If the following case is matched, recommend to apply next modification.
+
+* If using a large number of records  as ``JdbcCodeList``
+
+**[Modification method]**
+
+Please added the bean definition of ``jdbcTemplate`` & abstract bean of ``JdbcCodeList`` in the following file.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/src/main/resources/META-INF/spring/xxx-domain.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/xxx-domain.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/xxx-domain.xml``
+
+.. code-block:: xml
+
+    <bean id="jdbcTemplateForCodeList" class="org.springframework.jdbc.core.JdbcTemplate">
+        <property name="dataSource" ref="dataSource" />
+        <property name="fetchSize" value="${codelist.jdbc.fetchSize:1000}" />
+    </bean>
+
+    <bean id="AbstractJdbcCodeList"
+          class="org.terasoluna.gfw.common.codelist.JdbcCodeList" abstract="true">
+        <property name="jdbcTemplate" ref="jdbcTemplateForCodeList" />
+    </bean>
+
+And please perform procedures to apply the abstract bean to the ``JdbcCodeList`` bean definitions.
+
+* Specify abstract bean id to the ``parent`` attribute instead of ``class`` attribute
+* Remove the ``dataSource`` property.
+
+.. code-block:: xml
+
+    <bean id="CL_SAMPLE" parent="AbstractJdbcCodeList"> <!-- ### Need to edit ### -->
+        <property name="querySql" value="SELECT code, code_name FROM t_sample_codes ORDER BY code" />
+        <property name="valueColumn" value="code" />
+        <property name="labelColumn" value="code_name" />
+        <!-- ### Need to remove the 'dataSource' property ### -->
+    </bean>
+
+
+[Step 38] Apply the fixes of code list import settings into xxx-domain.xml
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, wildcard import has been used to import multiple code list definitions files in ``xxx-domain.xml``.
+Please see the `GitHub multi/issues#66 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/66>`_ and `GitHub single/issues#71 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/71>`_ about bug information.
+With this change, it becomes possible to import multiple files from nested directories.
+
+**[Procedure's required cases]**
+
+This procedure is optional. Please perform next modification, if feel the need.
+
+**[Modification method]**
+
+Please modify to use wildcard import in one of the following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/src/main/resources/META-INF/spring/xxx-domain.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/xxx-domain.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/xxx-domain.xml``
+
+.. code-block:: xml
+
+    <import resource="classpath*:META-INF/spring/**/*-codelist.xml" /> <!-- ### Need to edit ### -->
+
+
+[Step 39] Apply the fixes of ``CodeListInterceptor`` setting into ``spring-mvc.xml``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 1.0.2, ``CodeListInterceptor`` has been added into ``spring-mvc.xml``.
+Please see the `GitHub multi/issues#77 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/77>`_ and `GitHub single/issues#62 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/62>`_ about bug information.
+With this change, ``CodeList`` can be accessed from View component(e.g. JSP).
+
+**[Procedure's required cases]**
+
+This procedure is optional. Please perform next modification, if feel the need.
+
+**[Modification method]**
+
+Please add the ``CodeListInterceptor`` definition in one of the following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/src/main/resources/META-INF/spring/spring-mvc.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``
+
+.. code-block:: xml
+
+    <mvc:interceptors>
+
+        <!-- omit -->
+
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            <mvc:exclude-mapping path="/resources/**" />
+            <mvc:exclude-mapping path="/**/*.html" />
+            <bean class="org.terasoluna.gfw.web.codelist.CodeListInterceptor">
+                <property name="codeListIdPattern" value="CL_.+" />
+            </bean>
+        </mvc:interceptor>
+
+        <!-- omit -->
+
+    </mvc:interceptors>
+
+
+[Step 40] Apply the changes of parent ``pom.xml`` (multi)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the Spring IO Platform 1.1.1.RELEASE has been applied for version control of dependency libraries.
+With this change, build setting has been changed in the blank project.
+
+**[Procedure's required cases]**
+
+Part of this procedure is required.
+
+**[Modification method]**
+
+Please apply changes of blank project.
+
+
+[Step 40-1] ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+ .. note::
+
+    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+
+    * Select the "Files changed" tab
+    * Click the "32 changed files" link (open file list)
+    * Click the "pom.xml" link (Move to the file diff)
+
+
+Please remove ``<build>/<extensions>/<extension>`` settings if unnecessary. (Optional)
+
+  * ``org.apache.maven.archetype:archetype-packaging``
+  * ``org.apache.maven.wagon:wagon-ssh``
+  * ``org.apache.maven.archetype:archetype-packaging``
+
+Please remove ``<build>/<pluginManagement>`` settings if unnecessary. (Optional)
+
+  * ``org.apache.maven.plugins:maven-compiler-plugin``
+
+Please remove ``<reporting>`` settings if unnecessary. (Optional)
+
+  * ``org.apache.maven.plugins:maven-checkstyle-plugin``
+  * ``org.apache.maven.plugins:maven-javadoc-plugin``
+  * ``org.apache.maven.plugins:maven-project-info-reports-plugin``
+  * ``org.apache.maven.plugins:maven-resources-plugin``
+  * ``org.apache.maven.plugins:maven-site-plugin``
+  * ``org.apache.maven.plugins:maven-surefire-report-plugin``
+  * ``org.apache.maven.plugins:maven-jxr-plugin``
+  * ``org.codehaus.mojo:emma-maven-plugin``
+  * ``org.codehaus.mojo:findbugs-maven-plugin``
+
+Please remove `dependencies managed by the Spring IO Platform <http://docs.spring.io/platform/docs/1.1.1.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_ from ``<dependencyManagement>``. (Optional)
+
+  * ``org.apache.tomcat:tomcat-servlet-api``
+  * ``org.apache.tomcat:tomcat-jsp-api``
+  * etc ...
+
+Please remove unnecessary property from ``<properties>`` settings. (Optional)
+
+
+[Step 40-2] ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/pom.xml``
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+ .. note::
+
+    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+
+    * Select the "Files changed" tab
+    * Click the "32 changed files" link (open file list)
+    * Click the "projectName-domain/pom.xml" link (Move to the file diff)
+
+Please change to use the ``org.mockito:mockito-core`` (**Required**)
+
+* ``org.mockito:mockito-all`` -> ``org.mockito:mockito-core``
+
+Please add new library for unit testing into ``<dependencies>`` settings. (**Required by case**)
+
+* ``org.apache.tomcat.embed:tomcat-embed-el:test`` (If testing the Bean Validation, this library is required)
+
+.. code-block:: xml
+
+    <dependency>
+        <groupId>org.apache.tomcat.embed</groupId>
+        <artifactId>tomcat-embed-el</artifactId>
+        <scope>test</scope>
+    </dependency>
+
+Please specify scope into dependency settings. (**Required by case**)
+
+* If using library at unit testing only, the ``test`` scope is required.
+* If using library provided by application server, the ``provided`` scope is required.
+* If using library at application runtime, the ``runtime`` scope is required.
+
+[Step 40-3] ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-env/pom.xml``
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+ .. note::
+
+    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+
+    * Select the "Files changed" tab
+    * Click the "32 changed files" link (open file list)
+    * Click the "projectName-env/pom.xml" link (Move to the file diff)
+
+Please remove ``<build>/<plugins>`` settings if unnecessary. (Optional)
+
+  * ``org.apache.maven.plugins:maven-eclipse-plugin``
+
+
+[Step 40-4] ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/pom.xml``
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+ .. note::
+
+    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+
+    * Select the "Files changed" tab
+    * Click the "32 changed files" link (open file list)
+    * Click the "projectName-web/pom.xml" link (Move to the file diff)
+
+Please add new library for unit testing into ``<dependencies>`` settings. (**Required by case**)
+
+* ``org.apache.tomcat.embed:tomcat-embed-el:test`` (If testing the Bean Validation, this library is required)
+
+.. code-block:: xml
+
+    <dependency>
+        <groupId>org.apache.tomcat.embed</groupId>
+        <artifactId>tomcat-embed-el</artifactId>
+        <scope>test</scope>
+    </dependency>
+
+Please specify scope into dependency settings. (**Required by case**)
+
+* If using library at unit testing only, the ``test`` scope is required.
+* If using library provided by application server, the ``provided`` scope is required.
+* If using library at application runtime, the ``runtime`` scope is required.
+
+
+[Step 41] Apply the fixes of dependency settings of JDBC driver into ``pom.xml``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the JDBC driver settings has been improved in ``pom.xml``.
+Please see the `GitHub multi/issues#92 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/92>`_ about bug information.
+
+Improvements is follows.
+
+* Improve to can be use only H2 Database at local profile (In other words, improve to exclude the H2 Database's jar into war file for the production or testing)
+* Improve to remove the JDBC driver from the web project
+
+**[Procedure's required cases]**
+
+This procedure is optional. Please perform next modification, if feel the need.
+
+**[Modification method]**
+
+Please apply improvements in all of following files.
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/pom.xml``
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-env/pom.xml``
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/pom.xml``
+
+At first, please remove the H2 Database dependency definition from ``xxx-domain/pom.xml``.
+
+.. code-block:: xml
+
+    <!-- ### Need to remove the H2 Database ###
+    <dependency>
+        <groupId>com.h2database</groupId>
+        <artifactId>h2</artifactId>
+        <scope>runtime</scope>
+    </dependency>
+    -->
+
+Please add the H2 Database dependency definition into local profile of ``xxx-env/pom.xml``.
+
+.. code-block:: xml
+
+    <profile>
+        <id>local</id>
+        <activation>
+            <activeByDefault>true</activeByDefault>
+        </activation>
+        <properties>
+            <resource.directory>src/main/resources</resource.directory>
+            <buildFinalName>${project.artifactId}-${project.version}</buildFinalName>
+        </properties>
+        <!-- ### Need to add H2 Database dependency ### -->
+        <dependencies>
+            <dependency>
+                <groupId>com.h2database</groupId>
+                <artifactId>h2</artifactId>
+                <scope>runtime</scope>
+            </dependency>
+        </dependencies>
+    </profile>
+
+Please change the ``default`` profile settings in ``xxx-web/pom.xml``.
+
+* Change the profile id form ``default`` to ``local``
+* Add the ``warpack-with-env`` profile to generate war file including xxx-env.jar (Note: exclude H2 database)
+
+.. code-block:: xml
+
+    <profiles>
+        <profile>
+            <id>local</id> <!-- ### Need to edit ### -->
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <dependencies>
+                <dependency>
+                    <groupId>com.example</groupId>
+                    <artifactId>xxx-env</artifactId>
+                </dependency>
+            </dependencies>
+        </profile>
+        <profile>
+            <id>warpack</id>
+            <dependencies>
+            </dependencies>
+        </profile>
+        <!-- ### Need to add warpack-with-env ### -->
+        <profile>
+            <id>warpack-with-env</id>
+            <dependencies>
+                <dependency>
+                    <groupId>${project.groupId}</groupId>
+                    <artifactId>xxx-env</artifactId>
+                    <exclusions>
+                        <exclusion>
+                            <groupId>com.h2database</groupId>
+                            <artifactId>h2</artifactId>
+                        </exclusion>
+                    </exclusions>
+                </dependency>
+            </dependencies>
+        </profile>
+    </profiles>
+
+\
+
+ .. note:: About setting value of ``<groupId>`` or ``<artifactId>``
+
+    Please setting values of ``<groupId>`` and ``<artifactId>`` replace  by your project setting.
+
+At last, please remove the JDBC driver dependency from ``xxx-web/pom.xml``.
+
+
+[Step 42] Apply the changes of parent ``pom.xml`` (single)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, the Spring IO Platform 1.1.1.RELEASE has been applied for version control of dependency libraries.
+With this change, build setting has been changed in the blank project.
+
+**[Procedure's required cases]**
+
+This procedure is optional. Please perform next modification, if feel the need.
+
+**[Modification method]**
+
+Please remove the version tag from `dependency managed by the Spring IO Platform <http://docs.spring.io/platform/docs/1.1.1.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_ in following file.
+
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+
+e.g.)
+
+.. code-block:: xml
+
+    <dependency>
+        <!-- omit -->
+
+        <groupId>org.apache.tomcat</groupId>
+        <artifactId>tomcat-jsp-api</artifactId>
+        <!-- ### Remove version tag ### -->
+        <scope>provided</scope>
+
+        <!-- omit -->
+    </dependency>
+
+
+[Step 43] Apply the fixes of dependency settings for test into ``pom.xml``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, dependencies for unit testing has been added in ``pom.xml``.
+Please see the `GitHub single/issues#6 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/6>`_ about bug information.
+
+**[Procedure's required cases]**
+
+This procedure is optional. Please perform next modification, if feel the need.
+
+**[Modification method]**
+
+Please add dependencies for unit testing in following file.
+
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+
+.. code-block:: xml
+
+    </dependencies>
+
+        <!-- omit -->
+
+        <!-- ### Need to add dependencies for unit testing ### -->
+        <!-- Unit Test -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-el</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+* ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
+
+.. code-block:: xml
+
+    <!-- ### Need to add dependencies for unit testing ### -->
+    <classpathentry kind="lib"
+        path="testlib/hamcrest-core-1.3.jar"
+        sourcepath="libsrc/hamcrest-core-1.3-sources.jar" />
+    <classpathentry kind="lib"
+        path="testlib/junit-4.11.jar"
+        sourcepath="libsrc/junit-4.11-sources.jar" />
+    <classpathentry kind="lib"
+        path="testlib/mockito-core-1.10.8.jar"
+        sourcepath="libsrc/mockito-core-1.10.8-sources.jar" />
+    <classpathentry kind="lib"
+        path="testlib/objenesis-2.1.jar"
+        sourcepath="libsrc/objenesis-2.1-sources.jar" />
+    <classpathentry kind="lib"
+        path="testlib/spring-test-4.1.4.RELEASE.jar"
+        sourcepath="libsrc/spring-test-4.1.4.RELEASE-sources.jar" />
+    <classpathentry kind="lib"
+        path="testlib/tomcat-embed-el-7.0.57.jar"
+        sourcepath="libsrc/tomcat-embed-el-7.0.57-sources.jar" />
+
+\
+
+ .. note::
+
+    Jar files has been included into the downloaded zip file form the `Eclipse WTP Project of 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_.
+
+
+* ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
+
+.. code-block:: xml
+
+    <path id="build.test.classpath">
+        <path refid="build.classpath" />
+        <pathelement location="${testlib.dir}/hamcrest-core-1.3.jar"/>
+        <pathelement location="${testlib.dir}/junit-4.11.jar"/>
+        <pathelement location="${testlib.dir}/mockito-core-1.10.8.jar"/>
+        <pathelement location="${testlib.dir}/objenesis-2.1.jar"/>
+        <pathelement location="${testlib.dir}/spring-test-4.1.4.RELEASE.jar"/>
+        <pathelement location="${testlib.dir}/tomcat-embed-el-7.0.57.jar"/>
+    </path>
+
+
+[Step 44] Apply the fixes of dependency scope settings into ``pom.xml``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+From version 5.0.0, dependency scope of JDBC Driver has been changed in ``pom.xml``.
+Please see the `GitHub single/issues#60 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/60>`_ about bug information.
+
+**[Procedure's required cases]**
+
+This procedure is optional. Please perform next modification, if feel the need.
+
+**[Modification method]**
+
+Please change dependency scope of JDBC Driver from ``compile`` to ``runtime`` in following file.
+
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+
+.. code-block:: xml
+
+    </dependencies>
+
+        <!-- omit -->
+
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope> <!-- ### Need to edit ### -->
+        </dependency>
+
+        <!-- omit -->
+
+    </dependencies>
+
 
 |
 
