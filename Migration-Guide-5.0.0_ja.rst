@@ -83,7 +83,7 @@ Spring IO Platform 1.1.1以外で管理されているライブラリのバー�
 
 O / RマッパーとしてMyBatis3を使用する場合は、テンプレートプロジェクトから新しい開発プロジェクトを生成してください。
 
-* https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank (Recommended)
+* https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank (推奨)
 * https://github.com/terasolunaorg/terasoluna-gfw-web-blank
 
  .. note:: **org.tarasoluna.gfw:tarasoluna-gfw-mybatis3について**
@@ -390,7 +390,7 @@ blank projectの改善
       - **Required by case**
       - **Required by case**
     * - 23.
-      -  ``QueryEscapeUtils``のメソッドの仕様変更を適用
+      -  ``QueryEscapeUtils`` のメソッドの仕様変更を適用
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -400,7 +400,7 @@ blank projectの改善
       - **Required by case**
       - **Required by case**
     * - 25.
-      -  ``CompositeRequestDataValueProcessor``の仕様変更を適用
+      -  ``CompositeRequestDataValueProcessor`` の仕様変更を適用
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -514,27 +514,27 @@ blank projectの改善
       - Optional
       - Optional
     * - 40.
-      - 親 ``pom.xml``(マルチ) の変更を適用
+      - 親 ``pom.xml`` (マルチ) の変更を適用
       - **Required**
       - \-
       - \-
     * - 41.
-      -  ``pom.xml`` に設定しているJDBC driverの依存関係の修正を適用 
+      -  ``pom.xml`` に設定しているJDBC driverの依存関係の修正を適用
       - Optional
       - \-
       - \-
     * - 42.
-      - 親 ``pom.xml``(シングル) の変更を適用
+      - 親 ``pom.xml`` (シングル) の変更を適用
       - \-
       - Optional
       - \-
     * - 43.
-      -  ``pom.xml``のテスト用の依存関係設定の修正を適用
+      -  ``pom.xml`` のテスト用の依存関係設定の修正を適用
       - \-
       - Optional
       - Optional
     * - 44.
-      -  ``pom.xml``に設定している依存スコープの修正を適用
+      -  ``pom.xml`` に設定している依存スコープの修正を適用
       - \-
       - Optional
       - \-
@@ -549,7 +549,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
     O / RマッパーとしてMyBatis3を使用する場合は、テンプレートプロジェクトから新しい開発プロジェクトを生成してください。（つまり、MyBatis3の移行手順が提供されていません。）
 
-    * https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank (Recommended)
+    * https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank (推奨)
     * https://github.com/terasolunaorg/terasoluna-gfw-web-blank
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
@@ -738,18 +738,18 @@ site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
     </parent>
     <!-- omitted -->
 
-[Step 1-3] Eclipse WTP プロジェクトの場合
+[Step 1-3] Eclipse WTP Projectの場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 この `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
-からEclipse WTP プロジェクト用にダウンロードしたプロジェクトの更新手順はこちらの方法を使用します。
+からEclipse WTP Project用にダウンロードしたプロジェクトの更新手順はこちらの方法を使用します。
 
-更新手順については `Update libraries for using Eclipse WTP Project <#update-libraries-for-using-eclipse-wtp-project>`を参照してください。
+更新手順については `Update libraries for using Eclipse WTP Project <#update-libraries-for-using-eclipse-wtp-project>`_ を参照してください。
 
 [Step 2] ``ViewResolver`` のXML namespaceを使用する設定に修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.0.0から(Spring Framework 4.1から)、 `` ViewResolver`` 定義のXML名前空間が追加されました。
- `` ViewResolver`` 定義のXML名前空間を使用することを推奨します。
+5.0.0から(Spring Framework 4.1から)、 ``ViewResolver`` 定義のXML名前空間が追加されました。
+``ViewResolver`` 定義のXML名前空間を使用することを推奨します。
 
 **[手順の必要なケース]**
 
@@ -863,8 +863,8 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
 [Step 4] ``CsrfRequestDataValueProcessor`` の設定を修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- ``CsrfRequestDataValueProcessor`` のAPI仕様に、5.0.0(From Spring Security 3.2)から変更があります。
-具体的には、 `` create`` メソッド（ファクトリメソッド）が削除されました。
+``CsrfRequestDataValueProcessor`` のAPI仕様に、5.0.0(From Spring Security 3.2)から変更があります。
+具体的には、 ``create`` メソッド（ファクトリメソッド）が削除されました。
 
 **[手順の必要なケース]**
 
@@ -874,7 +874,7 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
 
 **[変更方法]**
 
- ``CsrfRequestDataValueProcessor`` のBean定義から ``factory-method`` を削除してください。
+``CsrfRequestDataValueProcessor`` のBean定義から ``factory-method`` を削除してください。
 
 以下のいずれかのファイルを修正してください。
 
@@ -933,7 +933,7 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
  * ``CsrfFilter``
  * ``CsrfAuthenticationStrategy``
 
-* CSRFエラー処理をした場合は、 `` AccessDeniedHandler`` (``<sec:access-denied-handler>``)の設定を変更または追加してください。
+* CSRFエラー処理をした場合は、 ``AccessDeniedHandler`` (``<sec:access-denied-handler>``)の設定を変更または追加してください。
 
 以下のいずれかのファイルを修正します。
 
@@ -1056,8 +1056,8 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
 
 
 [Step 7] Concurrent Session Control(``<sec:concurrency-control>``)のXML namespaceを使用する設定に修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.0から、Concurrent Session Control(``<sec:concurrency-control>``)のためのXML名前空間の使用を推奨します。
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.0.0から、Concurrent Session Control(``<sec:concurrency-control>``)のためのXML namespaceの使用を推奨します。
 
 **[手順の必要なケース]**
 
@@ -1069,7 +1069,7 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
 
 **[変更方法]**
 
- ``<sec:concurrency-control>`` タグを使用するように変更してください。 ``<sec:concurrency-control>`` を使用している場合、Concurrent Session Controlのためのコンポーネントが自動的に有効になります。
+``<sec:concurrency-control>`` タグを使用するように変更してください。 ``<sec:concurrency-control>`` を使用している場合、Concurrent Session Controlのためのコンポーネントが自動的に有効になります。
 
 * ``ConcurrentSessionFilter``
 * ``SessionRegistryImpl``
@@ -1096,7 +1096,7 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
 
  .. warning::
 
-     ``ConcurrentSessionControlStrategy`` はSpring Security 3.2から非推奨になりました。
+    ``ConcurrentSessionControlStrategy`` はSpring Security 3.2から非推奨になりました。
     移行後に ``<sec:concurrency-control>`` タグを使用せずにConcurrent Session Controlのためのコンポーネントを定義する場合は、"[ステップ8] Spring Securityの推奨されないAPIを置換"が必要になります。
 
 .. code-block:: xml
@@ -1152,14 +1152,14 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
 
 **[手順の必要なケース]**
 
-以下のケースを満たす場合、次の修正を行ってください。
+以下のケースと一致する場合、次の修正を行ってください。
 
 * Spring SecurityのConcurrent Session Controlを使用している場合
 * 移行後に ``<sec:concurrency-control>`` タグを使用せずにConcurrent Session Controlのためのコンポーネントを定義する場合
 
 **[変更方法]**
 
- ``ConcurrentSessionControlStrategy`` の代わりに ``ConcurrentSessionControlAuthenticationStrategy`` と ``RegisterSessionAuthenticationStrategy`` を使用するように変更してください。
+``ConcurrentSessionControlStrategy`` の代わりに ``ConcurrentSessionControlAuthenticationStrategy`` と ``RegisterSessionAuthenticationStrategy`` を使用するように変更してください。
 
  .. note::
 
@@ -1223,14 +1223,14 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
 **[手順の必要なケース]**
 
 この手順は任意になります。
-以下のケースにすべて一致し、かつ必要な場合、次の修正を行ってください。
+以下のケースとすべて一致し、かつ必要な場合、次の修正を行ってください。
 
 * Spring SecurityのCSRF対策を使用している場合
 * HTML標準の ``<form>`` タグと ``GET`` リクエストでの ``<spring:nestedPath>`` タグの組み合わせで使用している場合
 
 **[変更手順]**
 
- ``GET`` リクエストで ``<form:from method="GET">`` を使用するように変更してください。
+``GET`` リクエストで ``<form:from method="GET">`` を使用するように変更してください。
 
 .. code-block:: jsp
 
@@ -1257,7 +1257,7 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
         </spring:nestedPath>
     </form>
 
-or
+または
 
 .. code-block:: jsp
 
@@ -1276,7 +1276,7 @@ or
 [Step 10] ``@AuthenticationPrincipal`` を使用するようにアプリケーションを修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.0から(Spring Security 3.2から)、 ``@AuthenticationPrincipal`` はコントローラクラスのメソッドに`` UserDetails``を引き渡すために追加されました。
- ``@AuthenticationPrincipal`` を使用することを推奨します。
+``@AuthenticationPrincipal`` を使用することを推奨します。
 
 **[手順の必要なケース]**
 
@@ -1284,7 +1284,7 @@ or
 
 **[変更方法（推奨スタイル）]**
 
- ``<mvc:argument-resolvers>`` タグに ``AuthenticationPrincipalArgumentResolver`` を追加してください。
+``<mvc:argument-resolvers>`` タグに ``AuthenticationPrincipalArgumentResolver`` を追加してください。
 
 次のいずれかのファイルを変更してください。
 
@@ -1334,14 +1334,14 @@ Controllerクラスでは
 
 **[手順の必要なケース]**
 
-この手順は任意です。以下のケースにすべて一致し、かつ必要な場合、次の修正を行ってください。
+この手順は任意です。以下のケースとすべて一致し、かつ必要な場合、次の修正を行ってください。
 
 * Spring SecurityのCSRF対策を使用している場合
-* JSP（``<form:form>``タグを使用せずに）に、hiddenタグとしてCSRFトークン値を埋め込むロジックを実装する場合
+* JSP（ ``<form:form>`` タグを使用せずに）に、hiddenタグとしてCSRFトークン値を埋め込むロジックを実装する場合
 
 **[変更方法（推奨スタイル）]**
 
- ``<sec:csrfInput>`` を使用するように修正してください。
+``<sec:csrfInput>`` を使用するように修正してください。
 
 .. code-block:: jsp
 
@@ -1374,7 +1374,7 @@ Controllerクラスでは
 
 **[変更方法(推奨スタイル)]**
 
- ``<sec:csrfMetaTags>`` を使用するように修正してください。
+``<sec:csrfMetaTags>`` を使用するように修正してください。
 
 .. code-block:: jsp
 
@@ -1416,7 +1416,7 @@ Controllerクラスでは
 
 **[手順の必要なケース]**
 
-以下のケースに一致する場合、次の変更を行ってください。
+以下のケースと一致する場合、次の変更を行ってください。
 
 * ``<mvc:message-converters>`` タグに ``MappingJacksonHttpMessageConverter`` をカスタマイズする場合
 
@@ -1492,7 +1492,7 @@ Jackson 1.xのを使用してのであれば、修正するアプリケーショ
 
 **[手順の必要なケース]**
 
-以下のいずれかのに一致する場合、次の変更を行ってください。
+以下のいずれかのケースと一致する場合、次の変更を行ってください。
 
 * シリアライズまたはデシリアライズをカスタマイズするJackson 1.xのアノテーションを使用している場合
 * Jackson 1.xより提供されるインタフェース（または拡張クラス）を実装する場合
@@ -1516,7 +1516,7 @@ Jackson 2.4のクラスを使用するように変更してください。
     * ``org.codehaus.jackson.map.util.StdDateFormat`` -> ``com.fasterxml.jackson.databind.util.StdDateFormat``
     * more ...
 
- ``@JsonSerialize.include`` (``@JsonSerialize.include``は非推奨になりました)代わりに ``@JsonInclude`` 使用するように変更してください
+``@JsonSerialize.include`` (``@JsonSerialize.include``は非推奨になりました)代わりに ``@JsonInclude`` 使用するように変更してください
 
 .. code-block:: java
 
@@ -1547,7 +1547,7 @@ Jackson 2.4のクラスを使用するように変更してください。
 **[変更方法(推奨スタイル)]**
 
 Tiles 3.0ためのクラスを使用するように変更してください。
- ``<mvc:tiles>`` タグと ``<mvc:tiles-configurer>`` タグを使用することを推奨します。
+``<mvc:tiles>`` タグと ``<mvc:tiles-configurer>`` タグを使用することを推奨します。
 
 以下のいずれかのファイルを修正してください。
 
@@ -1671,7 +1671,7 @@ Tiles 3.0から、 ``tags-tiles-extras`` はJSPタグライブラリとして追
 
 **[変更方法]**
 
- ``tags-tiles-extras`` をtaglibに追加してください。
+``tags-tiles-extras`` をtaglibに追加してください。
 
 以下のいずれかのファイルを修正してください。
 
@@ -1873,7 +1873,7 @@ Bean Validation 1.1から、一部のAPIは非推奨になりました。
 
 **[変更方法]**
 
- ``@ExistInCodeList`` のメッセージキーに ``.message`` を追加してください。
+``@ExistInCodeList`` のメッセージキーに ``.message`` を追加してください。
 
 次のいずれかのファイルを変更してください。
 
@@ -1893,7 +1893,7 @@ Bean Validation 1.1から、一部のAPIは非推奨になりました。
 
     org.terasoluna.gfw.common.codelist.ExistInCodeList = Custom message for your application
 
-[Step 23] ``QueryEscapeUtils``のメソッドの仕様変更を適用
+[Step 23] ``QueryEscapeUtils`` のメソッドの仕様変更を適用
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.0から、 ``QueryEscapeUtils`` のメソッドの仕様は、バグ修正のために変更されました。
 バグ情報について `GitHub issues#148 <https://github.com/terasolunaorg/terasoluna-gfw/issues/148>`_ を参照してください。
@@ -1912,7 +1912,7 @@ Bean Validation 1.1から、一部のAPIは非推奨になりました。
 
 **[手順の必要なケース]**
 
-以下のケースのすべてと一致する場合、次の修正を行ってください。
+以下のケースとすべて一致する場合、次の修正を行ってください。
 
 * ワイルドカード文字をエスケープするために ``QueryEscapeUtils`` のメソッドを使用している場合。
 * '％' と '＿' をワイルドカード文字(全角ワイルドカード文字)としてサポートするデータベースを使用している場合。例:Oracle 11g。
@@ -1970,7 +1970,7 @@ Bean Validation 1.1から、一部のAPIは非推奨になりました。
 
 **[手順の必要なケース]**
 
-以下のいずれかのケースと一致する場合、次の修正を行ってください。
+以下のいずれかのケースと一致する場合、次の変更を行ってください。
 
 * ``RequestDataValueProcessor`` によって生成されたhiddenタグに、JavaScriptを使用してアクセスしている場合。
 * ``RequestDataValueProcessor`` によって生成されたhiddenタグに、自動化されたE2Eテストケース（Seleniumなど...）でアクセスしている場合。
@@ -1989,13 +1989,13 @@ hiddenタグの出力順序に関連して発生した問題の場合、
 
  .. note:: 表示されるメッセージについて
 
-    この変更により、  ``@ExistInCodeList``のデフォルトメッセージは表示されていない(代わりに、メッセージキーが表示されている)可能性があります。
+    この変更により、  ``@ExistInCodeList`` のデフォルトメッセージは表示されていない(代わりに、メッセージキーが表示されている)可能性があります。
 
 **[手順の必要なケース]**
 
-以下のケースのすべてと一致する場合、次の修正を行ってください。
+以下のケースとすべて一致する場合、次の修正を行ってください。
 
-* Beanの検証として、 ``@ ExistInCodeList`` のアノテーションを使用している場合。
+* Beanの検証として、 ``@ExistInCodeList`` のアノテーションを使用している場合。
 * terasoluna-gfw-commonのJARファイル内の ``ValidationMessages.properties`` の ``@ExistInCodeList`` のデフォルトのメッセージを使用している場合。
 
 **[変更方法]**
@@ -2058,7 +2058,7 @@ hiddenタグの出力順序に関連して発生した問題の場合、
 
 **[手順の必要なケース]**
 
-以下のケースを満たす場合、次の修正を適用してください。
+以下のケースと一致する場合、次の修正を適用してください。
 
 * この動作(例:JavaScriptを使用して)がアプリケーションですでに適用されてしまい解決したい場合。
 
@@ -2079,7 +2079,7 @@ hiddenタグの出力順序に関連して発生した問題の場合、
     アプリケーションの措置が5.0.0と同じである場合( ``<pagination>`` タグに ``disabledHref="javascript:void(0)"`` を設定していた場合)、アプリケーションの措置は削除することを推奨します。
 
 [Step 29]  ``ResultMessages.warn()`` の代わりに ``ResultMessages.warning()`` を使用するようにアプリケーションを変更
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.0から、 `the alert component of the Bootstrap <http://getbootstrap.com/components/#alerts>`_ との互換性をサポートするための ``ResultMessages.warn()`` メソッドの代わりに ``ResultMessages.warning()`` メソッドが追加されています。
 この変更により、 ``ResultMessages.warn()`` は非推奨なメソッドとなりました。
 
@@ -2093,7 +2093,7 @@ hiddenタグの出力順序に関連して発生した問題の場合、
 
 **[変更方法]**
 
- ``ResultMessages.warn()`` の代わりに ``ResultMessages.warning()`` を使用するようにアプリケーションを変更してください。それと必要に応じて、CSSファイルを変更してください。
+``ResultMessages.warn()`` の代わりに ``ResultMessages.warning()`` を使用するようにアプリケーションを変更してください。それと必要に応じて、CSSファイルを変更してください。
 
 
 [Step 30] 依存関係の定義にterasoluna-gfw-jodatimeを追加
@@ -2146,7 +2146,7 @@ hiddenタグの出力順序に関連して発生した問題の場合、
 
 [Step 31] ``DateFactory`` の代わりに ``JodaTimeDateFactory`` を使用するようにアプリケーションを変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.0から、terasoluna-gfw-commonからJoda Timeに依存するコンポーネントを分離するため ``DateFactory`` の代わりに``JodaTimeDateFactory`` が追加されています。
+5.0.0から、terasoluna-gfw-commonからJoda Timeに依存するコンポーネントを分離するため ``DateFactory`` の代わりに ``JodaTimeDateFactory`` が追加されています。
 この変更により、 ``DateFactory`` は非推奨なメソッドとなりました。
 
  .. note::
@@ -2171,7 +2171,7 @@ hiddenタグの出力順序に関連して発生した問題の場合、
 
 **[変更方法]**
 
- ``DateFactory`` の代わりに ``JodaTimeDateFactory`` を追加して使用するようにアプリケーションを変更してください。
+``DateFactory`` の代わりに ``JodaTimeDateFactory`` を追加して使用するようにアプリケーションを変更してください。
 
 Java file :
 
@@ -2236,7 +2236,7 @@ Bean定義ファイル :
 
 **[手順の必要なケース]**
 
-以下のケースのすべてと一致する場合は、次の修正を適用してください。
+以下のケースとすべて一致する場合は、次の修正を適用してください。
 
 * レイアウトエンジンとしてApacheのTileを使用している場合
 * ``BeanNameViewResolver`` を使用している場合
@@ -2244,7 +2244,7 @@ Bean定義ファイル :
 
 **[変更方法]**
 
-以下のファイルで、 ``BeanNameViewResolver``の順序を ``TilesViewResolver``の順序より低く変更してください。
+以下のファイルで、 ``BeanNameViewResolver`` の順序を ``TilesViewResolver`` の順序より低く変更してください。
 
 * ``YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-mvc.xml``
 
@@ -2479,18 +2479,18 @@ Bean定義ファイル :
     </mvc:interceptors>
 
 
-[Step 40] Apply the changes of parent ``pom.xml`` (multi)
+[Step 40] 親 ``pom.xml`` (マルチ) の変更を適用
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.0, the Spring IO Platform 1.1.1.RELEASE has been applied for version control of dependency libraries.
-With this change, build setting has been changed in the blank project.
+5.0.0から、Spring IO Platform 1.1.1.RELEASEは依存ライブラリのバージョン管理のため適用されています。
+この変更により、ビルド設定はblank projectに変更されました。
 
-**[Procedure's required cases]**
+**[手順の必要なケース]**
 
-Part of this procedure is required.
+この手順の一部は必要になります。
 
-**[Modification method]**
+**[変更方法]**
 
-Please apply changes of blank project.
+blank projectの変更を適用してください。
 
 
 [Step 40-1] ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
@@ -2498,24 +2498,23 @@ Please apply changes of blank project.
 
  .. note::
 
-    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+    変更内容の詳細は `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ を参照してください。
 
-    * Select the "Files changed" tab
-    * Click the "32 changed files" link (open file list)
-    * Click the "pom.xml" link (Move to the file diff)
+    * "Files changed" のタブを選択
+    * "32 changed files" のリンクをクリック (ファイルの一覧を開く)
+    * "pom.xml" のリンクをクリック (ファイルの差分に移動)
 
-
-Please remove ``<build>/<extensions>/<extension>`` settings if unnecessary. (Optional)
+不要な場合は、 ``<build>/<extensions>/<extension>`` を削除してください。 （推奨手順）
 
   * ``org.apache.maven.archetype:archetype-packaging``
   * ``org.apache.maven.wagon:wagon-ssh``
   * ``org.apache.maven.archetype:archetype-packaging``
 
-Please remove ``<build>/<pluginManagement>`` settings if unnecessary. (Optional)
+不要な場合は、 ``<build>/<pluginManagement>`` を削除してください。 （推奨手順）
 
   * ``org.apache.maven.plugins:maven-compiler-plugin``
 
-Please remove ``<reporting>`` settings if unnecessary. (Optional)
+不要な場合は、 ``<reporting>`` を削除してください。 (推奨手順）
 
   * ``org.apache.maven.plugins:maven-checkstyle-plugin``
   * ``org.apache.maven.plugins:maven-javadoc-plugin``
@@ -2527,13 +2526,13 @@ Please remove ``<reporting>`` settings if unnecessary. (Optional)
   * ``org.codehaus.mojo:emma-maven-plugin``
   * ``org.codehaus.mojo:findbugs-maven-plugin``
 
-Please remove `dependencies managed by the Spring IO Platform <http://docs.spring.io/platform/docs/1.1.1.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_ from ``<dependencyManagement>``. (Optional)
+``<dependencyManagement>`` から `dependencies managed by the Spring IO Platform <http://docs.spring.io/platform/docs/1.1.1.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_ を削除してください。 (推奨手順)
 
   * ``org.apache.tomcat:tomcat-servlet-api``
   * ``org.apache.tomcat:tomcat-jsp-api``
   * etc ...
 
-Please remove unnecessary property from ``<properties>`` settings. (Optional)
+``<properties>`` 設定から不必要なプロパティを削除してください。 (推奨手順)
 
 
 [Step 40-2] ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/pom.xml``
@@ -2541,19 +2540,19 @@ Please remove unnecessary property from ``<properties>`` settings. (Optional)
 
  .. note::
 
-    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+    変更内容の詳細は `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ を参照してください。
 
-    * Select the "Files changed" tab
-    * Click the "32 changed files" link (open file list)
-    * Click the "projectName-domain/pom.xml" link (Move to the file diff)
+    * "Files changed" のタブを選択
+    * "32 changed files" のリンクをクリック (ファイルの一覧を開く)
+    * "projectName-domain/pom.xml" のリンクをクリック (ファイルの差分に移動)
 
-Please change to use the ``org.mockito:mockito-core`` (**Required**)
+``org.mockito:mockito-core`` を使用するように変更してください (**必須手順**)
 
 * ``org.mockito:mockito-all`` -> ``org.mockito:mockito-core``
 
-Please add new library for unit testing into ``<dependencies>`` settings. (**Required by case**)
+``<dependencies>`` 設定にユニットテストのための新しいライブラリを追加してください。 (**条件付き必須手順**)
 
-* ``org.apache.tomcat.embed:tomcat-embed-el:test`` (If testing the Bean Validation, this library is required)
+* ``org.apache.tomcat.embed:tomcat-embed-el:test`` (Bean検証をテストする場合は、このライブラリが必要です)
 
 .. code-block:: xml
 
@@ -2563,24 +2562,24 @@ Please add new library for unit testing into ``<dependencies>`` settings. (**Req
         <scope>test</scope>
     </dependency>
 
-Please specify scope into dependency settings. (**Required by case**)
+依存関係の設定にスコープを指定してください。 (**条件付き必須手順**)
 
-* If using library at unit testing only, the ``test`` scope is required.
-* If using library provided by application server, the ``provided`` scope is required.
-* If using library at application runtime, the ``runtime`` scope is required.
+* ユニットテストでライブラリを使用している場合のみ、 ``test`` スコープが必要です。
+* アプリケーションサーバが提供するライブラリを使用している場合は、 ``provided`` スコープが必要です。
+* アプリケーション実行時にライブラリを使用している場合は、 ``runtime`` スコープが必要です。
 
 [Step 40-3] ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-env/pom.xml``
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
  .. note::
 
-    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+    変更内容の詳細は `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ を参照してください。
 
-    * Select the "Files changed" tab
-    * Click the "32 changed files" link (open file list)
-    * Click the "projectName-env/pom.xml" link (Move to the file diff)
+    * "Files changed" のタブを選択
+    * "32 changed files" のリンクをクリック (ファイルの一覧を開く)
+    * "projectName-env/pom.xml" のリンクをクリック (ファイルの差分に移動)
 
-Please remove ``<build>/<plugins>`` settings if unnecessary. (Optional)
+不要な場合は、 ``<build>/<plugins>`` の設定を削除してください。
 
   * ``org.apache.maven.plugins:maven-eclipse-plugin``
 
@@ -2590,15 +2589,15 @@ Please remove ``<build>/<plugins>`` settings if unnecessary. (Optional)
 
  .. note::
 
-    Detail of changes refer to `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ .
+    変更内容の詳細は `comparing page with 1.0.1.RELEASE and 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/compare/1.0.1.RELEASE...5.0.0.RELEASE>`_ を参照してください。
 
-    * Select the "Files changed" tab
-    * Click the "32 changed files" link (open file list)
-    * Click the "projectName-web/pom.xml" link (Move to the file diff)
+    * "Files changed" のタブを選択
+    * "32 changed files" のリンクをクリック (ファイルの一覧を開く)
+    * "projectName-web/pom.xml" のリンクをクリック (ファイルの差分に移動)
 
-Please add new library for unit testing into ``<dependencies>`` settings. (**Required by case**)
+``<dependencies>`` 設定にユニットテストのための新しいライブラリを追加してください。 (**条件付き必須手順**)
 
-* ``org.apache.tomcat.embed:tomcat-embed-el:test`` (If testing the Bean Validation, this library is required)
+* ``org.apache.tomcat.embed:tomcat-embed-el:test`` (Bean検証をテストする場合は、このライブラリが必要です)
 
 .. code-block:: xml
 
@@ -2608,36 +2607,36 @@ Please add new library for unit testing into ``<dependencies>`` settings. (**Req
         <scope>test</scope>
     </dependency>
 
-Please specify scope into dependency settings. (**Required by case**)
+依存関係の設定にスコープを指定してください。 (**条件付き必須手順**)
 
-* If using library at unit testing only, the ``test`` scope is required.
-* If using library provided by application server, the ``provided`` scope is required.
-* If using library at application runtime, the ``runtime`` scope is required.
+* ユニットテストでライブラリを使用している場合のみ、 ``test`` スコープが必要です。
+* アプリケーションサーバが提供するライブラリを使用している場合は、 ``provided`` スコープが必要です。
+* アプリケーション実行時にライブラリを使用している場合は、 ``runtime`` スコープが必要です。
 
 
-[Step 41] Apply the fixes of dependency settings of JDBC driver into ``pom.xml``
+[Step 41] ``pom.xml`` に設定しているJDBC driverの依存関係の修正を適用 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.0, the JDBC driver settings has been improved in ``pom.xml``.
-Please see the `GitHub multi/issues#92 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/92>`_ about bug information.
+5.0.0からは、JDBCドライバの設定は ``pom.xml`` で改善されました。
+バグ情報について `GitHub multi/issues#92 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/92>`_ を参照してください。
 
-Improvements is follows.
+改善は以下の通りになります。
 
-* Improve to can be use only H2 Database at local profile (In other words, improve to exclude the H2 Database's jar into war file for the production or testing)
-* Improve to remove the JDBC driver from the web project
+* ローカルプロファイルでのみH2 Databaseを使用することができるように改善 (つまり、製造やテストのためにwarファイルにH2 Databaseのjarファイルを除外するように改善)
+* WebプロジェクトからJDBCドライバを削除する改善
 
-**[Procedure's required cases]**
+**[手順の必要なケース]**
 
-This procedure is optional. Please perform next modification, if feel the need.
+この手順は任意です。必要な場合、次の修正を行ってください。
 
-**[Modification method]**
+**[変更方法]**
 
-Please apply improvements in all of following files.
+以下のファイルのすべてに改善を適用してください。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/pom.xml``
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-env/pom.xml``
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/pom.xml``
 
-At first, please remove the H2 Database dependency definition from ``xxx-domain/pom.xml``.
+まず、 ``xxx-domain/pom.xml`` からH2 Databaseの依存関係の定義を削除してください。
 
 .. code-block:: xml
 
@@ -2649,7 +2648,7 @@ At first, please remove the H2 Database dependency definition from ``xxx-domain/
     </dependency>
     -->
 
-Please add the H2 Database dependency definition into local profile of ``xxx-env/pom.xml``.
+``xxx-env/pom.xml`` のローカルプロファイルにH2 Databaseの依存関係の定義を追加してください。
 
 .. code-block:: xml
 
@@ -2672,10 +2671,10 @@ Please add the H2 Database dependency definition into local profile of ``xxx-env
         </dependencies>
     </profile>
 
-Please change the ``default`` profile settings in ``xxx-web/pom.xml``.
+``xxx-web/pom.xml`` の ``default` `のプロファイル設定を変更してください。
 
-* Change the profile id form ``default`` to ``local``
-* Add the ``warpack-with-env`` profile to generate war file including xxx-env.jar (Note: exclude H2 database)
+* ``default`` から ``default`` へプロファイルIDを変更
+* XXX-env.jarを含むwarファイルを生成するために、``warpack-with-env`` プロファイルを追加 (Note: H2 databaseは除外)
 
 .. code-block:: xml
 
@@ -2717,29 +2716,29 @@ Please change the ``default`` profile settings in ``xxx-web/pom.xml``.
 
 \
 
- .. note:: About setting value of ``<groupId>`` or ``<artifactId>``
+ .. note:: ``<groupId>`` や ``<artifactId>`` の値を設定することについて
 
-    Please setting values of ``<groupId>`` and ``<artifactId>`` replace  by your project setting.
+    プロジェクト設定によって、 ``<groupId>`` と ``<artifactId>`` の値を設定してください。
 
-At last, please remove the JDBC driver dependency from ``xxx-web/pom.xml``.
+最後に、 ``xxx-web/pom.xml`` からJDBCドライバの依存関係を削除してください。
 
 
-[Step 42] Apply the changes of parent ``pom.xml`` (single)
+[Step 42] 親 ``pom.xml`` (シングル) の変更を適用
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.0, the Spring IO Platform 1.1.1.RELEASE has been applied for version control of dependency libraries.
-With this change, build setting has been changed in the blank project.
+5.0.0から、Spring IO Platform 1.1.1.RELEASEは、依存ライブラリのバージョン管理のために適用います。
+この変更により、ビルド設定はblank projectで変更されました。
 
-**[Procedure's required cases]**
+**[手順の必要なケース]**
 
-This procedure is optional. Please perform next modification, if feel the need.
+この手順は任意です。必要な場合、次の修正を行ってください。
 
-**[Modification method]**
+**[変更方法]**
 
-Please remove the version tag from `dependency managed by the Spring IO Platform <http://docs.spring.io/platform/docs/1.1.1.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_ in following file.
+以下のファイルから `dependency managed by the Spring IO Platform <http://docs.spring.io/platform/docs/1.1.1.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_ のバージョンタグを削除してください。
 
 * ``$YOUR_SINGLE_PROJECT/pom.xml``
 
-e.g.)
+例:)
 
 .. code-block:: xml
 
@@ -2755,18 +2754,18 @@ e.g.)
     </dependency>
 
 
-[Step 43] Apply the fixes of dependency settings for test into ``pom.xml``
+[Step 43] ``pom.xml`` のテスト用の依存関係設定の修正を適用
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.0, dependencies for unit testing has been added in ``pom.xml``.
-Please see the `GitHub single/issues#6 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/6>`_ about bug information.
+5.0.0から、 ``pom.xml`` にユニットテストのための依存関係が追加されました。
+バグ情報について `GitHub single/issues#6 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/6>`_ を参照してください。
 
-**[Procedure's required cases]**
+**[手順の必要なケース]**
 
-This procedure is optional. Please perform next modification, if feel the need.
+この手順は任意です。必要な場合、次の修正を行ってください。
 
-**[Modification method]**
+**[変更方法]**
 
-Please add dependencies for unit testing in following file.
+以下のファイルのようにユニットテストの依存関係を追加してください。
 
 * ``$YOUR_SINGLE_PROJECT/pom.xml``
 
@@ -2829,7 +2828,7 @@ Please add dependencies for unit testing in following file.
 
  .. note::
 
-    Jar files has been included into the downloaded zip file form the `Eclipse WTP Project of 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_.
+    jarファイルは`Eclipse WTP Project of 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_ からダウンロードしたzipファイルに含まれています。
 
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
@@ -2847,18 +2846,18 @@ Please add dependencies for unit testing in following file.
     </path>
 
 
-[Step 44] Apply the fixes of dependency scope settings into ``pom.xml``
+[Step 44] ``pom.xml`` に設定している依存スコープの修正を適用
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.0, dependency scope of JDBC Driver has been changed in ``pom.xml``.
-Please see the `GitHub single/issues#60 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/60>`_ about bug information.
+5.0.0から、``pom.xml`` のJDBCドライバの依存スコープは変更されました。
+バグ情報について `GitHub single/issues#60 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/60>`_ を参照してください。
 
-**[Procedure's required cases]**
+**[手順の必要なケース]**
 
-This procedure is optional. Please perform next modification, if feel the need.
+この手順は任意です。必要な場合、次の修正を行ってください。
 
-**[Modification method]**
+**[変更方法]**
 
-Please change dependency scope of JDBC Driver from ``compile`` to ``runtime`` in following file.
+以下のファイルのようにJDBCドライバの依存関係のスコープを ``compile`` から ``runtime`` へ変更してください。
 
 * ``$YOUR_SINGLE_PROJECT/pom.xml``
 
@@ -2886,10 +2885,19 @@ Appendix
 
 .. _Migration-Guide-5.0.0-Appendix-UpdateLibrariesForUsingEclipseWTPProject:
 
-Eclipse WTP Projectを使っている場合のlibraryの更新
+Eclipse WTP プロジェクトを使っている場合のライブラリの更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_ からダウンロードされたEclipse WTP projectの更新手順は以下の通り。
+`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/>`_ から
+ダウンロードされたEclipse WTP プロジェクトの更新手順は以下の通り。
+
+ .. note::
+
+    O / RマッパーとしてMyBatis3を使用している場合は、Eclipse WTPのためのblank projectsを使用して、新しい開発プロジェクトを生成してください。 (つまり、MyBatis3の移行手順が提供されていない)
+
+    * https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE
+
+\
 
  .. note:: **Legend**
 
@@ -3787,7 +3795,7 @@ Eclipseが起動している場合、Eclipseを終了します。
 
 [Step 5]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-文字列を置換使用して、以下のすべてのファイルで参照されるライブラリを更新します。
+置換文字列を使用して、以下のすべてのファイルで参照されるライブラリを更新します。
 
 *  ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
 *  ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
