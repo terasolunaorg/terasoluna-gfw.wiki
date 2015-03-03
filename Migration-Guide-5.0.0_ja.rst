@@ -88,7 +88,7 @@ O / RマッパーとしてMyBatis3を使用する場合は、テンプレート�
 
  .. note:: **org.tarasoluna.gfw:tarasoluna-gfw-mybatis3について**
 
-    5.0.0から、MyBatis3のMavenアーティファクト（ `` org.tarasoluna.gfw：tarasoluna-GFW-mybatis3``）が依存するライブラリを解決するために追加されました。
+    5.0.0から、MyBatis3のMavenアーティファクト（ ``org.tarasoluna.gfw：tarasoluna-GFW-mybatis3``）が依存するライブラリを解決するために追加されました。
     つまり、クラスファイルを提供していません。
 
 \
@@ -242,7 +242,7 @@ blank projectの改善
       - **Required by case**
       - **Required by case**
     * - 9.
-      -  ``GET`` メソッドを使用している場合、 ``<form:from>`` タグにJSPを修正
+      -  ``GET`` メソッドを使用している場合、 ``<form:form>`` タグにJSPを修正
       - Optional
       - Optional
       - Optional
@@ -1215,10 +1215,10 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
     <!-- omitted -->
 
 
-[Step 9] ``GET`` メソッドを使用している場合、 ``<form:from>`` タグにJSPを修正
+[Step 9] ``GET`` メソッドを使用している場合、 ``<form:form>`` タグにJSPを修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.0から(Spring Security 3.2 + Spring Framework 4.0から)、 ``CsrfRequestDataValueProcessor`` の振る舞いが改善されました。
-具体的には、  ``<form:from method="GET">`` を使用する場合に、CSRFトークン値はhiddenタグとして出力がされません。 （つまり、CSRFトークン値は、クエリ文字列に含まれません）
+具体的には、  ``<form:form method="GET">`` を使用する場合に、CSRFトークン値はhiddenタグとして出力がされません。 （つまり、CSRFトークン値は、クエリ文字列に含まれません）
 
 **[手順の必要なケース]**
 
@@ -1230,7 +1230,7 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
 
 **[変更手順]**
 
-``GET`` リクエストで ``<form:from method="GET">`` を使用するように変更してください。
+``GET`` リクエストで ``<form:form method="GET">`` を使用するように変更してください。
 
 .. code-block:: jsp
 
@@ -1275,7 +1275,7 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
 
 [Step 10] ``@AuthenticationPrincipal`` を使用するようにアプリケーションを修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.0から(Spring Security 3.2から)、 ``@AuthenticationPrincipal`` はコントローラクラスのメソッドに`` UserDetails``を引き渡すために追加されました。
+5.0.0から(Spring Security 3.2から)、 ``@AuthenticationPrincipal`` はコントローラクラスのメソッドに ``UserDetails`` を引き渡すために追加されました。
 ``@AuthenticationPrincipal`` を使用することを推奨します。
 
 **[手順の必要なケース]**
@@ -1516,7 +1516,7 @@ Jackson 2.4のクラスを使用するように変更してください。
     * ``org.codehaus.jackson.map.util.StdDateFormat`` -> ``com.fasterxml.jackson.databind.util.StdDateFormat``
     * more ...
 
-``@JsonSerialize.include`` (``@JsonSerialize.include``は非推奨になりました)代わりに ``@JsonInclude`` 使用するように変更してください
+``@JsonSerialize.include`` ( ``@JsonSerialize.include`` は非推奨になりました)代わりに ``@JsonInclude`` 使用するように変更してください
 
 .. code-block:: java
 
@@ -1863,7 +1863,7 @@ Bean Validation 1.1から、一部のAPIは非推奨になりました。
 [Step 22] ``@ExistInCodeList`` の仕様変更を適用
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.0から、 ``@ExistInCodeList`` のメッセージキーの仕様は、バグ修正のために変更されました。
-バグ情報について`GitHub issues#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_ 参照してください。
+バグ情報について `GitHub issues#16 <https://github.com/terasolunaorg/terasoluna-gfw/issues/16>`_ 参照してください。
 
 **[手順の必要なケース]**
 
@@ -2671,7 +2671,7 @@ blank projectの変更を適用してください。
         </dependencies>
     </profile>
 
-``xxx-web/pom.xml`` の ``default` `のプロファイル設定を変更してください。
+``xxx-web/pom.xml`` の ``default`` のプロファイル設定を変更してください。
 
 * ``default`` から ``default`` へプロファイルIDを変更
 * XXX-env.jarを含むwarファイルを生成するために、``warpack-with-env`` プロファイルを追加 (Note: H2 databaseは除外)
@@ -2828,7 +2828,7 @@ blank projectの変更を適用してください。
 
  .. note::
 
-    jarファイルは`Eclipse WTP Project of 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_ からダウンロードしたzipファイルに含まれています。
+    jarファイルは `Eclipse WTP Project of 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_ からダウンロードしたzipファイルに含まれています。
 
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
