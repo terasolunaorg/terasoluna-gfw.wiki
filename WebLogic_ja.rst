@@ -1,6 +1,19 @@
 WebLogicを利用する際の注意点
 ********************************************************************************
 
+.. list-table:: 確認環境のバージョン情報
+    :widths: 25 25 25 25
+    :header-rows: 1
+
+    * - OS
+      - Java
+      - Weblogic
+      - Browser
+    * - CentOS 6.5
+      - 1.7.0_72
+      - Weblogic 12.1.3
+      - Firefox ESR 31 (31.3.0)
+
 weblogic.xmlの追加
 ================================================================================
 
@@ -104,16 +117,10 @@ commons-fileuploadの利用
  
     <bean id="multipartResolver"
         class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
-        <!-- about header size + filesize for WebLogic size -->
-        <property name="maxUploadSize" value="#{${file.upload.request.header.size}+#{${file.upload.request.body.size}}" />
-        <property name="maxInMemorySize" value = "#{${file.upload.memory.size}}" />
+        <property name="maxUploadSize" value="10240000" />
+        <property name="maxInMemorySize" value="3000000" />
     </bean>
 
-- \ ``maxUploadSize``\ はアップロードするファイルサイズの上限である。
+- \ ``maxUploadSize``\ はアップロードするファイルサイズ(byte単位)の上限である。（httpのheaderとbodyを合わせたサイズである。）
 
- - \ ``file.upload.request.body.size``\ でファイルサイズの上限を指定。（byte指定）
- - \ ``file.upload.request.header.size``\ は環境によって変わるため、環境に合わせて変更すること。
-
-- \ ``maxInMemorySize``\ は指定したサイズを超えた場合に一時ディレクトリにファイルを順次出力する。（ファイルアップロードの1リクエストで使用するメモリサイズの指定）（header含むサイズ）
-
- - \ ``file.upload.memory.size``\ に指定すること。（byte指定）
+- \ ``maxInMemorySize``\ は指定したサイズを超えた場合に一時ディレクトリにファイルを順次出力する。（ファイルアップロードの1リクエストで使用するメモリサイズの指定:byte単位）（header含むサイズ）
