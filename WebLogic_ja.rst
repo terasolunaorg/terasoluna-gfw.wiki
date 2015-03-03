@@ -2,16 +2,18 @@ WebLogicを利用する際の注意点
 ********************************************************************************
 
 .. list-table:: 確認環境のバージョン情報
-    :widths: 25 25 25 25
+    :widths: 20 20 20 20 20
     :header-rows: 1
 
-    * - OS
+    * - terasoluan-gfw
+      - OS
       - Java
-      - Weblogic
+      - WebLogic
       - Browser
-    * - CentOS 6.5
-      - 1.7.0_72
-      - Weblogic 12.1.3
+    * - 5.0.0.RELEASE
+      - CentOS 6.5
+      - Java SE 7u72
+      - WebLogic 12.1.3
       - Firefox ESR 31 (31.3.0)
 
 weblogic.xmlの追加
@@ -118,7 +120,7 @@ commons-fileuploadの利用
     <bean id="multipartResolver"
         class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
         <property name="maxUploadSize" value="10240000" />
-        <property name="maxInMemorySize" value="3000000" />
+        <property name="maxInMemorySize" value="131072" />
     </bean>
 
 - \ ``maxUploadSize``\ はアップロードするファイルサイズ(byte単位)の上限である。（httpのheaderとbodyを合わせたサイズである。）
