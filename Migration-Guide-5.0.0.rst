@@ -65,11 +65,11 @@ From version 5.0.0, the Spring IO Platform 1.1.1.RELEASE has been applied for ve
 
 Migration considerations from version 1.0.x is following.
 
-* Jackson has been updated form 1.9.7 to 2.4.4
-* Apache Tiles has been updated form 2.2.2 to 3.0.5
-* Hibernate Validator has been updated form 4.3.1.Final to 5.1.3.Final (Bean Validation has been updated from 1.0 to 1.1)
+* Jackson has been updated from 1.9.7 to 2.4.4
+* Apache Tiles has been updated from 2.2.2 to 3.0.5
+* Hibernate Validator has been updated from 4.3.1.Final to 5.1.3.Final (Bean Validation has been updated from 1.0 to 1.1)
 * Joda-Time has been updated from 2.2 to 2.5
-* Apache Commons DBCP has been updated form 1.2.2.patch_DBCP264_DBCP372 to 2.0.1
+* Apache Commons DBCP has been updated from 1.2.2.patch_DBCP264_DBCP372 to 2.0.1
 * Hibernate ORM has been updated from 4.2.3.Final to 4.3.7.Final (Java Persistence API has been updated from 2.0 to 2.1)
 
 Updated the version of libraries managed outside the Spring IO Platform 1.1.1
@@ -243,7 +243,7 @@ Migration procedures are as follows.
       - **Required by case**
       - **Required by case**
     * - 9.
-      - Modify jsp to use the ``<form:from>`` tag when request using http GET method
+      - Modify jsp to use the ``<form:form>`` tag when request using http GET method
       - Optional
       - Optional
       - Optional
@@ -1217,10 +1217,10 @@ This settings is deprecated style(e.g. Configuration method that is described in
     <!-- omitted -->
 
 
-[Step 9] Modify jsp to use the ``<form:from>`` tag when request using http GET method
+[Step 9] Modify jsp to use the ``<form:form>`` tag when request using http GET method
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 5.0.0(From Spring Security 3.2 + Spring Framework 4.0), behavior of ``CsrfRequestDataValueProcessor`` has been improved.
-Specifically, when using the ``<form:from method="GET">``, the CSRF token value is not output as hidden tag. (In other words, the CSRF token value is not included in the query string)
+Specifically, when using the ``<form:form method="GET">``, the CSRF token value is not output as hidden tag. (In other words, the CSRF token value is not included in the query string)
 
 **[Procedure's required cases]**
 
@@ -1232,7 +1232,7 @@ Please perform next modification, if all of following cases are matched and feel
 
 **[Modification method]**
 
-Please modify to use ``<form:from method="GET">`` at ``GET`` request.
+Please modify to use ``<form:form method="GET">`` at ``GET`` request.
 
 .. code-block:: jsp
 
@@ -1592,7 +1592,7 @@ This settings is legacy style.
 
 **[For reference]**
 
-This settings is invalid form 5.0.0.
+This settings is invalid from 5.0.0.
 
 .. code-block:: xml
 
@@ -2679,7 +2679,7 @@ Please add the H2 Database dependency definition into local profile of ``xxx-env
 
 Please change the ``default`` profile settings in ``xxx-web/pom.xml``.
 
-* Change the profile id form ``default`` to ``local``
+* Change the profile id from ``default`` to ``local``
 * Add the ``warpack-with-env`` profile to generate war file including xxx-env.jar (Note: exclude H2 database)
 
 .. code-block:: xml
@@ -2834,7 +2834,7 @@ Please add dependencies for unit testing in following file.
 
  .. note::
 
-    Jar files has been included into the downloaded zip file form the `Eclipse WTP Project of 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_.
+    Jar files has been included into the downloaded zip file from the `Eclipse WTP Project of 5.0.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.0.RELEASE>`_.
 
 
 * ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``

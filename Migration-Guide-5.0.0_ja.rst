@@ -242,7 +242,7 @@ blank projectの改善
       - **Required by case**
       - **Required by case**
     * - 9.
-      -  ``GET`` メソッドを使用している場合、 ``<form:from>`` タグにJSPを修正
+      -  ``GET`` メソッドを使用している場合、 ``<form:form>`` タグにJSPを修正
       - Optional
       - Optional
       - Optional
@@ -1215,10 +1215,10 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
     <!-- omitted -->
 
 
-[Step 9] ``GET`` メソッドを使用している場合、 ``<form:from>`` タグにJSPを修正
+[Step 9] ``GET`` メソッドを使用している場合、 ``<form:form>`` タグにJSPを修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.0から(Spring Security 3.2 + Spring Framework 4.0から)、 ``CsrfRequestDataValueProcessor`` の振る舞いが改善されました。
-具体的には、  ``<form:from method="GET">`` を使用する場合に、CSRFトークン値はhiddenタグとして出力がされません。 （つまり、CSRFトークン値は、クエリ文字列に含まれません）
+具体的には、  ``<form:form method="GET">`` を使用する場合に、CSRFトークン値はhiddenタグとして出力がされません。 （つまり、CSRFトークン値は、クエリ文字列に含まれません）
 
 **[手順の必要なケース]**
 
@@ -1230,7 +1230,7 @@ REST APIを開発する場合、 ``@RestController`` は ``@Controller`` 代わ�
 
 **[変更手順]**
 
-``GET`` リクエストで ``<form:from method="GET">`` を使用するように変更してください。
+``GET`` リクエストで ``<form:form method="GET">`` を使用するように変更してください。
 
 .. code-block:: jsp
 
