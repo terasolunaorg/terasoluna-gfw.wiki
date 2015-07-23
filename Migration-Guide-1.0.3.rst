@@ -18,7 +18,7 @@ Updated the Spring Framework to 3.2.14
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 1.0.3, Spring Framework has been updated to 3.2.14.RELEASE to fix important bugs.
 
-* [\ `SPR-13136 <https://jira.spring.io/browse/SPR-13136>`_\ ] XML input vulnerability based on DTD declaration (CVE-2015-3192)
+* [\ `CVE-2015-3192 <http://pivotal.io/security/cve-2015-3192>`_\ ] DoS Attack with XML Input (`SPR-13136 <https://jira.spring.io/browse/SPR-13136>`_\)
 
 
 |
@@ -57,7 +57,7 @@ Migration procedures are as follows.
 [Step 1] Update dependency libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Please update TERASOLUNA Global Framework Common Library and dependency libraries.
+Update TERASOLUNA Global Framework Common Library and dependency libraries.
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
@@ -125,7 +125,7 @@ Update pom file in your project. (``$YOUR_SINGLE_PROJECT/pom.xml``)
 This update procedure is for Eclipse WTP project which is downloaded
 from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_.
 
-Please refer to `Update libraries for using Eclipse WTP Project <#update-libraries-for-using-eclipse-wtp-project>`_ about update procedures.
+For update procedures, refer to `Update libraries for using Eclipse WTP Project <#update-libraries-for-using-eclipse-wtp-project>`_ .
 
 |
 
@@ -156,7 +156,7 @@ Download the `Eclipse WTP Project of 1.0.3.RELEASE <https://github.com/terasolun
 
 [Step 2]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-If Eclipse is running, please stop the Eclipse.
+If Eclipse is running, stop the Eclipse.
 
 [Step 3]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
