@@ -14,6 +14,15 @@ Main changes in version 1.0.3 are following.
 
 * Updated the Spring Framework to 3.2.14
 
+.. note:: **About security vulnerability of JSTL**
+
+    The JSTL 1.2 has the security vulnerability in some tags for XML operation.
+    For security vulnerability of JSTL, refer to \ `CVE-2015-0254 <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-0254>`_\ .
+    If problem tags is used, modify to use the ``org.apache.taglibs:taglibs-standard-jstlel:1.2.3+`` instead of the ``javax.servlet:jstl:1.2`` .
+
+    For update procedures, refer to \ `Update JSTL <#update-jstl>`_\ .
+
+
 Updated the Spring Framework to 3.2.14
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 1.0.3, Spring Framework has been updated to 3.2.14.RELEASE to fix important bugs.
@@ -532,6 +541,107 @@ Update the referenced libraries in all of the following files, using replace str
       - \*
       - \*
       - \*
+
+Update JSTL
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If problem tags is used, modify to use the ``org.apache.taglibs:taglibs-standard-jstlel:1.2.3+`` instead of the ``javax.servlet:jstl:1.2``.
+For target tags, refer to \ `CVE-2015-0254 <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-0254>`_\ .
+
+.. note::
+
+      Latest version of \ `org.apache.taglibs:taglibs-standard-jstlel <http://mvnrepository.com/artifact/org.apache.taglibs/taglibs-standard-jstlel/>`_\  is 1.2.5 at the time of 1.0.3 release.
+
+
+Using Maven Multiple Projects
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Exclude the ``javax.servlet:jstl`` and add the ``org.apache.taglibs:taglibs-standard-jstlel:1.2.3+`` in the ``<dependencyManagement>``.
+(``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
+
+.. code-block:: xml
+
+    <dependencyManagement>
+        </dependencies>
+
+            <!-- omit -->
+
+            <dependency> <!-- ### Need to add ### -->
+                <groupId>org.terasoluna.gfw</groupId>
+                <artifactId>terasoluna-gfw-web</artifactId>
+                <version>${terasoluna.gfw.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>javax.servlet</groupId>
+                        <artifactId>jstl</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
+            <dependency> <!-- ### Need to add ### -->
+                <groupId>org.apache.taglibs</groupId>
+                <artifactId>taglibs-standard-jstlel</artifactId>
+                <version>${taglibs-standard-jstlel.version}</version>
+            </dependency>
+
+            <!-- omit -->
+
+        </dependencies>
+    </dependencyManagement>
+
+    <properties>
+        <!-- omit -->
+        <taglibs-standard-jstlel.version>1.2.5</taglibs-standard-jstlel.version> <!-- ### Need to add ### -->
+        <!-- omit -->
+    </properties>
+
+\
+
+ .. note:: **Method of manage the version**
+
+    We will recommended to manage the version using property(e.g. ``${taglibs-standard-jstlel.version}``).
+
+
+Add the ``org.apache.taglibs:taglibs-standard-jstlel`` in the web project.
+(``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/pom.xml``)
+
+.. code-block:: xml
+
+    <dependency> <!-- ### Need to add ### -->
+        <groupId>org.apache.taglibs</groupId>
+        <artifactId>taglibs-standard-jstlel</artifactId>
+    </dependency>
+
+
+Using Maven Single Project
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Exclude the ``javax.servlet:jstl``.
+(``$YOUR_SINGLE_PROJECT/pom.xml``)
+
+.. code-block:: xml
+
+    <dependency>
+        <groupId>org.terasoluna.gfw</groupId>
+        <artifactId>terasoluna-gfw-web</artifactId>
+        <exclusions> <!-- ### Need to add ### -->
+            <exclusion>
+                <groupId>javax.servlet</groupId>
+                <artifactId>jstl</artifactId>
+            </exclusion>
+        </exclusions>
+    </dependency>
+
+Add the ``org.apache.taglibs:taglibs-standard-jstlel``.
+(``$YOUR_SINGLE_PROJECT/pom.xml``)
+
+.. code-block:: xml
+
+    <dependency> <!-- ### Need to add ### -->
+        <groupId>org.apache.taglibs</groupId>
+        <artifactId>taglibs-standard-jstlel</artifactId>
+        <version>1.2.5</version>
+    </dependency>
 
 .. raw:: latex
 
