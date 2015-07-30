@@ -24,7 +24,7 @@ JBoss EAPを利用する際の注意点
 JBoss EAP(JBoss Enterprise Application Platform)環境においてTERASOLUNA Server Framework for Java (5.x)を使用する場合、
 以下の設定が必要となる。
 
-* jboss-deployment-structure.xmlの作成と設定
+* \ ``jboss-deployment-structure.xml``\ の作成と設定
 * URIエンコーディングの設定
 * ファイルアップロード（Commons FileUpload）の設定
 
@@ -33,11 +33,11 @@ jboss-deployment-structure.xmlの作成と設定
 ====================================================================================================================
 
 | JBossのサーバライブラリとTERASOLUNA Server Framework for Java (5.x)で使用しているライブラリが競合した場合、JBoss側のライブラリが優先されるため、正常に動作しないことがある。
-| そのため、jboss-deployment-structure.xmlを作成し、JBoss側のライブラリを除外（一部、参照）する設定が必要となる。
-| jboss-deployment-structure.xmlは、WEB-INF直下に配置する。
+| そのため、\ ``jboss-deployment-structure.xml``\ を作成し、JBoss側のライブラリを除外（一部、参照）する設定が必要となる。
+| \ ``jboss-deployment-structure.xml``\ は、WEB-INF直下に配置する。
 
 
-:file:`WEB-INF/jboss-deployment-structure.xml`
+``WEB-INF/jboss-deployment-structure.xml``
 
 .. code-block:: xml
 
@@ -71,19 +71,19 @@ jboss-deployment-structure.xmlの作成と設定
      - 説明
    * - | (1)
      - | JBossのJava EEライブラリを除外する設定。Bean Validationライブラリ、JPAライブラリの競合を避けるために設定。
-     - | この設定を行わない場合、WARのデプロイ時にエラーが発生する。
+       | この設定を行わない場合、WARのデプロイ時にエラーが発生する。
    * - | (2)
      - | JBossのJavaServer Facesライブラリを除外する設定。Bean Validationライブラリの競合を避けるため、(1)と合わせて設定する必要がある。
    * - | (3)
      - | JBossのSLF4Jライブラリを除外する設定。この設定を行わない場合、アプリケーションログが出力されない。
    * - | (4)
-     - | JBossのHibernate Validationライブラリを除外する設定。この設定を行わない場合、Hibernate Validationが正常に動作しない。
+     - | JBossのHibernate Validatorライブラリを除外する設定。この設定を行わない場合、Hibernate Validatorが正常に動作しない。
    * - | (5)
-     - | JBossのjavax.annotation.apiライブラリを参照する設定。この設定を行わない場合、@Resourceアノテーションによるインジェクションが動作しない。
+     - | JBossのjavax.annotation.apiライブラリを参照する設定。この設定を行わない場合、\ ``@Resource``\ アノテーションによるインジェクションが動作しない。
    * - | (6)
      - | JBossのServletライブラリを参照する設定。(1)、(2)を合わせて設定すると、必要なServletライブリも除外されてしまうため、参照設定を個別に追加している。
    * - | (7)
-     - | JBossのJPAサブシステムが働かないように除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。
+     - | JBossのJPAサブシステムが働かないように除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。(O/R MapperとしてJPAを使う場合は本設定が必要)
 
 
 URIエンコーディングの設定
@@ -92,9 +92,9 @@ URIエンコーディングの設定
 | これを回避するためには、以下のURIエンコーディングの設定が必要となる。
 
 
-:file:`{JBOSS_HOME}/standalone/configuration/standalone.xml`
+``{JBOSS_HOME}/standalone/configuration/standalone.xml``
 
-<extensions>タグの次に以下の設定を追加する
+\ ``<extensions>``\ タグの次に以下の設定を追加する
 
 
 .. code-block:: xml
