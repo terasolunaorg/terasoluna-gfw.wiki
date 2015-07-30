@@ -14,7 +14,9 @@ Main changes in version 1.0.3 are following.
 
 * Updated the Spring Framework to 3.2.14
 
-.. note:: **About security vulnerability of JSTL**
+\
+
+ .. note:: **About security vulnerability of JSTL**
 
     The JSTL 1.2 has the security vulnerability in some tags for XML operation.
     For security vulnerability of JSTL, refer to \ `CVE-2015-0254 <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-0254>`_\ .
@@ -548,7 +550,7 @@ Update JSTL
 If problem tags is used, modify to use the ``org.apache.taglibs:taglibs-standard-jstlel:1.2.3+`` instead of the ``javax.servlet:jstl:1.2``.
 For target tags, refer to \ `CVE-2015-0254 <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-0254>`_\ .
 
-.. note::
+ .. note::
 
       Latest version of \ `org.apache.taglibs:taglibs-standard-jstlel <http://mvnrepository.com/artifact/org.apache.taglibs/taglibs-standard-jstlel/>`_\  is 1.2.5 at the time of 1.0.3 release.
 
