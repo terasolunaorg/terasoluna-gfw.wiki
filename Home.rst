@@ -13,3 +13,9 @@ Migrating Guide
 * `1.0.2 to 1.0.3 <Migration-Guide-1.0.3>`_
 * `1.0.1 to 1.0.2 <Migration-Guide-1.0.2>`_
 * `1.0.0 to 1.0.1 <Migration-Guide-1.0.1>`_
+
+Notes for each application server
+================================================================================
+
+* `WebLogic (Japanese) <WebLogic_ja>`_
+* `JBoss EAP (Japanese) <JBoss_ja>`_
