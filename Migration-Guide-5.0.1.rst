@@ -20,23 +20,23 @@ Main changes in version 5.0.1 are following.
 
 Updated the Spring Framework to 4.1.7
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.1, the Spring Framework has been updated to 4.1.7.RELEASE for resolving the security vulnerability.
+At version 5.0.1, the Spring Framework has been updated to 4.1.7.RELEASE to resolve the security vulnerability.
 
 * [\ `CVE-2015-3192 <http://pivotal.io/security/cve-2015-3192>`_\ ] DoS Attack with XML Input (`SPR-13136 <https://jira.spring.io/browse/SPR-13136>`_\)
 
 
 Updated the JSTL to 1.2.5
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.1, the JSTL has been updated to 1.2.5 for resolving the security vulnerability.
+At version 5.0.1, the JSTL has been updated to 1.2.5 to resolve the security vulnerability.
 
 * [\ `CVE-2015-0254 <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-0254>`_\ ] XXE and RCE via XSL extension in JSTL XML tags
 
 
 Updated the Spring IO Platform to 1.1.3
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.1, the Spring IO Platform has been updated to 1.1.3.RELEASE.
-This update is for resolving two security vulnerabilities of the above.
-As a result, following libraries has been updated.
+At version 5.0.1, the Spring IO Platform has been updated to 1.1.3.RELEASE.
+This update is due to two security vulnerabilities above.
+As a result, following libraries have been updated.
 
 * Updated the Spring Security to 3.2.7.RELEASE
 * Updated the Spring Data Commons to 1.9.3.RELEASE
@@ -47,21 +47,21 @@ As a result, following libraries has been updated.
 * Updated the SLF4J to 1.7.12
 * Updated the Hibernate ORM to 4.3.10.Final
 
-Changed some specifications in common library according to fixing bugs
+Changed some specifications in common library according to bug fixes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.1, some specifications in common library have been changed according to fixing the following bugs in 5.0.0.RELEASE.
+At version 5.0.1, some specifications in common library have been changed according to the following bugs in 5.0.0.RELEASE.
 
-* [\ `#285 <https://github.com/terasolunaorg/terasoluna-gfw/issues/285>`_\ ] There are cases that cannot access Code List from the jsp
+* [\ `#285 <https://github.com/terasolunaorg/terasoluna-gfw/issues/285>`_\ ] There are cases that JSP cannot access Code List
 * [\ `#297 <https://github.com/terasolunaorg/terasoluna-gfw/issues/297>`_\ ] f:query throws ConverterNotFoundException when the target object contains nested field
 
 
 Improved blank projects
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-From version 5.0.1, some setting files in blank projects have been improved.
+At version 5.0.1, some configuration files in blank projects have been improved.
 
 * [\ `multi#126 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/126>`_\ ] [\ `single#99 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/99>`_\ ] Use property to resolve a log output directory in logback.xml
 * [\ `single#105 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/105>`_\ ] ``logback.xml`` is different between terasoluna-gfw-web-multi-blank and terasoluna-gfw-web-blank
-* [\ `multi#110 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/110>`_\ ] When deploy as root context, can't be go back to the top page
+* [\ `multi#110 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/110>`_\ ] When deploy as root context, it's unavailable to be go back to the top page
 * [\ `multi#131 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/131>`_\ ] Specify UTF-8 as default encoding to ``<jdbc:script >``
 
 
@@ -194,7 +194,7 @@ Update TERASOLUNA Server Framework for Java (5.x) Common Library and dependency 
 **[Procedure's required cases]**
 
 This procedure is required.
-With this update, two security vulnerabilities and common library's bug fixes has been resolved.
+With this update, two security vulnerabilities and common library's bugs has been resolved.
 
 [Step 1-1] Using Maven Multiple Projects
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
