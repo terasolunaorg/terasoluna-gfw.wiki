@@ -4,6 +4,8 @@ Migrating Guide
 5.0.x
 --------------------------------------------------------------------------------
 
+* `5.0.0 to 5.0.1 (English) <Migration-Guide-5.0.1>`_
+* `5.0.0 to 5.0.1 (Japanese) <Migration-Guide-5.0.1_ja>`_
 * `1.0.1 to 5.0.0 (English) <Migration-Guide-5.0.0>`_
 * `1.0.1 to 5.0.0 (Japanese) <Migration-Guide-5.0.0_ja>`_
 
