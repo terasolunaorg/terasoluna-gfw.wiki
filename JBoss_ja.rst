@@ -14,7 +14,7 @@ JBoss EAPを利用する際の注意点
     * - 5.1.0.RELEASE
       - CentOS 6.5
       - OpenJDK 8u65
-      - JBoss EAP 6.4.0.GA
+      - JBoss EAP 6.4.0.CVE-2015-7501
       - PostgreSQL 9.4.5
       - Firefox ESR 38 (38.5.0)
 
