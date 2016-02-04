@@ -48,14 +48,15 @@ jboss-deployment-structure.xmlの作成と設定
                <module name="javax.faces.api" /><!-- (2) -->
                <module name="org.slf4j" /><!-- (3) -->
                <module name="org.hibernate.validator" /><!-- (4) -->
+               <module name="org.apache.commons.logging" /><!-- (5) -->
            </exclusions>
            <dependencies>
-               <module name="javax.annotation.api" /><!-- (5) -->
-               <module name="javax.servlet.api" /><!-- (6) -->
-               <module name="javax.servlet.jsp.api" /><!-- (6) -->
+               <module name="javax.annotation.api" /><!-- (6) -->
+               <module name="javax.servlet.api" /><!-- (7) -->
+               <module name="javax.servlet.jsp.api" /><!-- (7) -->
            </dependencies>
            <exclude-subsystems>
-             <subsystem name="jpa" /><!-- (7) -->
+             <subsystem name="jpa" /><!-- (8) -->
            </exclude-subsystems>
        </deployment>
    </jboss-deployment-structure>
@@ -79,10 +80,12 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (4)
      - | JBossのHibernate Validatorライブラリを除外する設定。この設定を行わない場合、Hibernate Validatorが正常に動作しない。
    * - | (5)
-     - | JBossのjavax.annotation.apiライブラリを参照する設定。この設定を行わない場合、\ ``@Resource``\ アノテーションによるインジェクションが動作しない。
+     - | JBossのApache Commons Loggingライブラリを除外する設定。この設定を行わない場合、アプリケーションログにSpring Frameworkのログが出力されない。
    * - | (6)
-     - | JBossのServletライブラリを参照する設定。(1)、(2)を合わせて設定すると、必要なServletライブリも除外されてしまうため、参照設定を個別に追加している。
+     - | JBossのjavax.annotation.apiライブラリを参照する設定。この設定を行わない場合、\ ``@Resource``\ アノテーションによるインジェクションが動作しない。
    * - | (7)
+     - | JBossのServletライブラリを参照する設定。(1)、(2)を合わせて設定すると、必要なServletライブリも除外されてしまうため、参照設定を個別に追加している。
+   * - | (8)
      - | JBossのJPAサブシステムが働かないように除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。(O/R MapperとしてJPAを使う場合は本設定が必要)
 
 
