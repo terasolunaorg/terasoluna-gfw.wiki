@@ -31,9 +31,21 @@ weblogic.xmlの追加
         <prefer-web-inf-classes>true</prefer-web-inf-classes>
     </container-descriptor>
 
-.. warning::
+この設定するとアプリケーションのデプロイ時もWebアプリケーションのクラスが優先されてしまい、アプリケーションのデプロイ時に\ ``java.lang.ClassCastException: antlr.CommonToken cannot be cast to antlr.Token``\ という例外がスローされてしまう。そのため、WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
 
-   \ ``<prefer-web-inf-classes>true</prefer-web-inf-classes>``\ を設定するとWebアプリケーションのデプロイ時に\ ``java.lang.ClassCastException: antlr.CommonToken cannot be cast to antlr.Token``\ というエラーが出てしまうため、WebLogicの\ ``setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
+変更前
+
+.. code-block:: sh
+
+    JAVA_OPTIONS="${JAVA_OPTIONS}"
+    export JAVA_OPTIONS
+
+変更後
+
+.. code-block:: sh
+
+    JAVA_OPTIONS="${JAVA_OPTIONS} -DANTLR_USE_DIRECT_CLASS_LOADING=true"
+    export JAVA_OPTIONS
 
 - URL 書き換えを有効にする。これによって、セッション ID が URL にエンコーディングされ、クッキーがブラウザで無効の場合にセッション トラッキングが実行さないようにする。デフォルトは\ ``true``\ である。(\ ``jsessionId``\ をブラウザのURLに出力しないため。)
 
