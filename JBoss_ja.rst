@@ -11,12 +11,12 @@ JBoss EAPを利用する際の注意点
       - JBoss
       - RDBMS
       - Browser
-    * - 5.0.1.RELEASE
+    * - 5.1.0.RELEASE
       - CentOS 6.5
-      - OpenJDK 8u45
+      - OpenJDK 8u65
       - JBoss EAP 6.4.0.GA
-      - PostgreSQL 9.3.7
-      - Firefox ESR 38 (38.1.0)
+      - PostgreSQL 9.4.5
+      - Firefox ESR 38 (38.5.0)
 
 はじめに
 ====================================================================================================================
