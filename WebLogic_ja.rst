@@ -49,28 +49,28 @@ weblogic.xmlの追加
 BASIC認証
 ================================================================================
 
-- アプリケーションにBASIC認証を設定すると、アプリケーションだけでなく、WebLogicも認証を求めてくるため認証に失敗する。そのため、WSLTコンソールからWebLogicのセキュリティ設定を変更してBASIC認証をオフに設定する必要がある。
+- WebLogicではリクエストにAuthorizationヘッダが付いていると、WebLogicのBASIC認証機能が作動してしまう。そのため、アプリケーション側でBASIC認証を設定する必要がある場合は、WLSTコンソールからWebLogicのセキュリティ設定を変更してBASIC認証をオフに設定する必要がある。
 
-WSLTコンソールの起動
-
-.. code-block:: none
-
-    source <WebLogic_HOME>/server/bin/setWLSEnv.sh
-    java weblogic.WLST
-
-WSLTコマンドを実行して、BASIC認証をオフに設定
+WLSTコンソールの起動
 
 .. code-block:: none
 
-    connect('weblogic', 'weblogic0', 't3://localhost:7001')
-    edit()
-    startEdit()
-    cd('/SecurityConfiguration/mydomain')
-    cmo.setEnforceValidBasicAuthCredentials(false)
-    save()
-    validate()
-    showChanges()
-    activate()
-    exit()
+    $ source <WebLogic_HOME>/server/bin/setWLSEnv.sh
+    $ java weblogic.WLST
+
+WLSTコマンドを実行して、BASIC認証をオフに設定
+
+.. code-block:: none
+
+    wls:/offline> connect('<ユーザー名>', '<パスワード>', 't3://<管理ホスト>:<管理ポート>')
+    wls:/<ドメイン名>/serverConfig/> edit()
+    wls:/<ドメイン名>/edit/> startEdit()
+    wls:/<ドメイン名>/edit/ !> cd('/SecurityConfiguration/mydomain')
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> cmo.setEnforceValidBasicAuthCredentials(false)
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> save()
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> validate()
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> showChanges()
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> activate()
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain> exit()
 
 
