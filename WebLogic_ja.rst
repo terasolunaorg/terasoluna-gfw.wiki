@@ -31,7 +31,13 @@ weblogic.xmlの追加
         <prefer-web-inf-classes>true</prefer-web-inf-classes>
     </container-descriptor>
 
-この設定するとアプリケーションのデプロイ時もWebアプリケーションのクラスが優先されてしまい、アプリケーションのデプロイ時に\ ``java.lang.ClassCastException: antlr.CommonToken cannot be cast to antlr.Token``\ という例外がスローされてしまう。そのため、WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
+この設定をするとアプリケーションのデプロイ時もWebアプリケーションのクラスが優先される。しかし、アプリケーションのデプロイ時はWebLogicが保持しているバージョンのantlrを使用しなければならない。(antlrはTERASOLUNAとWebLogicで異なるバージョンを使用している。)そのため、WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
+
+.. note::
+
+   TERASOLUNAが使用しているバージョンのantlrを使用すると、\ ``java.lang.ClassCastException: antlr.CommonToken cannot be cast to antlr.Token``\ という例外がスローされてしまう。
+
+:file:`<DOMAIN_HOME>/bin/setDomainEnv.sh`
 
 変更前
 
@@ -61,7 +67,7 @@ weblogic.xmlの追加
 BASIC認証
 ================================================================================
 
-- WebLogicではリクエストにAuthorizationヘッダが付いていると、WebLogicのBASIC認証機能が作動してしまう。そのため、アプリケーション側でBASIC認証を設定する必要がある場合は、WLSTコンソールからWebLogicのセキュリティ設定を変更してBASIC認証をオフに設定する必要がある。
+- WebLogicはデフォルトの状態では、リクエストにAuthorizationヘッダが付いていると、WebLogicのBASIC認証機能が作動してしまう。そのため、アプリケーション側でBASIC認証を設定する必要がある場合は、WLSTコンソールからWebLogicのセキュリティ設定を変更してBASIC認証をオフに設定する必要がある。
 
 WLSTコンソールの起動
 
@@ -84,5 +90,15 @@ WLSTコマンドを実行して、BASIC認証をオフに設定
     wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> showChanges()
     wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> activate()
     wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain> exit()
+
+
+Java Required Files(JRF)について
+================================================================================
+
+- TERASOLUNAでは、JRFを使用しない。（Oracle Fusion Middleware InfrastructureやOracle JdeveloperをインストールしないでOracle WebLogic Serverのみをインストールする。）
+
+.. note::
+
+   JRFライブラリをロードすると、アプリケーションのデプロイ時に\ ``java.lang.ClassNotFoundException: org.apache.xpath.XPath at weblogic.utils.classloaders.GenericClassLoader.findLocalClass(GenericClassLoader.java:357)``\ という例外がスローされる可能性がある。
 
 
