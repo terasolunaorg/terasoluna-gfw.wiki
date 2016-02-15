@@ -9,39 +9,49 @@ WebLogicを利用する際の注意点
       - OS
       - Java
       - WebLogic
+      - RDBMS
       - Browser
-    * - 5.0.0.RELEASE
+    * - 5.1.0.RELEASE
       - CentOS 6.5
-      - Java SE 7u72
-      - WebLogic 12.1.3
-      - Firefox ESR 31 (31.3.0)
+      - OracleJDK 8u65
+      - WebLogic 12.2.1
+      - Oracle 12.1.0.2.0
+      - Firefox ESR 38 (38.3.0)
 
 weblogic.xmlの追加
 ================================================================================
 
-- Web アプリケーションで利用する\ ``WEB-INF``\ ディレクトリ内のクラスが、システム クラスローダにロードされるクラスよりも優先してロードするために以下の設定をする。WebLogicにはWebLogicのlibディレクトリにアプリケーションで利用するライブラリが格納されており、アプリケーションで利用設定しているライブラリと競合してエラーとなるため、以下の設定が必要である。
+- Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラス（ライブラリ）を、WebLogicの\ ``lib``\ディレクトリ内のクラス（ライブラリ）より優先してロードするために以下の設定をする。WebLogicには、WebLogicの\ ``lib``\ディレクトリにクラス（ライブラリ）が格納されており、Webアプリケーションのクラス（ライブラリ）と競合して例外がスローされるためである。
 
 :file:`projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
 .. code-block:: xml
 
     <container-descriptor>
-        <prefer-web-inf-classes>false</prefer-web-inf-classes>
-        <prefer-application-packages>
-            <package-name>org.hibernate.validator.*</package-name>
-            <package-name>javax.validation.*</package-name>
-            <package-name>org.joda.*</package-name>
-            <package-name>org.slf4j.*</package-name>
-        </prefer-application-packages>
-        <!-- for use JPA -->
-        <prefer-application-resources>
-            <resource-name>META-INF/services/javax.persistence.spi.PersistenceProvider</resource-name>
-        </prefer-application-resources>
+        <prefer-web-inf-classes>true</prefer-web-inf-classes>
     </container-descriptor>
+
+WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
 
 .. note::
 
-   \ ``<prefer-web-inf-classes>false</prefer-web-inf-classes>``\ はデフォルト\ ``false``\ だが、\ ``prefer-application-packages``\ また\ ``prefer-application-resources``\ を使用するためには、\ ``prefer-web-inf-classes``\ を明示的に\ ``false``\ に設定する必要があるので注意すること。
+   \ ``prefer-web-inf-classes``\を\ ``true``\にすると、Webアプリケーションの"antlr.jar"が優先され、Webアプリケーションのデプロイ時に\ ``java.lang.ClassCastException: antlr.CommonToken cannot be cast to antlr.Token``\ という例外がスローされる可能性がある。Webアプリケーションのデプロイには、WebLogicの"antlr.jar"が利用されなければならないためである。
+
+:file:`<DOMAIN_HOME>/bin/setDomainEnv.sh`
+
+変更前
+
+.. code-block:: sh
+
+    JAVA_OPTIONS="${JAVA_OPTIONS}"
+    export JAVA_OPTIONS
+
+変更後
+
+.. code-block:: sh
+
+    JAVA_OPTIONS="${JAVA_OPTIONS} -DANTLR_USE_DIRECT_CLASS_LOADING=true"
+    export JAVA_OPTIONS
 
 - URL 書き換えを有効にする。これによって、セッション ID が URL にエンコーディングされ、クッキーがブラウザで無効の場合にセッション トラッキングが実行さないようにする。デフォルトは\ ``true``\ である。(\ ``jsessionId``\ をブラウザのURLに出力しないため。)
 
@@ -54,75 +64,41 @@ weblogic.xmlの追加
     </session-descriptor>
 
 
-ファイルアップロードではcommons-fileuploadを利用すること
+BASIC認証
 ================================================================================
 
-- \ ``servlet3``\ を利用した\ ``multipart``\ を使用している同一\ ``form``\ 内で他の文字列フィールドから日本語文字列を取得すると文字化けする。
+- WebLogicはデフォルトの状態では、リクエストにAuthorizationヘッダが付いていると、WebLogicのBASIC認証機能が作動してしまう。そのため、Webアプリケーション側でBASIC認証を設定する必要がある場合は、WLSTコンソールからWebLogicのセキュリティ設定を変更してBASIC認証をオフに設定する必要がある。
 
-"foo.txt"をアップロードし、同じ\ ``Form``\ クラスのコメントのフィールドに
+WLSTコンソールの起動
 
-.. code-block:: text
+.. code-block:: none
 
-    "確認画面遷移時に一時ディレクトリへ仮アップロードを行う。\n\n\nその後、確認画面でアップロードボタンを押下すると、アップロードしたファイルがデータベースに登録されます。"
+    $ source <WebLogic_HOME>/server/bin/setWLSEnv.sh
+    $ java weblogic.WLST
 
-を設定すると取得時には
+WLSTコマンドを実行して、BASIC認証をオフに設定
 
-.. code-block:: text
+.. code-block:: none
 
-    "c￠oea?c?≫e?￠e?・c§≫a??a?≪a，€a??a??a?￡a?￢a?￣a??a?aa?，a≫Ra?￠a??a??a?-a??a??a??e!?a??a€?\n\n\na??a?Ra??a€?c￠oea?c?≫e?￠a?§a?￠a??a??a?-a??a??a??a??a?3a??a??a，?a??a??a?¨a€?a?￠a??a??a?-a??a??a??a??a??a?!a??a?≪a??a??a??a??a??a??a?1a?≪c?≫e?2a??a??a??a??a€?"
-
-となり、文字化けをしている。
-
-マルチバイトの扱いに関するWebLogicの問題である。
-
-commons-fileuploadの利用
---------------------------------------------------------------------------------
-
-1. \ ``commons-fileupload``\ を利用するために\ ``pom.xml``\ にdependencyを追加する。
- 
-:file:`projectName-web/pom.xml`
- 
-.. code-block:: xml
- 
-    <!-- == Begin commons fileupload == -->
-    <dependency>
-        <groupId>commons-fileupload</groupId>
-        <artifactId>commons-fileupload</artifactId>
-    </dependency>
-    <!-- == End commons fileupload == -->
- 
-2. \ ``web.xml``\ に\ ``commons-fileupload``\ を利用するため設定を追加
-
-:file:`projectName-web/src/main/webapp/WEB-INF/web.xml`
-
-.. code-block:: xml
-
-    <filter>
-        <filter-name>MultipartFilter</filter-name>
-        <filter-class>org.springframework.web.multipart.support.MultipartFilter</filter-class>
-        <init-param>
-            <param-name>multipartResolverBeanName</param-name>
-            <param-value>multipartResolver</param-value>
-        </init-param>
-    </filter>
-    <filter-mapping>
-        <filter-name>MultipartFilter</filter-name>
-        <url-pattern>/*</url-pattern>
-    </filter-mapping>
+    wls:/offline> connect('<ユーザー名>', '<パスワード>', 't3://<管理ホスト>:<管理ポート>')
+    wls:/<ドメイン名>/serverConfig/> edit()
+    wls:/<ドメイン名>/edit/> startEdit()
+    wls:/<ドメイン名>/edit/ !> cd('/SecurityConfiguration/mydomain')
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> cmo.setEnforceValidBasicAuthCredentials(false)
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> save()
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> validate()
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> showChanges()
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain !> activate()
+    wls:/<ドメイン名>/edit/SecurityConfiguration/mydomain> exit()
 
 
-3. \ ``commons-fileupload``\ を利用するための設定
- 
-:file:`projectName-web/src/main/resources/META-INF/spring/applicationContext.xml`
- 
-.. code-block:: xml
- 
-    <bean id="multipartResolver"
-        class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
-        <property name="maxUploadSize" value="10240000" />
-        <property name="maxInMemorySize" value="131072" />
-    </bean>
+Java Required Files(JRF)について
+================================================================================
 
-- \ ``maxUploadSize``\ はアップロードするファイルサイズ(byte単位)の上限である。（httpのheaderとbodyを合わせたサイズである。）
+- TERASOLUNA Server Frameworkでは、JRFを有効にしていない状態のWebLogicで検証している。（Oracle Fusion Middleware InfrastructureやOracle JdeveloperをインストールしないでOracle WebLogic Serverのみをインストールする。）
 
-- \ ``maxInMemorySize``\ は指定したサイズを超えた場合に一時ディレクトリにファイルを順次出力する。（ファイルアップロードの1リクエストで使用するメモリサイズの指定:byte単位）（header含むサイズ）
+.. note::
+
+   JRFライブラリをロードすると、Webアプリケーションのデプロイ時に\ ``java.lang.ClassNotFoundException: org.apache.xpath.XPath at weblogic.utils.classloaders.GenericClassLoader.findLocalClass(GenericClassLoader.java:357)``\ という例外がスローされる可能性がある。
+
+
