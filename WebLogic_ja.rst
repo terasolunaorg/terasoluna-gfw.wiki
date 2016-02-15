@@ -31,7 +31,7 @@ weblogic.xmlの追加
         <prefer-web-inf-classes>true</prefer-web-inf-classes>
     </container-descriptor>
 
-TERASOLUNAはデータアクセスにJPAを使用する場合、WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
+WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
 
 .. note::
 
@@ -95,7 +95,7 @@ WLSTコマンドを実行して、BASIC認証をオフに設定
 Java Required Files(JRF)について
 ================================================================================
 
-- TERASOLUNAでは、JRFを使用しない。（Oracle Fusion Middleware InfrastructureやOracle JdeveloperをインストールしないでOracle WebLogic Serverのみをインストールする。）
+- TERASOLUNA Server Frameworkでは、JRFを有効にしていない状態のWebLogicで検証している。（Oracle Fusion Middleware InfrastructureやOracle JdeveloperをインストールしないでOracle WebLogic Serverのみをインストールする。）
 
 .. note::
 
