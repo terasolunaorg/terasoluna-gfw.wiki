@@ -306,7 +306,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 .. code-block:: console
 
-date:2015-08-13 13:06:12	thread:RMI TCP Connection(2)-127.0.0.1	X-Track:	level:WARN 	logger:org.hibernate.cfg.SettingsFactory               	message:Unrecognized value for "hibernate.hbm2ddl.auto": none
+    date:2015-08-13 13:06:12	thread:RMI TCP Connection(2)-127.0.0.1	X-Track:	level:WARN 	logger:org.hibernate.cfg.SettingsFactory               	message:Unrecognized value for "hibernate.hbm2ddl.auto": none
 
 **[手順が必要なケース]**
 
@@ -565,12 +565,12 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
         <setting name="mapUnderscoreToCamelCase" value="true" />
         <setting name="lazyLoadingEnabled" value="true" />
         <setting name="aggressiveLazyLoading" value="false" />
-<!--
+    <!--
         <setting name="defaultExecutorType" value="REUSE" />
         <setting name="jdbcTypeForNull" value="NULL" />
         <setting name="proxyFactory" value="JAVASSIST" /> <!-- ### 削除箇所 ### -->
         <setting name="localCacheScope" value="STATEMENT" />
--->
+    -->
     </settings>
     <!-- omitted -->
 
@@ -584,15 +584,17 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
         <setting name="mapUnderscoreToCamelCase" value="true" />
         <setting name="lazyLoadingEnabled" value="true" />
         <setting name="aggressiveLazyLoading" value="false" />
-<!--
+    <!--
         <setting name="defaultExecutorType" value="REUSE" />
         <setting name="jdbcTypeForNull" value="NULL" />
         <setting name="localCacheScope" value="STATEMENT" />
--->
-<!-- Defaul value for proxyFactory has chenged to JAVASSIST since mybatis 3.3.0 .                <!-- ### 追加箇所 ### -->
-     To use CGLIB as a proxyFactory, remove this comment and add dependency for CGLIB in pom.xml <!-- ### 追加箇所 ### -->
-        <setting name="proxyFactory" value="CGLIB" />                                            <!-- ### 追加箇所 ### -->
--->                                                                                              <!-- ### 追加箇所 ### -->
+    -->
+    <!-- ### 追加開始 ### -->
+    <!-- Defaul value for proxyFactory has chenged to JAVASSIST since mybatis 3.3.0 .
+     To use CGLIB as a proxyFactory, remove this comment and add dependency for CGLIB in pom.xml
+        <setting name="proxyFactory" value="CGLIB" />
+    -->
+    <!-- ### 追加終了 ### -->
     </settings>
     <!-- omitted -->
 
@@ -694,12 +696,12 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
         <setting name="mapUnderscoreToCamelCase" value="true" />
         <setting name="lazyLoadingEnabled" value="true" />
         <setting name="aggressiveLazyLoading" value="false" />
-<!--                                                         <!-- ### 削除箇所 ### -->
+    <!--                                                     <!-- ### 削除箇所 ### -->
         <setting name="defaultExecutorType" value="REUSE" /> <!-- ### 削除箇所 ### -->
         <setting name="jdbcTypeForNull" value="NULL" />      <!-- ### 削除箇所 ### -->
         <setting name="proxyFactory" value="JAVASSIST" />    <!-- ### 削除箇所 ### -->
         <setting name="localCacheScope" value="STATEMENT" /> <!-- ### 削除箇所 ### -->
--->                                                          <!-- ### 削除箇所 ### -->
+    -->                                                      <!-- ### 削除箇所 ### -->
     </settings>
     <!-- omitted -->
 
@@ -713,7 +715,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
         <setting name="mapUnderscoreToCamelCase" value="true" />
         <setting name="lazyLoadingEnabled" value="true" />
         <setting name="aggressiveLazyLoading" value="false" />
-<!-- Defaul value for proxyFactory has chenged to JAVASSIST since mybatis 3.3.0 .                    <!-- ### 追加箇所 ### -->
+    <!-- Defaul value for proxyFactory has chenged to JAVASSIST since mybatis 3.3.0 .                <!-- ### 追加箇所 ### -->
      To use CGLIB as a proxyFactory, remove this comment and add dependency for CGLIB in pom.xml --> <!-- ### 追加箇所 ### -->
         <setting name="proxyFactory" value="CGLIB" />                                                <!-- ### 追加箇所 ### -->
     </settings>
@@ -808,43 +810,43 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 
 .. code-block:: xml
 
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <?xml version="1.0" encoding="UTF-8"?>
+    <beans xmlns="http://www.springframework.org/schema/beans"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <import resource="classpath:META-INF/spring/def-domain.xml" />
+        <import resource="classpath:META-INF/spring/def-domain.xml" />
 
-    <bean class="org.springframework.jdbc.core.JdbcTemplate">
-        <property name="dataSource" ref="dataSource" />
-    </bean>
-</beans>
+        <bean class="org.springframework.jdbc.core.JdbcTemplate">
+            <property name="dataSource" ref="dataSource" />
+        </bean>
+    </beans>
 
 【修正後】
 
 .. code-block:: xml
 
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
-       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-       xmlns:context="http://www.springframework.org/schema/context" <!-- ### 追加箇所 ### -->
-       xsi:schemaLocation="
-         http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
-         http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd <!-- ### 追加箇所 ### -->
-       ">
+    <?xml version="1.0" encoding="UTF-8"?>
+    <beans xmlns="http://www.springframework.org/schema/beans"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:context="http://www.springframework.org/schema/context" <!-- ### 追加箇所 ### -->
+           xsi:schemaLocation="
+             http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+             http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd <!-- ### 追加箇所 ### -->
+           ">
 
-    <context:property-placeholder                                  <!-- ### 追加箇所 ### -->
-            location="classpath*:/META-INF/spring/*.properties" /> <!-- ### 追加箇所 ### -->
+        <context:property-placeholder                                  <!-- ### 追加箇所 ### -->
+                location="classpath*:/META-INF/spring/*.properties" /> <!-- ### 追加箇所 ### -->
 
-    <bean id="exceptionLogger" class="org.terasoluna.gfw.common.exception.ExceptionLogger" /> <!-- ### 追加箇所 ### -->
+        <bean id="exceptionLogger" class="org.terasoluna.gfw.common.exception.ExceptionLogger" /> <!-- ### 追加箇所 ### -->
 
-    <import resource="classpath:META-INF/spring/def-domain.xml" />
+        <import resource="classpath:META-INF/spring/def-domain.xml" />
 
-    <bean class="org.springframework.jdbc.core.JdbcTemplate">
-        <property name="dataSource" ref="dataSource" />
-    </bean>
+        <bean class="org.springframework.jdbc.core.JdbcTemplate">
+            <property name="dataSource" ref="dataSource" />
+        </bean>
 
-</beans>
+    </beans>
 
 
 [Step 9] build-helper-maven-pluginを使用するための設定
@@ -908,37 +910,35 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 
 .. code-block:: xml
 
-    <!-- omitted -->
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
-    xmlns:aop="http://www.springframework.org/schema/aop" <!-- ### 修正箇所 ### -->
-    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
-        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
-        http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
+    <?xml version="1.0" encoding="UTF-8"?>
+    <beans xmlns="http://www.springframework.org/schema/beans"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+        xmlns:aop="http://www.springframework.org/schema/aop" <!-- ### 修正箇所 ### -->
+        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+            http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
 
-    <import resource="classpath:META-INF/spring/def-infra.xml" />
-    <import resource="classpath*:META-INF/spring/**/*-codelist.xml" />
+        <import resource="classpath:META-INF/spring/def-infra.xml" />
+        <import resource="classpath*:META-INF/spring/**/*-codelist.xml" />
     <!-- omitted -->
 
 【修正後】
 
 .. code-block:: xml
 
-    <!-- omitted -->
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
-    xmlns:aop="http://www.springframework.org/schema/aop" xmlns:tx="http://www.springframework.org/schema/tx" <!-- ### 修正箇所 ### -->
-    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
-        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
-        http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
-        http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd"> <!-- ### 追加箇所 ### -->
+    <?xml version="1.0" encoding="UTF-8"?>
+    <beans xmlns="http://www.springframework.org/schema/beans"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+        xmlns:aop="http://www.springframework.org/schema/aop" xmlns:tx="http://www.springframework.org/schema/tx" <!-- ### 修正箇所 ### -->
+        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+            http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+            http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd"> <!-- ### 追加箇所 ### -->
 
-    <tx:annotation-driven /> <!-- ### 追加箇所 ### -->
+        <tx:annotation-driven /> <!-- ### 追加箇所 ### -->
 
-    <import resource="classpath:META-INF/spring/def-infra.xml" />
-    <import resource="classpath*:META-INF/spring/**/*-codelist.xml" />
+        <import resource="classpath:META-INF/spring/def-infra.xml" />
+        <import resource="classpath*:META-INF/spring/**/*-codelist.xml" />
     <!-- omitted -->
 
 
@@ -976,7 +976,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 
 |
 
-5.0.1用のAppendix
+5.0.2用のAppendix
 --------------------------------------------------------------------------------
 
 Eclipse WTP Project使用時のライブラリ更新
@@ -999,7 +999,7 @@ Eclipse WTP Project使用時のライブラリ更新
 
 [Step 1]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-`Eclipse WTP Project of 5.0.1.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.1.RELEASE>`_ をダウンロードしてください。
+`Eclipse WTP Project of 5.0.2.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.0.2.RELEASE>`_ をダウンロードしてください。
 
 [Step 2]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -1021,254 +1021,212 @@ Eclipseが起動している場合、Eclipseを終了します。
       - MB3
       - JPA
     * - TERASOLUNA Server Framework for Java (5.x) Common Library
-      - terasoluna-gfw-common-5.0.0.RELEASE.jar
       - terasoluna-gfw-common-5.0.1.RELEASE.jar
+      - terasoluna-gfw-common-5.0.2.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-web-5.0.0.RELEASE.jar
       - terasoluna-gfw-web-5.0.1.RELEASE.jar
+      - terasoluna-gfw-web-5.0.2.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-security-core-5.0.0.RELEASE.jar
       - terasoluna-gfw-security-core-5.0.1.RELEASE.jar
+      - terasoluna-gfw-security-core-5.0.2.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-security-web-5.0.0.RELEASE.jar
       - terasoluna-gfw-security-web-5.0.1.RELEASE.jar
+      - terasoluna-gfw-security-web-5.0.2.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-mybatis3-5.0.0.RELEASE.jar
       - terasoluna-gfw-mybatis3-5.0.1.RELEASE.jar
+      - terasoluna-gfw-mybatis3-5.0.2.RELEASE.jar
       -
       - \*
       -
     * -
-      - terasoluna-gfw-jpa-5.0.0.RELEASE.jar
       - terasoluna-gfw-jpa-5.0.1.RELEASE.jar
+      - terasoluna-gfw-jpa-5.0.2.RELEASE.jar
       -
       -
       - \*
     * -
-      - terasoluna-gfw-jodatime-5.0.0.RELEASE.jar
       - terasoluna-gfw-jodatime-5.0.1.RELEASE.jar
+      - terasoluna-gfw-jodatime-5.0.2.RELEASE.jar
       - \*
       - \*
       - \*
     * - Spring Framework
-      - spring-aop-4.1.4.RELEASE.jar
       - spring-aop-4.1.7.RELEASE.jar
+      - spring-aop-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-aspects-4.1.4.RELEASE.jar
       - spring-aspects-4.1.7.RELEASE.jar
+      - spring-aspects-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-beans-4.1.4.RELEASE.jar
       - spring-beans-4.1.7.RELEASE.jar
+      - spring-beans-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-context-4.1.4.RELEASE.jar
       - spring-context-4.1.7.RELEASE.jar
+      - spring-context-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-context-support-4.1.4.RELEASE.jar
       - spring-context-support-4.1.7.RELEASE.jar
+      - spring-context-support-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-core-4.1.4.RELEASE.jar
       - spring-core-4.1.7.RELEASE.jar
+      - spring-core-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-expression-4.1.4.RELEASE.jar
       - spring-expression-4.1.7.RELEASE.jar
+      - spring-expression-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-jdbc-4.1.4.RELEASE.jar
       - spring-jdbc-4.1.7.RELEASE.jar
+      - spring-jdbc-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-orm-4.1.4.RELEASE.jar
       - spring-orm-4.1.7.RELEASE.jar
+      - spring-orm-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-tx-4.1.4.RELEASE.jar
       - spring-tx-4.1.7.RELEASE.jar
+      - spring-tx-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-web-4.1.4.RELEASE.jar
       - spring-web-4.1.7.RELEASE.jar
+      - spring-web-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-webmvc-4.1.4.RELEASE.jar
       - spring-webmvc-4.1.7.RELEASE.jar
+      - spring-webmvc-4.1.9.RELEASE.jar
       - \*
       - \*
       - \*
     * - Spring Data Commons
-      - spring-data-commons-1.9.1.RELEASE.jar
       - spring-data-commons-1.9.3.RELEASE.jar
+      - spring-data-commons-1.9.4.RELEASE.jar
       - \*
       - \*
       - \*
     * - Spring Security
-      - spring-security-acl-3.2.5.RELEASE.jar
       - spring-security-acl-3.2.7.RELEASE.jar
+      - spring-security-acl-3.2.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-security-config-3.2.5.RELEASE.jar
       - spring-security-config-3.2.7.RELEASE.jar
+      - spring-security-config-3.2.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-security-core-3.2.5.RELEASE.jar
       - spring-security-core-3.2.7.RELEASE.jar
+      - spring-security-core-3.2.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-security-taglibs-3.2.5.RELEASE.jar
       - spring-security-taglibs-3.2.7.RELEASE.jar
+      - spring-security-taglibs-3.2.9.RELEASE.jar
       - \*
       - \*
       - \*
     * -
-      - spring-security-web-3.2.5.RELEASE.jar
       - spring-security-web-3.2.7.RELEASE.jar
+      - spring-security-web-3.2.9.RELEASE.jar
       - \*
       - \*
       - \*
     * - Hibernate
-      - hibernate-core-4.3.7.Final.jar
       - hibernate-core-4.3.10.Final.jar
+      - hibernate-core-4.3.11.Final.jar
       -
       -
       - \*
     * -
-      - hibernate-entitymanager-4.3.7.Final.jar
       - hibernate-entitymanager-4.3.10.Final.jar
+      - hibernate-entitymanager-4.3.11.Final.jar
       -
       -
       - \*
     * - Spring Data JPA
-      - spring-data-jpa-1.7.1.RELEASE.jar
       - spring-data-jpa-1.7.3.RELEASE.jar
+      - spring-data-jpa-1.7.4.RELEASE.jar
       -
       -
       - \*
     * - AspectJ
-      - aspectjrt-1.8.4.jar
       - aspectjrt-1.8.6.jar
+      - aspectjrt-1.8.7.jar
       - \*
       - \*
       - \*
     * -
-      - aspectjweaver-1.8.4.jar
       - aspectjweaver-1.8.6.jar
+      - aspectjweaver-1.8.7.jar
       - \*
       - \*
       - \*
-    * - Logback
-      - logback-classic-1.1.2.jar
-      - logback-classic-1.1.3.jar
+    * - Commons Collections
+      - commons-collections-3.2.1.jar
+      - commons-collections-3.2.2.jar
       - \*
       - \*
       - \*
-    * -
-      - logback-core-1.1.2.jar
-      - logback-core-1.1.3.jar
+    * - MyBatis
+      - mybatis-3.2.8.jar
+      - mybatis-3.3.0.jar
+      -
       - \*
+      -
+    * - MyBatis Spring
+      - mybatis-spring-1.2.2.jar
+      - mybatis-spring-1.2.3.jar
+      -
       - \*
-      - \*
+      -
     * - SLF4J
-      - jcl-over-slf4j-1.7.8.jar
       - jcl-over-slf4j-1.7.12.jar
+      - jcl-over-slf4j-1.7.13.jar
       - \*
       - \*
       - \*
     * -
-      - slf4j-api-1.7.8.jar
       - slf4j-api-1.7.12.jar
-      - \*
-      - \*
-      - \*
-    * - Jackson
-      - jackson-annotations-2.4.4.jar
-      - jackson-annotations-2.4.6.jar
-      - \*
-      - \*
-      - \*
-    * -
-      - jackson-core-2.4.4.jar
-      - jackson-core-2.4.6.jar
-      - \*
-      - \*
-      - \*
-    * -
-      - jackson-databind-2.4.4.jar
-      - jackson-databind-2.4.6.jar
-      - \*
-      - \*
-      - \*
-    * -
-      - jackson-datatype-joda-2.4.4.jar
-      - jackson-datatype-joda-2.4.6.jar
-      - \*
-      - \*
-      - \*
-    * - JSTL
-      - jstl-1.2.jar
-      - \-
-      - \*
-      - \*
-      - \*
-    * -
-      - \-
-      - taglibs-standard-jstlel-1.2.5.jar
-      - \*
-      - \*
-      - \*
-    * -
-      - \-
-      - taglibs-standard-spec-1.2.5.jar
-      - \*
-      - \*
-      - \*
-    * -
-      - \-
-      - taglibs-standard-impl-1.2.5.jar
+      - slf4j-api-1.7.13.jar
       - \*
       - \*
       - \*
@@ -1289,254 +1247,212 @@ Eclipseが起動している場合、Eclipseを終了します。
       - MB3
       - JPA
     * - TERASOLUNA Server Framework for Java (5.x) Common Library
-      - terasoluna-gfw-common-5.0.0.RELEASE-sources.jar
       - terasoluna-gfw-common-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-common-5.0.2.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-web-5.0.0.RELEASE-sources.jar
       - terasoluna-gfw-web-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-web-5.0.2.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-security-core-5.0.0.RELEASE-sources.jar
       - terasoluna-gfw-security-core-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-security-core-5.0.2.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-security-web-5.0.0.RELEASE-sources.jar
       - terasoluna-gfw-security-web-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-security-web-5.0.2.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-mybatis3-5.0.0.RELEASE-sources.jar
       - terasoluna-gfw-mybatis3-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-mybatis3-5.0.2.RELEASE-sources.jar
       -
       - \*
       - 
     * -
-      - terasoluna-gfw-jpa-5.0.0.RELEASE-sources.jar
       - terasoluna-gfw-jpa-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-jpa-5.0.2.RELEASE-sources.jar
       -
       -
       - \*
     * -
-      - terasoluna-gfw-jodatime-5.0.0.RELEASE-sources.jar
       - terasoluna-gfw-jodatime-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-jodatime-5.0.2.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * - Spring Framework
-      - spring-aop-4.1.4.RELEASE-sources.jar
       - spring-aop-4.1.7.RELEASE-sources.jar
+      - spring-aop-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-aspects-4.1.4.RELEASE-sources.jar
       - spring-aspects-4.1.7.RELEASE-sources.jar
+      - spring-aspects-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-beans-4.1.4.RELEASE-sources.jar
       - spring-beans-4.1.7.RELEASE-sources.jar
+      - spring-beans-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-context-4.1.4.RELEASE-sources.jar
       - spring-context-4.1.7.RELEASE-sources.jar
+      - spring-context-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-context-support-4.1.4.RELEASE-sources.jar
       - spring-context-support-4.1.7.RELEASE-sources.jar
+      - spring-context-support-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-core-4.1.4.RELEASE-sources.jar
       - spring-core-4.1.7.RELEASE-sources.jar
+      - spring-core-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-expression-4.1.4.RELEASE-sources.jar
       - spring-expression-4.1.7.RELEASE-sources.jar
+      - spring-expression-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-jdbc-4.1.4.RELEASE-sources.jar
       - spring-jdbc-4.1.7.RELEASE-sources.jar
+      - spring-jdbc-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-orm-4.1.4.RELEASE-sources.jar
       - spring-orm-4.1.7.RELEASE-sources.jar
+      - spring-orm-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-tx-4.1.4.RELEASE-sources.jar
       - spring-tx-4.1.7.RELEASE-sources.jar
+      - spring-tx-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-web-4.1.4.RELEASE-sources.jar
       - spring-web-4.1.7.RELEASE-sources.jar
+      - spring-web-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-webmvc-4.1.4.RELEASE-sources.jar
       - spring-webmvc-4.1.7.RELEASE-sources.jar
+      - spring-webmvc-4.1.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * - Spring Data Commons
-      - spring-data-commons-1.9.1.RELEASE-sources.jar
       - spring-data-commons-1.9.3.RELEASE-sources.jar
+      - spring-data-commons-1.9.4.RELEASE-sources.jar
       - \*
-      - \-
+      - \*
       - \*
     * - Spring Security
-      - spring-security-acl-3.2.5.RELEASE-sources.jar
       - spring-security-acl-3.2.7.RELEASE-sources.jar
+      - spring-security-acl-3.2.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-security-config-3.2.5.RELEASE-sources.jar
       - spring-security-config-3.2.7.RELEASE-sources.jar
+      - spring-security-config-3.2.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-security-core-3.2.5.RELEASE-sources.jar
       - spring-security-core-3.2.7.RELEASE-sources.jar
+      - spring-security-core-3.2.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-security-taglibs-3.2.5.RELEASE-sources.jar
       - spring-security-taglibs-3.2.7.RELEASE-sources.jar
+      - spring-security-taglibs-3.2.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * -
-      - spring-security-web-3.2.5.RELEASE-sources.jar
       - spring-security-web-3.2.7.RELEASE-sources.jar
+      - spring-security-web-3.2.9.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * - Hibernate
-      - hibernate-core-4.3.7.Final-sources.jar
       - hibernate-core-4.3.10.Final-sources.jar
+      - hibernate-core-4.3.11.Final-sources.jar
       -
       -
       - \*
     * -
-      - hibernate-entitymanager-4.3.7.Final-sources.jar
       - hibernate-entitymanager-4.3.10.Final-sources.jar
+      - hibernate-entitymanager-4.3.11.Final-sources.jar
       -
       -
       - \*
     * - Spring Data JPA
-      - spring-data-jpa-1.7.1.RELEASE-sources.jar
       - spring-data-jpa-1.7.3.RELEASE-sources.jar
+      - spring-data-jpa-1.7.4.RELEASE-sources.jar
       -
       -
       - \*
     * - AspectJ
-      - aspectjrt-1.8.4-sources.jar
       - aspectjrt-1.8.6-sources.jar
+      - aspectjrt-1.8.7-sources.jar
       - \*
       - \*
       - \*
     * -
-      - aspectjweaver-1.8.4-sources.jar
       - aspectjweaver-1.8.6-sources.jar
+      - aspectjweaver-1.8.7-sources.jar
       - \*
       - \*
       - \*
-    * - Logback
-      - logback-classic-1.1.2-sources.jar
-      - logback-classic-1.1.3-sources.jar
+    * - Commons Collections
+      - commons-collections-3.2.1-sources.jar
+      - commons-collections-3.2.2-sources.jar
       - \*
       - \*
       - \*
-    * -
-      - logback-core-1.1.2-sources.jar
-      - logback-core-1.1.3-sources.jar
+    * - MyBatis
+      - mybatis-3.2.8-sources.jar
+      - mybatis-3.3.0-sources.jar
+      -
       - \*
+      - 
+    * - MyBatis Spring
+      - mybatis-spring-1.2.2-sources.jar
+      - mybatis-spring-1.2.3-sources.jar
+      -
       - \*
-      - \*
+      - 
     * - SLF4J
-      - jcl-over-slf4j-1.7.8-sources.jar
       - jcl-over-slf4j-1.7.12-sources.jar
+      - jcl-over-slf4j-1.7.13-sources.jar
       - \*
       - \*
       - \*
     * -
-      - slf4j-api-1.7.8-sources.jar
       - slf4j-api-1.7.12-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Jackson
-      - jackson-annotations-2.4.4-sources.jar
-      - jackson-annotations-2.4.6-sources.jar
-      - \*
-      - \*
-      - \*
-    * -
-      - jackson-core-2.4.4-sources.jar
-      - jackson-core-2.4.6-sources.jar
-      - \*
-      - \*
-      - \*
-    * -
-      - jackson-databind-2.4.4-sources.jar
-      - jackson-databind-2.4.6-sources.jar
-      - \*
-      - \*
-      - \*
-    * -
-      - jackson-datatype-joda-2.4.4-sources.jar
-      - jackson-datatype-joda-2.4.6-sources.jar
-      - \*
-      - \*
-      - \*
-    * - JSTL
-      - jstl-1.2-sources.jar
-      - \-
-      - \*
-      - \*
-      - \*
-    * -
-      - \-
-      - taglibs-standard-jstlel-1.2.5-sources.jar
-      - \*
-      - \*
-      - \*
-    * -
-      - \-
-      - taglibs-standard-spec-1.2.5-sources.jar
-      - \*
-      - \*
-      - \*
-    * -
-      - \-
-      - taglibs-standard-impl-1.2.5-sources.jar
+      - slf4j-api-1.7.13-sources.jar
       - \*
       - \*
       - \*
@@ -1561,329 +1477,214 @@ Eclipseが起動している場合、Eclipseを終了します。
       - MB3
       - JPA
     * - TERASOLUNA Server Framework for Java (5.x) Common Library
-      - terasoluna-gfw-common-5.0.0.RELEASE
       - terasoluna-gfw-common-5.0.1.RELEASE
+      - terasoluna-gfw-common-5.0.2.RELEASE
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-web-5.0.0.RELEASE
       - terasoluna-gfw-web-5.0.1.RELEASE
+      - terasoluna-gfw-web-5.0.2.RELEASE
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-security-core-5.0.0.RELEASE
       - terasoluna-gfw-security-core-5.0.1.RELEASE
+      - terasoluna-gfw-security-core-5.0.2.RELEASE
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-security-web-5.0.0.RELEASE
       - terasoluna-gfw-security-web-5.0.1.RELEASE
+      - terasoluna-gfw-security-web-5.0.2.RELEASE
       - \*
       - \*
       - \*
     * -
-      - terasoluna-gfw-mybatis3-5.0.0.RELEASE
       - terasoluna-gfw-mybatis3-5.0.1.RELEASE
+      - terasoluna-gfw-mybatis3-5.0.2.RELEASE
       -
       - \*
       -
     * -
-      - terasoluna-gfw-jpa-5.0.0.RELEASE
       - terasoluna-gfw-jpa-5.0.1.RELEASE
+      - terasoluna-gfw-jpa-5.0.2.RELEASE
       -
       -
       - \*
     * -
-      - terasoluna-gfw-jodatime-5.0.0.RELEASE
       - terasoluna-gfw-jodatime-5.0.1.RELEASE
+      - terasoluna-gfw-jodatime-5.0.2.RELEASE
       - \*
       - \*
       - \*
     * - Spring Framework
-      - spring-aop-4.1.4.RELEASE
       - spring-aop-4.1.7.RELEASE
+      - spring-aop-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-aspects-4.1.4.RELEASE
       - spring-aspects-4.1.7.RELEASE
+      - spring-aspects-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-beans-4.1.4.RELEASE
       - spring-beans-4.1.7.RELEASE
+      - spring-beans-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-context-4.1.4.RELEASE
       - spring-context-4.1.7.RELEASE
+      - spring-context-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-context-support-4.1.4.RELEASE
       - spring-context-support-4.1.7.RELEASE
+      - spring-context-support-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-core-4.1.4.RELEASE
       - spring-core-4.1.7.RELEASE
+      - spring-core-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-expression-4.1.4.RELEASE
       - spring-expression-4.1.7.RELEASE
+      - spring-expression-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-jdbc-4.1.4.RELEASE
       - spring-jdbc-4.1.7.RELEASE
+      - spring-jdbc-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-orm-4.1.4.RELEASE
       - spring-orm-4.1.7.RELEASE
+      - spring-orm-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-tx-4.1.4.RELEASE
       - spring-tx-4.1.7.RELEASE
+      - spring-tx-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-web-4.1.4.RELEASE
       - spring-web-4.1.7.RELEASE
+      - spring-web-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-webmvc-4.1.4.RELEASE
       - spring-webmvc-4.1.7.RELEASE
+      - spring-webmvc-4.1.9.RELEASE
       - \*
       - \*
       - \*
     * - Spring Data Commons
-      - spring-data-commons-1.6.4.RELEASE
-      - spring-data-commons-1.9.1.RELEASE
+      - spring-data-commons-1.9.3.RELEASE
+      - spring-data-commons-1.9.4.RELEASE
       - \*
       - \*
       - \*
     * - Spring Security
-      - spring-security-acl-3.2.5.RELEASE
       - spring-security-acl-3.2.7.RELEASE
+      - spring-security-acl-3.2.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-security-config-3.2.5.RELEASE
       - spring-security-config-3.2.7.RELEASE
+      - spring-security-config-3.2.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-security-core-3.2.5.RELEASE
       - spring-security-core-3.2.7.RELEASE
+      - spring-security-core-3.2.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-security-taglibs-3.2.5.RELEASE
       - spring-security-taglibs-3.2.7.RELEASE
+      - spring-security-taglibs-3.2.9.RELEASE
       - \*
       - \*
       - \*
     * -
-      - spring-security-web-3.2.5.RELEASE
       - spring-security-web-3.2.7.RELEASE
+      - spring-security-web-3.2.9.RELEASE
       - \*
       - \*
       - \*
     * - Hibernate
-      - hibernate-core-4.3.7.Final
       - hibernate-core-4.3.10.Final
+      - hibernate-core-4.3.11.Final
       -
       -
       - \*
     * -
-      - hibernate-entitymanager-4.3.7.Final
       - hibernate-entitymanager-4.3.10.Final
+      - hibernate-entitymanager-4.3.11.Final
       -
       -
       - \*
     * - Spring Data JPA
-      - spring-data-jpa-1.7.1.RELEASE
       - spring-data-jpa-1.7.3.RELEASE
+      - spring-data-jpa-1.7.4.RELEASE
       -
       -
       - \*
     * - AspectJ
-      - aspectjrt-1.8.4
       - aspectjrt-1.8.6
+      - aspectjrt-1.8.7
       - \*
       - \*
       - \*
     * -
-      - aspectjweaver-1.8.4
       - aspectjweaver-1.8.6
+      - aspectjweaver-1.8.7
       - \*
       - \*
       - \*
-    * - Logback
-      - logback-classic-1.1.2
-      - logback-classic-1.1.3
+    * - Commons Collections
+      - commons-collections-3.2.1
+      - commons-collections-3.2.2
       - \*
       - \*
       - \*
-    * -
-      - logback-core-1.1.2
-      - logback-core-1.1.3
+    * - MyBatis
+      - mybatis-3.2.8
+      - mybatis-3.3.0
+      - 
       - \*
+      - 
+    * - MyBatis Spring
+      - mybatis-spring-1.2.2
+      - mybatis-spring-1.2.3
+      - 
       - \*
-      - \*
+      - 
     * - SLF4J
-      - jcl-over-slf4j-1.7.8
       - jcl-over-slf4j-1.7.12
+      - jcl-over-slf4j-1.7.13
+      - 
       - \*
-      - \*
-      - \*
+      - 
     * -
-      - slf4j-api-1.7.8
       - slf4j-api-1.7.12
+      - slf4j-api-1.7.13
       - \*
       - \*
       - \*
 
-[Step 6]
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjarファイル)を削除してください。
-
-* ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
-* ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
-
-.. tabularcolumns:: |p{0.30\linewidth}|p{0.55\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 30 55 5 5 5
-
-    * - ライブラリ名
-      - 削除対象jarファイルのプレフィックス
-      - Non
-      - MB3
-      - JPA
-    * - JSTL
-      - jstl-1.2
-      - \*
-      - \*
-      - \*
-
-**[全てのブランクプロジェクト向けのステップ]**
-
-``.classpath``
-
-.. code-block:: xml
-
-    <!-- ### 以下のクラスパスエントリーの削除が必要 ### -->
-
-    <!-- omitted -->
-
-    <classpathentry kind="lib"
-        path="src/main/webapp/WEB-INF/lib/jstl-1.2.jar"
-        sourcepath="libsrc/jstl-1.2-sources.jar" />
-
-
-``build.xml``
-
-.. code-block:: xml
-
-    <!-- ### 以下のクラスパスエントリーの削除が必要 ### -->
-
-    <path id="build.classpath">
-        <!-- ... -->
-        <pathelement location="${lib.dir}/jstl-1.2.jar"/>
-        <!-- ... -->
-    </path>
-
-
-[Step 7]
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル以下)を追加してください。
-
-* ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
-* ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
-
-.. tabularcolumns:: |p{0.30\linewidth}|p{0.55\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 30 55 5 5 5
-
-    * - ライブラリ名
-      - 追加対象jarファイルのプレフィックス
-      - Non
-      - MB3
-      - JPA
-    * - JSTL
-      - taglibs-standard-jstlel-1.2.5
-      - \*
-      - \*
-      - \*
-    * -
-      - taglibs-standard-spec-1.2.5
-      - \*
-      - \*
-      - \*
-    * -
-      - taglibs-standard-impl-1.2.5
-      - \*
-      - \*
-      - \*
-
-**[全てのブランクプロジェクト向けのステップ]**
-
-``.classpath``
-
-.. code-block:: xml
-
-    <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
-
-    <!-- ... -->
-
-    <classpathentry kind="lib"
-        path="src/main/webapp/WEB-INF/lib/taglibs-standard-jstlel-1.2.5.jar"
-        sourcepath="libsrc/taglibs-standard-jstlel-1.2.5-sources.jar" />
-
-    <classpathentry kind="lib"
-        path="src/main/webapp/WEB-INF/lib/taglibs-standard-spec-1.2.5.jar"
-        sourcepath="libsrc/taglibs-standard-jstlel-1.2.5-sources.jar" />
-
-    <classpathentry kind="lib"
-        path="src/main/webapp/WEB-INF/lib/taglibs-standard-impl-1.2.5.jar"
-        sourcepath="libsrc/taglibs-standard-impl-1.2.5-sources.jar" />
-
-    <!-- ... -->
-
-``build.xml``
-
-.. code-block:: xml
-
-    <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
-
-    <path id="build.classpath">
-        <!-- ... -->
-        <pathelement location="${lib.dir}/taglibs-standard-jstlel-1.2.5.jar"/>
-        <pathelement location="${lib.dir}/taglibs-standard-spec-1.2.5.jar"/>
-        <pathelement location="${lib.dir}/taglibs-standard-impl-1.2.5.jar"/>
-        <!-- ... -->
-    </path>
