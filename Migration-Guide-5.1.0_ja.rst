@@ -188,6 +188,21 @@ MyBatisを3.3.0へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 10.
+      - disable-url-rewriting のデフォルト値変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 11.
+      - 「Remeber Me」機能のHTTPパラメータ名の変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 12.
+      - access-denied-page属性の削除
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[]**
@@ -595,6 +610,95 @@ use-expressions="true" の記載は省略可。
     <!-- omitted -->
   </sec:http>
 
+
+[Step 10] disable-url-rewriting のデフォルト値変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.0.3) から、  ``disable-url-rewriting`` のデフォルト値が、false から true へ変更になりました。
+
+**[手順が必要なケース]**
+
+Spring Security を使用している場合は修正が必要です。
+
+**[修正方法]**
+
+Spring Security で URL再書込みの無効化機能 の有効／無効を切り替える設定を、以下のように変更してください。
+
+* Spring Security で URL再書込みの無効化機能 を無効（URL再書込みを許可）にする場合
+disable-url-rewriting="false" を明示的に記載
+
+.. code-block:: xml
+
+  <sec:http  disable-url-rewriting="false">
+    <!-- omitted -->
+  </sec:http>
+
+* Spring Security で URL再書込みの無効化機能 を有効（URL再書込みを拒否）にする場合
+disable-url-rewriting="true" の記載は省略可。
+
+.. code-block:: xml
+
+  <sec:http>
+    <!-- omitted -->
+  </sec:http>
+
+
+[Step 11] 「Remeber Me」機能のHTTPパラメータ名の変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.0.3) から、  「Remeber Me」機能のHTTPパラメータ名が「 ``_spring_security_remember_me`` 」から「 ``remember-me`` 」へ変更になりました。
+
+**[手順が必要なケース]**
+
+「Remeber Me」機能 を使用している場合は修正が必要です。
+
+**[修正方法]**
+
+ログインフォームにて設定しているチェックボックスのHTTPパラメータ名を「 ``_spring_security_remember_me`` 」から「 ``remember-me`` 」へ、以下のように変更してください。
+
+* 修正前
+
+.. code-block:: html
+
+  <input type="checkbox" class="checkbox"
+            id="_spring_security_remember_me" name="_spring_security_remember_me" checked="checked">
+
+* 修正後
+
+.. code-block:: html
+
+  <input type="checkbox" class="checkbox"
+            id="_spring_security_remember_me" name="remember-me" checked="checked">
+
+[Step 12] access-denied-page属性の削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.0.3) から、  access-denied-page属性が削除されます。
+
+**[手順が必要なケース]**
+
+access-denied-page属性 を使用している場合は修正が必要です。
+
+**[修正方法]**
+
+Spring Security のHTTP要素を以下のように変更してください。
+
+* 修正前
+
+.. code-block:: xml
+
+  <sec:http access-denied-page="/accessDeneidPage">
+      <!-- omitted -->
+  </sec:http>
+
+* 修正後
+
+.. code-block:: xml
+
+  <sec:http>
+      <!-- omitted -->
+      <sec:access-denied-handler error-page="/accessDeneidPage" />
+  </sec:http>
 
 
 
