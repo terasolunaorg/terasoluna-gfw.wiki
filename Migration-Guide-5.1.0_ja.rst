@@ -15,23 +15,25 @@
 * Spring Frameworkを4.4.2へ更新
 * Spring Securityを4.0.3へ更新
 * Spring IO Platformを2.0.1へ更新
+* MyBatis Springを1.2.3へ更新
+* MyBatisを3.3.0へ更新
 
 
 Spring Frameworkを4.2.4.RELEASEへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TODO: reason why
+5.1.0から、Spring Framework 4.2.4.RELEASEへ更新しました。
+
 
 Spring Securityを4.0.3へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TODO: reason why
+5.1.0から、Spring Framework 4.0.3.RELEASEへ更新しました。
 
 
 Spring IO Platformを2.0.1へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.1.0から、Spring IO Platformを2.0.1.RELEASEへ更新しました。
+また、この更新により、結果として以下のライブラリも更新しました。
 
-* Spring Frameworkを4.2.4.RELEASEへ更新
-* Spring Securityを4.0.3.RELEASEへ更新
 * Spring Data Commonsを1.11.1.RELEASEへ更新
 * Spring Data JPAを1.9.1.RELEASEへ更新
 * AspectJを1.8.7へ更新
@@ -44,6 +46,51 @@ Spring IO Platformを2.0.1へ更新
 * Apache Commons Dbcp2を2.1.1へ更新
 * Apache Commons Pool2を2.4.2へ更新
 * Apache Commons Collectionsを3.2.2へ更新
+
+
+MyBatis Springを1.2.3へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.1.0から、MyBatis Spring 1.2.3へ更新しました。
+
+
+MyBatisを3.3.0へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.1.0から、MyBatis 3.3.0へ更新しました。
+
+
+共通ライブラリの機能追加および一部仕様を変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.1.0から、共通ライブラリに機能追加および一部仕様変更を行いました。
+
+* [\ `#286 <https://github.com/terasolunaorg/terasoluna-gfw/issues/286>`_\ ] Support I18nEnumCodeList
+* [\ `#367 <https://github.com/terasolunaorg/terasoluna-gfw/issues/367>`_\ ] Add utility to interconvert fullwidth <-> halfwidh
+* [\ `#372 <https://github.com/terasolunaorg/terasoluna-gfw/issues/372>`_\ ] Add constraints of Bean Validation
+* [\ `#390 <https://github.com/terasolunaorg/terasoluna-gfw/issues/390>`_\ ] Add CodePoint-based validaton
+* [\ `#401 <https://github.com/terasolunaorg/terasoluna-gfw/issues/401>`_\ ] Add PARAMETER on @ExistInCodeList
+* [\ `#402 <https://github.com/terasolunaorg/terasoluna-gfw/issues/402>`_\ ] Support CharSequence on @ExistInCodeList
+
+
+ブランクプロジェクトの改善
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.1.0から、ブランクプロジェクトの一部の設定ファイルを改善しました。
+
+* [\ `single#136 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/136>`_\ ] Reflect changes of MyBatis 3.3.0
+* [\ `single#137 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/137>`_\ ] Disable URL Rewriting by default with Servlet 3.0 config
+* [\ `single#143 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/143>`_\ ] Polushing XML files
+* [\ `single#159 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/159>`_\ ] Add validation messages
+* [\ `single#162 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/162>`_\ ] Change dependency to terasoluna-gfw-web-jsp
+* [\ `single#168 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/168>`_\ ] wrong spelling "plugi" at parent POM.xml
+* [\ `multi#178 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/178>`_\ ] Reflect changes of MyBatis 3.3.0
+* [\ `multi#179 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/179>`_\ ] Disable URL Rewriting by default with Servlet 3.0 config
+* [\ `multi#185 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/185>`_\ ] Polushing XML files
+* [\ `multi#193 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/193>`_\ ] Change configuration value of 'onError' option of sql-maven-plugin. (continue -> abort)
+* [\ `multi#198 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/198>`_\ ] Add validation messages
+* [\ `multi#201 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/201>`_\ ] About "auto-config"
+* [\ `multi#204 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/204>`_\ ] Change dependency to terasoluna-gfw-web-jsp
+* [\ `multi#209 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/209>`_\ ] POM analysis is failing at seleinumPJ,'cause maven-failsafe-plugin version is not found.
+* [\ `multi#213 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/213>`_\ ] wrong spelling "plugi" at parent POM.xml
+
+
 
 
 5.0.1から5.1.0への移行手順
@@ -76,6 +123,75 @@ Spring IO Platformを2.0.1へ更新
       - **Required**
       - **Required**
 
+**[Spring Framework]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 2.
+      - Spring Frameworkの推奨されないAPIを置換
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
+**[Spring Security]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 3.
+      - AuthenticationExceptionクラスのサブクラスのコンストラクタ引数変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 4.
+      - authorizeタグ変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 5.
+      - ConcurrentSessionControlStrategyの削除
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 6.
+      - デフォルトのURLおよびパラメータ名の変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 7.
+      - ROLE名のプレフィクス（ROLE_)の省略
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 8.
+      - AuthenticationPrincipal及びAuthenticationPrincipalArgumentResolverのパッケージ変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 9.
+      - use-expressions のデフォルト値変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
+
+**[]**
+
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
@@ -91,6 +207,7 @@ Spring IO Platformを2.0.1へ更新
       - Optional
       - Optional
       - Optional
+
 
 
 [Step 1] 依存ライブラリを更新
@@ -125,7 +242,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       -
     * - Spring Data JPA
       - 1.7.3.RELEASE
-      - **1.9.1.RELEASE**
+      - **1.9.2.RELEASE**
       -
     * - Hibernate ORM
       - 4.3.10.Final
@@ -148,8 +265,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - **2.6.4**
       -
     * - Jboss Logging
-      - 3.1.3
-      - **3.3.0**
+      - 3.1.3.GA
+      - **3.3.0.Final**
       -
     * - Joda Time
       - 2.5
@@ -166,6 +283,14 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     * - Apache Commons Collections
       - 3.2.1
       - **3.2.2**
+      -
+    * - MyBatis3
+      - 3.2.8
+      - **3.3.0**
+      -
+    * - MyBatis3 Spring
+      - 1.2.2
+      - **1.2.3**
       -
 
 **[Procedure's required cases]**
@@ -220,6 +345,259 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E6%9B%B4%E6%96%B0>`_ を参照してください。
 
 
+[Step 2] Spring Frameworkの推奨されないAPIを置換
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.1.0 (Spring Framework 4.2) から、 ``AbstractExcelView`` は推奨されません。
+代わりに ``AbstractXlsView`` が追加されました。
+
+**[手順が必要なケース]**
+
+``AbstractExcelView`` を使用している場合。
+
+**[修正方法]**
+
+``AbstractExcelView`` の代わりに ``AbstractXlsView`` を使用するように変更してください。
+
+
+[Step 3] AuthenticationExceptionクラスのサブクラスのコンストラクタ引数変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.1.0 (Spring Security 4.0.3) から、 ``AuthenticationException`` のサブクラスである下記クラスのコンストラクタの引数がが変更されました。
+
+* ``AccountStatusException``
+* ``AccountExpiredException``
+* ``BadCredentialsException``
+* ``CredentialsExpiredException``
+* ``DisabledException``
+* ``LockedException``
+* ``UsernameNotFoundException``
+
+**[手順が必要なケース]**
+
+上記クラスで、 ``UserDetails`` を使用したコンストラクタを使用している場合に修正が必要です。
+
+**[修正方法]**
+
+コンストラクタの引数から ``UserDetails`` を削除します。
+
+* ``javaファイル``
+
+.. code-block:: java
+   
+    new UsernameNotFoundException ("Message"); // ### 編集が必要 ###
+
+
+[Step 4] authorizeタグ変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.0.3) から、 taglib ``authorize`` タグの下記属性が削除されました。。
+
+* ``ifAllGranted``
+* ``ifAnyGranted``
+* ``ifNotGranted``
+
+**[手順が必要なケース]**
+
+``authorize`` タグを使用しており、且つ上記属性を使用している場合に修正が必要です。
+
+**[修正方法]**
+
+それぞれ、下記の記述に変更します。
+
+ifAllGranted
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+``hasRole()`` を `` and `` を用いて使用します。
+
+* ``修正前jspファイル``
+
+.. code-block:: jsp
+   
+   <sec:authorize ifAllGranted="ROLE_ADMIN,ROLE_USER"> <!-- ### 編集が必要 ### -->
+
+* ``修正後jspファイル``
+
+.. code-block:: jsp
+   
+   <sec:authorize access="hasRole('ROLE_ADMIN') and hasRole('ROLE_USER')"> <!-- ### 編集が必要 ### -->
+
+ifAnyGranted 
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+``hasAnyRole()`` を使用します。
+
+* ``修正前jspファイル``
+
+.. code-block:: jsp
+   
+   <sec:authorize ifAnyGranted="ROLE_ADMIN,ROLE_USER"> <!-- ### 編集が必要 ### -->
+
+* ``修正後jspファイル``
+
+.. code-block:: jsp
+   
+   <sec:authorize access="hasAnyRole('ROLE_ADMIN','ROLE_USER')"> <!-- ### 編集が必要 ### -->
+
+ifNotGranted 
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+``!hasAnyRole()`` を使用します。
+
+* ``修正前jspファイル``
+
+.. code-block:: jsp
+   
+   <sec:authorize ifNotGranted="ROLE_ADMIN,ROLE_USER"> <!-- ### 編集が必要 ### -->
+
+* ``修正後jspファイル``
+
+.. code-block:: jsp
+   
+   <sec:authorize access="!hasAnyRole('ROLE_ADMIN','ROLE_USER')"> <!-- ### 編集が必要 ### -->
+
+
+[Step 5] ConcurrentSessionControlStrategyの削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.0.3) から、 非推奨のAPIであった ``ConcurrentSessionControlStrategy`` が削除されました。
+
+**[手順が必要なケース]**
+
+``ConcurrentSessionControlStrategy`` を使用している場合は修正が必要です。
+
+**[修正方法]**
+
+下記を参照してください。
+
+http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsingle/#concurrent-sessions
+
+
+[Step 6] デフォルトのURLおよびパラメータ名の変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.0.3) から、  以下のURLおよびパラメータ名が変更となりました。
+
+* j_username
+* j_password
+* j_spring_security_check
+* j_spring_cas_security_check
+* j_spring_cas_security_proxyreceptor
+* j_spring_openid_security_login
+* j_spring_security_switch_user
+* j_spring_security_exit_user
+* login_error
+
+**[手順が必要なケース]**
+
+上記URLおよびパラメータ名 を使用している場合は修正が必要です。
+
+**[修正方法]**
+
+それぞれ、以下に変更してください。
+
+* j_username -> username
+* j_password -> password
+* j_spring_security_check -> login
+* j_spring_cas_security_check -> login/cas
+* j_spring_cas_security_proxyreceptor -> login/cas/proxyreceptor
+* j_spring_openid_security_login -> login/openid
+* j_spring_security_switch_user -> login/impersonate
+* j_spring_security_exit_user -> logout/impersonate
+* login_error -> error
+
+
+[Step 7] ROLE名のプレフィクス（ROLE_)の省略
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.0.3) から、  ROLE名の指定時にはプレフィクス（ROLE_)を省略するようになりました。
+
+**[手順が必要なケース]**
+
+アクセス許可／アクセス認可の処理で、ROLE名を使用している場合は修正が必要です。
+
+**[修正方法]**
+
+ROLE名から、プレフィクス（ROLE_)を削除します。
+
+* ``修正前spring-security.xml``
+
+.. code-block:: xml
+   
+   <sec:http auto-config="true" use-expressions="true">
+       <sec:intercept-url pattern="/admin/*" access="hasRole('ROLE_ADMIN')"/>
+       <!-- omitted -->
+   </sec:http>
+
+* ``修正後spring-security.xml``
+
+.. code-block:: xml
+   
+   <sec:http auto-config="true" use-expressions="true">
+       <sec:intercept-url pattern="/admin/*" access="hasRole('ADMIN')"/>
+       <!-- omitted -->
+   </sec:http>
+
+[Step 8] AuthenticationPrincipal及びAuthenticationPrincipalArgumentResolverのパッケージ変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.0.3) から、  ``AuthenticationPrincipal`` 及び ``AuthenticationPrincipalArgumentResolver`` のパッケージが変更となりました。
+
+**[手順が必要なケース]**
+
+``AuthenticationPrincipal`` または ``AuthenticationPrincipalArgumentResolver`` を使用している場合は修正が必要です。
+
+**[修正方法]**
+
+パッケージ名を以下のように修正して下さい。
+
+* ``修正前``
+
+.. code-block:: java
+
+  import org.springframework.security.web.bind.support.AuthenticationPrincipalArgumentResolver;
+  import org.springframework.security.web.bind.annotation.AuthenticationPrincipal;
+
+* ``修正後``
+
+.. code-block:: java
+
+  import org.springframework.security.web.method.annotation.AuthenticationPrincipalArgumentResolver;
+  import org.springframework.security.core.annotation.AuthenticationPrincipal;
+
+
+[Step 9] use-expressions のデフォルト値変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.0.3) から、  ``use-expressions`` のデフォルト値が、false から true へ変更になりました。
+
+**[手順が必要なケース]**
+
+Spring Security を使用している場合は修正が必要です。
+
+**[修正方法]**
+
+Spring Security で Spring EL式 の有効／無効を切り替える設定を、以下のように変更してください。
+
+* Spring Security で Spring EL式 を無効にする場合
+use-expressions="false" を明示的に記載
+
+.. code-block:: xml
+
+  <sec:http  use-expressions="false">
+    <!-- omitted -->
+  </sec:http>
+
+* Spring Security で Spring EL式 を有効にする場合
+use-expressions="true" の記載は省略可。
+
+.. code-block:: xml
+
+  <sec:http>
+    <!-- omitted -->
+  </sec:http>
+
+
+
+
 
 5.1.0用のAppendix
 --------------------------------------------------------------------------------
@@ -271,39 +649,45 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
-      - terasoluna-gfw-web-5.0.1.RELEASE.jar
-      - terasoluna-gfw-web-5.1.0.RELEASE.jar
+    * - 
+      - terasoluna-gfw-jodatime-5.0.1.RELEASE.jar
+      - terasoluna-gfw-jodatime-5.1.0.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
+      - terasoluna-gfw-jpa-5.0.1.RELEASE.jar
+      - terasoluna-gfw-jpa-5.1.0.RELEASE.jar
+      - 
+      - 
+      - \*
+    * - 
+      - terasoluna-gfw-mybatis3-5.0.1.RELEASE.jar
+      - terasoluna-gfw-mybatis3-5.1.0.RELEASE.jar
+      - 
+      - \*
+      - 
+    * - 
       - terasoluna-gfw-security-core-5.0.1.RELEASE.jar
       - terasoluna-gfw-security-core-5.1.0.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-security-web-5.0.1.RELEASE.jar
       - terasoluna-gfw-security-web-5.1.0.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
-      - terasoluna-gfw-mybatis3-5.0.1.RELEASE.jar
-      - terasoluna-gfw-mybatis3-5.1.0.RELEASE.jar
-      -
+    * - 
+      - terasoluna-gfw-web-5.0.1.RELEASE.jar
+      - terasoluna-gfw-web-5.1.0.RELEASE.jar
       - \*
-      -
-    * -
-      - terasoluna-gfw-jpa-5.0.1.RELEASE.jar
-      - terasoluna-gfw-jpa-5.1.0.RELEASE.jar
-      -
-      -
       - \*
-    * -
-      - terasoluna-gfw-jodatime-5.0.1.RELEASE.jar
-      - terasoluna-gfw-jodatime-5.1.0.RELEASE.jar
+      - \*
+    * - 
+      - 
+      - terasoluna-gfw-web-jsp-5.1.0.RELEASE.jar
       - \*
       - \*
       - \*
@@ -313,67 +697,67 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-aspects-4.1.7.RELEASE.jar
       - spring-aspects-4.2.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-beans-4.1.7.RELEASE.jar
       - spring-beans-4.2.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-4.1.7.RELEASE.jar
       - spring-context-4.2.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-support-4.1.7.RELEASE.jar
       - spring-context-support-4.2.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-core-4.1.7.RELEASE.jar
       - spring-core-4.2.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-expression-4.1.7.RELEASE.jar
       - spring-expression-4.2.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-jdbc-4.1.7.RELEASE.jar
       - spring-jdbc-4.2.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-orm-4.1.7.RELEASE.jar
       - spring-orm-4.2.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-tx-4.1.7.RELEASE.jar
       - spring-tx-4.2.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-web-4.1.7.RELEASE.jar
       - spring-web-4.2.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-webmvc-4.1.7.RELEASE.jar
       - spring-webmvc-4.2.4.RELEASE.jar
       - \*
@@ -381,7 +765,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Spring Data Commons
       - spring-data-commons-1.9.3.RELEASE.jar
-      - spring-data-commons-1.11.1.RELEASE.jar
+      - spring-data-commons-1.11.2.RELEASE.jar
       - \*
       - \*
       - \*
@@ -391,25 +775,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-config-3.2.7.RELEASE.jar
       - spring-security-config-4.0.3.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-core-3.2.7.RELEASE.jar
       - spring-security-core-4.0.3.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-taglibs-3.2.7.RELEASE.jar
       - spring-security-taglibs-4.0.3.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-web-3.2.7.RELEASE.jar
       - spring-security-web-4.0.3.RELEASE.jar
       - \*
@@ -417,21 +801,33 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Spring Data JPA
       - spring-data-jpa-1.7.3.RELEASE.jar
-      - spring-data-jpa-1.9.1.RELEASE.jar
-      -
-      -
+      - spring-data-jpa-1.9.2.RELEASE.jar
+      - 
+      - 
+      - \*
+    * - Hibernate ORM
+      - hibernate-core-4.3.10.Final.jar
+      - hibernate-core-4.3.11.Final.jar
+      - 
+      - 
+      - \*
+    * - 
+      - hibernate-entitymanager-4.3.10.Final.jar
+      - hibernate-entitymanager-4.3.11.Final.jar
+      - 
+      - 
       - \*
     * - Hibernate Validator
       - hibernate-validator-5.1.3.Final.jar
       - hibernate-validator-5.2.2.Final.jar
-      -
-      -
       - \*
-    * -
-      - hibernate-entitymanager-4.3.10.Final.jar
-      - hibernate-entitymanager-4.3.11.Final.jar
-      -
-      -
+      - \*
+      - \*
+    * - ClassMate
+      - classmate-1.0.0.jar
+      - classmate-1.1.0.jar
+      - \*
+      - \*
       - \*
     * - AspectJ
       - aspectjrt-1.8.6.jar
@@ -439,7 +835,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - aspectjweaver-1.8.6.jar
       - aspectjweaver-1.8.7.jar
       - \*
@@ -451,7 +847,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - slf4j-api-1.7.12.jar
       - slf4j-api-1.7.13.jar
       - \*
@@ -463,26 +859,26 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-core-2.4.6.jar
       - jackson-core-2.6.4.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-databind-2.4.6.jar
       - jackson-databind-2.6.4.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-datatype-joda-2.4.6.jar
       - jackson-datatype-joda-2.6.4.jar
       - \*
       - \*
       - \*
     * - Jboss Logging
-      - jboss-logging-3.1.3.Final.jar
+      - jboss-logging-3.1.3.GA.jar
       - jboss-logging-3.3.0.Final.jar
       - \*
       - \*
@@ -490,6 +886,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - Joda Time
       - joda-time-2.5.jar
       - joda-time-2.8.2.jar
+      - \*
+      - \*
+      - \*
+    * - Apache Commons Collections
+      - commons-collections-3.2.1.jar
+      - commons-collections-3.2.2.jar
       - \*
       - \*
       - \*
@@ -505,12 +907,19 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - Apache Commons Collections
-      - commons-collections-3.2.1.jar
-      - commons-collections-3.2.2.jar
+    * - MyBatis3
+      - mybatis-3.2.8.jar
+      - mybatis-3.3.0.jar
+      - 
       - \*
+      - 
+    * - MyBatis3 Spring
+      - mybatis-spring-1.2.2.jar
+      - mybatis-spring-1.2.3.jar
+      - 
       - \*
-      - \*
+      - 
+
 
 [Step 4]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -533,39 +942,45 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
-      - terasoluna-gfw-web-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-web-5.1.0.RELEASE-sources.jar
+    * - 
+      - terasoluna-gfw-jodatime-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-jodatime-5.1.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
+      - terasoluna-gfw-jpa-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-jpa-5.1.0.RELEASE-sources.jar
+      - 
+      - 
+      - \*
+    * - 
+      - terasoluna-gfw-mybatis3-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-mybatis3-5.1.0.RELEASE-sources.jar
+      - 
+      - \*
+      - 
+    * - 
       - terasoluna-gfw-security-core-5.0.1.RELEASE-sources.jar
       - terasoluna-gfw-security-core-5.1.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-security-web-5.0.1.RELEASE-sources.jar
       - terasoluna-gfw-security-web-5.1.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
-      - terasoluna-gfw-mybatis3-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-mybatis3-5.1.0.RELEASE-sources.jar
-      -
+    * - 
+      - terasoluna-gfw-web-5.0.1.RELEASE-sources.jar
+      - terasoluna-gfw-web-5.1.0.RELEASE-sources.jar
       - \*
-      -
-    * -
-      - terasoluna-gfw-jpa-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-jpa-5.1.0.RELEASE-sources.jar
-      -
-      -
       - \*
-    * -
-      - terasoluna-gfw-jodatime-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-jodatime-5.1.0.RELEASE-sources.jar
+      - \*
+    * - 
+      - 
+      - terasoluna-gfw-web-jsp-5.1.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
@@ -575,67 +990,67 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-aspects-4.1.7.RELEASE-sources.jar
       - spring-aspects-4.2.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-beans-4.1.7.RELEASE-sources.jar
       - spring-beans-4.2.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-4.1.7.RELEASE-sources.jar
       - spring-context-4.2.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-support-4.1.7.RELEASE-sources.jar
       - spring-context-support-4.2.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-core-4.1.7.RELEASE-sources.jar
       - spring-core-4.2.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-expression-4.1.7.RELEASE-sources.jar
       - spring-expression-4.2.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-jdbc-4.1.7.RELEASE-sources.jar
       - spring-jdbc-4.2.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-orm-4.1.7.RELEASE-sources.jar
       - spring-orm-4.2.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-tx-4.1.7.RELEASE-sources.jar
       - spring-tx-4.2.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-web-4.1.7.RELEASE-sources.jar
       - spring-web-4.2.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-webmvc-4.1.7.RELEASE-sources.jar
       - spring-webmvc-4.2.4.RELEASE-sources.jar
       - \*
@@ -643,7 +1058,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Spring Data Commons
       - spring-data-commons-1.9.3.RELEASE-sources.jar
-      - spring-data-commons-1.11.1.RELEASE-sources.jar
+      - spring-data-commons-1.11.2.RELEASE-sources.jar
       - \*
       - \*
       - \*
@@ -653,25 +1068,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-config-3.2.7.RELEASE-sources.jar
       - spring-security-config-4.0.3.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-core-3.2.7.RELEASE-sources.jar
       - spring-security-core-4.0.3.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-taglibs-3.2.7.RELEASE-sources.jar
       - spring-security-taglibs-4.0.3.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-web-3.2.7.RELEASE-sources.jar
       - spring-security-web-4.0.3.RELEASE-sources.jar
       - \*
@@ -679,21 +1094,33 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Spring Data JPA
       - spring-data-jpa-1.7.3.RELEASE-sources.jar
-      - spring-data-jpa-1.9.1.RELEASE-sources.jar
-      -
-      -
+      - spring-data-jpa-1.9.2.RELEASE-sources.jar
+      - 
+      - 
+      - \*
+    * - Hibernate ORM
+      - hibernate-core-4.3.10.Final-sources.jar
+      - hibernate-core-4.3.11.Final-sources.jar
+      - 
+      - 
+      - \*
+    * - 
+      - hibernate-entitymanager-4.3.10.Final-sources.jar
+      - hibernate-entitymanager-4.3.11.Final-sources.jar
+      - 
+      - 
       - \*
     * - Hibernate Validator
       - hibernate-validator-5.1.3.Final-sources.jar
       - hibernate-validator-5.2.2.Final-sources.jar
-      -
-      -
       - \*
-    * -
-      - hibernate-entitymanager-4.3.10.Final-sources.jar
-      - hibernate-entitymanager-4.3.11.Final-sources.jar
-      -
-      -
+      - \*
+      - \*
+    * - ClassMate
+      - classmate-1.0.0-sources.jar
+      - classmate-1.1.0-sources.jar
+      - \*
+      - \*
       - \*
     * - AspectJ
       - aspectjrt-1.8.6-sources.jar
@@ -701,7 +1128,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - aspectjweaver-1.8.6-sources.jar
       - aspectjweaver-1.8.7-sources.jar
       - \*
@@ -713,7 +1140,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - slf4j-api-1.7.12-sources.jar
       - slf4j-api-1.7.13-sources.jar
       - \*
@@ -725,26 +1152,26 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-core-2.4.6-sources.jar
       - jackson-core-2.6.4-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-databind-2.4.6-sources.jar
       - jackson-databind-2.6.4-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-datatype-joda-2.4.6-sources.jar
       - jackson-datatype-joda-2.6.4-sources.jar
       - \*
       - \*
       - \*
     * - Jboss Logging
-      - jboss-logging-3.1.3.Final-sources.jar
+      - jboss-logging-3.1.3.GA-sources.jar
       - jboss-logging-3.3.0.Final-sources.jar
       - \*
       - \*
@@ -752,6 +1179,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - Joda Time
       - joda-time-2.5-sources.jar
       - joda-time-2.8.2-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Apache Commons Collections
+      - commons-collections-3.2.1-sources.jar
+      - commons-collections-3.2.2-sources.jar
       - \*
       - \*
       - \*
@@ -767,12 +1200,18 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - Apache Commons Collections
-      - commons-collections-3.2.1-sources.jar
-      - commons-collections-3.2.2-sources.jar
+    * - MyBatis3
+      - mybatis-3.2.8-sources.jar
+      - mybatis-3.3.0-sources.jar
+      - 
       - \*
+      - 
+    * - MyBatis3 Spring
+      - mybatis-spring-1.2.2-sources.jar
+      - mybatis-spring-1.2.3-sources.jar
+      - 
       - \*
-      - \*
+      - 
 
 [Step 5]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -799,39 +1238,45 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
-      - terasoluna-gfw-web-5.0.1.RELEASE
-      - terasoluna-gfw-web-5.1.0.RELEASE
+    * - 
+      - terasoluna-gfw-jodatime-5.0.1.RELEASE
+      - terasoluna-gfw-jodatime-5.1.0.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
+      - terasoluna-gfw-jpa-5.0.1.RELEASE
+      - terasoluna-gfw-jpa-5.1.0.RELEASE
+      - 
+      - 
+      - \*
+    * - 
+      - terasoluna-gfw-mybatis3-5.0.1.RELEASE
+      - terasoluna-gfw-mybatis3-5.1.0.RELEASE
+      - 
+      - \*
+      - 
+    * - 
       - terasoluna-gfw-security-core-5.0.1.RELEASE
       - terasoluna-gfw-security-core-5.1.0.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-security-web-5.0.1.RELEASE
       - terasoluna-gfw-security-web-5.1.0.RELEASE
       - \*
       - \*
       - \*
-    * -
-      - terasoluna-gfw-mybatis3-5.0.1.RELEASE
-      - terasoluna-gfw-mybatis3-5.1.0.RELEASE
-      -
+    * - 
+      - terasoluna-gfw-web-5.0.1.RELEASE
+      - terasoluna-gfw-web-5.1.0.RELEASE
       - \*
-      -
-    * -
-      - terasoluna-gfw-jpa-5.0.1.RELEASE
-      - terasoluna-gfw-jpa-5.1.0.RELEASE
-      -
-      -
       - \*
-    * -
-      - terasoluna-gfw-jodatime-5.0.1.RELEASE
-      - terasoluna-gfw-jodatime-5.1.0.RELEASE
+      - \*
+    * - 
+      - 
+      - terasoluna-gfw-web-jsp-5.1.0.RELEASE
       - \*
       - \*
       - \*
@@ -841,67 +1286,67 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-aspects-4.1.7.RELEASE
       - spring-aspects-4.2.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-beans-4.1.7.RELEASE
       - spring-beans-4.2.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-4.1.7.RELEASE
       - spring-context-4.2.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-support-4.1.7.RELEASE
       - spring-context-support-4.2.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-core-4.1.7.RELEASE
       - spring-core-4.2.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-expression-4.1.7.RELEASE
       - spring-expression-4.2.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-jdbc-4.1.7.RELEASE
       - spring-jdbc-4.2.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-orm-4.1.7.RELEASE
       - spring-orm-4.2.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-tx-4.1.7.RELEASE
       - spring-tx-4.2.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-web-4.1.7.RELEASE
       - spring-web-4.2.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-webmvc-4.1.7.RELEASE
       - spring-webmvc-4.2.4.RELEASE
       - \*
@@ -909,7 +1354,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Spring Data Commons
       - spring-data-commons-1.9.3.RELEASE
-      - spring-data-commons-1.11.1.RELEASE
+      - spring-data-commons-1.11.2.RELEASE
       - \*
       - \*
       - \*
@@ -919,25 +1364,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-config-3.2.7.RELEASE
       - spring-security-config-4.0.3.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-core-3.2.7.RELEASE
       - spring-security-core-4.0.3.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-taglibs-3.2.7.RELEASE
       - spring-security-taglibs-4.0.3.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-web-3.2.7.RELEASE
       - spring-security-web-4.0.3.RELEASE
       - \*
@@ -945,21 +1390,33 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Spring Data JPA
       - spring-data-jpa-1.7.3.RELEASE
-      - spring-data-jpa-1.9.1.RELEASE
-      -
-      -
+      - spring-data-jpa-1.9.2.RELEASE
+      - 
+      - 
+      - \*
+    * - Hibernate ORM
+      - hibernate-core-4.3.10.Final
+      - hibernate-core-4.3.11.Final
+      - 
+      - 
+      - \*
+    * - 
+      - hibernate-entitymanager-4.3.10.Final
+      - hibernate-entitymanager-4.3.11.Final
+      - 
+      - 
       - \*
     * - Hibernate Validator
       - hibernate-validator-5.1.3.Final
       - hibernate-validator-5.2.2.Final
-      -
-      -
       - \*
-    * -
-      - hibernate-entitymanager-4.3.10.Final
-      - hibernate-entitymanager-4.3.11.Final
-      -
-      -
+      - \*
+      - \*
+    * - ClassMate
+      - classmate-1.0.0
+      - classmate-1.1.0
+      - \*
+      - \*
       - \*
     * - AspectJ
       - aspectjrt-1.8.6
@@ -967,7 +1424,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - aspectjweaver-1.8.6
       - aspectjweaver-1.8.7
       - \*
@@ -979,7 +1436,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - slf4j-api-1.7.12
       - slf4j-api-1.7.13
       - \*
@@ -991,26 +1448,26 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-core-2.4.6
       - jackson-core-2.6.4
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-databind-2.4.6
       - jackson-databind-2.6.4
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-datatype-joda-2.4.6
       - jackson-datatype-joda-2.6.4
       - \*
       - \*
       - \*
     * - Jboss Logging
-      - jboss-logging-3.1.3.Final
+      - jboss-logging-3.1.3.GA
       - jboss-logging-3.3.0.Final
       - \*
       - \*
@@ -1018,6 +1475,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - Joda Time
       - joda-time-2.5
       - joda-time-2.8.2
+      - \*
+      - \*
+      - \*
+    * - Apache Commons Collections
+      - commons-collections-3.2.1
+      - commons-collections-3.2.2
       - \*
       - \*
       - \*
@@ -1033,11 +1496,17 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - Apache Commons Collections
-      - commons-collections-3.2.1
-      - commons-collections-3.2.2
+    * - MyBatis3
+      - mybatis-3.2.8
+      - mybatis-3.3.0
+      - 
       - \*
+      - 
+    * - MyBatis3 Spring
+      - mybatis-spring-1.2.2
+      - mybatis-spring-1.2.3
+      - 
       - \*
-      - \*
+      - 
 
 
