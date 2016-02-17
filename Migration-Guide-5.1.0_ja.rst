@@ -284,6 +284,46 @@ MyBatisを3.3.0へ更新
       - **Required by case**
 
 
+**[Blank project]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 23.
+      - Javaのバージョンを1.8に更新
+      - Optional
+      - Optional
+      - **-**
+    * - 24.
+      - URL再書込を禁止するServlet3.0の設定
+      - Optional
+      - Optional
+      - Optional
+    * - 25.
+      - 各種XMLファイルのソース整理
+      - Optional
+      - Optional
+      - Optional
+    * - 26.
+      - 新規アノテーション用メッセージの追加
+      - Optional
+      - Optional
+      - Optional
+    * - 27.
+      - 新規アノテーション用メッセージの追加
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
+
+
 **[]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -301,8 +341,6 @@ MyBatisを3.3.0へ更新
       - Optional
       - Optional
       - Optional
-
-
 
 
 
@@ -777,14 +815,14 @@ disable-url-rewriting="true" の記載は省略可。
 
 ログインフォームにて設定しているチェックボックスのHTTPパラメータ名を「 ``_spring_security_remember_me`` 」から「 ``remember-me`` 」へ、以下のように変更してください。
 
-* 修正前
+【修正前】
 
 .. code-block:: html
 
   <input type="checkbox" class="checkbox"
             id="_spring_security_remember_me" name="_spring_security_remember_me" checked="checked">
 
-* 修正後
+【修正後】
 
 .. code-block:: html
 
@@ -805,7 +843,7 @@ disable-url-rewriting="true" の記載は省略可。
 
 Spring Security のHTTP要素を以下のように変更してください。
 
-* 修正前
+【修正前】
 
 .. code-block:: xml
 
@@ -813,7 +851,7 @@ Spring Security のHTTP要素を以下のように変更してください。
       <!-- omitted -->
   </sec:http>
 
-* 修正後
+【修正後】
 
 .. code-block:: xml
 
@@ -840,7 +878,7 @@ Spring Security のHTTP要素を以下のように変更してください。
 
 以下のように ``path-type`` 属性 の代わりに  ``request-matcher`` 属性を使用してしてください。
 
-* 修正前
+【修正前】
 
 .. code-block:: xml
 
@@ -848,7 +886,7 @@ Spring Security のHTTP要素を以下のように変更してください。
       <!-- omitted -->
   </sec:http>
 
-* 修正後
+【修正後】
 
 .. code-block:: xml
 
@@ -946,7 +984,7 @@ Spring Securityで ``headers`` 要素を使用している場合は修正が必�
 
 **[手順が必要なケース]**
 
-この手順はオプションですが、MyBatisを利用する場合、次の修正を適用することを推奨します。
+この手順の適用は任意ですが、MyBatisを利用する場合、次の修正を適用することを推奨します。
 
 **[修正方法]**
 
@@ -974,13 +1012,13 @@ CGLIB
 
 **[手順が必要なケース]**
 
-この手順はオプションですが、MyBatisを利用する場合、次の修正を適用することを推奨します。
+この手順の適用は任意ですが、MyBatisを利用する場合、次の修正を適用することを推奨します。
 
 **[修正方法]**
 
 以下のように ``ResultHandler`` および ``ResultContext`` をジェネリック対応してください。
 
-* 修正前
+【修正前】
 
 .. code-block:: java
 
@@ -996,7 +1034,7 @@ CGLIB
       }
   }
 
-* 修正後
+【修正後】
 
 .. code-block:: java
 
@@ -1026,13 +1064,13 @@ CGLIB
 
 以下のように ``ExistInCodeListValidatorForString`` を ``ExistInCodeListValidatorForCharSequence`` に置き換えてください。
 
-* 修正前
+【修正前】
 
 .. code-block:: java
 
   import org.terasoluna.gfw.common.codelist.validator.ExistInCodeListValidatorForString;
 
-* 修正後
+【修正後】
 
 .. code-block:: java
 
@@ -1052,7 +1090,7 @@ CGLIB
 
 以下のように ``RedirectAuthenticationHandler`` を ``org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler`` に置き換えてください。
 
-* 修正前
+【修正前】
 
 .. code-block:: java
 
@@ -1064,7 +1102,7 @@ CGLIB
       // omitted
   }
 
-* 修正後
+【修正後】
 
 .. code-block:: java
 
@@ -1075,6 +1113,160 @@ CGLIB
                                              SavedRequestAwareAuthenticationSuccessHandler {
       // omitted
   }
+
+
+[Step 23] Javaのバージョンを1.8に更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 から、 Blank project が使用するJavaのバージョンが1.8になりました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+**[修正方法]**
+
+以下のいずれかのファイルにて、以下のように Javaのバージョンを1.8に修正してください。
+ 
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+
+【修正前】
+
+.. code-block:: xml
+
+  <!-- omitted -->
+  <properties>
+      <!-- omitted -->
+      <java-version>1.7</java-version>
+  </properties>
+  <!-- omitted -->
+
+【修正後】
+
+.. code-block:: xml
+
+  <!-- omitted -->
+  <properties>
+      <!-- omitted -->
+      <java-version>1.8</java-version>
+  </properties>
+  <!-- omitted -->
+
+
+[Step 24] URL再書込を禁止するServlet3.0の設定
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0から、URLの再書込を禁止するServlet3.0の設定を取り込みました。
+詳細な情報は、`GitHub multi#179 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/179>`_ を参照してください。
+ 
+**[手順が必要なケース]**
+ 
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+ 
+**[修正方法]**
+ 
+以下のいずれかのファイルにて、設定を追加してください。
+ 
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/webapp/WEB-INF/web.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/webapp/WEB-INF/web.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/web.xml``
+ 
+【修正前】
+ 
+.. code-block:: xml
+ 
+    <!-- omitted -->
+    <session-config>
+        <!-- 30min -->
+        <session-timeout>30</session-timeout>
+    </session-config>
+    <!-- omitted -->
+ 
+【修正後】
+ 
+.. code-block:: xml
+ 
+    <!-- omitted -->
+    <session-config>
+        <!-- 30min -->
+        <session-timeout>30</session-timeout>
+        <cookie-config>                       <!-- ### 追加箇所 ### -->
+            <http-only>true</http-only>       <!-- ### 追加箇所 ### -->
+            <!-- <secure>true</secure> -->    <!-- ### 追加箇所 ### -->
+        </cookie-config>                      <!-- ### 追加箇所 ### -->
+        <tracking-mode>COOKIE</tracking-mode> <!-- ### 追加箇所 ### -->
+    </session-config>
+    <!-- omitted -->
+
+
+[Step 24] 各種XMLファイルのソース整理
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0にて、各種XMLファイルのインデントの整理や利用していないネームスペースの削除などのソース整理を行いました。
+ 
+**[手順が必要なケース]**
+ 
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+ 
+**[修正方法]**
+
+修正方法については、以下を参照してください。
+
+ * `GitHub single#152 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/152/files>`_
+ * `GitHub single#157 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/157/files>`_
+ * `GitHub multi#186 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/186/files>`_
+
+
+[Step 26] 新規アノテーション用メッセージの追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0にて、以下のアノテーションが新規で追加されました。
+
+ * @ByteMin
+ * @ByteMax
+ * @Compare
+ * @ConsistOf
+ 
+**[手順が必要なケース]**
+ 
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+ 
+**[修正方法]**
+ 
+以下のいずれかのファイルにて、設定を追加してください。
+ 
+ * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/ValidationMessages.properties``
+ * ``$YOUR_SINGLE_PROJECT/src/main/resources/ValidationMessages.properties``
+ * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/ValidationMessages.properties``
+
+【追加メッセージ】
+
+.. code-block:: properties
+
+  org.terasoluna.gfw.common.codelist.ExistInCodeList.message = Does not exist in {codeListId}
+  org.terasoluna.gfw.common.codepoints.ConsistOf.message = not consist of specified code points
+  org.terasoluna.gfw.common.validator.constraints.ByteMin.message = must be greater than or equal to {value} bytes
+  org.terasoluna.gfw.common.validator.constraints.ByteMax.message = must be less than or equal to {value} bytes
+  org.terasoluna.gfw.common.validator.constraints.Compare.message = invalid combination of {left} and {right}
+
+
+[Step 27] 各種XMLファイルのソース整理
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0にて、各種XMLファイルのインデントの整理や利用していないネームスペースの削除などのソース整理を行いました。
+ 
+**[手順が必要なケース]**
+ 
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+ 
+**[修正方法]**
+
+修正方法については、以下を参照してください。
+auto-config禁止とガイドしているのに、ブランクPJがauto-config=trueになってた誤りを修正
+auto-config="true"はspring的にもお勧めしてない使用方法なので、除去して、仕様上必要な<sec:form-login/>（とlogout（←これはなくてもよいですが））を追加しました
+※Spring Securityのバージョンアップとは異なる対応です
+
 
 
 
