@@ -140,6 +140,11 @@ MyBatisを3.3.0へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 3.
+      - Hibernate Validatorのバグ(HV-881、HV-949)の解消に伴う暫定対処解除
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Spring Security]**
 
@@ -153,56 +158,101 @@ MyBatisを3.3.0へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 3.
-      - AuthenticationExceptionクラスのサブクラスのコンストラクタ引数変更
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
     * - 4.
-      - authorizeタグ変更
+      - AuthenticationExceptionクラスのサブクラスのコンストラクタ引数変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 5.
-      - ConcurrentSessionControlStrategyの削除
+      - authorize要素の変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 6.
-      - デフォルトのURLおよびパラメータ名の変更
+      - ConcurrentSessionControlStrategyの削除
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 7.
-      - ROLE名のプレフィクス（ROLE_)の省略
+      - デフォルトのURLおよびパラメータ名の変更
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 8.
-      - AuthenticationPrincipal及びAuthenticationPrincipalArgumentResolverのパッケージ変更
+      - ROLE名のプレフィクス（ROLE_)の省略に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 9.
-      - use-expressions のデフォルト値変更
+      - AuthenticationPrincipal及びAuthenticationPrincipalArgumentResolverのパッケージ変更
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 10.
-      - disable-url-rewriting のデフォルト値変更
+      - use-expressions のデフォルト値変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 11.
-      - 「Remeber Me」機能のHTTPパラメータ名の変更
+      - disable-url-rewriting のデフォルト値変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 12.
+      - 「Remeber Me」機能のHTTPパラメータ名の変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 13.
       - access-denied-page属性の削除
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 14.
+      - path-type属性の削除
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 15.
+      - csrfのデフォルト設定の変更に伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 16.
+      - headersのデフォルト設定の変更に伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
+
+**[MyBatis]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 17.
+      - defaultFetchSizeの設定
+      - Optional
+      - Optional
+      - Optional
+    * - 18.
+      - MyBatis3.3.0へ更新したことによる設定変更
+      - Optional
+      - Optional
+      - Optional
+    * - 19.
+      - ResultHandlerのジェネリック対応
+      - Optional
+      - Optional
+      - Optional
+
 
 
 **[]**
@@ -374,7 +424,21 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 ``AbstractExcelView`` の代わりに ``AbstractXlsView`` を使用するように変更してください。
 
 
-[Step 3] AuthenticationExceptionクラスのサブクラスのコンストラクタ引数変更
+[Step 3] Hibernate Validatorのバグ(HV-881、HV-949)の解消に伴う暫定対処解除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.1.0 (Spring Framework 4.2) にて、Hibernate Validator 5.2.x が使用されるようになり、5.1.x に存在していたメッセージ定義のバグが修正されました。
+
+**[手順が必要なケース]**
+
+5.1.x に存在していたメッセージ定義のバグにたいする暫定対処として、ValidationMessages.properties に正しい定義を上書きしている場合に修正が必要です。
+
+**[修正方法]**
+
+ValidationMessages.properties に定義した暫定対処を削除してください。
+暫定対処を行ったメッセージ定義については、 `Hibernate Validator 5.2系に対して行われている修正内容 <https://github.com/hibernate/hibernate-validator/commit/5a9d7bae26bccb15229ae5612d67506a7a775b48#diff-762e02c90cfb2f00b0b2788486e3fd5e>`_ を参照してください。
+
+
+[Step 4] AuthenticationExceptionクラスのサブクラスのコンストラクタ引数変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.1.0 (Spring Security 4.0.3) から、 ``AuthenticationException`` のサブクラスである下記クラスのコンストラクタの引数がが変更されました。
 
@@ -401,7 +465,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     new UsernameNotFoundException ("Message"); // ### 編集が必要 ###
 
 
-[Step 4] authorizeタグ変更
+[Step 5] authorize要素の変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 (Spring Security 4.0.3) から、 taglib ``authorize`` タグの下記属性が削除されました。。
@@ -470,7 +534,7 @@ ifNotGranted
    <sec:authorize access="!hasAnyRole('ROLE_ADMIN','ROLE_USER')"> <!-- ### 編集が必要 ### -->
 
 
-[Step 5] ConcurrentSessionControlStrategyの削除
+[Step 6] ConcurrentSessionControlStrategyの削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 (Spring Security 4.0.3) から、 非推奨のAPIであった ``ConcurrentSessionControlStrategy`` が削除されました。
@@ -486,10 +550,10 @@ ifNotGranted
 http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsingle/#concurrent-sessions
 
 
-[Step 6] デフォルトのURLおよびパラメータ名の変更
+[Step 7] デフォルトのURLおよびパラメータ名の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.0.3) から、  以下のURLおよびパラメータ名が変更となりました。
+5.1.0 (Spring Security 4.X) から、  以下のURLおよびパラメータ名が変更となりました。
 
 * j_username
 * j_password
@@ -520,10 +584,10 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 * login_error -> error
 
 
-[Step 7] ROLE名のプレフィクス（ROLE_)の省略
+[Step 8] ROLE名のプレフィクス（ROLE_)の省略に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.0.3) から、  ROLE名の指定時にはプレフィクス（ROLE_)を省略するようになりました。
+5.1.0 (Spring Security 4.X) から、  ROLE名の指定時にはプレフィクス（ROLE_)を省略するようになりました。
 
 **[手順が必要なケース]**
 
@@ -551,10 +615,10 @@ ROLE名から、プレフィクス（ROLE_)を削除します。
        <!-- omitted -->
    </sec:http>
 
-[Step 8] AuthenticationPrincipal及びAuthenticationPrincipalArgumentResolverのパッケージ変更
+[Step 9] AuthenticationPrincipal及びAuthenticationPrincipalArgumentResolverのパッケージ変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.0.3) から、  ``AuthenticationPrincipal`` 及び ``AuthenticationPrincipalArgumentResolver`` のパッケージが変更となりました。
+5.1.0 (Spring Security 4.X) から、  ``AuthenticationPrincipal`` 及び ``AuthenticationPrincipalArgumentResolver`` のパッケージが変更となりました。
 
 **[手順が必要なケース]**
 
@@ -579,10 +643,10 @@ ROLE名から、プレフィクス（ROLE_)を削除します。
   import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
 
-[Step 9] use-expressions のデフォルト値変更
+[Step 10] use-expressions のデフォルト値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.0.3) から、  ``use-expressions`` のデフォルト値が、false から true へ変更になりました。
+5.1.0 (Spring Security 4.X) から、  ``use-expressions`` のデフォルト値が、false から true へ変更になりました。
 
 **[手順が必要なケース]**
 
@@ -611,10 +675,10 @@ use-expressions="true" の記載は省略可。
   </sec:http>
 
 
-[Step 10] disable-url-rewriting のデフォルト値変更
+[Step 11] disable-url-rewriting のデフォルト値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.0.3) から、  ``disable-url-rewriting`` のデフォルト値が、false から true へ変更になりました。
+5.1.0 (Spring Security 4.X) から、  ``disable-url-rewriting`` のデフォルト値が、false から true へ変更になりました。
 
 **[手順が必要なケース]**
 
@@ -643,10 +707,10 @@ disable-url-rewriting="true" の記載は省略可。
   </sec:http>
 
 
-[Step 11] 「Remeber Me」機能のHTTPパラメータ名の変更
+[Step 12] 「Remeber Me」機能のHTTPパラメータ名の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.0.3) から、  「Remeber Me」機能のHTTPパラメータ名が「 ``_spring_security_remember_me`` 」から「 ``remember-me`` 」へ変更になりました。
+5.1.0 (Spring Security 4.X) から、  「Remeber Me」機能のHTTPパラメータ名が「 ``_spring_security_remember_me`` 」から「 ``remember-me`` 」へ変更になりました。
 
 **[手順が必要なケース]**
 
@@ -670,14 +734,15 @@ disable-url-rewriting="true" の記載は省略可。
   <input type="checkbox" class="checkbox"
             id="_spring_security_remember_me" name="remember-me" checked="checked">
 
-[Step 12] access-denied-page属性の削除
+
+[Step 13] access-denied-page属性の削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.0.3) から、  access-denied-page属性が削除されます。
+5.1.0 (Spring Security 4.X) から、 ``access-denied-page`` 属性が削除されます。
 
 **[手順が必要なケース]**
 
-access-denied-page属性 を使用している場合は修正が必要です。
+``access-denied-page`` 属性 を使用している場合は修正が必要です。
 
 **[修正方法]**
 
@@ -700,6 +765,194 @@ Spring Security のHTTP要素を以下のように変更してください。
       <sec:access-denied-handler error-page="/accessDeneidPage" />
   </sec:http>
 
+
+[Step 14] path-type属性の削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.X) から、 ``path-type`` 属性が削除されます。
+
+**[手順が必要なケース]**
+
+以下要素にて ``path-type`` 属性 を使用している場合は修正が必要です。
+
+* http 
+* filter-chain-map
+* filter-security-metadata-source
+
+**[修正方法]**
+
+以下のように ``path-type`` 属性 の代わりに  ``request-matcher`` 属性を使用してしてください。
+
+* 修正前
+
+.. code-block:: xml
+
+  <sec:http path-type="regex">
+      <!-- omitted -->
+  </sec:http>
+
+* 修正後
+
+.. code-block:: xml
+
+  <sec:http request-matcher="regex">
+      <!-- omitted -->
+  </sec:http>
+
+
+[Step 15] csrfのデフォルト設定の変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.X) から、 Spring Security で CSRF機能がデフォルトで有効となります。
+
+**[手順が必要なケース]**
+
+Spring Securityで ``csrf`` 要素を使用している場合は修正が必要です。
+
+**[修正方法]**
+
+* Spring Security で CSRF機能を無効にする場合
+
+.. code-block:: xml
+
+  <sec:http>
+    <sec:csrf disabled="true"/>
+    <!-- omitted -->
+  </sec:http>
+
+* Spring Security で CSRF機能を有効にする場合
+``csrf`` 要素 の記載は省略可。
+
+.. code-block:: xml
+
+  <sec:http>
+    <!-- omitted -->
+  </sec:http>
+
+
+[Step 16] headersのデフォルト設定の変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (Spring Security 4.X) から、 Spring Security で セキュアなHTTPレスポンスヘッダーを設定する機能がデフォルトで有効となります。
+デフォルトで以下のHTTPレスポンスヘッダが設定されます。
+
+* Cache-Control
+* X-Content-Type-Options
+* Strict-Transport-Security
+* X-Frame-Options
+* X-XSS-Protection
+
+**[手順が必要なケース]**
+
+Spring Securityで ``headers`` 要素を使用している場合は修正が必要です。
+
+**[修正方法]**
+
+* Spring Security でセキュアなHTTPレスポンスヘッダーを設定する機能を無効にする場合
+
+.. code-block:: xml
+
+  <sec:http>
+    <sec:headers disabled="true"/>
+    <!-- omitted -->
+  </sec:http>
+
+* Spring Security で セキュアなHTTPレスポンスヘッダーを設定する機能を有効にする場合
+``headers`` 要素 の記載は省略可。
+
+.. code-block:: xml
+
+  <sec:http>
+    <!-- omitted -->
+  </sec:http>
+
+* Spring Security で 個別にHTTPレスポンスヘッダーを設定する場合
+``headers`` 要素 の ``defaults-disabled`` 属性でデフォルトの設定を無効にしたうえで、個別の設定を行います。
+
+.. code-block:: xml
+
+  <sec:http>
+    <sec:headers defaults-disabled="true">
+      <sec:cache-control />
+      <sec:content-type-options />
+      <sec:hsts />
+    </sec:headers>
+    <!-- omitted -->
+  </sec:http>
+
+
+[Step 17] defaultFetchSizeの設定
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (MyBatis 3.3.0) から、 ``defaultFetchSize`` が利用可能となりました。
+``defaultFetchSize`` を設定することで、全てのクエリに対してデフォルトの ``fetchSize`` を設定することが可能になります。
+
+**[手順が必要なケース]**
+
+この手順はオプションですが、MyBatisを利用する場合、次の修正を適用することを推奨します。
+
+**[修正方法]**
+
+修正方法については、ガイドラインの fetchSizeの設定 を参照してください。( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/ArchitectureInDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesettingsdefaultfetchsize>`_ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/ArchitectureInDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesettingsdefaultfetchsize>`_ )
+
+
+[Step 18] MyBatis3.3.0へ更新したことによる設定変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (MyBatis 3.3.0) から、 …
+CGLIB
+TODO : デフォルトのプロキシがCGLIB->JAVASSISTとなる旨の注意事項を記載。5.0.2の記載に合わせる。
+
+**[手順が必要なケース]**
+
+
+**[修正方法]**
+
+
+[Step 19] ResultHandlerのジェネリック対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 (MyBatis 3.3.0) から、 ``org.apache.ibatis.session.ResultHandler`` はジェネリックに対応するクラスになりました。
+
+**[手順が必要なケース]**
+
+この手順はオプションですが、MyBatisを利用する場合、次の修正を適用することを推奨します。
+
+**[修正方法]**
+
+以下のように ``ResultHandler`` および ``ResultContext`` をジェネリック対応してください。
+
+* 修正前
+
+.. code-block:: java
+
+  public class BookResultHandler implements ResultHandler, AutoCloseable {
+   
+      // omitted
+      
+      @Override
+      public void handleResult(ResultContext context) {
+          Book book = (Book) context.getResultObject();
+          
+          // omitted
+      }
+  }
+
+* 修正後
+
+.. code-block:: java
+
+  public class BookResultHandler implements ResultHandler<Book>, AutoCloseable {
+   
+      // omitted
+      
+      @Override
+      public void handleResult(ResultContext<? extends Book> context) {
+          Book book = context.getResultObject();
+          
+          // omitted
+      }
+  }
 
 
 
