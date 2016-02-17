@@ -16,7 +16,6 @@
 * Apache Commons Collectionsを3.2.2へ更新
 * Spring IO Platformを1.1.5へ更新
 * MyBatisを3.3.0へ更新
-* cargo-maven2-pluginを追加
 * ブランクプロジェクトの改善
 
 Spring Frameworkを4.1.9へ更新
@@ -24,12 +23,14 @@ Spring Frameworkを4.1.9へ更新
 5.0.2から、セキュリティ脆弱性を解決するためにSpring Frameworkを4.1.9.RELEASEへ更新しました。
 
 * [\ `CVE-2015-5211 <http://pivotal.io/security/cve-2015-5211>`_\ ] RFD Attack in Spring Framework (`SPR-13548 <https://jira.spring.io/browse/SPR-13548>`_\)
+* [CVE-2015-4852]
 
 Apache Commons Collectionsを3.2.2へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.2から、セキュリティ脆弱性を解決するためにApache Commons Collectionsを3.2.2へ更新しました。
 
 * [\ `COLLECTIONS-580 <https://issues.apache.org/jira/browse/COLLECTIONS-580>`_\ ] Arbitrary remote code execution with InvokerTransformer
+* [CVE-2015-4852]
 
 Spring IO Platformを1.1.5へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -45,22 +46,16 @@ Spring IO Platformを1.1.5へ更新
 
 MyBatisを3.3.0へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.2から、バグ修正を取り込むために、MyBatisを3.3.0へ更新しました。
+5.0.2から、下記のバグ修正を取り込むために、MyBatisを3.3.0へ更新しました。
 この更新にあわせて、MyBatis Springを1.2.3へ更新しました。
 
 * [\ `#464 <https://github.com/terasolunaorg/terasoluna-gfw/issues/464>`_\ ] Bug fix support for MyBatis unexpected NPE
 
-また、この更新に伴い、関連EntityをLazy Loadするための設定について仕様が変更されています。
+また、この更新に伴い、関連Entityを"Lazy Load"する際に使用されるデフォルトのライブラリが変更されています。
+"Lazy Load"を実現するProxyオブジェクトを生成するためにはライブラリが必要となり、MyBatis3.2系ではCGLIBがデフォルトで使用されています。
+そして、MyBatis3.3系ではJAVASSISTがデフォルトとなります。
 詳細は、`ガイドライン - 関連EntityをLazy Loadするための設定 <http://terasolunaorg.github.io/guideline/5.0.2.RELEASE/ja/ArchitectureInDetail/DataAccessMyBatis3.html#entitylazy-load>`_
 を参照してください。
-
-cargo-maven2-pluginを追加
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.2から、cargo-maven2-pluginを追加しました。
-
-* [\ `#451 <https://github.com/terasolunaorg/terasoluna-gfw/issues/451>`_\ ] Support cargo-maven2-plugin
-
-【TODO】ガイドラインへのリンクを記載する。
 
 ブランクプロジェクトの改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -70,11 +65,11 @@ cargo-maven2-pluginを追加
 * [\ `multi#179 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/179>`_\ ] [\ `single#137 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/137>`_\ ] Disable URL Rewriting by default with Servlet 3.0 config
 * [\ `multi#184 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/184>`_\ ] [\ `single#142 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/142>`_\ ] Remove terasoluna-gfw-3rdparty repository setting on 5.x line
 * [\ `multi#213 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/213>`_\ ] [\ `single#168 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/168>`_\ ] wrong spelling "plugi" at parent POM.xml
-* [\ `multi#220 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/220>`_\ ] [\ `single#171 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/171>`_\ ] Keep back compability in 5.0.x from updating MyBatis3.3
 * [\ `multi#146 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/146>`_\ ] Change to use absolute path as db.basedir at initdb
 * [\ `multi#147 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/147>`_\ ] Needs to add some bean definitions at test-context.xml
 * [\ `multi#176 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/176>`_\ ] build-helper-maven-plugin doesn't work for adding auto-generated files
 * [\ `single#145 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/145>`_\ ] Does not support importing codelist files using wildcard
+* [\ `multi,single#451 <https://github.com/terasolunaorg/terasoluna-gfw/issues/451>`_\ ] Support cargo-maven2-plugin
 
 
 5.0.1から5.0.2への移行手順
@@ -137,17 +132,17 @@ cargo-maven2-pluginを追加
       - **Required**
     * - 5.
       - プラグイン名記述誤りの修正
-      - **Required**
-      - **Required**
-      - **Required**
+      - Optional
+      - Optional
+      - Optional
     * - 6.
       - MyBatis3.3.0へ更新したことによる設定変更
-      - **Required**
-      - **Required**
-      - **Required**
+      - Optional
+      - Optional
+      - Optional
     * - 7.
       - DB初期化処理で使用するパスを絶対パスへ変更
-      - **Required**
+      - Optional
       - \-
       - \-
     * - 8.
@@ -166,7 +161,7 @@ cargo-maven2-pluginを追加
       - Optional
       - Optional
     * - 11.
-      - cargo-maven2-pluginを使用するための設定
+      - cargo-maven2-pluginの使用
       - Optional
       - Optional
       - Optional
@@ -364,8 +359,11 @@ JPAプロジェクトにおける以下のいずれかのファイルにて、�
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
-【TODO】適用するかしないかの判断情報を詳細に記載する。上記issueに飛ばすでも良いか？
+この手順の適用は任意ですが、セキュリティ観点から適用を推奨します。
+
+以下のケースの場合、本手順の実施は必要ありません。
+
+  * クライアント-サーバ間におけるセッションIDの取り扱い方法としてCookieでの実現が難しく、URL再書込を行う必要がある場合は本手順の実施は必要ありません。
 
 **[修正方法]**
 
@@ -467,11 +465,11 @@ JPAプロジェクトにおける以下のいずれかのファイルにて、�
 
 [Step 5] プラグイン名記述誤りの修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.2から、誤って設定されていたプラグイン名を修正しました。
+5.0.2から、誤って設定されていたプラグイン名を修正（"-maven-plugi"を"-maven-plugi**n**"に修正）しました。
 
 **[手順が必要なケース]**
 
-この手順の適用は必須です。設定誤りのため、次の修正を行って対応してください。
+この手順の適用は任意です。プラグイン名を修正したい場合は、次の修正を行って対応してください。
 
 **[修正方法]**
 
@@ -528,155 +526,26 @@ JPAプロジェクトにおける以下のいずれかのファイルにて、�
 
 [Step 6] MyBatis3.3.0へ更新したことによる設定変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.2から、MyBaits3.3.0へ更新したことによりデフォルト設定が変更されました。
-
-MyBatis3.3.0より前はproxyFactoryのデフォルトとしてCGLIBが使用されていました。proxyFacotoryとしてJAVASSISTを使用したい場合は設定を追加する必要がありました。
-MyBatis3.3.0以降、proxyFactoryのデフォルトはJAVASSISTに変更されました。既に5.0.1でCGLIBを使用して開発を進めていて、これからJAVASSISTに変更することが難しい場合は、CGLIBを使用した状態での移行も可能です。
+5.0.2から、MyBaits3.3.0へ更新したことにより"Lazy Load"を実現するために使用されるライブラリのデフォルト設定がCGLIBからJAVASSISTに変更されました。
 
 **[手順が必要なケース]**
 
-この手順の適用は必須です。以下３つのケースごとに後述の修正を行って対応してください。
+この手順の適用は任意です。以下２つのケースの場合、本手順の実施は必要ありません。
 
-  * Step 6-1：proxyFactoryを使用しない場合
-  * Step 6-2：proxyFactoryを使用する場合（JAVASSIST）
-  * Step 6-3：proxyFactoryを使用する場合（CGLIB）
+  * 適用外ケース１："Lazy Load"を使用しない場合
+  * 適用外ケース２："Lazy Load"を使用するが、明示的にライブラリの設定を行っている場合
 
-[Step 6-1] proxyFactoryを使用しない場合
+本手順が必要となるケースは、"Lazy Load"をデフォルトのライブラリで実現している場合（明示的にライブラリの設定を未実施の場合）です。
+5.0.2での対応状況により以下２つのいずれかの手順を実施してください。
+
+  * Step 6-1：5.0.2でCGLIBを使用する場合
+  * Step 6-2：5.0.2でJAVASSISTを使用する場合
+
+[Step 6-1] 5.0.2でCGLIBを使用する場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-この手順はproxyFactoryを使用しない場合の設定（ブランクプロジェクトのデフォルト設定）です。
-今後の機能追加等を考慮し、5.0.2のデフォルト設定状態に対応してください。
-
-**[修正方法]**
-
-MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
-
-* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/src/main/resources/META-INF/mybatis/mybatis-config.xml``
-* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``
-* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``
-
-【修正前】
-
-.. code-block:: xml
-
-    <!-- omitted -->
-    <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
-    <settings>
-        <setting name="mapUnderscoreToCamelCase" value="true" />
-        <setting name="lazyLoadingEnabled" value="true" />
-        <setting name="aggressiveLazyLoading" value="false" />
-    <!--
-        <setting name="defaultExecutorType" value="REUSE" />
-        <setting name="jdbcTypeForNull" value="NULL" />
-        <setting name="proxyFactory" value="JAVASSIST" /> <!-- ### 削除箇所 ### -->
-        <setting name="localCacheScope" value="STATEMENT" />
-    -->
-    </settings>
-    <!-- omitted -->
-
-【修正後】
-
-.. code-block:: xml
-
-    <!-- omitted -->
-    <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
-    <settings>
-        <setting name="mapUnderscoreToCamelCase" value="true" />
-        <setting name="lazyLoadingEnabled" value="true" />
-        <setting name="aggressiveLazyLoading" value="false" />
-    <!--
-        <setting name="defaultExecutorType" value="REUSE" />
-        <setting name="jdbcTypeForNull" value="NULL" />
-        <setting name="localCacheScope" value="STATEMENT" />
-    -->
-    <!-- ### 追加開始 ### -->
-    <!-- Defaul value for proxyFactory has chenged to JAVASSIST since mybatis 3.3.0 .
-     To use CGLIB as a proxyFactory, remove this comment and add dependency for CGLIB in pom.xml
-        <setting name="proxyFactory" value="CGLIB" />
-    -->
-    <!-- ### 追加終了 ### -->
-    </settings>
-    <!-- omitted -->
-
-[Step 6-2] proxyFactoryを使用する場合（JAVASSIST）
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-この手順は、5.0.1でproxyFactoryとしてJAVASSISTを使用していた場合の移行手順です。
-5.0.2からMyBatisのproxyFactoryはJAVASSISTがデフォルトとなるため、JAVASSISTの設定を削除します。
-
-**[修正方法]**
-
-MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
-
-* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/src/main/resources/META-INF/mybatis/mybatis-config.xml``
-* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``
-* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``
-
-【修正前】
-
-.. code-block:: xml
-
-    <!-- omitted -->
-    <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
-    <settings>
-        <setting name="mapUnderscoreToCamelCase" value="true" />
-        <setting name="lazyLoadingEnabled" value="true" />
-        <setting name="aggressiveLazyLoading" value="false" />
-        <setting name="defaultExecutorType" value="REUSE" />
-        <setting name="jdbcTypeForNull" value="NULL" />
-        <setting name="proxyFactory" value="JAVASSIST" /> <!-- ### 削除箇所 ### -->
-        <setting name="localCacheScope" value="STATEMENT" />
-    </settings>
-    <!-- omitted -->
-
-【修正後】
-
-.. code-block:: xml
-
-    <!-- omitted -->
-    <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
-    <settings>
-        <setting name="mapUnderscoreToCamelCase" value="true" />
-        <setting name="lazyLoadingEnabled" value="true" />
-        <setting name="aggressiveLazyLoading" value="false" />
-        <setting name="defaultExecutorType" value="REUSE" />
-        <setting name="jdbcTypeForNull" value="NULL" />
-        <setting name="localCacheScope" value="STATEMENT" />
-    </settings>
-    <!-- omitted -->
-
-
-MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
-
-* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
-* ``$YOUR_SINGLE_PROJECT/pom.xml``
-* ``$YOUR_ECLIPSE_WTP_PROJECT/pom.xml``
-
-【修正前】
-
-.. code-block:: xml
-
-    <!-- omitted -->
-            <dependency>                           <!-- ### 削除箇所 ### -->
-                <groupId>org.javassist</groupId>   <!-- ### 削除箇所 ### -->
-                <artifactId>javassist</artifactId> <!-- ### 削除箇所 ### -->
-                <version>3.20.0-GA</version>       <!-- ### 削除箇所 ### -->
-            </dependency>                          <!-- ### 削除箇所 ### -->
-    <!-- omitted -->
-
-【修正後】
-
-.. code-block:: xml
-
-    <!-- omitted -->
-         <!-- none -->
-    <!-- omitted -->
-
-[Step 6-3] proxyFactoryを使用する場合（CGLIB）
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-この手順は、5.0.1でproxyFactoryとしてCGLIBを使用していた場合の移行手順です。
-5.0.2からMyBatisのproxyFactoryはJAVASSISTがデフォルトとなるため、CGLIBの設定を追加します。
+この手順は"Lazy Load"を実現するために使用するライブラリとしてCGLIBを使用するケースです。
+5.0.2からMyBatisはJAVASSISTがデフォルトとなるため、CGLIBの設定を追加します。
 
 **[修正方法]**
 
@@ -751,14 +620,49 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
     <!-- omitted -->
 
 
+[Step 6-2] 5.0.2ではJAVASSISTを使用する場合
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+この手順は"Lazy Load"を実現するために使用するライブラリとしてJAVASSISTを使用するケースです。
+5.0.2からMyBatisはJAVASSISTがデフォルトとなるため、CGLIBの設定を削除します。
+
+**[修正方法]**
+
+MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/pom.xml``
+
+【修正前】
+
+.. code-block:: xml
+
+    <!-- omitted -->
+            <dependency>                       <!-- ### 削除箇所 ### -->
+                <groupId>cglib</groupId>       <!-- ### 削除箇所 ### -->
+                <artifactId>cglib</artifactId> <!-- ### 削除箇所 ### -->
+                <version>3.1</version>         <!-- ### 削除箇所 ### -->
+                <scope>runtime</scope>         <!-- ### 削除箇所 ### -->
+            </dependency>                      <!-- ### 削除箇所 ### -->
+    <!-- omitted -->
+
+【修正後】
+
+.. code-block:: xml
+
+    <!-- omitted -->
+         <!-- none -->
+    <!-- omitted -->
+
+
 [Step 7] DB初期化処理で使用するパスを絶対パスへ変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.2から、DB初期化処理で使用するパスを絶対パスへ変更しました。
-この対応を行うことで、selenium実行時のエラーを回避することができます。
 
 **[手順が必要なケース]**
 
-この手順の適用は必須です。設定誤りのため、次の修正を行って対応してください。
+この手順の適用は任意です。実行環境に依存するパス取得エラーの発生を回避するため、次の修正を行うことを推奨します。
 
 **[修正方法]**
 
@@ -942,36 +846,33 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
     <!-- omitted -->
 
 
-[Step 11] cargo-maven2-pluginを使用するための設定
+[Step 11] cargo-maven2-pluginの使用
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.2から、cargo-maven2-pluginを使用するための設定を追加しました。
-この対応を行うことで、Tomcat7の他にTomcat8も使用できます。
+この設定でTomcat8を使用できます。
+
+cargo-maven2-pluginに関する詳細は、`Codehaus Cargo - Maven2 plugin <https://codehaus-cargo.github.io/cargo/Maven2+plugin.html>`_
+を参照してください。
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。Tomcat8等に変更したい場合は、次の修正を行って対応してください。
+この手順の適用は任意です。Tomcat8を使用したい場合は、次の使用方法を参照してください。
 
-**[修正方法]**
+**[使用方法]**
 
-以下のファイルにて、設定を修正してください。【TODO】
+以下のコマンドを実行してください。
 
-* ？？？
+**[Multi blank project]**
 
-【修正前】
+.. code-block:: console
 
-.. code-block:: xml
+    $mvn -f xxx-web/pom.xml cargo:run
 
-    <!-- omitted -->
-        ？？？
-    <!-- omitted -->
+**[Single blank project]**
 
-【修正後】
+.. code-block:: console
 
-.. code-block:: xml
-
-    <!-- omitted -->
-        ？？？
-    <!-- omitted -->
+    $mvn cargo:run
 
 
 |
@@ -1687,4 +1588,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
 
+.. raw:: latex
 
+   \newpage
