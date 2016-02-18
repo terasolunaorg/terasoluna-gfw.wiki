@@ -61,7 +61,7 @@ MyBatisを3.3.0へ更新
 共通ライブラリの機能追加および一部仕様を変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.1.0から、共通ライブラリに機能追加および一部仕様変更を行いました。
-また、5.1.0以降の共通ライブラリでは、JDK1.6以前の互換コードの動作は保障されません。
+共通ライブラリ自体の実装は、これまでJDK1.6互換コードであることの保障がされていましたが、5.1.0よりJDK1.7互換コードであることの保障へ変更されました。
 
 * [\ `#364 <https://github.com/terasolunaorg/terasoluna-gfw/issues/364>`_\ ] Support @AliasFor in @TransactionTokenCheck
 * [\ `#367 <https://github.com/terasolunaorg/terasoluna-gfw/issues/367>`_\ ] Add utility to interconvert fullwidth <-> halfwidh
