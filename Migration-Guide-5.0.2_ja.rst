@@ -22,15 +22,14 @@ Spring Frameworkを4.1.9へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.2から、セキュリティ脆弱性を解決するためにSpring Frameworkを4.1.9.RELEASEへ更新しました。
 
-* [\ `CVE-2015-5211 <http://pivotal.io/security/cve-2015-5211>`_\ ] RFD Attack in Spring Framework (`SPR-13548 <https://jira.spring.io/browse/SPR-13548>`_\)
-* [CVE-2015-4852]
+* [\ `CVE-2015-5211 <http://pivotal.io/security/cve-2015-5211>`_\ ] RFD Attack in Spring Framework ([\ `SPR-13548 <https://jira.spring.io/browse/SPR-13548>`_\ ] Protect against RFD exploits)
+* [\ `SPR-13656 <https://jira.spring.io/browse/SPR-13656>`_\ ] SerializableTypeWrapper.MethodInvokeTypeProvider can be exploited for unsafe deserialization
 
 Apache Commons Collectionsを3.2.2へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.0.2から、セキュリティ脆弱性を解決するためにApache Commons Collectionsを3.2.2へ更新しました。
 
-* [\ `COLLECTIONS-580 <https://issues.apache.org/jira/browse/COLLECTIONS-580>`_\ ] Arbitrary remote code execution with InvokerTransformer
-* [CVE-2015-4852]
+* [CVE-2015-4852] [\ `COLLECTIONS-580 <https://issues.apache.org/jira/browse/COLLECTIONS-580>`_\ ] Arbitrary remote code execution with InvokerTransformer
 
 Spring IO Platformを1.1.5へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -51,11 +50,8 @@ MyBatisを3.3.0へ更新
 
 * [\ `#464 <https://github.com/terasolunaorg/terasoluna-gfw/issues/464>`_\ ] Bug fix support for MyBatis unexpected NPE
 
-また、この更新に伴い、関連Entityを"Lazy Load"する際に使用されるデフォルトのライブラリが変更されています。
-"Lazy Load"を実現するProxyオブジェクトを生成するためにはライブラリが必要となり、MyBatis3.2系ではCGLIBがデフォルトで使用されています。
-そして、MyBatis3.3系ではJAVASSISTがデフォルトとなります。
-詳細は、`ガイドライン - 関連EntityをLazy Loadするための設定 <http://terasolunaorg.github.io/guideline/5.0.2.RELEASE/ja/ArchitectureInDetail/DataAccessMyBatis3.html#entitylazy-load>`_
-を参照してください。
+| また、この更新に伴い、関連Entityを"Lazy Load"する際に使用されるデフォルトのライブラリが変更されています。デフォルトライブラリはCGLIBからJAVASSISTに変更されました。
+| 詳細は、`ガイドライン - 関連EntityをLazy Loadするための設定 <http://terasolunaorg.github.io/guideline/5.0.2.RELEASE/ja/ArchitectureInDetail/DataAccessMyBatis3.html#entitylazy-load>`_ を参照してください。
 
 ブランクプロジェクトの改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -191,15 +187,15 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       -
     * - Spring Security
       - 3.2.7.RELEASE
-      - **3.3.9.RELEASE**
+      - **3.2.9.RELEASE**
       -
     * - Spring Data Commons
       - 1.9.3.RELEASE
       - **1.9.4.RELEASE**
       -
     * - Spring Data JPA
-      - 1.7.1.RELEASE
-      - **1.7.3.RELEASE**
+      - 1.7.3.RELEASE
+      - **1.7.4.RELEASE**
       -
     * - Hibernate
       - 4.3.10.Final
@@ -223,7 +219,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [Step 1-1] Maven Multiple Projectsを利用している場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`_
+この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`__
 を使用して作成したプロジェクト向けです。
 
 親プロジェクトのpomファイルを更新してください。
@@ -256,7 +252,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [Step 1-2] Maven Single Projectを利用している場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`_
+この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`__
 を使用して作成したプロジェクト、又は `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 からダウンロードしたプロジェクト向けです。
 
@@ -363,7 +359,7 @@ JPAプロジェクトにおける以下のいずれかのファイルにて、�
 
 以下のケースの場合、本手順の実施は必要ありません。
 
-  * クライアント-サーバ間におけるセッションIDの取り扱い方法としてCookieでの実現が難しく、URL再書込を行う必要がある場合は本手順の実施は必要ありません。
+  * クライアント-サーバ間におけるセッションIDの取り扱い方法としてCookieでの実現が難しく、URL再書込を行う必要がある場合
 
 **[修正方法]**
 
@@ -399,8 +395,6 @@ JPAプロジェクトにおける以下のいずれかのファイルにて、�
         <tracking-mode>COOKIE</tracking-mode> <!-- ### 追加箇所 ### -->
     </session-config>
     <!-- omitted -->
-
-【TODO】secureタグを有効にするケースについて説明は必要か確認する。
 
 
 [Step 4] 不要なリポジトリ情報の削除
@@ -465,7 +459,7 @@ JPAプロジェクトにおける以下のいずれかのファイルにて、�
 
 [Step 5] プラグイン名記述誤りの修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.2から、誤って設定されていたプラグイン名を修正（"-maven-plugi"を"-maven-plugi**n**"に修正）しました。
+5.0.2から、誤って設定されていたプラグイン名を修正（"-maven-plugi"を" **-maven-plugin** "に修正）しました。
 
 **[手順が必要なケース]**
 
@@ -536,95 +530,17 @@ JPAプロジェクトにおける以下のいずれかのファイルにて、�
   * 適用外ケース２："Lazy Load"を使用するが、明示的にライブラリの設定を行っている場合
 
 本手順が必要となるケースは、"Lazy Load"をデフォルトのライブラリで実現している場合（明示的にライブラリの設定を未実施の場合）です。
-5.0.2での対応状況により以下２つのいずれかの手順を実施してください。
+5.0.2への移行時に、使用するライブラリを変更しMyBatis3.3.0のデフォルトライブラリに準じるのか、
+移行前とライブラリを変更しない方針とするかの対応次第により、以下２つのいずれかの手順を実施してください。
 
-  * Step 6-1：5.0.2でCGLIBを使用する場合
-  * Step 6-2：5.0.2でJAVASSISTを使用する場合
+  * Step 6-1：MyBatisのデフォルトライブラリを使用する場合（JAVASSISTを使用）
+  * Step 6-2：移行前とライブラリを変更しない場合（CGLIBを使用）
 
-[Step 6-1] 5.0.2でCGLIBを使用する場合
+[Step 6-1] MyBatisのデフォルトライブラリを使用する場合（JAVASSISTを使用）
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-この手順は"Lazy Load"を実現するために使用するライブラリとしてCGLIBを使用するケースです。
-5.0.2からMyBatisはJAVASSISTがデフォルトとなるため、CGLIBの設定を追加します。
-
-**[修正方法]**
-
-MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
-
-* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/src/main/resources/META-INF/mybatis/mybatis-config.xml``
-* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``
-* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``
-
-【修正前】
-
-.. code-block:: xml
-
-    <!-- omitted -->
-    <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
-    <settings>
-        <setting name="mapUnderscoreToCamelCase" value="true" />
-        <setting name="lazyLoadingEnabled" value="true" />
-        <setting name="aggressiveLazyLoading" value="false" />
-    <!--                                                     <!-- ### 削除箇所 ### -->
-        <setting name="defaultExecutorType" value="REUSE" /> <!-- ### 削除箇所 ### -->
-        <setting name="jdbcTypeForNull" value="NULL" />      <!-- ### 削除箇所 ### -->
-        <setting name="proxyFactory" value="JAVASSIST" />    <!-- ### 削除箇所 ### -->
-        <setting name="localCacheScope" value="STATEMENT" /> <!-- ### 削除箇所 ### -->
-    -->                                                      <!-- ### 削除箇所 ### -->
-    </settings>
-    <!-- omitted -->
-
-【修正後】
-
-.. code-block:: xml
-
-    <!-- omitted -->
-    <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
-    <settings>
-        <setting name="mapUnderscoreToCamelCase" value="true" />
-        <setting name="lazyLoadingEnabled" value="true" />
-        <setting name="aggressiveLazyLoading" value="false" />
-    <!-- Defaul value for proxyFactory has chenged to JAVASSIST since mybatis 3.3.0 .                <!-- ### 追加箇所 ### -->
-     To use CGLIB as a proxyFactory, remove this comment and add dependency for CGLIB in pom.xml --> <!-- ### 追加箇所 ### -->
-        <setting name="proxyFactory" value="CGLIB" />                                                <!-- ### 追加箇所 ### -->
-    </settings>
-    <!-- omitted -->
-
-
-MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
-追加するcglibのバージョンは各プロジェクトで確認してください。
-
-* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
-* ``$YOUR_SINGLE_PROJECT/pom.xml``
-* ``$YOUR_ECLIPSE_WTP_PROJECT/pom.xml``
-
-【修正前】
-
-.. code-block:: xml
-
-    <!-- omitted -->
-         <!-- none -->
-    <!-- omitted -->
-
-【修正後】
-
-.. code-block:: xml
-
-    <!-- omitted -->
-            <dependency>                       <!-- ### 追加箇所 ### -->
-                <groupId>cglib</groupId>       <!-- ### 追加箇所 ### -->
-                <artifactId>cglib</artifactId> <!-- ### 追加箇所 ### -->
-                <version>3.1</version>         <!-- ### 追加箇所 ### -->
-                <scope>runtime</scope>         <!-- ### 追加箇所 ### -->
-            </dependency>                      <!-- ### 追加箇所 ### -->
-    <!-- omitted -->
-
-
-[Step 6-2] 5.0.2ではJAVASSISTを使用する場合
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-この手順は"Lazy Load"を実現するために使用するライブラリとしてJAVASSISTを使用するケースです。
-5.0.2からMyBatisはJAVASSISTがデフォルトとなるため、CGLIBの設定を削除します。
+この手順は"Lazy Load"を実現するために使用するライブラリとしてMyBatis3.3.0のデフォルトライブラリであるJAVASSISTを使用するケースです。
+移行前に使用されていたCGLIBの設定を削除します。
 
 **[修正方法]**
 
@@ -653,6 +569,60 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 
     <!-- omitted -->
          <!-- none -->
+    <!-- omitted -->
+
+
+[Step 6-2] 移行前とライブラリを変更しない場合（CGLIBを使用）
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+この手順は"Lazy Load"を実現するために使用するライブラリとしてCGLIBを使用するケースです。
+MyBatis3.3.0ではJAVASSISTがデフォルトとなるため、CGLIBの設定を追加します。
+
+**[修正方法]**
+
+MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/src/main/resources/META-INF/mybatis/mybatis-config.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``
+
+【修正前】
+
+.. code-block:: xml
+
+    <!-- omitted -->
+    <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
+    <settings>
+        <setting name="mapUnderscoreToCamelCase" value="true" />
+        <setting name="lazyLoadingEnabled" value="true" />
+        <setting name="aggressiveLazyLoading" value="false" />
+    <!-- ### 削除箇所 開始 ### -->
+    <!--                                                     
+        <setting name="defaultExecutorType" value="REUSE" />
+        <setting name="jdbcTypeForNull" value="NULL" />
+        <setting name="proxyFactory" value="JAVASSIST" />
+        <setting name="localCacheScope" value="STATEMENT" />
+    -->
+    <!-- ### 削除箇所 終了 ### -->
+    </settings>
+    <!-- omitted -->
+
+【修正後】
+
+.. code-block:: xml
+
+    <!-- omitted -->
+    <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
+    <settings>
+        <setting name="mapUnderscoreToCamelCase" value="true" />
+        <setting name="lazyLoadingEnabled" value="true" />
+        <setting name="aggressiveLazyLoading" value="false" />
+    <!-- ### 追加箇所 開始 ### -->
+    <!-- Defaul value for proxyFactory has chenged to JAVASSIST since mybatis 3.3.0 .
+     To use CGLIB as a proxyFactory, remove this comment and add dependency for CGLIB in pom.xml -->
+        <setting name="proxyFactory" value="CGLIB" />
+    <!-- ### 追加箇所 終了 ### -->
+    </settings>
     <!-- omitted -->
 
 
