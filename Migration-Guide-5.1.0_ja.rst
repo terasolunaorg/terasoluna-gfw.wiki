@@ -63,7 +63,6 @@ MyBatisを3.3.0へ更新
 5.1.0から、共通ライブラリに機能追加および一部仕様変更を行いました。
 また、5.1.0以降の共通ライブラリでは、JDK1.6以前の互換コードの動作は保障されません。
 
-* [\ `#286 <https://github.com/terasolunaorg/terasoluna-gfw/issues/286>`_\ ] Support I18nEnumCodeList
 * [\ `#364 <https://github.com/terasolunaorg/terasoluna-gfw/issues/364>`_\ ] Support @AliasFor in @TransactionTokenCheck
 * [\ `#367 <https://github.com/terasolunaorg/terasoluna-gfw/issues/367>`_\ ] Add utility to interconvert fullwidth <-> halfwidh
 * [\ `#372 <https://github.com/terasolunaorg/terasoluna-gfw/issues/372>`_\ ] Add constraints of Bean Validation
