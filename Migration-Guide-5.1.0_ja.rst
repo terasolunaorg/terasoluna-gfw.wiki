@@ -679,7 +679,7 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 [Step 9] ROLE名のプレフィクス（ROLE\_)の省略に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.X) から、  Spring Securityの機能を使用する際、ROLE名の指定時にプレフィクス（ROLE_)を省略するようになりました。
+5.1.0 (Spring Security 4.X) から、  Spring Securityの機能を使用する際、ROLE名の指定時にプレフィクス（ROLE_)を省略できるようになりました。
 
 **[手順が必要なケース]**
 
