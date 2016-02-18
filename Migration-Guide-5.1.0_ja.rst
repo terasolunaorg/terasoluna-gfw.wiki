@@ -69,6 +69,8 @@ MyBatisを3.3.0へ更新
 * [\ `#390 <https://github.com/terasolunaorg/terasoluna-gfw/issues/390>`_\ ] Add CodePoint-based validaton
 * [\ `#401 <https://github.com/terasolunaorg/terasoluna-gfw/issues/401>`_\ ] Add PARAMETER on @ExistInCodeList
 * [\ `#402 <https://github.com/terasolunaorg/terasoluna-gfw/issues/402>`_\ ] Support CharSequence on @ExistInCodeList
+* [\ `#436 <https://github.com/terasolunaorg/terasoluna-gfw/issues/436>`_\ ] Remove jsp/jstl dependencies from terasoluna-gfw-web
+* [\ `#462 <https://github.com/terasolunaorg/terasoluna-gfw/issues/462>`_\ ] Deprecate RedirectAuthenticationHandler
 
 
 ブランクプロジェクトの改善
@@ -679,7 +681,7 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 [Step 9] ROLE名のプレフィクス（ROLE\_)の省略に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.X) から、  Spring Securityの機能を使用する際、ROLE名の指定時にプレフィクス（ROLE_)を省略できるようになりました。
+5.1.0 (Spring Security 4.X) から、  Spring Securityの機能を使用する際、ROLE名の指定時にプレフィクス（ROLE\_)を省略できるようになりました。
 
 **[手順が必要なケース]**
 
