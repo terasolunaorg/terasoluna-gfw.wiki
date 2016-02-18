@@ -207,26 +207,21 @@ MyBatisを3.3.0へ更新
       - **Required by case**
       - **Required by case**
     * - 13.
-      - 「Remeber Me」機能のHTTPパラメータ名の変更
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - 14.
       - access-denied-page属性の削除
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 15.
+    * - 14.
       - path-type属性の削除
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 16.
+    * - 15.
       - csrfのデフォルト設定の変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 17.
+    * - 16.
       - headersのデフォルト設定の変更に伴う修正
       - **Required by case**
       - **Required by case**
@@ -245,17 +240,17 @@ MyBatisを3.3.0へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 18.
+    * - 17.
       - defaultFetchSizeの設定
       - Optional
       - Optional
       - Optional
-    * - 19.
+    * - 18.
       - MyBatis3.3.0へ更新したことによる設定変更
       - Optional
       - Optional
       - Optional
-    * - 20.
+    * - 19.
       - ResultHandlerのジェネリック対応
       - Optional
       - Optional
@@ -274,12 +269,12 @@ MyBatisを3.3.0へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 21.
+    * - 20.
       - ExistInCodeListValidatorForString の削除に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 22.
+    * - 21.
       - RedirectAuthenticationHandler が非推奨となることに伴う修正
       - **Required by case**
       - **Required by case**
@@ -298,42 +293,42 @@ MyBatisを3.3.0へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 23.
+    * - 22.
       - Javaのバージョンを1.8に更新
       - Optional
       - Optional
       - **-**
-    * - 24.
+    * - 23.
       - URL再書込を禁止するServlet3.0の設定
       - Optional
       - Optional
       - Optional
-    * - 25.
+    * - 24.
       - 各種XMLファイルのソース整理
       - Optional
       - Optional
       - Optional
-    * - 26.
+    * - 25.
       - 新規アノテーション用メッセージの追加
       - Optional
       - Optional
       - Optional
-    * - 27.
+    * - 26.
       - auto-config属性の設定を削除
       - Optional
       - Optional
       - Optional
-    * - 28.
+    * - 27.
       - build-helper-maven-pluginのバージョンプロパティ名の変更
       - Optional
       - Optional
       - Optional
-    * - 29.
+    * - 28.
       - maven-failsafe-pluginの追加
       - Optional
       - Optional
       - **-**
-    * - 30.
+    * - 29.
       - sql-maven-pluginのonError設定の削除
       - Optional
       - **-**
@@ -658,6 +653,7 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 * ``j_spring_security_switch_user``
 * ``j_spring_security_exit_user``
 * ``login_error``
+* ``_spring_security_remember_me``
 
 **[手順が必要なケース]**
 
@@ -676,7 +672,8 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 * ``j_spring_security_switch_user`` -> ``login/impersonate``
 * ``j_spring_security_exit_user`` -> ``logout/impersonate``
 * ``login_error`` -> ``error``
-
+* ``_spring_security_remember_me`` -> ``remember-me``
+* 
 
 [Step 9] ROLE名のプレフィクス（ROLE\_)の省略に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -835,37 +832,7 @@ Spring Security で URL再書込みの無効化機能 の有効／無効を切�
   </sec:http>
 
 
-[Step 13] 「Remeber Me」機能のHTTPパラメータ名の変更
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-5.1.0 (Spring Security 4.X) から、  「Remeber Me」機能のHTTPパラメータ名が「 ``_spring_security_remember_me`` 」から「 ``remember-me`` 」へ変更になりました。
-
-**[手順が必要なケース]**
-
-「Remeber Me」機能 を使用している場合は修正が必要です。
-
-**[修正方法]**
-
-ログインフォームにて設定しているチェックボックスのHTTPパラメータ名を「 ``_spring_security_remember_me`` 」から「 ``remember-me`` 」へ、以下のように変更してください。
-
-【修正前】
-
-.. code-block:: html
-  :emphasize-lines: 2
-
-  <input type="checkbox" class="checkbox"
-            id="_spring_security_remember_me" name="_spring_security_remember_me" checked="checked">
-
-【修正後】
-
-.. code-block:: html
-  :emphasize-lines: 2
-
-  <input type="checkbox" class="checkbox"
-            id="_spring_security_remember_me" name="remember-me" checked="checked">
-
-
-[Step 14] access-denied-page属性の削除
+[Step 13] access-denied-page属性の削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 (Spring Security 4.X) から、 ``access-denied-page`` 属性が削除されます。
@@ -898,7 +865,7 @@ Spring Security のHTTP要素を以下のように変更してください。
   </sec:http>
 
 
-[Step 15] path-type属性の削除
+[Step 14] path-type属性の削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 (Spring Security 4.X) から、 ``path-type`` 属性が削除されます。
@@ -934,7 +901,7 @@ Spring Security のHTTP要素を以下のように変更してください。
   </sec:http>
 
 
-[Step 16] csrfのデフォルト設定の変更に伴う修正
+[Step 15] csrfのデフォルト設定の変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 (Spring Security 4.X) から、 Spring Security で CSRF機能がデフォルトで有効となります。
@@ -966,7 +933,7 @@ Spring Securityで ``csrf`` 要素を使用している場合、または、 ``c
   </sec:http>
 
 
-[Step 17] headersのデフォルト設定の変更に伴う修正
+[Step 16] headersのデフォルト設定の変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 (Spring Security 4.X) から、 Spring Security で セキュアなHTTPレスポンスヘッダーを設定する機能がデフォルトで有効となります。
@@ -1021,7 +988,7 @@ Spring Securityで ``headers`` 要素を使用している場合、または、`
   </sec:http>
 
 
-[Step 18] defaultFetchSizeの設定
+[Step 17] defaultFetchSizeの設定
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 (MyBatis 3.3.0) から、 ``defaultFetchSize`` が利用可能となりました。
@@ -1036,7 +1003,7 @@ Spring Securityで ``headers`` 要素を使用している場合、または、`
 修正方法については、ガイドラインの fetchSizeの設定 を参照してください。( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/ArchitectureInDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesettingsdefaultfetchsize>`_ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/ArchitectureInDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesettingsdefaultfetchsize>`_ )
 
 
-[Step 19] MyBatis3.3.0へ更新したことによる設定変更
+[Step 18] MyBatis3.3.0へ更新したことによる設定変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 (MyBatis 3.3.0) から、MyBaits3.3.0へ更新したことにより"Lazy Load"を実現するために使用されるライブラリのデフォルト設定がCGLIBからJAVASSISTに変更されました。
@@ -1051,10 +1018,10 @@ Spring Securityで ``headers`` 要素を使用している場合、または、`
 本手順が必要となるケースは、"Lazy Load"をデフォルトのライブラリで実現している場合（明示的にライブラリの設定を未実施の場合）です。
 5.1.0での対応状況により以下２つのいずれかの手順を実施してください。
  
-  * Step 19-1：CGLIBを使用する場合
-  * Step 19-2：JAVASSISTを使用する場合
+  * Step 18-1：CGLIBを使用する場合
+  * Step 18-2：JAVASSISTを使用する場合
  
-[Step 19-1] CGLIBを使用する場合
+[Step 18-1] CGLIBを使用する場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
  
 この手順は"Lazy Load"を実現するために使用するライブラリとしてCGLIBを使用するケースです。
@@ -1136,7 +1103,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
     <!-- omitted -->
  
  
-[Step 19-2] JAVASSISTを使用する場合
+[Step 18-2] JAVASSISTを使用する場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
  
 この手順は"Lazy Load"を実現するために使用するライブラリとしてJAVASSISTを使用するケースです。
@@ -1173,7 +1140,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
     <!-- omitted -->
 
 
-[Step 20] ResultHandlerのジェネリック対応
+[Step 19] ResultHandlerのジェネリック対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 (MyBatis 3.3.0) から、 ``org.apache.ibatis.session.ResultHandler`` はジェネリックに対応するクラスになりました。
@@ -1221,7 +1188,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
   }
 
 
-[Step 21] ExistInCodeListValidatorForString の削除に伴う修正
+[Step 20] ExistInCodeListValidatorForString の削除に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 から、 ``ExistInCodeListValidatorForString`` が削除され、代わりに ``ExistInCodeListValidatorForCharSequence`` が追加されました。
@@ -1247,7 +1214,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
   import org.terasoluna.gfw.common.codelist.validator.ExistInCodeListValidatorForCharSequence;
 
 
-[Step 22] RedirectAuthenticationHandler が非推奨となることに伴う修正
+[Step 21] RedirectAuthenticationHandler が非推奨となることに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 から、 ``RedirectAuthenticationHandler`` が非推奨となりました。
@@ -1287,7 +1254,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
   }
 
 
-[Step 23] Javaのバージョンを1.8に更新
+[Step 22] Javaのバージョンを1.8に更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 から、 Blank project が使用するJavaのバージョンが1.8になりました。
@@ -1328,7 +1295,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
   <!-- omitted -->
 
 
-[Step 24] URL再書込を禁止するServlet3.0の設定
+[Step 23] URL再書込を禁止するServlet3.0の設定
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0から、URLの再書込を禁止するServlet3.0の設定を取り込みました。
@@ -1375,7 +1342,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
     <!-- omitted -->
 
 
-[Step 25] 各種XMLファイルのソース整理
+[Step 24] 各種XMLファイルのソース整理
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0にて、各種XMLファイルのインデントの整理や利用していないネームスペースの削除などのソース整理を行いました。
@@ -1393,7 +1360,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
  * `GitHub multi#186 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/186/files>`_
 
 
-[Step 26] 新規アノテーション用メッセージの追加
+[Step 25] 新規アノテーション用メッセージの追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0にて、以下のアノテーションが新規で追加されました。
@@ -1426,7 +1393,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
   org.terasoluna.gfw.common.validator.constraints.Compare.message = invalid combination of {left} and {right}
 
 
-[Step 27] auto-config属性の設定を削除
+[Step 26] auto-config属性の設定を削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラインにてデフォルト（ ``false`` ）の設定を推奨しています。
@@ -1466,7 +1433,7 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
   <!-- omitted -->
 
 
-[Step 28] build-helper-maven-pluginのバージョンプロパティ名の変更
+[Step 27] build-helper-maven-pluginのバージョンプロパティ名の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 の Blank project にて、 ``build-helper-maven-plugin`` のバージョンを定義しているプロパティ名に誤りがあったため修正しました。
@@ -1539,7 +1506,7 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
   <!-- omitted -->
 
 
-[Step 29] maven-failsafe-pluginの追加
+[Step 28] maven-failsafe-pluginの追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Mavenのゴール ``integration-test`` でテストを実行するため、5.1.0 の Blank project にて ``maven-failsafe-plugin`` を追加しました。
@@ -1586,7 +1553,7 @@ Mavenのゴール ``integration-test`` でテストを実行するため、5.1.0
   <!-- omitted -->
 
 
-[Step 30] sql-maven-pluginのonError設定の削除
+[Step 29] sql-maven-pluginのonError設定の削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Mavenビルド時にSQLエラーを無視してビルドが完了してしまわないよう、
