@@ -12,7 +12,7 @@
 
 5.1.0での主な変更点は以下の通りです。
 
-* Spring Frameworkを4.4.2へ更新
+* Spring Frameworkを4.2.4へ更新
 * Spring Securityを4.0.3へ更新
 * Spring IO Platformを2.0.1へ更新
 * MyBatis Springを1.2.3へ更新
