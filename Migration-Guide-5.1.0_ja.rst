@@ -165,7 +165,7 @@ MyBatisを3.3.0へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 5.
-      - AuthenticationExceptionクラスのサブクラスのコンストラクタ引数変更に伴う修正
+      - AuthenticationExceptionクラスのコンストラクタ引数変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -185,12 +185,12 @@ MyBatisを3.3.0へ更新
       - **Required by case**
       - **Required by case**
     * - 9.
-      - ROLE名のプレフィクス（ROLE_)の省略に伴う修正
+      - ROLE名のプレフィクス（ROLE\_)の省略に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 10.
-      - AuthenticationPrincipal及びAuthenticationPrincipalArgumentResolverのパッケージ変更
+      - Spring Security のパッケージ変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -523,7 +523,7 @@ JSP/JSTLを使用するプロジェクトの ``pom.xml`` に以下のように�
 
 **[手順が必要なケース]**
 
-5.1.x に存在していたメッセージ定義のバグにたいする暫定対処として、ValidationMessages.properties に正しい定義を上書きしている場合に修正が必要です。
+5.1.x に存在していたメッセージ定義のバグにたいする暫定対処として、 ``ValidationMessages.properties`` にメッセージ定義を上書きしている場合に修正が必要です。
 
 **[修正方法]**
 
@@ -531,8 +531,9 @@ ValidationMessages.properties に定義した暫定対処を削除してくだ�
 暫定対処を行ったメッセージ定義については、 `Hibernate Validator 5.2系に対して行われている修正内容 <https://github.com/hibernate/hibernate-validator/commit/5a9d7bae26bccb15229ae5612d67506a7a775b48#diff-762e02c90cfb2f00b0b2788486e3fd5e>`_ を参照してください。
 
 
-[Step 5] AuthenticationExceptionクラスのサブクラスのコンストラクタ引数変更に伴う修正
+[Step 5] AuthenticationExceptionクラスのコンストラクタ引数変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 5.1.0 (Spring Security 4.0.3) から、 ``AuthenticationException`` のサブクラスである下記クラスのコンストラクタの引数がが変更されました。
 
 * ``AccountStatusException``
@@ -549,17 +550,17 @@ ValidationMessages.properties に定義した暫定対処を削除してくだ�
 
 **[修正方法]**
 
-コンストラクタの引数から ``UserDetails`` を削除します。
+以下のように、コンストラクタの引数から ``UserDetails`` を削除します。
 
 .. code-block:: java
    
-    new UsernameNotFoundException ("Message"); // ### 編集が必要 ###
+    new UsernameNotFoundException ("Message");
 
 
 [Step 6] authorize要素の変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.0.3) から、 taglib ``authorize`` タグの下記属性が削除されました。。
+5.1.0 (Spring Security 4.0.3) から、 taglib ``authorize`` タグの下記属性が削除されました。
 
 * ``ifAllGranted``
 * ``ifAnyGranted``
@@ -576,19 +577,19 @@ ValidationMessages.properties に定義した暫定対処を削除してくだ�
 ifAllGranted
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-``hasRole()`` を `` and `` を用いて使用します。
+``hasRole()`` と ``and`` を使用します。
 
 【修正前】
 
 .. code-block:: jsp
    
-   <sec:authorize ifAllGranted="ROLE_ADMIN,ROLE_USER"> <!-- ### 編集が必要 ### -->
+   <sec:authorize ifAllGranted="ROLE_ADMIN,ROLE_USER">
 
 【修正後】
 
 .. code-block:: jsp
    
-   <sec:authorize access="hasRole('ROLE_ADMIN') and hasRole('ROLE_USER')"> <!-- ### 編集が必要 ### -->
+   <sec:authorize access="hasRole('ROLE_ADMIN') and hasRole('ROLE_USER')">
 
 ifAnyGranted 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -599,13 +600,13 @@ ifAnyGranted
 
 .. code-block:: jsp
    
-   <sec:authorize ifAnyGranted="ROLE_ADMIN,ROLE_USER"> <!-- ### 編集が必要 ### -->
+   <sec:authorize ifAnyGranted="ROLE_ADMIN,ROLE_USER">
 
 【修正後】
 
 .. code-block:: jsp
    
-   <sec:authorize access="hasAnyRole('ROLE_ADMIN','ROLE_USER')"> <!-- ### 編集が必要 ### -->
+   <sec:authorize access="hasAnyRole('ROLE_ADMIN','ROLE_USER')">
 
 ifNotGranted 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -616,13 +617,13 @@ ifNotGranted
 
 .. code-block:: jsp
    
-   <sec:authorize ifNotGranted="ROLE_ADMIN,ROLE_USER"> <!-- ### 編集が必要 ### -->
+   <sec:authorize ifNotGranted="ROLE_ADMIN,ROLE_USER">
 
 【修正後】
 
 .. code-block:: jsp
    
-   <sec:authorize access="!hasAnyRole('ROLE_ADMIN','ROLE_USER')"> <!-- ### 編集が必要 ### -->
+   <sec:authorize access="!hasAnyRole('ROLE_ADMIN','ROLE_USER')">
 
 
 [Step 7] ConcurrentSessionControlStrategyの削除
@@ -646,15 +647,15 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 
 5.1.0 (Spring Security 4.X) から、  以下のURLおよびパラメータ名が変更となりました。
 
-* j_username
-* j_password
-* j_spring_security_check
-* j_spring_cas_security_check
-* j_spring_cas_security_proxyreceptor
-* j_spring_openid_security_login
-* j_spring_security_switch_user
-* j_spring_security_exit_user
-* login_error
+* ``j_username``
+* ``j_password``
+* ``j_spring_security_check``
+* ``j_spring_cas_security_check``
+* ``j_spring_cas_security_proxyreceptor``
+* ``j_spring_openid_security_login``
+* ``j_spring_security_switch_user``
+* ``j_spring_security_exit_user``
+* ``login_error``
 
 **[手順が必要なケース]**
 
@@ -664,21 +665,21 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 
 上記URLおよびパラメータ名 を使用している箇所すべてを、それぞれ、以下に変更してください。
 
-* j_username -> username
-* j_password -> password
-* j_spring_security_check -> login
-* j_spring_cas_security_check -> login/cas
-* j_spring_cas_security_proxyreceptor -> login/cas/proxyreceptor
-* j_spring_openid_security_login -> login/openid
-* j_spring_security_switch_user -> login/impersonate
-* j_spring_security_exit_user -> logout/impersonate
-* login_error -> error
+* ``j_username`` -> ``username``
+* ``j_password`` -> ``password``
+* ``j_spring_security_check`` -> ``login``
+* ``j_spring_cas_security_check`` -> ``login/cas``
+* ``j_spring_cas_security_proxyreceptor`` -> ``login/cas/proxyreceptor``
+* ``j_spring_openid_security_login`` -> ``login/openid``
+* ``j_spring_security_switch_user`` -> ``login/impersonate``
+* ``j_spring_security_exit_user`` -> ``logout/impersonate``
+* ``login_error`` -> ``error``
 
 
-[Step 9] ROLE名のプレフィクス（ROLE_)の省略に伴う修正
+[Step 9] ROLE名のプレフィクス（ROLE\_)の省略に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.X) から、  ROLE名の指定時にはプレフィクス（ROLE_)を省略するようになりました。
+5.1.0 (Spring Security 4.X) から、  ROLE名の指定時にはプレフィクス（ROLE\_)を省略するようになりました。
 
 **[手順が必要なケース]**
 
@@ -686,7 +687,7 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 
 **[修正方法]**
 
-以下のいずれかのファイルにて、ROLE名から、プレフィクス（ROLE_)を削除します。
+以下のいずれかのファイルにて、ROLE名から、プレフィクス（ROLE\_)を削除します。
 
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-security.xml``
 * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
@@ -713,7 +714,7 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
   </sec:http>
 
 
-[Step 10] AuthenticationPrincipal及びAuthenticationPrincipalArgumentResolverのパッケージ変更
+[Step 10] Spring Security のパッケージ変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0 (Spring Security 4.X) から、  ``AuthenticationPrincipal`` 及び ``AuthenticationPrincipalArgumentResolver`` のパッケージが変更となりました。
@@ -744,7 +745,7 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 [Step 11] use-expressions のデフォルト値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.X) から、  ``use-expressions`` のデフォルト値が、false から true へ変更になりました。
+5.1.0 (Spring Security 4.X) から、  ``use-expressions`` のデフォルト値が、 ``false`` から ``true`` へ変更になりました。
 
 **[手順が必要なケース]**
 
@@ -754,8 +755,9 @@ Spring Security を使用している場合は修正が必要です。
 
 Spring Security で Spring EL式 の有効／無効を切り替える設定を、以下のように変更してください。
 
-| 【Spring Security で Spring EL式 を無効にする場合】
-| use-expressions="false" を明示的に記載
+【Spring Security で Spring EL式 を無効にする場合】
+
+``use-expressions="false"`` を明示的に設定
 
 .. code-block:: xml
 
@@ -763,8 +765,9 @@ Spring Security で Spring EL式 の有効／無効を切り替える設定を�
     <!-- omitted -->
   </sec:http>
 
-| 【Spring Security で Spring EL式 を有効にする場合】
-| use-expressions="true" の記載は省略可。
+【Spring Security で Spring EL式 を有効にする場合】
+
+``use-expressions="true"`` の設定は省略可
 
 .. code-block:: xml
 
@@ -776,7 +779,7 @@ Spring Security で Spring EL式 の有効／無効を切り替える設定を�
 [Step 12] disable-url-rewriting のデフォルト値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.X) から、  ``disable-url-rewriting`` のデフォルト値が、false から true へ変更になりました。
+5.1.0 (Spring Security 4.X) から、  ``disable-url-rewriting`` のデフォルト値が、 ``false`` から ``true`` へ変更になりました。
 
 **[手順が必要なケース]**
 
@@ -786,8 +789,9 @@ Spring Security を使用している場合は修正が必要です。
 
 Spring Security で URL再書込みの無効化機能 の有効／無効を切り替える設定を、以下のように変更してください。
 
-| 【Spring Security で URL再書込みの無効化機能 を無効（URL再書込みを許可）にする場合】
-| disable-url-rewriting="false" を明示的に記載
+【Spring Security で URL再書込みの無効化機能 を無効（URL再書込みを許可）にする場合】
+
+``disable-url-rewriting="false"`` を明示的に設定
 
 .. code-block:: xml
 
@@ -795,8 +799,9 @@ Spring Security で URL再書込みの無効化機能 の有効／無効を切�
     <!-- omitted -->
   </sec:http>
 
-| 【Spring Security で URL再書込みの無効化機能 を有効（URL再書込みを拒否）にする場合】
-| disable-url-rewriting="true" の記載は省略可。
+【Spring Security で URL再書込みの無効化機能 を有効（URL再書込みを拒否）にする場合】
+
+``disable-url-rewriting="true"`` の設定は省略可
 
 .. code-block:: xml
 
@@ -877,9 +882,9 @@ Spring Security のHTTP要素を以下のように変更してください。
 
 以下要素にて ``path-type`` 属性 を使用している場合は修正が必要です。
 
-* http 
-* filter-chain-map
-* filter-security-metadata-source
+* ``http``
+* ``filter-chain-map``
+* ``filter-security-metadata-source``
 
 **[修正方法]**
 
@@ -918,6 +923,7 @@ Spring Securityで ``csrf`` 要素を使用している場合は修正が必要�
 * Spring Security で CSRF機能を無効にする場合
 
 .. code-block:: xml
+  :emphasize-lines: 2
 
   <sec:http>
     <sec:csrf disabled="true"/>
@@ -925,7 +931,8 @@ Spring Securityで ``csrf`` 要素を使用している場合は修正が必要�
   </sec:http>
 
 * Spring Security で CSRF機能を有効にする場合
-``csrf`` 要素 の記載は省略可。
+
+``csrf`` 要素 の設定は省略可
 
 .. code-block:: xml
 
@@ -940,11 +947,11 @@ Spring Securityで ``csrf`` 要素を使用している場合は修正が必要�
 5.1.0 (Spring Security 4.X) から、 Spring Security で セキュアなHTTPレスポンスヘッダーを設定する機能がデフォルトで有効となります。
 デフォルトで以下のHTTPレスポンスヘッダが設定されます。
 
-* Cache-Control
-* X-Content-Type-Options
-* Strict-Transport-Security
-* X-Frame-Options
-* X-XSS-Protection
+* ``Cache-Control``
+* ``X-Content-Type-Options``
+* ``Strict-Transport-Security``
+* ``X-Frame-Options``
+* ``X-XSS-Protection``
 
 **[手順が必要なケース]**
 
@@ -952,17 +959,19 @@ Spring Securityで ``headers`` 要素を使用している場合は修正が必�
 
 **[修正方法]**
 
-* Spring Security でセキュアなHTTPレスポンスヘッダーを設定する機能を無効にする場合
+【セキュアなHTTPレスポンスヘッダーを設定する機能を無効にする場合】
 
 .. code-block:: xml
+  :emphasize-lines: 2
 
   <sec:http>
     <sec:headers disabled="true"/>
     <!-- omitted -->
   </sec:http>
 
-* Spring Security で セキュアなHTTPレスポンスヘッダーを設定する機能を有効にする場合
-``headers`` 要素 の記載は省略可。
+【セキュアなHTTPレスポンスヘッダーを設定する機能を有効にする場合】
+
+``headers`` 要素 の設定は省略可
 
 .. code-block:: xml
 
@@ -970,10 +979,12 @@ Spring Securityで ``headers`` 要素を使用している場合は修正が必�
     <!-- omitted -->
   </sec:http>
 
-* Spring Security で 個別にHTTPレスポンスヘッダーを設定する場合
+【個別にHTTPレスポンスヘッダーを設定する場合】
+
 ``headers`` 要素 の ``defaults-disabled`` 属性でデフォルトの設定を無効にしたうえで、個別の設定を行います。
 
 .. code-block:: xml
+  :emphasize-lines: 2-5
 
   <sec:http>
     <sec:headers defaults-disabled="true">
@@ -1003,15 +1014,138 @@ Spring Securityで ``headers`` 要素を使用している場合は修正が必�
 [Step 19] MyBatis3.3.0へ更新したことによる設定変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TODO : 
-5.1.0 (MyBatis 3.3.0) から、 …
-CGLIB
-デフォルトのプロキシがCGLIB->JAVASSISTとなる旨の注意事項を記載。5.0.2の記載に合わせる。
-
+5.1.0 (MyBatis 3.3.0) から、MyBaits3.3.0へ更新したことにより"Lazy Load"を実現するために使用されるライブラリのデフォルト設定がCGLIBからJAVASSISTに変更されました。
+ 
 **[手順が必要なケース]**
-
-
+ 
+この手順の適用は任意です。以下２つのケースの場合、本手順の実施は必要ありません。
+ 
+  * 適用外ケース１："Lazy Load"を使用しない場合
+  * 適用外ケース２："Lazy Load"を使用するが、明示的にライブラリの設定を行っている場合
+ 
+本手順が必要となるケースは、"Lazy Load"をデフォルトのライブラリで実現している場合（明示的にライブラリの設定を未実施の場合）です。
+5.1.0での対応状況により以下２つのいずれかの手順を実施してください。
+ 
+  * Step 19-1：CGLIBを使用する場合
+  * Step 19-2：JAVASSISTを使用する場合
+ 
+[Step 19-1] CGLIBを使用する場合
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+ 
+この手順は"Lazy Load"を実現するために使用するライブラリとしてCGLIBを使用するケースです。
+5.1.0からMyBatisはJAVASSISTがデフォルトとなるため、CGLIBの設定を追加します。
+ 
 **[修正方法]**
+ 
+MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
+ 
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/src/main/resources/META-INF/mybatis/mybatis-config.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``
+ 
+【修正前】
+ 
+.. code-block:: xml
+  :emphasize-lines: 7-12
+
+  <!-- omitted -->
+  <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
+  <settings>
+      <setting name="mapUnderscoreToCamelCase" value="true" />
+      <setting name="lazyLoadingEnabled" value="true" />
+      <setting name="aggressiveLazyLoading" value="false" />
+  <!--                                                     <!-- ### 削除箇所 ### -->
+      <setting name="defaultExecutorType" value="REUSE" /> <!-- ### 削除箇所 ### -->
+      <setting name="jdbcTypeForNull" value="NULL" />      <!-- ### 削除箇所 ### -->
+      <setting name="proxyFactory" value="JAVASSIST" />    <!-- ### 削除箇所 ### -->
+      <setting name="localCacheScope" value="STATEMENT" /> <!-- ### 削除箇所 ### -->
+  -->                                                      <!-- ### 削除箇所 ### -->
+  </settings>
+  <!-- omitted -->
+ 
+【修正後】
+ 
+.. code-block:: xml
+  :emphasize-lines: 7-9
+
+    <!-- omitted -->
+    <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
+    <settings>
+        <setting name="mapUnderscoreToCamelCase" value="true" />
+        <setting name="lazyLoadingEnabled" value="true" />
+        <setting name="aggressiveLazyLoading" value="false" />
+    <!-- Defaul value for proxyFactory has chenged to JAVASSIST since mybatis 3.3.0 .                <!-- ### 追加箇所 ### -->
+     To use CGLIB as a proxyFactory, remove this comment and add dependency for CGLIB in pom.xml --> <!-- ### 追加箇所 ### -->
+        <setting name="proxyFactory" value="CGLIB" />                                                <!-- ### 追加箇所 ### -->
+    </settings>
+    <!-- omitted -->
+ 
+ 
+MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
+追加するcglibのバージョンは各プロジェクトで確認してください。
+ 
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/pom.xml``
+ 
+【修正前】
+ 
+.. code-block:: xml
+ 
+    <!-- omitted -->
+         <!-- none -->
+    <!-- omitted -->
+ 
+【修正後】
+ 
+.. code-block:: xml
+  :emphasize-lines: 2-7
+
+    <!-- omitted -->
+            <dependency>                       <!-- ### 追加箇所 ### -->
+                <groupId>cglib</groupId>       <!-- ### 追加箇所 ### -->
+                <artifactId>cglib</artifactId> <!-- ### 追加箇所 ### -->
+                <version>3.1</version>         <!-- ### 追加箇所 ### -->
+                <scope>runtime</scope>         <!-- ### 追加箇所 ### -->
+            </dependency>                      <!-- ### 追加箇所 ### -->
+    <!-- omitted -->
+ 
+ 
+[Step 19-2] JAVASSISTを使用する場合
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+ 
+この手順は"Lazy Load"を実現するために使用するライブラリとしてJAVASSISTを使用するケースです。
+5.1.0からMyBatisはJAVASSISTがデフォルトとなるため、CGLIBの設定を削除します。
+ 
+**[修正方法]**
+ 
+MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
+ 
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/pom.xml``
+ 
+【修正前】
+ 
+.. code-block:: xml
+  :emphasize-lines: 2-7
+
+    <!-- omitted -->
+            <dependency>                       <!-- ### 削除箇所 ### -->
+                <groupId>cglib</groupId>       <!-- ### 削除箇所 ### -->
+                <artifactId>cglib</artifactId> <!-- ### 削除箇所 ### -->
+                <version>3.1</version>         <!-- ### 削除箇所 ### -->
+                <scope>runtime</scope>         <!-- ### 削除箇所 ### -->
+            </dependency>                      <!-- ### 削除箇所 ### -->
+    <!-- omitted -->
+ 
+【修正後】
+ 
+.. code-block:: xml
+ 
+    <!-- omitted -->
+         <!-- none -->
+    <!-- omitted -->
 
 
 [Step 20] ResultHandlerのジェネリック対応
@@ -1065,7 +1199,7 @@ CGLIB
 [Step 21] ExistInCodeListValidatorForString の削除に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 から、 ``org.terasoluna.gfw.common.codelist.validator.ExistInCodeListValidatorForString`` が削除され、代わりに ``org.terasoluna.gfw.common.codelist.validator.ExistInCodeListValidatorForCharSequence`` が追加されました。
+5.1.0 から、 ``ExistInCodeListValidatorForString`` が削除され、代わりに ``ExistInCodeListValidatorForCharSequence`` が追加されました。
 
 **[手順が必要なケース]**
 
@@ -1091,7 +1225,7 @@ CGLIB
 [Step 22] RedirectAuthenticationHandler が非推奨となることに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 から、 ``org.terasoluna.gfw.security.web.redirect.RedirectAuthenticationHandler`` が非推奨となりました。
+5.1.0 から、 ``RedirectAuthenticationHandler`` が非推奨となりました。
 
 **[手順が必要なケース]**
 
@@ -1099,7 +1233,7 @@ CGLIB
 
 **[修正方法]**
 
-以下のように ``RedirectAuthenticationHandler`` を ``org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler`` に置き換えてください。
+以下のように ``RedirectAuthenticationHandler`` を ``SavedRequestAwareAuthenticationSuccessHandler`` に置き換えてください。
 
 【修正前】
 
@@ -1188,20 +1322,21 @@ CGLIB
 * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/web.xml``
  
 【修正前】
- 
+
 .. code-block:: xml
- 
+
     <!-- omitted -->
     <session-config>
         <!-- 30min -->
         <session-timeout>30</session-timeout>
     </session-config>
     <!-- omitted -->
- 
+
 【修正後】
- 
+
 .. code-block:: xml
- 
+  :emphasize-lines: 5-9
+
     <!-- omitted -->
     <session-config>
         <!-- 30min -->
@@ -1215,7 +1350,7 @@ CGLIB
     <!-- omitted -->
 
 
-[Step 24] 各種XMLファイルのソース整理
+[Step 25] 各種XMLファイルのソース整理
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.1.0にて、各種XMLファイルのインデントの整理や利用していないネームスペースの削除などのソース整理を行いました。
@@ -1238,10 +1373,10 @@ CGLIB
 
 5.1.0にて、以下のアノテーションが新規で追加されました。
 
- * @ByteMin
- * @ByteMax
- * @Compare
- * @ConsistOf
+ * ``@ByteMin``
+ * ``@ByteMax``
+ * ``@Compare``
+ * ``@ConsistOf``
  
 **[手順が必要なケース]**
  
@@ -1269,7 +1404,7 @@ CGLIB
 [Step 27] auto-config属性の設定を削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラインでデフォルト（ ``false `` ）の設定を推奨しています。
+Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラインにてデフォルト（ ``false`` ）の設定を推奨しています。
 そのため、5.1.0よりBlank projectから ``auto-config`` 属性を ``true`` にしている設定を削除しました。
 
 **[手順が必要なケース]**
@@ -1309,7 +1444,7 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
 [Step 28] build-helper-maven-pluginのバージョンプロパティ名の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 にて、build-helper-maven-pluginのバージョンを定義しているプロパティ名に誤りがあったため修正しました。
+5.1.0 の Blank project にて、 ``build-helper-maven-plugin`` のバージョンを定義しているプロパティ名に誤りがあったため修正しました。
 
 **[手順が必要なケース]**
 
@@ -1317,7 +1452,7 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
 
 **[修正方法]**
 
-以下のいずれかのファイルにて、以下のように Javaのバージョンを1.8に修正してください。
+以下のいずれかのファイルにて、以下のように プロパティ名を修正してください。
  
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
 * ``$YOUR_SINGLE_PROJECT/pom.xml``
@@ -1382,7 +1517,7 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
 [Step 29] maven-failsafe-pluginの追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Mavenのゴール ``integration-test`` でテストを実行するため、5.1.0にて ``maven-failsafe-plugin`` を追加しました。
+Mavenのゴール ``integration-test`` でテストを実行するため、5.1.0 の Blank project にて ``maven-failsafe-plugin`` を追加しました。
 
 **[手順が必要なケース]**
 
@@ -1396,7 +1531,7 @@ Mavenのゴール ``integration-test`` でテストを実行するため、5.1.0
 * ``$YOUR_SINGLE_PROJECT/pom.xml``
 
 .. code-block:: xml
-  :emphasize-lines: 3-22
+  :emphasize-lines: 4-23
 
   <!-- omitted -->
   <build>
