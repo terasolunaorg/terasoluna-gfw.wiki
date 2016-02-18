@@ -1,3 +1,5 @@
+:orphan:
+
 1.0.x から 5.0.0 への移行について
 ================================================================================
 
@@ -702,7 +704,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [Step 1-1] Maven Multiple Projectsの場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-この `mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`_
+この `mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`__
 を使用して生成したプロジェクトの更新手順はこちらの方法を使用します。
 
 親プロジェクトのpomファイルを更新します。
@@ -720,10 +722,10 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 [Step 1-2] Maven Single Projectの場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-この `mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`_
+この `mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`__
 を使用して生成したプロジェクト、もしくは
 `release
-site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
+site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`__
 からダウンロードしたプロジェクトの更新手順はこちらの方法を使用します。
 
 プロジェクトのpomファイルを更新します。(``$YOUR_SINGLE_PROJECT/pom.xml``)
@@ -740,7 +742,7 @@ site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 
 [Step 1-3] Eclipse WTP Projectの場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-この `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
+この `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`__
 からEclipse WTP Project用にダウンロードしたプロジェクトの更新手順はこちらの方法を使用します。
 
 更新手順については `Update libraries for using Eclipse WTP Project <#update-libraries-for-using-eclipse-wtp-project>`_ を参照してください。
@@ -2883,7 +2885,7 @@ blank projectの変更を適用してください。
 Appendix
 --------------------------------------------------------------------------------
 
-.. _Migration-Guide-5.0.0-Appendix-UpdateLibrariesForUsingEclipseWTPProject:
+.. _Migration-Guide-5.0.0_ja-Appendix-UpdateLibrariesForUsingEclipseWTPProject:
 
 Eclipse WTP プロジェクトを使っている場合のライブラリの更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
