@@ -22,14 +22,13 @@ Updated the Spring Framework to 3.2.16
 From version 1.0.4, Spring Framework has been updated to 3.2.16.RELEASE to fix important bugs.
 
 * [\ `CVE-2015-5211 <http://pivotal.io/security/cve-2015-5211>`_\ ] RFD Attack in Spring Framework (`SPR-13548 <https://jira.spring.io/browse/SPR-13548>`_\)
-* [CVE-2015-4852]
 
 
 Updated the Apache Commons Collections to 3.2.2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 1.0.4, Apache Commons Collections has been updated to 3.2.2 to fix important bugs.
 
-* [CVE-2015-4852] [\ `COLLECTIONS-580 <https://issues.apache.org/jira/browse/COLLECTIONS-580>`_\ ] Arbitrary remote code execution with InvokerTransformer
+* [\ `COLLECTIONS-580 <https://issues.apache.org/jira/browse/COLLECTIONS-580>`_\ ] Arbitrary remote code execution with InvokerTransformer
 
 
 Improved blank projects
