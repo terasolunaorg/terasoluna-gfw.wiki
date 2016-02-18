@@ -679,39 +679,62 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 [Step 9] ROLE名のプレフィクス（ROLE\_)の省略に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (Spring Security 4.X) から、  ROLE名の指定時にはプレフィクス（ROLE\_)を省略するようになりました。
+5.1.0 (Spring Security 4.X) から、  Spring Securityの機能を使用する際、ROLE名の指定時にプレフィクス（ROLE_)を省略するようになりました。
 
 **[手順が必要なケース]**
 
-アクセス許可／アクセス認可の処理で、ROLE名を使用している場合は修正が必要です。
+Spring Securityの機能でROLE名を使用している場合は修正が必要です。
+プログラム内で扱うユーザの権限データ（エンティティ）で使用しているROLE名のプレフィクスは必要なため、修正不要です。
 
 **[修正方法]**
 
-以下のいずれかのファイルにて、ROLE名から、プレフィクス（ROLE\_)を削除します。
+* spring-security.xml の場合
 
-* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-security.xml``
-* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
-* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
+  以下のいずれかのファイルにて、ROLE名からプレフィクス（ROLE\_)を削除します。
 
-【修正前】
+  * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-security.xml``
+  * ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
+  * ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
 
-.. code-block:: xml
-  :emphasize-lines: 2
-  
-  <sec:http auto-config="true" use-expressions="true">
-      <sec:intercept-url pattern="/admin/*" access="hasRole('ROLE_ADMIN')"/>
-      <!-- omitted -->
-  </sec:http>
+  【修正前】
 
-【修正後】
+  .. code-block:: xml
+    :emphasize-lines: 2
+    
+    <sec:http auto-config="true" use-expressions="true">
+        <sec:intercept-url pattern="/admin/*" access="hasRole('ROLE_ADMIN')"/>
+        <!-- omitted -->
+    </sec:http>
 
-.. code-block:: xml
-  :emphasize-lines: 2
-  
-  <sec:http auto-config="true" use-expressions="true">
-      <sec:intercept-url pattern="/admin/*" access="hasRole('ADMIN')"/>
-      <!-- omitted -->
-  </sec:http>
+  【修正後】
+
+  .. code-block:: xml
+    :emphasize-lines: 2
+    
+    <sec:http auto-config="true" use-expressions="true">
+        <sec:intercept-url pattern="/admin/*" access="hasRole('ADMIN')"/>
+        <!-- omitted -->
+    </sec:http>
+
+* java の場合
+
+  以下のように、ROLE名からプレフィクス（ROLE\_)を削除します。
+
+  【修正前】
+
+  .. code-block:: java
+    :emphasize-lines: 1
+    
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    String preAuthorize();
+
+  【修正後】
+
+  .. code-block:: java
+    :emphasize-lines: 1
+    
+    @PreAuthorize("hasRole('ADMIN')")
+    String preAuthorize();
 
 
 [Step 10] Spring Security のパッケージ変更に伴う修正
