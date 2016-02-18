@@ -13,6 +13,7 @@
 5.1.0での主な変更点は以下の通りです。
 
 * Spring Frameworkを4.2.4へ更新
+* Apache Commons Collectionsを3.2.2へ更新
 * Spring Securityを4.0.3へ更新
 * Spring IO Platformを2.0.1へ更新
 * MyBatis Springを1.2.3へ更新
@@ -22,6 +23,17 @@
 Spring Frameworkを4.2.4.RELEASEへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.1.0から、Spring Framework 4.2.4.RELEASEへ更新しました。
+
+* [\ `CVE-2015-5211 <http://pivotal.io/security/cve-2015-5211>`_\ ] RFD Attack in Spring Framework (`SPR-13548 <https://jira.spring.io/browse/SPR-13548>`_\)
+* [CVE-2015-4852]
+
+
+Apache Commons Collectionsを3.2.2へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.1.0から、Apache Commons Collections 3.2.2へ更新しました。
+ 
+* [\ `COLLECTIONS-580 <https://issues.apache.org/jira/browse/COLLECTIONS-580>`_\ ] Arbitrary remote code execution with InvokerTransformer
+* [CVE-2015-4852]
 
 
 Spring Securityを4.0.3へ更新
@@ -48,14 +60,12 @@ Spring IO Platformを2.0.1へ更新
 * Apache Commons Collectionsを3.2.2へ更新
 
 
-MyBatis Springを1.2.3へ更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.1.0から、MyBatis Spring 1.2.3へ更新しました。
-
-
 MyBatisを3.3.0へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.1.0から、MyBatis 3.3.0へ更新しました。
+この更新にあわせて、MyBatis Springを1.2.3へ更新しました。
+
+* [\ `#464 <https://github.com/terasolunaorg/terasoluna-gfw/issues/464>`_\ ] Bug fix support for MyBatis unexpected NPE
 
 
 共通ライブラリの機能追加および一部仕様を変更
