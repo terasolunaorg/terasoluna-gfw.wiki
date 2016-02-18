@@ -939,7 +939,7 @@ Spring Security のHTTP要素を以下のように変更してください。
 
 **[手順が必要なケース]**
 
-Spring Securityで ``csrf`` 要素を使用している場合は修正が必要です。
+Spring Securityで ``csrf`` 要素を使用している場合、または、 ``csrf`` 要素を使用せずにCSRF機能を無効にしている場合は修正が必要です。
 
 **[修正方法]**
 
