@@ -1,11 +1,13 @@
+:orphan:
+
 Migrating Guide
 ================================================================================
 
 5.0.x
 --------------------------------------------------------------------------------
 
-* 5.0.0 to 5.0.1 (`English <Migration-Guide-5.0.1>`_ / `Japanese <Migration-Guide-5.0.1_ja>`_)
-* 1.0.1 to 5.0.0 (`English <Migration-Guide-5.0.0>`_ / `Japanese <Migration-Guide-5.0.0_ja>`_)
+* 5.0.0 to 5.0.1 (`English <Migration-Guide-5.0.1>`__ / `Japanese <Migration-Guide-5.0.1_ja>`__)
+* 1.0.1 to 5.0.0 (`English <Migration-Guide-5.0.0>`__ / `Japanese <Migration-Guide-5.0.0_ja>`__)
 
 1.0.x
 --------------------------------------------------------------------------------
