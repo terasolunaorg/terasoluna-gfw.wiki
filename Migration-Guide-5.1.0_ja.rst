@@ -317,30 +317,25 @@ MyBatisを3.3.0へ更新
       - Optional
       - Optional
     * - 27.
-      - 新規アノテーション用メッセージの追加
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-
-
-
-**[]**
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 10 45 15 15 15
-
-    * - ステップ
-      - 手順
-      - MavenMultiple Projects
-      - MavenSingle Project
-      - EclipseWTP Project
-    * - 2.
-      - TODO:何かあれば
+      - auto-config属性の設定を削除
       - Optional
       - Optional
       - Optional
+    * - 28.
+      - build-helper-maven-pluginのバージョンプロパティ名の変更
+      - Optional
+      - Optional
+      - Optional
+    * - 29.
+      - maven-failsafe-pluginの追加
+      - Optional
+      - Optional
+      - **-**
+    * - 30.
+      - sql-maven-pluginのonError設定の削除
+      - Optional
+      - **-**
+      - **-**
 
 
 
@@ -430,7 +425,6 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 **[Procedure's required cases]**
 
 この手順の適用は必須です。
-この更新を適用すると、二つのセキュリティ脆弱性と共通ライブラリのバグが解決されます。
 
 [Step 1-1] Maven Multiple Projectsを利用している場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -438,16 +432,17 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`_
 を使用して作成したプロジェクト向けです。
 
-親プロジェクトのpomファイルを更新してください。
+親プロジェクトのpomファイルの ``version`` を ``5.1.0.RELEASE`` に修正してください。
 (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
 
 .. code-block:: xml
+  :emphasize-lines: 5
 
     <!-- omitted -->
     <parent>
         <groupId>org.terasoluna.gfw</groupId>
         <artifactId>terasoluna-gfw-parent</artifactId>
-        <version>5.1.0.RELEASE</version> <!-- ### 編集が必要 ### -->
+        <version>5.1.0.RELEASE</version>
     </parent>
     <!-- omitted -->
 
@@ -458,15 +453,17 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 を使用して作成したプロジェクト、又は `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 からダウンロードしたプロジェクト向けです。
 
-プロジェクトのpomファイルを更新してください。 (``$YOUR_SINGLE_PROJECT/pom.xml``)
+プロジェクトのpomファイルの ``version`` を ``5.1.0.RELEASE`` にしてください。
+ (``$YOUR_SINGLE_PROJECT/pom.xml``)
 
 .. code-block:: xml
+  :emphasize-lines: 5
 
     <!-- omitted -->
     <parent>
         <groupId>org.terasoluna.gfw</groupId>
         <artifactId>terasoluna-gfw-parent</artifactId>
-        <version>5.1.0.RELEASE</version> <!-- ### 編集が必要 ### -->
+        <version>5.1.0.RELEASE</version>
     </parent>
     <!-- omitted -->
 
@@ -492,6 +489,7 @@ JSP/JSTLを使用している場合に修正が必要です。
 JSP/JSTLを使用するプロジェクトの ``pom.xml`` に以下のように、 ``terasoluna-gfw-web-jsp`` を ``dependencies`` へ追加して下さい。
 
 .. code-block:: xml
+  :emphasize-lines: 3-6
 
   <!-- omitted -->
   <dependencies>
@@ -553,8 +551,6 @@ ValidationMessages.properties に定義した暫定対処を削除してくだ�
 
 コンストラクタの引数から ``UserDetails`` を削除します。
 
-* ``javaファイル``
-
 .. code-block:: java
    
     new UsernameNotFoundException ("Message"); // ### 編集が必要 ###
@@ -575,20 +571,20 @@ ValidationMessages.properties に定義した暫定対処を削除してくだ�
 
 **[修正方法]**
 
-それぞれ、下記の記述に変更します。
+該当するJSPにおいて、それぞれ、下記の記述に変更します。
 
 ifAllGranted
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 ``hasRole()`` を `` and `` を用いて使用します。
 
-* ``修正前jspファイル``
+【修正前】
 
 .. code-block:: jsp
    
    <sec:authorize ifAllGranted="ROLE_ADMIN,ROLE_USER"> <!-- ### 編集が必要 ### -->
 
-* ``修正後jspファイル``
+【修正後】
 
 .. code-block:: jsp
    
@@ -599,13 +595,13 @@ ifAnyGranted
 
 ``hasAnyRole()`` を使用します。
 
-* ``修正前jspファイル``
+【修正前】
 
 .. code-block:: jsp
    
    <sec:authorize ifAnyGranted="ROLE_ADMIN,ROLE_USER"> <!-- ### 編集が必要 ### -->
 
-* ``修正後jspファイル``
+【修正後】
 
 .. code-block:: jsp
    
@@ -616,13 +612,13 @@ ifNotGranted
 
 ``!hasAnyRole()`` を使用します。
 
-* ``修正前jspファイル``
+【修正前】
 
 .. code-block:: jsp
    
    <sec:authorize ifNotGranted="ROLE_ADMIN,ROLE_USER"> <!-- ### 編集が必要 ### -->
 
-* ``修正後jspファイル``
+【修正後】
 
 .. code-block:: jsp
    
@@ -666,7 +662,7 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 
 **[修正方法]**
 
-それぞれ、以下に変更してください。
+上記URLおよびパラメータ名 を使用している箇所すべてを、それぞれ、以下に変更してください。
 
 * j_username -> username
 * j_password -> password
@@ -690,25 +686,32 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 
 **[修正方法]**
 
-ROLE名から、プレフィクス（ROLE_)を削除します。
+以下のいずれかのファイルにて、ROLE名から、プレフィクス（ROLE_)を削除します。
 
-* ``修正前spring-security.xml``
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/src/main/resources/META-INF/spring/spring-security.xml``
+* ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``
 
-.. code-block:: xml
-   
-   <sec:http auto-config="true" use-expressions="true">
-       <sec:intercept-url pattern="/admin/*" access="hasRole('ROLE_ADMIN')"/>
-       <!-- omitted -->
-   </sec:http>
-
-* ``修正後spring-security.xml``
+【修正前】
 
 .. code-block:: xml
-   
-   <sec:http auto-config="true" use-expressions="true">
-       <sec:intercept-url pattern="/admin/*" access="hasRole('ADMIN')"/>
-       <!-- omitted -->
-   </sec:http>
+  :emphasize-lines: 2
+  
+  <sec:http auto-config="true" use-expressions="true">
+      <sec:intercept-url pattern="/admin/*" access="hasRole('ROLE_ADMIN')"/>
+      <!-- omitted -->
+  </sec:http>
+
+【修正後】
+
+.. code-block:: xml
+  :emphasize-lines: 2
+  
+  <sec:http auto-config="true" use-expressions="true">
+      <sec:intercept-url pattern="/admin/*" access="hasRole('ADMIN')"/>
+      <!-- omitted -->
+  </sec:http>
+
 
 [Step 10] AuthenticationPrincipal及びAuthenticationPrincipalArgumentResolverのパッケージ変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -723,14 +726,14 @@ ROLE名から、プレフィクス（ROLE_)を削除します。
 
 パッケージ名を以下のように修正して下さい。
 
-* ``修正前``
+【修正前】
 
 .. code-block:: java
 
   import org.springframework.security.web.bind.support.AuthenticationPrincipalArgumentResolver;
   import org.springframework.security.web.bind.annotation.AuthenticationPrincipal;
 
-* ``修正後``
+【修正後】
 
 .. code-block:: java
 
@@ -751,8 +754,8 @@ Spring Security を使用している場合は修正が必要です。
 
 Spring Security で Spring EL式 の有効／無効を切り替える設定を、以下のように変更してください。
 
-* Spring Security で Spring EL式 を無効にする場合
-use-expressions="false" を明示的に記載
+| 【Spring Security で Spring EL式 を無効にする場合】
+| use-expressions="false" を明示的に記載
 
 .. code-block:: xml
 
@@ -760,8 +763,8 @@ use-expressions="false" を明示的に記載
     <!-- omitted -->
   </sec:http>
 
-* Spring Security で Spring EL式 を有効にする場合
-use-expressions="true" の記載は省略可。
+| 【Spring Security で Spring EL式 を有効にする場合】
+| use-expressions="true" の記載は省略可。
 
 .. code-block:: xml
 
@@ -783,8 +786,8 @@ Spring Security を使用している場合は修正が必要です。
 
 Spring Security で URL再書込みの無効化機能 の有効／無効を切り替える設定を、以下のように変更してください。
 
-* Spring Security で URL再書込みの無効化機能 を無効（URL再書込みを許可）にする場合
-disable-url-rewriting="false" を明示的に記載
+| 【Spring Security で URL再書込みの無効化機能 を無効（URL再書込みを許可）にする場合】
+| disable-url-rewriting="false" を明示的に記載
 
 .. code-block:: xml
 
@@ -792,8 +795,8 @@ disable-url-rewriting="false" を明示的に記載
     <!-- omitted -->
   </sec:http>
 
-* Spring Security で URL再書込みの無効化機能 を有効（URL再書込みを拒否）にする場合
-disable-url-rewriting="true" の記載は省略可。
+| 【Spring Security で URL再書込みの無効化機能 を有効（URL再書込みを拒否）にする場合】
+| disable-url-rewriting="true" の記載は省略可。
 
 .. code-block:: xml
 
@@ -818,6 +821,7 @@ disable-url-rewriting="true" の記載は省略可。
 【修正前】
 
 .. code-block:: html
+  :emphasize-lines: 2
 
   <input type="checkbox" class="checkbox"
             id="_spring_security_remember_me" name="_spring_security_remember_me" checked="checked">
@@ -825,6 +829,7 @@ disable-url-rewriting="true" の記載は省略可。
 【修正後】
 
 .. code-block:: html
+  :emphasize-lines: 2
 
   <input type="checkbox" class="checkbox"
             id="_spring_security_remember_me" name="remember-me" checked="checked">
@@ -846,6 +851,7 @@ Spring Security のHTTP要素を以下のように変更してください。
 【修正前】
 
 .. code-block:: xml
+  :emphasize-lines: 1
 
   <sec:http access-denied-page="/accessDeneidPage">
       <!-- omitted -->
@@ -854,6 +860,7 @@ Spring Security のHTTP要素を以下のように変更してください。
 【修正後】
 
 .. code-block:: xml
+  :emphasize-lines: 1,3
 
   <sec:http>
       <!-- omitted -->
@@ -881,6 +888,7 @@ Spring Security のHTTP要素を以下のように変更してください。
 【修正前】
 
 .. code-block:: xml
+  :emphasize-lines: 1
 
   <sec:http path-type="regex">
       <!-- omitted -->
@@ -889,6 +897,7 @@ Spring Security のHTTP要素を以下のように変更してください。
 【修正後】
 
 .. code-block:: xml
+  :emphasize-lines: 1
 
   <sec:http request-matcher="regex">
       <!-- omitted -->
@@ -1021,6 +1030,7 @@ CGLIB
 【修正前】
 
 .. code-block:: java
+  :emphasize-lines: 1,6-7
 
   public class BookResultHandler implements ResultHandler, AutoCloseable {
    
@@ -1037,6 +1047,7 @@ CGLIB
 【修正後】
 
 .. code-block:: java
+  :emphasize-lines: 1,6-7
 
   public class BookResultHandler implements ResultHandler<Book>, AutoCloseable {
    
@@ -1093,6 +1104,7 @@ CGLIB
 【修正前】
 
 .. code-block:: java
+  :emphasize-lines: 2,5
 
   // omitted
   import org.terasoluna.gfw.security.web.redirect.RedirectAuthenticationHandler;
@@ -1105,6 +1117,7 @@ CGLIB
 【修正後】
 
 .. code-block:: java
+  :emphasize-lines: 2,5
 
   // omitted
   import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;
@@ -1134,6 +1147,7 @@ CGLIB
 【修正前】
 
 .. code-block:: xml
+  :emphasize-lines: 4
 
   <!-- omitted -->
   <properties>
@@ -1145,6 +1159,7 @@ CGLIB
 【修正後】
 
 .. code-block:: xml
+  :emphasize-lines: 4
 
   <!-- omitted -->
   <properties>
@@ -1251,23 +1266,223 @@ CGLIB
   org.terasoluna.gfw.common.validator.constraints.Compare.message = invalid combination of {left} and {right}
 
 
-[Step 27] 各種XMLファイルのソース整理
+[Step 27] auto-config属性の設定を削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0にて、各種XMLファイルのインデントの整理や利用していないネームスペースの削除などのソース整理を行いました。
- 
+Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラインでデフォルト（ ``false `` ）の設定を推奨しています。
+そのため、5.1.0よりBlank projectから ``auto-config`` 属性を ``true`` にしている設定を削除しました。
+
 **[手順が必要なケース]**
  
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+この手順の適用は任意ですが、次の修正を適用することを推奨します。
  
 **[修正方法]**
 
-修正方法については、以下を参照してください。
-auto-config禁止とガイドしているのに、ブランクPJがauto-config=trueになってた誤りを修正
-auto-config="true"はspring的にもお勧めしてない使用方法なので、除去して、仕様上必要な<sec:form-login/>（とlogout（←これはなくてもよいですが））を追加しました
-※Spring Securityのバージョンアップとは異なる対応です
+以下のように、 ``auto-config`` 属性を削除し、代わりに必要に応じて ``form-login`` 要素、``http-basic`` 要素、 ``logout`` 要素を追加します。
+各要素の詳細については、ガイドラインの auto-config属性について を参照してください。( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/Security/Authentication.html#form-login-usage>`_ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#form-login-usage>`_ )
+
+【修正前】
+ 
+.. code-block:: xml
+  :emphasize-lines: 2
+
+  <!-- omitted -->
+  <sec:http auto-config="true" >
+      <!-- omitted -->
+  </sec:http>
+  <!-- omitted -->
+ 
+【修正後】
+ 
+.. code-block:: xml
+  :emphasize-lines: 2-4
+
+  <!-- omitted -->
+  <sec:http>
+      <sec:form-login/>
+      <sec:logout/>
+      <!-- omitted -->
+  </sec:http>
+  <!-- omitted -->
 
 
+[Step 28] build-helper-maven-pluginのバージョンプロパティ名の変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.1.0 にて、build-helper-maven-pluginのバージョンを定義しているプロパティ名に誤りがあったため修正しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+**[修正方法]**
+
+以下のいずれかのファイルにて、以下のように Javaのバージョンを1.8に修正してください。
+ 
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+
+【修正前】
+
+.. code-block:: xml
+  :emphasize-lines: 4,15
+
+  <!-- omitted -->
+  <properties>
+      <!-- omitted -->
+      <org.codehaus.mojo.build-helper-maven-plugi.version>1.9.1</org.codehaus.mojo.build-helper-maven-plugi.version>
+      <!-- omitted -->
+  </properties>
+  <!-- omitted -->
+  <build>
+      <pluginManagement>
+          <plugins>
+              <!-- omitted -->
+              <plugin>
+                  <groupId>org.codehaus.mojo</groupId>
+                  <artifactId>build-helper-maven-plugin</artifactId>
+                  <version>${org.codehaus.mojo.build-helper-maven-plugi.version}</version>
+                  <!-- omitted -->
+              </plugin>
+              <!-- omitted -->
+          </plugins>
+      </pluginManagement>
+  </build>
+  <!-- omitted -->
+
+【修正後】
+
+.. code-block:: xml
+  :emphasize-lines: 4,15
+
+  <!-- omitted -->
+  <properties>
+      <!-- omitted -->
+      <org.codehaus.mojo.build-helper-maven-plugin.version>1.9.1</org.codehaus.mojo.build-helper-maven-plugin.version>
+      <!-- omitted -->
+  </properties>
+  <!-- omitted -->
+  <build>
+      <pluginManagement>
+          <plugins>
+              <!-- omitted -->
+              <plugin>
+                  <groupId>org.codehaus.mojo</groupId>
+                  <artifactId>build-helper-maven-plugin</artifactId>
+                  <version>${org.codehaus.mojo.build-helper-maven-plugi.version}</version>
+                  <!-- omitted -->
+              </plugin>
+              <!-- omitted -->
+          </plugins>
+      </pluginManagement>
+  </build>
+  <!-- omitted -->
+
+
+[Step 29] maven-failsafe-pluginの追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Mavenのゴール ``integration-test`` でテストを実行するため、5.1.0にて ``maven-failsafe-plugin`` を追加しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+**[修正方法]**
+
+以下のいずれかのファイルにて、以下のように ``maven-failsafe-plugin`` と ``maven-surefire-plugin`` を追加、設定してください。
+ 
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-selenium/pom.xml``
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+
+.. code-block:: xml
+  :emphasize-lines: 3-22
+
+  <!-- omitted -->
+  <build>
+       <plugins>
+           <plugin>
+               <groupId>org.apache.maven.plugins</groupId>
+               <artifactId>maven-failsafe-plugin</artifactId>
+               <executions>
+                   <execution>
+                       <goals>
+                           <goal>integration-test</goal>
+                       </goals>
+                   </execution>
+               </executions>
+           </plugin>
+           <plugin>
+               <groupId>org.apache.maven.plugins</groupId>
+               <artifactId>maven-surefire-plugin</artifactId>
+               <configuration>
+                   <excludes>
+                       <exclude>**/*IT.java</exclude>
+                   </excludes>
+               </configuration>
+           </plugin>
+       </plugins>
+  </build>
+  <!-- omitted -->
+
+
+[Step 30] sql-maven-pluginのonError設定の削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Mavenビルド時にSQLエラーを無視してビルドが完了してしまわないよう、
+5.1.0よりBlank projectから Mavenの ``sql-maven-plugin`` の ``onError`` の設定を削除しました。
+
+**[手順が必要なケース]**
+ 
+この手順の適用は任意ですが、次の修正を適用することを推奨します。
+ 
+**[修正方法]**
+
+以下のファイルにて、以下のように ``sql-maven-plugin`` の ``onError`` 設定を削除してください。
+ 
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-initdb/pom.xml``
+
+【修正前】
+ 
+.. code-block:: xml
+  :emphasize-lines: 10
+
+  <!-- omitted -->
+  <build>
+      <plugins>
+          <plugin>
+              <groupId>org.codehaus.mojo</groupId>
+              <artifactId>sql-maven-plugin</artifactId>
+              <!-- omitted -->
+              <configuration>
+                <!-- omitted -->
+                <onError>continue</onError>
+                <!-- omitted -->
+              </configuration>
+          </plugin>
+      </plugins>
+  </build>
+  <!-- omitted -->
+ 
+【修正後】
+ 
+.. code-block:: xml
+  :emphasize-lines: 9
+
+  <!-- omitted -->
+  <build>
+      <plugins>
+          <plugin>
+              <groupId>org.codehaus.mojo</groupId>
+              <artifactId>sql-maven-plugin</artifactId>
+              <!-- omitted -->
+              <configuration>
+                <!-- omitted -->
+              </configuration>
+          </plugin>
+      </plugins>
+  </build>
+  <!-- omitted -->
 
 
 
