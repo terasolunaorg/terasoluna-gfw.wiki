@@ -979,7 +979,7 @@ Spring Securityで ``csrf`` 要素を使用している場合は修正が必要�
 
 **[手順が必要なケース]**
 
-Spring Securityで ``headers`` 要素を使用している場合は修正が必要です。
+Spring Securityで ``headers`` 要素を使用している場合、または、``headers`` 要素を使用せずにセキュアなHTTPレスポンスヘッダーを設定する機能を無効にしている場合は修正が必要です。
 
 **[修正方法]**
 
