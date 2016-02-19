@@ -834,19 +834,35 @@ cargo-maven2-pluginに関する詳細は、`Codehaus Cargo - Maven2 plugin <http
 
 **[使用方法]**
 
-以下のコマンドを実行してください。
+以下のコマンドを ``$YOUR_PROJECT_ROOT`` 直下で実行してください。
 
 **[Multi blank project]**
 
+| 【事前準備】warファイル作成
+
 .. code-block:: console
 
-    $mvn -f xxx-web/pom.xml cargo:run
+    $ mvn clean package
+
+| 【実行】Tomcat8実行
+
+.. code-block:: console
+
+    $ mvn -f xxx-web/pom.xml cargo:run
 
 **[Single blank project]**
 
+| 【事前準備】warファイル作成
+
 .. code-block:: console
 
-    $mvn cargo:run
+    $ mvn clean package
+
+| 【実行】Tomcat8実行
+
+.. code-block:: console
+
+    $ mvn cargo:run
 
 
 |
