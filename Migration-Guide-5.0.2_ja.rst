@@ -112,7 +112,7 @@ MyBatisを3.3.0へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 2.
-      - "hibernate.hbm2ddl.auto"のデフォルト値の変更
+      - "hibernate.hbm2ddl.auto"の設定値の変更
       - Optional
       - Optional
       - Optional
@@ -127,7 +127,7 @@ MyBatisを3.3.0へ更新
       - **Required**
       - **Required**
     * - 5.
-      - プラグイン名記述誤りの修正
+      - プロパティ名記述誤りの修正
       - Optional
       - Optional
       - Optional
@@ -291,17 +291,21 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E6%9B%B4%E6%96%B0>`_ を参照してください。
 
 
-[Step 2] "hibernate.hbm2ddl.auto"のデフォルト値の変更
+[Step 2] "hibernate.hbm2ddl.auto"の設定値の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.2から、Hibernateに関する以下の不要なログが出力されなくなりました。
+5.0.2から、"hibernate.hbm2ddl.auto"の値を"none"から""（空文字）に変更しました。
+この対応に伴い、Hibernateに関する以下の不要なログが出力されなくなります。
 
 .. code-block:: console
 
-    date:2015-08-13 13:06:12	thread:RMI TCP Connection(2)-127.0.0.1	X-Track:	level:WARN 	logger:org.hibernate.cfg.SettingsFactory               	message:Unrecognized value for "hibernate.hbm2ddl.auto": none
+   date:2015-08-13 13:06:12	thread:RMI TCP Connection(2)-127.0.0.1	X-Track:	level:WARN 	logger:org.hibernate.cfg.SettingsFactory               	message:Unrecognized value for "hibernate.hbm2ddl.auto": none
+
+5.0.1以前で設定されていた値"none"はHibernateでサポートされていないものでした。
+"hibernate.hbm2ddl.auto"を使用しない場合、値に何も設定する必要はありません。
 
 **[手順が必要なケース]**
 
-この手順の適用は任意ですが、不要な警告ログのため、次の修正を行って対応することを推奨します。
+この手順の適用は任意ですが、"hibernate.hbm2ddl.auto"を使用しない場合は不要な警告ログが出力されるため、次の修正を行って対応することを推奨します。
 
 **[修正方法]**
 
@@ -457,13 +461,13 @@ JPAプロジェクトにおける以下のいずれかのファイルにて、�
     <!-- omitted -->
 
 
-[Step 5] プラグイン名記述誤りの修正
+[Step 5] プロパティ名記述誤りの修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.0.2から、誤って設定されていたプラグイン名を修正（"-maven-plugi"を" **-maven-plugin** "に修正）しました。
+5.0.2から、誤って設定されていたプロパティ名を"-maven-plugi"から" **-maven-plugin** "に修正しました。
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。プラグイン名を修正したい場合は、次の修正を行って対応してください。
+この手順の適用は任意です。プロパティ名を修正したい場合は、次の修正を行って対応してください。
 
 **[修正方法]**
 
