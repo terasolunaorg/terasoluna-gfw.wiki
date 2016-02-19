@@ -154,14 +154,16 @@ MyBatisを3.3.0へ更新
     * - 10.
       - コードリストファイル読込時のワイルドカード設定
       - \-
-      - Optional
-      - Optional
+      - Optional（※）
+      - Optional（※）
     * - 11.
       - cargo-maven2-pluginの使用
       - Optional
       - Optional
       - Optional
 
+
+（※）MavenSingle ProjectとEclipseWTP Projectと中でも対象となるプロジェクトは、MyBatisとJPAを用いたブランクプロジェクトです。DB設定のないブランクプロジェクトは対象外（既に設定有）です。
 
 [Step 1] 依存ライブラリを更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -788,36 +790,43 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 
 .. code-block:: xml
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <beans xmlns="http://www.springframework.org/schema/beans"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
-        xmlns:aop="http://www.springframework.org/schema/aop" <!-- ### 修正箇所 ### -->
-        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
-            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
-            http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
-
-        <import resource="classpath:META-INF/spring/def-infra.xml" />
-        <import resource="classpath*:META-INF/spring/**/*-codelist.xml" />
-    <!-- omitted -->
+   <?xml version="1.0" encoding="UTF-8"?>
+   <beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:aop="http://www.springframework.org/schema/aop" xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+           http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd">
+   
+       <import resource="classpath:META-INF/spring/projectName-infra.xml" />
+   
+       <context:component-scan base-package="xxxxxx.yyyyyy.zzzzzz.domain" />
+   
+       <tx:annotation-driven /> <!-- ### 修正箇所 ### -->
+   <!-- omitted -->
 
 【修正後】
 
 .. code-block:: xml
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <beans xmlns="http://www.springframework.org/schema/beans"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
-        xmlns:aop="http://www.springframework.org/schema/aop" xmlns:tx="http://www.springframework.org/schema/tx" <!-- ### 修正箇所 ### -->
-        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
-            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
-            http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
-            http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd"> <!-- ### 追加箇所 ### -->
-
-        <tx:annotation-driven /> <!-- ### 追加箇所 ### -->
-
-        <import resource="classpath:META-INF/spring/def-infra.xml" />
-        <import resource="classpath*:META-INF/spring/**/*-codelist.xml" />
-    <!-- omitted -->
+   <?xml version="1.0" encoding="UTF-8"?>
+   <beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:aop="http://www.springframework.org/schema/aop" xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+           http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd">
+   
+       <tx:annotation-driven /> <!-- ### 修正箇所 ### -->
+   
+       <import resource="classpath:META-INF/spring/projectName-infra.xml" />
+       <import resource="classpath*:META-INF/spring/**/*-codelist.xml" /> <!-- ### 追加箇所 ### -->
+   
+       <context:component-scan base-package="xxxxxx.yyyyyy.zzzzzz.domain" />
+   
+   <!-- omitted -->
 
 
 [Step 11] cargo-maven2-pluginの使用
