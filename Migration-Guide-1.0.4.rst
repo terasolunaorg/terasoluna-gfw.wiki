@@ -192,6 +192,8 @@ For update procedures, refer to `Update libraries for using Eclipse WTP Project 
 From version 1.0.4, added setting to use the cargo-maven2-plugin.
 You can use Tomcat8 in this setting.
 
+For the information, refer to the `Codehaus Cargo - Maven2 plugin <https://codehaus-cargo.github.io/cargo/Maven2+plugin.html>`_ .
+
 **[Procedure's required cases]**
 
 This procedure is optional. Perform next how to use, if you need.
@@ -199,19 +201,35 @@ This procedure is optional. Perform next how to use, if you need.
 
 **[How to use]**
 
-Execute the following command.
+Execute the following command just under  ``$YOUR_PROJECT_ROOT`` .
 
 **[Multi blank project]**
 
+| [Advance preparation] Create war file
+
 .. code-block:: console
 
-    $mvn -f xxx-web/pom.xml cargo:run
+    $ mvn clean package
+
+| [ Run ] Run Tomcat8
+
+.. code-block:: console
+
+    $ mvn -f xxx-web/pom.xml cargo:run
 
 **[Single blank project]**
 
+| [Advance preparation] Create war file
+
 .. code-block:: console
 
-    $mvn cargo:run
+    $ mvn clean package
+
+| [ Run ] Run Tomcat8
+
+.. code-block:: console
+
+    $ mvn cargo:run
 
 
 |
