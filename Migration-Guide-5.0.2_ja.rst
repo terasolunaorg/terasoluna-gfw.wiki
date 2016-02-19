@@ -1,3 +1,5 @@
+:orphan:
+
 5.0.1から5.0.2への移行ガイド
 ================================================================================
 
@@ -1135,6 +1137,46 @@ Eclipseが起動している場合、Eclipseを終了します。
 
 [Step 4]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+``$YOUR_ECLIPSE_WTP_PROJECT/testlib`` のjarファイルを更新(削除して追加)してください。
+
+.. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 25 30 30 5 5 5
+
+    * - ライブラリ名
+      - 削除ファイル
+      - 追加ファイル
+      - Non
+      - MB3
+      - JPA
+    * - H2 Database Engine
+      - h2-1.4.187.jar
+      - h2-1.4.190.jar
+      - 
+      - \*
+      - \*
+    * - Mockito
+      - mockito-core-1.10.8.jar
+      - mockito-core-1.10.19.jar
+      - \*
+      - \*
+      - \*
+    * - Spring TestContext Framework
+      - spring-test-4.1.7.RELEASE.jar
+      - spring-test-4.1.9.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-7.0.59.jar
+      - tomcat-embed-el-7.0.67.jar
+      - \*
+      - \*
+      - \*
+
+[Step 5]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 ``$YOUR_ECLIPSE_WTP_PROJECT/libsrc`` のソース格納用jarファイルを更新(削除して追加)してください。
 
 .. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
@@ -1358,62 +1400,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-
-[Step 5]
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-``$YOUR_ECLIPSE_WTP_PROJECT/testlib`` のjarファイルを更新(削除して追加)してください。
-
-.. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 25 30 30 5 5 5
-
-    * - ライブラリ名
-      - 削除ファイル
-      - 追加ファイル
-      - Non
-      - MB3
-      - JPA
-    * - H2 Database Engine
-      - h2-1.4.187.jar
-      - h2-1.4.190.jar
-      - 
-      - \*
-      - \*
-    * - Mockito
-      - mockito-core-1.10.8.jar
-      - mockito-core-1.10.19.jar
-      - \*
-      - \*
-      - \*
-    * - Spring TestContext Framework
-      - spring-test-4.1.7.RELEASE.jar
-      - spring-test-4.1.9.RELEASE.jar
-      - \*
-      - \*
-      - \*
-    * - Tomcat Embed El
-      - tomcat-embed-el-7.0.59.jar
-      - tomcat-embed-el-7.0.67.jar
-      - \*
-      - \*
-      - \*
-
-[Step 6]
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-``$YOUR_ECLIPSE_WTP_PROJECT/libsrc`` のjarファイルを更新(削除して追加)してください。
-
-.. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 25 30 30 5 5 5
-
-    * - ライブラリ名
-      - 削除ファイル
-      - 追加ファイル
-      - Non
-      - MB3
-      - JPA
     * - H2 Database Engine
       - h2-1.4.187-sources.jar
       - h2-1.4.190-sources.jar
@@ -1439,7 +1425,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
 
-[Step 7]
+[Step 6]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 置換文字列を使用して、参照ライブラリを更新してください。
