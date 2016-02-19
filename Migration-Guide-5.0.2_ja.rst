@@ -1361,6 +1361,86 @@ Eclipseが起動している場合、Eclipseを終了します。
 
 [Step 5]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+``$YOUR_ECLIPSE_WTP_PROJECT/testlib`` のjarファイルを更新(削除して追加)してください。
+
+.. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 25 30 30 5 5 5
+
+    * - ライブラリ名
+      - 削除ファイル
+      - 追加ファイル
+      - Non
+      - MB3
+      - JPA
+    * - H2 Database Engine
+      - h2-1.4.187.jar
+      - h2-1.4.190.jar
+      - 
+      - \*
+      - \*
+    * - Mockito
+      - mockito-core-1.10.8.jar
+      - mockito-core-1.10.19.jar
+      - \*
+      - \*
+      - \*
+    * - Spring TestContext Framework
+      - spring-test-4.1.7.RELEASE.jar
+      - spring-test-4.1.9.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-7.0.59.jar
+      - tomcat-embed-el-7.0.67.jar
+      - \*
+      - \*
+      - \*
+
+[Step 6]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+``$YOUR_ECLIPSE_WTP_PROJECT/libsrc`` のjarファイルを更新(削除して追加)してください。
+
+.. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 25 30 30 5 5 5
+
+    * - ライブラリ名
+      - 削除ファイル
+      - 追加ファイル
+      - Non
+      - MB3
+      - JPA
+    * - H2 Database Engine
+      - h2-1.4.187-sources.jar
+      - h2-1.4.190-sources.jar
+      - 
+      - \*
+      - \*
+    * - Mockito
+      - mockito-core-1.10.8-sources.jar
+      - mockito-core-1.10.19-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Spring TestContext Framework
+      - spring-test-4.1.7.RELEASE-sources.jar
+      - spring-test-4.1.9.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-7.0.59-sources.jar
+      - tomcat-embed-el-7.0.67-sources.jar
+      - \*
+      - \*
+      - \*
+
+[Step 7]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 置換文字列を使用して、参照ライブラリを更新してください。
 
@@ -1585,6 +1665,30 @@ Eclipseが起動している場合、Eclipseを終了します。
     * -
       - slf4j-api-1.7.12
       - slf4j-api-1.7.13
+      - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.187
+      - h2-1.4.190
+      - 
+      - \*
+      - \*
+    * - Mockito
+      - mockito-core-1.10.8
+      - mockito-core-1.10.19
+      - \*
+      - \*
+      - \*
+    * - Spring TestContext Framework
+      - spring-test-4.1.7.RELEASE
+      - spring-test-4.1.9.RELEASE
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-7.0.59
+      - tomcat-embed-el-7.0.67
       - \*
       - \*
       - \*
