@@ -25,7 +25,7 @@ Spring Frameworkを4.1.9へ更新
 5.0.2から、セキュリティ脆弱性を解決するためにSpring Frameworkを4.1.9.RELEASEへ更新しました。
 
 * [\ `CVE-2015-5211 <http://pivotal.io/security/cve-2015-5211>`_\ ] RFD Attack in Spring Framework ([\ `SPR-13548 <https://jira.spring.io/browse/SPR-13548>`_\ ] Protect against RFD exploits)
-* [\ `SPR-13656 <https://jira.spring.io/browse/SPR-13656>`_\ ] SerializableTypeWrapper.MethodInvokeTypeProvider can be exploited for unsafe deserialization
+* [CVE-2015-4852] [\ `SPR-13656 <https://jira.spring.io/browse/SPR-13656>`_\ ] SerializableTypeWrapper.MethodInvokeTypeProvider can be exploited for unsafe deserialization
 
 Apache Commons Collectionsを3.2.2へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
