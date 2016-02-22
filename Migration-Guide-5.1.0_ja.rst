@@ -682,7 +682,7 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 * ``j_spring_security_exit_user`` -> ``logout/impersonate``
 * ``login_error`` -> ``error``
 * ``_spring_security_remember_me`` -> ``remember-me``
-* 
+
 
 [Step 9] ROLE名のプレフィクス（ROLE\_)の省略に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
