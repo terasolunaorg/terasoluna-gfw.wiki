@@ -22,18 +22,17 @@
 
 Spring Frameworkを4.2.4.RELEASEへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.1.0から、Spring Framework 4.2.4.RELEASEへ更新しました。
+5.1.0から、セキュリティ脆弱性を解決するためにSpring Frameworkを4.2.4.RELEASEへ更新しました。
 
-* [\ `CVE-2015-5211 <http://pivotal.io/security/cve-2015-5211>`_\ ] RFD Attack in Spring Framework (`SPR-13548 <https://jira.spring.io/browse/SPR-13548>`_\)
-* [CVE-2015-4852]
+* [\ `CVE-2015-5211 <http://pivotal.io/security/cve-2015-5211>`_\ ] RFD Attack in Spring Framework ([\ `SPR-13548 <https://jira.spring.io/browse/SPR-13548>`_\ ] Protect against RFD exploits)
+* [CVE-2015-4852] [\ `SPR-13656 <https://jira.spring.io/browse/SPR-13656>`_\ ] SerializableTypeWrapper.MethodInvokeTypeProvider can be exploited for unsafe deserialization
 
 
 Apache Commons Collectionsを3.2.2へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.1.0から、Apache Commons Collections 3.2.2へ更新しました。
- 
-* [\ `COLLECTIONS-580 <https://issues.apache.org/jira/browse/COLLECTIONS-580>`_\ ] Arbitrary remote code execution with InvokerTransformer
-* [CVE-2015-4852]
+5.1.0から、セキュリティ脆弱性を解決するためにApache Commons Collectionsを3.2.2へ更新しました。
+
+* [CVE-2015-4852] [\ `COLLECTIONS-580 <https://issues.apache.org/jira/browse/COLLECTIONS-580>`_\ ] Arbitrary remote code execution with InvokerTransformer
 
 
 Spring Securityを4.0.3へ更新
@@ -44,7 +43,7 @@ Spring Securityを4.0.3へ更新
 Spring IO Platformを2.0.1へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.1.0から、Spring IO Platformを2.0.1.RELEASEへ更新しました。
-また、この更新により、結果として以下のライブラリも更新しました。
+この更新は、上の2つのセキュリティ脆弱性を解決するために行い、結果として以下のライブラリも更新しました。
 
 * Spring Data Commonsを1.11.1.RELEASEへ更新
 * Spring Data JPAを1.9.1.RELEASEへ更新
