@@ -428,7 +428,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - **1.2.3**
       -
 
-**[Procedure's required cases]**
+**[手順が必要なケース]**
 
 この手順の適用は必須です。
 
