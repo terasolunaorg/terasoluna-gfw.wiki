@@ -1449,11 +1449,11 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
 [Step 27] build-helper-maven-pluginのバージョンプロパティ名の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 の Blank project にて、 ``build-helper-maven-plugin`` のバージョンを定義しているプロパティ名に誤りがあったため修正しました。
+5.1.0 の Blank project にて、誤って設定されていた ``build-helper-maven-plugin`` のバージョンを定義しているプロパティ名を"-maven-plugi"から" **-maven-plugin** "に修正しました。
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+この手順の適用は任意ですが、誤記のため可能な限り以下の修正を行ってください。
 
 **[修正方法]**
 
@@ -1509,7 +1509,7 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
               <plugin>
                   <groupId>org.codehaus.mojo</groupId>
                   <artifactId>build-helper-maven-plugin</artifactId>
-                  <version>${org.codehaus.mojo.build-helper-maven-plugi.version}</version>
+                  <version>${org.codehaus.mojo.build-helper-maven-plugin.version}</version>
                   <!-- omitted -->
               </plugin>
               <!-- omitted -->
