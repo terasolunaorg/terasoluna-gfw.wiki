@@ -45,7 +45,7 @@ Spring IO Platformを2.0.1へ更新
 5.1.0から、Spring IO Platformを2.0.1.RELEASEへ更新しました。
 この更新は、上の2つのセキュリティ脆弱性を解決するために行い、結果として以下のライブラリも更新しました。
 
-* Spring Data Commonsを1.11.1.RELEASEへ更新
+* Spring Data Commonsを1.11.2.RELEASEへ更新
 * Spring Data JPAを1.9.1.RELEASEへ更新
 * AspectJを1.8.7へ更新
 * Jacksonを2.6.4へ更新
@@ -373,7 +373,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       -
     * - Spring Data Commons
       - 1.9.3.RELEASE
-      - **1.11.1.RELEASE**
+      - **1.11.2.RELEASE**
       -
     * - Spring Data JPA
       - 1.7.3.RELEASE
