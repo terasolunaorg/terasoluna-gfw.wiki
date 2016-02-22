@@ -292,7 +292,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 この更新手順は、`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 からダウンロードしたEclipse WTPプロジェクト向けです。
 
-更新手順は、 :ref:`update-library-eclipse-wtp-project-label` を参照してください。
+更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E6%9B%B4%E6%96%B0>`_ を参照してください。
 
 
 [Step 2] "hibernate.hbm2ddl.auto"の設定値の変更
@@ -880,8 +880,6 @@ cargo-maven2-pluginに関する詳細は、`Codehaus Cargo - Maven2 plugin <http
 
 5.0.2用のAppendix
 --------------------------------------------------------------------------------
-
-.. _update-library-eclipse-wtp-project-label:
 
 Eclipse WTP Project使用時のライブラリ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
