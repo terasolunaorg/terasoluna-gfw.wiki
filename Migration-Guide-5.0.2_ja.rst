@@ -215,7 +215,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       -
 
 
-**[Procedure's required cases]**
+**[手順が必要なケース]**
 
 この手順の適用は必須です。
 この更新を適用すると、二つのセキュリティ脆弱性とMyBatisのバグが解決されます。
