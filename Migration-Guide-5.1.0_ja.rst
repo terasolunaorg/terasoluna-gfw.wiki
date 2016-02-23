@@ -444,13 +444,12 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
 
 .. code-block:: xml
-  :emphasize-lines: 5
 
     <!-- omitted -->
     <parent>
         <groupId>org.terasoluna.gfw</groupId>
         <artifactId>terasoluna-gfw-parent</artifactId>
-        <version>5.1.0.RELEASE</version>
+        <version>5.1.0.RELEASE</version>                    <!-- ### 修正箇所 ### -->
     </parent>
     <!-- omitted -->
 
@@ -465,13 +464,12 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
  (``$YOUR_SINGLE_PROJECT/pom.xml``)
 
 .. code-block:: xml
-  :emphasize-lines: 5
 
     <!-- omitted -->
     <parent>
         <groupId>org.terasoluna.gfw</groupId>
         <artifactId>terasoluna-gfw-parent</artifactId>
-        <version>5.1.0.RELEASE</version>
+        <version>5.1.0.RELEASE</version>                    <!-- ### 修正箇所 ### -->
     </parent>
     <!-- omitted -->
 
@@ -497,14 +495,13 @@ JSP/JSTLを使用している場合に修正が必要です。
 JSP/JSTLを使用するプロジェクトの ``pom.xml`` に以下のように、 ``terasoluna-gfw-web-jsp`` を ``dependencies`` へ追加して下さい。
 
 .. code-block:: xml
-  :emphasize-lines: 3-6
 
   <!-- omitted -->
   <dependencies>
-      <dependency>
-          <groupId>org.terasoluna.gfw</groupId>
-          <artifactId>terasoluna-gfw-web-jsp</artifactId>
-      </dependency>
+      <dependency>                                          <!-- ### 追加箇所 ### -->
+          <groupId>org.terasoluna.gfw</groupId>             <!-- ### 追加箇所 ### -->
+          <artifactId>terasoluna-gfw-web-jsp</artifactId>   <!-- ### 追加箇所 ### -->
+      </dependency>                                         <!-- ### 追加箇所 ### -->
       <!-- omitted -->
   </dependencies>
   <!-- omitted -->
@@ -709,20 +706,18 @@ Spring Securityの機能でROLE名を使用している場合は修正が必要�
   【修正前】
 
   .. code-block:: xml
-    :emphasize-lines: 2
     
     <sec:http auto-config="true" use-expressions="true">
-        <sec:intercept-url pattern="/admin/*" access="hasRole('ROLE_ADMIN')"/>
+        <sec:intercept-url pattern="/admin/*" access="hasRole('ROLE_ADMIN')"/>  <!-- ### 修正箇所 ### -->
         <!-- omitted -->
     </sec:http>
 
   【修正後】
 
   .. code-block:: xml
-    :emphasize-lines: 2
     
     <sec:http auto-config="true" use-expressions="true">
-        <sec:intercept-url pattern="/admin/*" access="hasRole('ADMIN')"/>
+        <sec:intercept-url pattern="/admin/*" access="hasRole('ADMIN')"/>       <!-- ### 修正箇所 ### -->
         <!-- omitted -->
     </sec:http>
 
@@ -733,17 +728,15 @@ Spring Securityの機能でROLE名を使用している場合は修正が必要�
   【修正前】
 
   .. code-block:: java
-    :emphasize-lines: 1
     
-    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")  // ### 修正箇所 ###
     String preAuthorize();
 
   【修正後】
 
   .. code-block:: java
-    :emphasize-lines: 1
     
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")       // ### 修正箇所 ###
     String preAuthorize();
 
 
@@ -794,7 +787,7 @@ Spring Security で Spring EL式 の有効／無効を切り替える設定を�
 
 .. code-block:: xml
 
-  <sec:http  use-expressions="false">
+  <sec:http  use-expressions="false">               <!-- ### 修正箇所 ### -->
     <!-- omitted -->
   </sec:http>
 
@@ -804,7 +797,7 @@ Spring Security で Spring EL式 の有効／無効を切り替える設定を�
 
 .. code-block:: xml
 
-  <sec:http>
+  <sec:http>                                        <!-- ### 修正箇所 ### -->
     <!-- omitted -->
   </sec:http>
 
@@ -828,7 +821,7 @@ Spring Security で URL再書込みの無効化機能 の有効／無効を切�
 
 .. code-block:: xml
 
-  <sec:http  disable-url-rewriting="false">
+  <sec:http  disable-url-rewriting="false">         <!-- ### 修正箇所 ### -->
     <!-- omitted -->
   </sec:http>
 
@@ -838,7 +831,7 @@ Spring Security で URL再書込みの無効化機能 の有効／無効を切�
 
 .. code-block:: xml
 
-  <sec:http>
+  <sec:http>                                        <!-- ### 修正箇所 ### -->
     <!-- omitted -->
   </sec:http>
 
@@ -859,20 +852,18 @@ Spring Security のHTTP要素を以下のように変更してください。
 【修正前】
 
 .. code-block:: xml
-  :emphasize-lines: 1
 
-  <sec:http access-denied-page="/accessDeneidPage">
+  <sec:http access-denied-page="/accessDeneidPage">                     <!-- ### 修正箇所 ### -->
       <!-- omitted -->
   </sec:http>
 
 【修正後】
 
 .. code-block:: xml
-  :emphasize-lines: 1,3
 
-  <sec:http>
+  <sec:http>                                                            <!-- ### 修正箇所 ### -->
       <!-- omitted -->
-      <sec:access-denied-handler error-page="/accessDeneidPage" />
+      <sec:access-denied-handler error-page="/accessDeneidPage" />      <!-- ### 修正箇所 ### -->
   </sec:http>
 
 
@@ -896,18 +887,16 @@ Spring Security のHTTP要素を以下のように変更してください。
 【修正前】
 
 .. code-block:: xml
-  :emphasize-lines: 1
 
-  <sec:http path-type="regex">
+  <sec:http path-type="regex">          <!-- ### 修正箇所 ### -->
       <!-- omitted -->
   </sec:http>
 
 【修正後】
 
 .. code-block:: xml
-  :emphasize-lines: 1
 
-  <sec:http request-matcher="regex">
+  <sec:http request-matcher="regex">    <!-- ### 修正箇所 ### -->
       <!-- omitted -->
   </sec:http>
 
@@ -926,10 +915,9 @@ Spring Securityで ``csrf`` 要素を使用している場合、または、 ``c
 * Spring Security で CSRF機能を無効にする場合
 
 .. code-block:: xml
-  :emphasize-lines: 2
 
   <sec:http>
-    <sec:csrf disabled="true"/>
+    <sec:csrf disabled="true"/>     <!-- ### 修正箇所 ### -->
     <!-- omitted -->
   </sec:http>
 
@@ -965,10 +953,9 @@ Spring Securityで ``headers`` 要素を使用している場合、または、`
 【セキュアなHTTPレスポンスヘッダーを設定する機能を無効にする場合】
 
 .. code-block:: xml
-  :emphasize-lines: 2
 
   <sec:http>
-    <sec:headers disabled="true"/>
+    <sec:headers disabled="true"/>              <!-- ### 修正箇所 ### -->
     <!-- omitted -->
   </sec:http>
 
@@ -987,13 +974,12 @@ Spring Securityで ``headers`` 要素を使用している場合、または、`
 ``headers`` 要素 の ``defaults-disabled`` 属性でデフォルトの設定を無効にしたうえで、個別の設定を行います。
 
 .. code-block:: xml
-  :emphasize-lines: 2-5
 
   <sec:http>
-    <sec:headers defaults-disabled="true">
-      <sec:cache-control />
-      <sec:content-type-options />
-      <sec:hsts />
+    <sec:headers defaults-disabled="true">      <!-- ### 修正箇所 ### -->
+      <sec:cache-control />                     <!-- ### 修正箇所 ### -->
+      <sec:content-type-options />              <!-- ### 修正箇所 ### -->
+      <sec:hsts />                              <!-- ### 修正箇所 ### -->
     </sec:headers>
     <!-- omitted -->
   </sec:http>
@@ -1049,7 +1035,6 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正前】
 
 .. code-block:: xml
-    :emphasize-lines: 2-7
 
     <!-- omitted -->
             <dependency>                       <!-- ### 削除箇所 ### -->
@@ -1086,7 +1071,6 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正前】
  
 .. code-block:: xml
-    :emphasize-lines: 7-14
 
     <!-- omitted -->
     <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
@@ -1108,7 +1092,6 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正後】
  
 .. code-block:: xml
-    :emphasize-lines: 7-11
 
     <!-- omitted -->
     <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
@@ -1142,7 +1125,6 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正後】
  
 .. code-block:: xml
-    :emphasize-lines: 2-9
 
     <!-- omitted -->
         <!-- ### 追加箇所 開始 ### -->
@@ -1172,15 +1154,14 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正前】
 
 .. code-block:: java
-  :emphasize-lines: 1,6-7
 
-  public class BookResultHandler implements ResultHandler, AutoCloseable {
+  public class BookResultHandler implements ResultHandler, AutoCloseable {          // ### 修正箇所 ###
    
       // omitted
       
       @Override
-      public void handleResult(ResultContext context) {
-          Book book = (Book) context.getResultObject();
+      public void handleResult(ResultContext context) {                             // ### 修正箇所 ###
+          Book book = (Book) context.getResultObject();                             // ### 修正箇所 ###
           
           // omitted
       }
@@ -1189,15 +1170,14 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正後】
 
 .. code-block:: java
-  :emphasize-lines: 1,6-7
 
-  public class BookResultHandler implements ResultHandler<Book>, AutoCloseable {
+  public class BookResultHandler implements ResultHandler<Book>, AutoCloseable {    // ### 修正箇所 ###
    
       // omitted
       
       @Override
-      public void handleResult(ResultContext<? extends Book> context) {
-          Book book = context.getResultObject();
+      public void handleResult(ResultContext<? extends Book> context) {             // ### 修正箇所 ###
+          Book book = context.getResultObject();                                    // ### 修正箇所 ###
           
           // omitted
       }
@@ -1246,26 +1226,24 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正前】
 
 .. code-block:: java
-  :emphasize-lines: 2,5
 
   // omitted
-  import org.terasoluna.gfw.security.web.redirect.RedirectAuthenticationHandler;
+  import org.terasoluna.gfw.security.web.redirect.RedirectAuthenticationHandler;    // ### 修正箇所 ###
 
   public class MyAuthenticationSuccessHandler extends
-                                             RedirectAuthenticationHandler {
+                                             RedirectAuthenticationHandler {        // ### 修正箇所 ###
       // omitted
   }
 
 【修正後】
 
 .. code-block:: java
-  :emphasize-lines: 2,5
 
   // omitted
-  import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;
+  import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;     // ### 修正箇所 ###
 
   public class MyAuthenticationSuccessHandler extends
-                                             SavedRequestAwareAuthenticationSuccessHandler {
+                                             SavedRequestAwareAuthenticationSuccessHandler {                // ### 修正箇所 ###
       // omitted
   }
 
@@ -1289,24 +1267,22 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正前】
 
 .. code-block:: xml
-  :emphasize-lines: 4
 
   <!-- omitted -->
   <properties>
       <!-- omitted -->
-      <java-version>1.7</java-version>
+      <java-version>1.7</java-version>      <!-- ### 修正箇所 ### -->
   </properties>
   <!-- omitted -->
 
 【修正後】
 
 .. code-block:: xml
-  :emphasize-lines: 4
 
   <!-- omitted -->
   <properties>
       <!-- omitted -->
-      <java-version>1.8</java-version>
+      <java-version>1.8</java-version>      <!-- ### 修正箇所 ### -->
   </properties>
   <!-- omitted -->
 
@@ -1347,7 +1323,6 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正後】
 
 .. code-block:: xml
-  :emphasize-lines: 5-9
 
     <!-- omitted -->
     <session-config>
@@ -1431,10 +1406,9 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
 【修正前】
  
 .. code-block:: xml
-  :emphasize-lines: 2
 
   <!-- omitted -->
-  <sec:http auto-config="true" >
+  <sec:http auto-config="true" >    <!-- ### 修正箇所 ### -->
       <!-- omitted -->
   </sec:http>
   <!-- omitted -->
@@ -1442,12 +1416,11 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
 【修正後】
  
 .. code-block:: xml
-  :emphasize-lines: 2-4
 
   <!-- omitted -->
-  <sec:http>
-      <sec:form-login/>
-      <sec:logout/>
+  <sec:http>                        <!-- ### 修正箇所 ### -->
+      <sec:form-login/>             <!-- ### 修正箇所 ### -->
+      <sec:logout/>                 <!-- ### 修正箇所 ### -->
       <!-- omitted -->
   </sec:http>
   <!-- omitted -->
@@ -1472,12 +1445,11 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
 【修正前】
 
 .. code-block:: xml
-  :emphasize-lines: 4,15
 
   <!-- omitted -->
   <properties>
       <!-- omitted -->
-      <org.codehaus.mojo.build-helper-maven-plugi.version>1.9.1</org.codehaus.mojo.build-helper-maven-plugi.version>
+      <org.codehaus.mojo.build-helper-maven-plugi.version>1.9.1</org.codehaus.mojo.build-helper-maven-plugi.version>    <!-- ### 修正箇所 ### -->
       <!-- omitted -->
   </properties>
   <!-- omitted -->
@@ -1488,7 +1460,7 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
               <plugin>
                   <groupId>org.codehaus.mojo</groupId>
                   <artifactId>build-helper-maven-plugin</artifactId>
-                  <version>${org.codehaus.mojo.build-helper-maven-plugi.version}</version>
+                  <version>${org.codehaus.mojo.build-helper-maven-plugi.version}</version>      <!-- ### 修正箇所 ### -->
                   <!-- omitted -->
               </plugin>
               <!-- omitted -->
@@ -1500,12 +1472,11 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
 【修正後】
 
 .. code-block:: xml
-  :emphasize-lines: 4,15
 
   <!-- omitted -->
   <properties>
       <!-- omitted -->
-      <org.codehaus.mojo.build-helper-maven-plugin.version>1.9.1</org.codehaus.mojo.build-helper-maven-plugin.version>
+      <org.codehaus.mojo.build-helper-maven-plugin.version>1.9.1</org.codehaus.mojo.build-helper-maven-plugin.version>  <!-- ### 修正箇所 ### -->
       <!-- omitted -->
   </properties>
   <!-- omitted -->
@@ -1516,7 +1487,7 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
               <plugin>
                   <groupId>org.codehaus.mojo</groupId>
                   <artifactId>build-helper-maven-plugin</artifactId>
-                  <version>${org.codehaus.mojo.build-helper-maven-plugin.version}</version>
+                  <version>${org.codehaus.mojo.build-helper-maven-plugin.version}</version>     <!-- ### 修正箇所 ### -->
                   <!-- omitted -->
               </plugin>
               <!-- omitted -->
@@ -1543,31 +1514,30 @@ Mavenのゴール ``integration-test`` でテストを実行するため、5.1.0
 * ``$YOUR_SINGLE_PROJECT/pom.xml``
 
 .. code-block:: xml
-  :emphasize-lines: 4-23
 
   <!-- omitted -->
   <build>
        <plugins>
-           <plugin>
-               <groupId>org.apache.maven.plugins</groupId>
-               <artifactId>maven-failsafe-plugin</artifactId>
-               <executions>
-                   <execution>
-                       <goals>
-                           <goal>integration-test</goal>
-                       </goals>
-                   </execution>
-               </executions>
-           </plugin>
-           <plugin>
-               <groupId>org.apache.maven.plugins</groupId>
-               <artifactId>maven-surefire-plugin</artifactId>
-               <configuration>
-                   <excludes>
-                       <exclude>**/*IT.java</exclude>
-                   </excludes>
-               </configuration>
-           </plugin>
+           <plugin>                                                 <!-- ### 追加箇所 ### -->
+               <groupId>org.apache.maven.plugins</groupId>          <!-- ### 追加箇所 ### -->
+               <artifactId>maven-failsafe-plugin</artifactId>       <!-- ### 追加箇所 ### -->
+               <executions>                                         <!-- ### 追加箇所 ### -->
+                   <execution>                                      <!-- ### 追加箇所 ### -->
+                       <goals>                                      <!-- ### 追加箇所 ### -->
+                           <goal>integration-test</goal>            <!-- ### 追加箇所 ### -->
+                       </goals>                                     <!-- ### 追加箇所 ### -->
+                   </execution>                                     <!-- ### 追加箇所 ### -->
+               </executions>                                        <!-- ### 追加箇所 ### -->
+           </plugin>                                                <!-- ### 追加箇所 ### -->
+           <plugin>                                                 <!-- ### 追加箇所 ### -->
+               <groupId>org.apache.maven.plugins</groupId>          <!-- ### 追加箇所 ### -->
+               <artifactId>maven-surefire-plugin</artifactId>       <!-- ### 追加箇所 ### -->
+               <configuration>                                      <!-- ### 追加箇所 ### -->
+                   <excludes>                                       <!-- ### 追加箇所 ### -->
+                       <exclude>**/*IT.java</exclude>               <!-- ### 追加箇所 ### -->
+                   </excludes>                                      <!-- ### 追加箇所 ### -->
+               </configuration>                                     <!-- ### 追加箇所 ### -->
+           </plugin>                                                <!-- ### 追加箇所 ### -->
        </plugins>
   </build>
   <!-- omitted -->
@@ -1592,7 +1562,6 @@ Mavenビルド時にSQLエラーを無視してビルドが完了してしまわ
 【修正前】
  
 .. code-block:: xml
-  :emphasize-lines: 10
 
   <!-- omitted -->
   <build>
@@ -1603,7 +1572,7 @@ Mavenビルド時にSQLエラーを無視してビルドが完了してしまわ
               <!-- omitted -->
               <configuration>
                 <!-- omitted -->
-                <onError>continue</onError>
+                <onError>continue</onError>             <!-- ### 削除箇所 ### -->
                 <!-- omitted -->
               </configuration>
           </plugin>
@@ -1614,7 +1583,6 @@ Mavenビルド時にSQLエラーを無視してビルドが完了してしまわ
 【修正後】
  
 .. code-block:: xml
-  :emphasize-lines: 9
 
   <!-- omitted -->
   <build>
