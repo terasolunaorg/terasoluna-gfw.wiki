@@ -1,3 +1,5 @@
+:orphan:
+
 5.0.1から5.1.0への移行ガイド
 ================================================================================
 
@@ -437,7 +439,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [Step 1-1] Maven Multiple Projectsを利用している場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`_
+この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`__
 を使用して作成したプロジェクト向けです。
 
 親プロジェクトのpomファイルの ``version`` を ``5.1.0.RELEASE`` に修正してください。
@@ -457,7 +459,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [Step 1-2] Maven Single Projectを利用している場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`_
+この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`__
 を使用して作成したプロジェクト、又は `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 からダウンロードしたプロジェクト向けです。
 
@@ -1011,7 +1013,7 @@ Spring Securityで ``headers`` 要素を使用している場合、または、`
 
 **[修正方法]**
 
-修正方法については、ガイドラインの fetchSizeの設定 を参照してください。( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/ArchitectureInDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesettingsdefaultfetchsize>`_ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/ArchitectureInDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesettingsdefaultfetchsize>`_ )
+修正方法については、ガイドラインの fetchSizeの設定 を参照してください。( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/ArchitectureInDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesettingsdefaultfetchsize>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/ArchitectureInDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesettingsdefaultfetchsize>`__ )
 
 
 [Step 18] MyBatis3.3.0へ更新したことによる設定変更
@@ -1088,22 +1090,22 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 .. code-block:: xml
     :emphasize-lines: 7-14
 
-  <!-- omitted -->
-  <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
-  <settings>
-      <setting name="mapUnderscoreToCamelCase" value="true" />
-      <setting name="lazyLoadingEnabled" value="true" />
-      <setting name="aggressiveLazyLoading" value="false" />
-    <!-- ### 削除箇所 開始 ### -->
-    <!--
-        <setting name="defaultExecutorType" value="REUSE" />
-        <setting name="jdbcTypeForNull" value="NULL" />
-        <setting name="proxyFactory" value="JAVASSIST" />
-        <setting name="localCacheScope" value="STATEMENT" />
-    -->
-    <!-- ### 削除箇所 終了 ### -->
-  </settings>
-  <!-- omitted -->
+    <!-- omitted -->
+    <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
+    <settings>
+        <setting name="mapUnderscoreToCamelCase" value="true" />
+        <setting name="lazyLoadingEnabled" value="true" />
+        <setting name="aggressiveLazyLoading" value="false" />
+      <!-- ### 削除箇所 開始 ### -->
+      <!--
+          <setting name="defaultExecutorType" value="REUSE" />
+          <setting name="jdbcTypeForNull" value="NULL" />
+          <setting name="proxyFactory" value="JAVASSIST" />
+          <setting name="localCacheScope" value="STATEMENT" />
+      -->
+      <!-- ### 削除箇所 終了 ### -->
+    </settings>
+    <!-- omitted -->
  
 【修正後】
  
@@ -1426,7 +1428,7 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
 **[修正方法]**
 
 以下のように、 ``auto-config`` 属性を削除し、代わりに必要に応じて ``form-login`` 要素、``http-basic`` 要素、 ``logout`` 要素を追加します。
-各要素の詳細については、ガイドラインの auto-config属性について を参照してください。( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/Security/Authentication.html#form-login-usage>`_ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#form-login-usage>`_ )
+各要素の詳細については、ガイドラインの auto-config属性について を参照してください。( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/Security/Authentication.html#form-login-usage>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#form-login-usage>`__ )
 
 【修正前】
  
