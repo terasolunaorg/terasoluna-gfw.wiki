@@ -61,11 +61,13 @@ Spring IO Platformを2.0.1へ更新
 
 MyBatisを3.3.0へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.1.0から、MyBatis 3.3.0へ更新しました。
+5.1.0から、下記のバグ修正を取り込むために、MyBatis 3.3.0へ更新しました。
 この更新にあわせて、MyBatis Springを1.2.3へ更新しました。
 
 * [\ `#464 <https://github.com/terasolunaorg/terasoluna-gfw/issues/464>`_\ ] Bug fix support for MyBatis unexpected NPE
 
+| また、この更新に伴い、関連Entityを"Lazy Load"する際に使用されるデフォルトのライブラリが変更されています。デフォルトライブラリはCGLIBからJAVASSISTに変更されました。
+| 詳細は、`ガイドライン - 関連EntityをLazy Loadするための設定 <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/ArchitectureInDetail/DataAccessMyBatis3.html#entitylazy-load>`_ を参照してください。
 
 共通ライブラリの機能追加および一部仕様を変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1015,26 +1017,63 @@ Spring Securityで ``headers`` 要素を使用している場合、または、`
 [Step 18] MyBatis3.3.0へ更新したことによる設定変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 (MyBatis 3.3.0) から、MyBaits3.3.0へ更新したことにより"Lazy Load"を実現するために使用されるライブラリのデフォルト設定がCGLIBからJAVASSISTに変更されました。
+5.1.0から、MyBaits3.3.0へ更新したことにより"Lazy Load"を実現するために使用されるライブラリのデフォルト設定がCGLIBからJAVASSISTに変更されました。
  
 **[手順が必要なケース]**
  
 この手順の適用は任意です。以下２つのケースの場合、本手順の実施は必要ありません。
  
   * 適用外ケース１："Lazy Load"を使用しない場合
-  * 適用外ケース２："Lazy Load"を使用するが、明示的にライブラリの設定を行っている場合
+  * 適用外ケース２："Lazy Load"を使用するが、 ``pom.xml`` 設定ファイルの"dependency"および ``mybatis-config.xml`` 設定ファイルの"proxyFactory"により明示的に使用するライブラリを指定している場合
  
 本手順が必要となるケースは、"Lazy Load"をデフォルトのライブラリで実現している場合（明示的にライブラリの設定を未実施の場合）です。
 5.1.0での対応状況により以下２つのいずれかの手順を実施してください。
  
-  * Step 18-1：CGLIBを使用する場合
-  * Step 18-2：JAVASSISTを使用する場合
+  * Step 18-1：MyBatisのデフォルトライブラリを使用する場合（JAVASSISTを使用）
+  * Step 18-2：移行前とライブラリを変更しない場合（CGLIBを使用）
  
-[Step 18-1] CGLIBを使用する場合
+[Step 18-1] MyBatisのデフォルトライブラリを使用する場合（JAVASSISTを使用）
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
  
+この手順は"Lazy Load"を実現するために使用するライブラリとしてMyBatis3.3.0のデフォルトライブラリであるJAVASSISTを使用するケースです。
+移行前に使用されていたCGLIBの設定を削除します。
+
+**[修正方法]**
+
+MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
+
+* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
+* ``$YOUR_SINGLE_PROJECT/pom.xml``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/pom.xml``
+
+【修正前】
+
+.. code-block:: xml
+    :emphasize-lines: 2-7
+
+    <!-- omitted -->
+            <dependency>                       <!-- ### 削除箇所 ### -->
+                <groupId>cglib</groupId>       <!-- ### 削除箇所 ### -->
+                <artifactId>cglib</artifactId> <!-- ### 削除箇所 ### -->
+                <version>3.1</version>         <!-- ### 削除箇所 ### -->
+                <scope>runtime</scope>         <!-- ### 削除箇所 ### -->
+            </dependency>                      <!-- ### 削除箇所 ### -->
+    <!-- omitted -->
+
+【修正後】
+
+.. code-block:: xml
+
+    <!-- omitted -->
+         <!-- none -->
+    <!-- omitted -->
+
+
+[Step 18-2] 移行前とライブラリを変更しない場合（CGLIBを使用）
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
 この手順は"Lazy Load"を実現するために使用するライブラリとしてCGLIBを使用するケースです。
-5.1.0からMyBatisはJAVASSISTがデフォルトとなるため、CGLIBの設定を追加します。
+MyBatis3.3.0ではJAVASSISTがデフォルトとなるため、CGLIBの設定を追加します。
  
 **[修正方法]**
  
@@ -1047,7 +1086,7 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正前】
  
 .. code-block:: xml
-  :emphasize-lines: 7-12
+    :emphasize-lines: 7-14
 
   <!-- omitted -->
   <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
@@ -1055,19 +1094,21 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
       <setting name="mapUnderscoreToCamelCase" value="true" />
       <setting name="lazyLoadingEnabled" value="true" />
       <setting name="aggressiveLazyLoading" value="false" />
-  <!--                                                     <!-- ### 削除箇所 ### -->
-      <setting name="defaultExecutorType" value="REUSE" /> <!-- ### 削除箇所 ### -->
-      <setting name="jdbcTypeForNull" value="NULL" />      <!-- ### 削除箇所 ### -->
-      <setting name="proxyFactory" value="JAVASSIST" />    <!-- ### 削除箇所 ### -->
-      <setting name="localCacheScope" value="STATEMENT" /> <!-- ### 削除箇所 ### -->
-  -->                                                      <!-- ### 削除箇所 ### -->
+    <!-- ### 削除箇所 開始 ### -->
+    <!--
+        <setting name="defaultExecutorType" value="REUSE" />
+        <setting name="jdbcTypeForNull" value="NULL" />
+        <setting name="proxyFactory" value="JAVASSIST" />
+        <setting name="localCacheScope" value="STATEMENT" />
+    -->
+    <!-- ### 削除箇所 終了 ### -->
   </settings>
   <!-- omitted -->
  
 【修正後】
  
 .. code-block:: xml
-  :emphasize-lines: 7-9
+    :emphasize-lines: 7-11
 
     <!-- omitted -->
     <!-- See http://mybatis.github.io/mybatis-3/configuration.html#settings -->
@@ -1075,12 +1116,13 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
         <setting name="mapUnderscoreToCamelCase" value="true" />
         <setting name="lazyLoadingEnabled" value="true" />
         <setting name="aggressiveLazyLoading" value="false" />
-    <!-- Defaul value for proxyFactory has chenged to JAVASSIST since mybatis 3.3.0 .                <!-- ### 追加箇所 ### -->
-     To use CGLIB as a proxyFactory, remove this comment and add dependency for CGLIB in pom.xml --> <!-- ### 追加箇所 ### -->
-        <setting name="proxyFactory" value="CGLIB" />                                                <!-- ### 追加箇所 ### -->
+    <!-- ### 追加箇所 開始 ### -->
+    <!-- Defaul value for proxyFactory has chenged to JAVASSIST since mybatis 3.3.0 .
+     To use CGLIB as a proxyFactory, remove this comment and add dependency for CGLIB in pom.xml -->
+        <setting name="proxyFactory" value="CGLIB" />
+    <!-- ### 追加箇所 終了 ### -->
     </settings>
     <!-- omitted -->
- 
  
 MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
 追加するcglibのバージョンは各プロジェクトで確認してください。
@@ -1100,52 +1142,17 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
 【修正後】
  
 .. code-block:: xml
-  :emphasize-lines: 2-7
+    :emphasize-lines: 2-9
 
     <!-- omitted -->
-            <dependency>                       <!-- ### 追加箇所 ### -->
-                <groupId>cglib</groupId>       <!-- ### 追加箇所 ### -->
-                <artifactId>cglib</artifactId> <!-- ### 追加箇所 ### -->
-                <version>3.1</version>         <!-- ### 追加箇所 ### -->
-                <scope>runtime</scope>         <!-- ### 追加箇所 ### -->
-            </dependency>                      <!-- ### 追加箇所 ### -->
-    <!-- omitted -->
- 
- 
-[Step 18-2] JAVASSISTを使用する場合
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
- 
-この手順は"Lazy Load"を実現するために使用するライブラリとしてJAVASSISTを使用するケースです。
-5.1.0からMyBatisはJAVASSISTがデフォルトとなるため、CGLIBの設定を削除します。
- 
-**[修正方法]**
- 
-MyBatisプロジェクトにおける以下のいずれかのファイルにて、設定を修正してください。
- 
-* ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``
-* ``$YOUR_SINGLE_PROJECT/pom.xml``
-* ``$YOUR_ECLIPSE_WTP_PROJECT/pom.xml``
- 
-【修正前】
- 
-.. code-block:: xml
-  :emphasize-lines: 2-7
-
-    <!-- omitted -->
-            <dependency>                       <!-- ### 削除箇所 ### -->
-                <groupId>cglib</groupId>       <!-- ### 削除箇所 ### -->
-                <artifactId>cglib</artifactId> <!-- ### 削除箇所 ### -->
-                <version>3.1</version>         <!-- ### 削除箇所 ### -->
-                <scope>runtime</scope>         <!-- ### 削除箇所 ### -->
-            </dependency>                      <!-- ### 削除箇所 ### -->
-    <!-- omitted -->
- 
-【修正後】
- 
-.. code-block:: xml
- 
-    <!-- omitted -->
-         <!-- none -->
+        <!-- ### 追加箇所 開始 ### -->
+        <dependency>
+            <groupId>cglib</groupId>
+            <artifactId>cglib</artifactId>
+            <version>3.1</version>
+            <scope>runtime</scope>
+        </dependency>
+       <!-- ### 追加箇所 終了 ### -->
     <!-- omitted -->
 
 
@@ -1312,8 +1319,12 @@ MyBatisプロジェクトにおける以下のいずれかのファイルにて�
  
 **[手順が必要なケース]**
  
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+この手順の適用は任意ですが、セキュリティ観点から適用を推奨します。
  
+以下のケースの場合、本手順の実施は必要ありません。
+
+  * クライアント-サーバ間におけるセッションIDの取り扱い方法としてCookieでの実現が難しく、URL再書込を行う必要がある場合
+
 **[修正方法]**
  
 以下のいずれかのファイルにて、設定を追加してください。
@@ -1445,11 +1456,11 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
 [Step 27] build-helper-maven-pluginのバージョンプロパティ名の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.1.0 の Blank project にて、 ``build-helper-maven-plugin`` のバージョンを定義しているプロパティ名に誤りがあったため修正しました。
+5.1.0 の Blank project にて、誤って設定されていた ``build-helper-maven-plugin`` のバージョンを定義しているプロパティ名を"-maven-plugi"から" **-maven-plugin** "に修正しました。
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+この手順の適用は任意ですが、誤記のため可能な限り以下の修正を行ってください。
 
 **[修正方法]**
 
@@ -1505,7 +1516,7 @@ Spring Securityの ``http`` 要素の ``auto-config`` 属性は、ガイドラ�
               <plugin>
                   <groupId>org.codehaus.mojo</groupId>
                   <artifactId>build-helper-maven-plugin</artifactId>
-                  <version>${org.codehaus.mojo.build-helper-maven-plugi.version}</version>
+                  <version>${org.codehaus.mojo.build-helper-maven-plugin.version}</version>
                   <!-- omitted -->
               </plugin>
               <!-- omitted -->
@@ -1947,7 +1958,54 @@ Eclipseが起動している場合、Eclipseを終了します。
 
 [Step 4]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/libsrc`` のソース格納用jarファイルを更新(削除して追加)してください。
+``$YOUR_ECLIPSE_WTP_PROJECT/testlib`` のjarファイルを更新(削除して追加)してください。
+
+.. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 25 30 30 5 5 5
+
+    * - ライブラリ名
+      - 削除ファイル
+      - 追加ファイル
+      - Non
+      - MB3
+      - JPA
+    * - H2 Database Engine
+      - h2-1.4.187.jar
+      - h2-1.4.190.jar
+      -
+      - \*
+      - \*
+    * - JUnit
+      - junit-4.11
+      - junit-4.12
+      - \*
+      - \*
+      - \*
+    * - Mockito
+      - mockito-core-1.10.8.jar
+      - mockito-core-1.10.19.jar
+      - \*
+      - \*
+      - \*
+    * - Spring TestContext Framework
+      - spring-test-4.1.7.RELEASE.jar
+      - spring-test-4.2.4.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-7.0.59.jar
+      - tomcat-embed-el-8.0.30.jar
+      - \*
+      - \*
+      - \*
+
+
+[Step 5]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+``$YOUR_ECLIPSE_WTP_PROJECT/libsrc`` のソース格納用jarファイルを更新(削除して追加)してください。
 
 .. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
@@ -2236,8 +2294,38 @@ Eclipseが起動している場合、Eclipseを終了します。
       - 
       - \*
       - 
+    * - H2 Database Engine
+      - h2-1.4.187-sources.jar
+      - h2-1.4.190-sources.jar
+      -
+      - \*
+      - \*
+    * - JUnit
+      - junit-4.11-sources.jar
+      - junit-4.12-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Mockito
+      - mockito-core-1.10.8-sources.jar
+      - mockito-core-1.10.19-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Spring TestContext Framework
+      - spring-test-4.1.7.RELEASE-sources.jar
+      - spring-test-4.2.4.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-7.0.59-sources.jar
+      - tomcat-embed-el-8.0.30-sources.jar
+      - \*
+      - \*
+      - \*
 
-[Step 5]
+[Step 6]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 置換文字列を使用して、参照ライブラリを更新してください。
@@ -2532,5 +2620,35 @@ Eclipseが起動している場合、Eclipseを終了します。
       - 
       - \*
       - 
+    * - H2 Database Engine
+      - h2-1.4.187
+      - h2-1.4.190
+      - 
+      - \*
+      - \*
+    * - JUnit
+      - junit-4.11
+      - junit-4.12
+      - \*
+      - \*
+      - \*
+    * - Mockito
+      - mockito-core-1.10.8
+      - mockito-core-1.10.19
+      - \*
+      - \*
+      - \*
+    * - Spring TestContext Framework
+      - spring-test-4.1.7.RELEASE
+      - spring-test-4.2.4.RELEASE
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-7.0.59
+      - tomcat-embed-el-8.0.30
+      - \*
+      - \*
+      - \*
 
 
