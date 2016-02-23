@@ -980,7 +980,7 @@ Spring Securityで ``headers`` 要素を使用している場合、または、`
       <sec:cache-control />                     <!-- ### 修正箇所 ### -->
       <sec:content-type-options />              <!-- ### 修正箇所 ### -->
       <sec:hsts />                              <!-- ### 修正箇所 ### -->
-    </sec:headers>                              <!-- ### 修正箇所 ### -->
+    </sec:headers>
     <!-- omitted -->
   </sec:http>
 
