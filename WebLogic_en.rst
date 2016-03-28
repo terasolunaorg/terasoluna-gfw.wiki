@@ -16,14 +16,14 @@ Precautions for using WebLogic
       - OracleJDK 8u65
       - WebLogic 12.2.1
       - Oracle 12.1.0.2.0
-      - Firefox ESR 38 (38.3.0)
+      - Firefox ESR 38 (38.5.0)
 
 Adding weblogic.xml
 ================================================================================
 
 - Following configuration is applied since the class (library) in \ ``WEB-INF``\  directory of Web application is loaded in preference to the class (library) in \ ``lib``\  directory of WebLogic. This is done because in WebLogic, when a class (library) stored in \ ``lib``\  directory of WebLogic conflicts with the class (library) of Web application, an exception is thrown.
 
-:file:`projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
+`projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
 .. code-block:: xml
 
@@ -37,7 +37,7 @@ The parameter \ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\  must be added to \ `
 
    If \ ``prefer-web-inf-classes``\  is set to \ ``true``\ , "antlr.jar" of Web application takes precedence and an exception \ ``java.lang.ClassCastException: antlr.CommonToken cannot be cast to antlr.Token``\  is likely to be thrown at the time of deploying a Web application. This is because "antlr.jar" of WebLogic must be utilized while deploying Web application.
 
-:file:`<DOMAIN_HOME>/bin/setDomainEnv.sh`
+`<DOMAIN_HOME>/bin/setDomainEnv.sh`
 
 Before change
 
@@ -55,7 +55,7 @@ After change
 
 - Rewriting URL is disabled. Accordingly, session tracking is disabled when the session ID is encoded in URL and cookies are disabled in the browser. Default is \ ``true``\ . (since \ ``jsessionId``\  is not output in URL of browser.)
 
-:file:`projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
+`projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
 .. code-block:: xml
 
