@@ -2,7 +2,7 @@ Precautions for using WebLogic
 ********************************************************************************
 
 .. list-table:: Version information of check environment
-    :widths: 20 20 20 20 20
+    :widths: 20 20 20 20 20 20
     :header-rows: 1
 
     * - terasoluan-gfw
