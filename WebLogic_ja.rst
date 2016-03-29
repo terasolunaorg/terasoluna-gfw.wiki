@@ -23,7 +23,7 @@ weblogic.xmlの追加
 
 - Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラス（ライブラリ）を、WebLogicの\ ``lib``\ディレクトリ内のクラス（ライブラリ）より優先してロードするために以下の設定をする。WebLogicには、WebLogicの\ ``lib``\ディレクトリにクラス（ライブラリ）が格納されており、Webアプリケーションのクラス（ライブラリ）と競合して例外がスローされるためである。
 
-:file:`projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
+`projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
 .. code-block:: xml
 
@@ -37,7 +37,7 @@ WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ に�
 
    \ ``prefer-web-inf-classes``\を\ ``true``\にすると、Webアプリケーションの"antlr.jar"が優先され、Webアプリケーションのデプロイ時に\ ``java.lang.ClassCastException: antlr.CommonToken cannot be cast to antlr.Token``\ という例外がスローされる可能性がある。Webアプリケーションのデプロイには、WebLogicの"antlr.jar"が利用されなければならないためである。
 
-:file:`<DOMAIN_HOME>/bin/setDomainEnv.sh`
+`<DOMAIN_HOME>/bin/setDomainEnv.sh`
 
 変更前
 
@@ -55,7 +55,7 @@ WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ に�
 
 - URL 書き換えを無効にする。これによって、セッション ID が URL にエンコーディングされ、クッキーがブラウザで無効の場合にセッション トラッキングが実行さないようにする。デフォルトは\ ``true``\ である。(\ ``jsessionId``\ をブラウザのURLに出力しないため。)
 
-:file:`projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
+`projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
 .. code-block:: xml
 
