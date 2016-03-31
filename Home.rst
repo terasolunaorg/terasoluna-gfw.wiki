@@ -21,4 +21,6 @@ Notes for each application server
 ================================================================================
 
 * `WebLogic (Japanese) <WebLogic_ja>`_
+* `WebLogic (English) <WebLogic_en>`_
 * `JBoss EAP (Japanese) <JBoss_ja>`_
+* `JBoss EAP (English) <JBoss_en>`_
