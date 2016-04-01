@@ -20,7 +20,5 @@ Migrating Guide
 Notes for each application server
 ================================================================================
 
-* `WebLogic (Japanese) <WebLogic_ja>`_
-* `WebLogic (English) <WebLogic_en>`_
-* `JBoss EAP (Japanese) <JBoss_ja>`_
-* `JBoss EAP (English) <JBoss_en>`_
+* WebLogic (`English <WebLogic_en>`__ / `Japanese <WebLogic_ja>`__)
+* JBoss (`English <JBoss_en>`__ / `Japanese <JBoss_ja>`__)
