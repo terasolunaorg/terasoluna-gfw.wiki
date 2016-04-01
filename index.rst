@@ -18,4 +18,6 @@ Contents:
     Migration-Guide-1.0.2
     Migration-Guide-1.0.1
     WebLogic_ja
+    WebLogic_en
     JBoss_ja
+    JBoss_en
