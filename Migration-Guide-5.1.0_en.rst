@@ -21,7 +21,7 @@ The key changes in 5.1.0 are as below.
 
 
 Updating the Spring Framework to 4.2.4
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 The Spring Framework has been updated to 4.2.4.RELEASE to resolve the security vulnerability from 5.1.0.
 
 * [\ `CVE-2015-5211 <http://pivotal.io/security/cve-2015-5211>`_\ ] RFD Attack in Spring Framework ([\ `SPR-13548 <https://jira.spring.io/browse/SPR-13548>`_\ ] Protect against RFD exploits)
@@ -29,19 +29,19 @@ The Spring Framework has been updated to 4.2.4.RELEASE to resolve the security v
 
 
 Updating Apache Commons Collections to 3.2.2
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Apache Commons Collections has been updated to 3.2.2 to resolve the security vulnerability from 5.1.0.
 
 * [CVE-2015-4852] [\ `COLLECTIONS-580 <https://issues.apache.org/jira/browse/COLLECTIONS-580>`_\ ] Arbitrary remote code execution with InvokerTransformer
 
 
 Updating Spring Security to 4.0.3
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 The Spring Framework has been updated to 4.0.3 RELEASE from 5.1.0.
 
 
 Updating the Spring IO Platform to 2.0.1
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 The Spring IO Platform has been updated to 2.0.1.RELEASE from 5.1.0.
 This update has been performed to resolve the above 2 security vulnerabilities and also the following libraries have been updated as a result of it.
 
@@ -60,7 +60,7 @@ This update has been performed to resolve the above 2 security vulnerabilities a
 
 
 Updating MyBatis to 3.3.0
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 MyBatis has been updated to 3.3.0 to incorporate the following bug fixes from 5.1.0.
 MyBatis Spring has been updated to 1.2.3 along with this update.
 
@@ -70,7 +70,7 @@ MyBatis Spring has been updated to 1.2.3 along with this update.
 | Refer to 'Guideline - settings for Lazy Loading the related Entity <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/ArchitectureInDetail/DataAccessMyBatis3.html#entitylazy-load>'_ for the details.
 
 Adding function to common library and changing some specifications
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Function added to common library and some of the specifications changed, from 5.1.0.
 For implementation of common library, JDK1.6 compatible code was guaranteed. From 5.1.0, JDK1.7 compatible code is guaranteed.
 
@@ -85,7 +85,7 @@ For implementation of common library, JDK1.6 compatible code was guaranteed. Fro
 
 
 Upgrading the blank project
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Some configuration files in blank project have been upgraded from 5.1.0.
 
 * [\ `single#136 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/136>`_\ ] Reflect changes of MyBatis 3.3.0
@@ -348,7 +348,7 @@ The migration procedures are as follows.
 
 
 [Step 1] Updating dependent library
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Update the common library and dependent library of TERASOLUNA Server Framework for Java (5.x).
 
@@ -483,7 +483,7 @@ Refer to 'Updating library while using Eclipse WTP Project <#eclipse-wtp-project
 
 
 [Step 2] Modification associated with separation of JSP/JSTL related libraries from terasoluna-gfw-web
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From 5.1.0, JSP/JSTL related libraries moved from ``terasoluna-gfw-web`` to ``terasoluna-gfw-web-jsp``.
 
 **[Procedure's required cases]**
@@ -509,7 +509,7 @@ Add ``terasoluna-gfw-web-jsp`` to ``dependencies`` in ``pom.xml`` of project whi
 
 
 [Step 3] Replace deprecated API of Spring Framework
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ``AbstractExcelView`` is not recommended from 5.1.0 (Spring Framework 4.2).
 ``AbstractXlsView`` has been added instead.
 
@@ -523,7 +523,7 @@ Change so as to use ``AbstractXlsView`` instead of ``AbstractExcelView``.
 
 
 [Step 4] Delete interim measures associated with resolution of Hibernate Validator bug (HV-881, HV-949)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In 5.1.0 (Spring Framework 4.2), Hibernate Validator 5.2.x is used and a bug in the message definition detected in 5.1.x is corrected.
 
 **[Procedure's required cases]**
@@ -537,7 +537,7 @@ For message definition performing interim measures, refer `Modifications done fo
 
 
 [Step 5] Modifications associated with constructor argument change of AuthenticationException class
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0 (Spring Security 4.0.3), Constructor arguments of following classes are changed which are subclasses of ``AuthenticationException``.
 
@@ -563,7 +563,7 @@ As shown below, ``UserDetails`` is deleted from constructor argument.
 
 
 [Step 6] Modifications associated with changes in authorize element
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Following attributes of taglib ``authorize`` tag are deleted, from 5.1.0 (Spring Security 4.0.3).
 
@@ -632,7 +632,7 @@ ifNotGranted
 
 
 [Step 7] Delete ConcurrentSessionControlStrategy
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``ConcurrentSessionControlStrategy`` - deprecated API is deleted, from 5.1.0 (Spring Security 4.0.3).
 
@@ -648,7 +648,7 @@ http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsing
 
 
 [Step 8] Change default URL and parameter name
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Following URL and parameter names changed, from 5.1.0 (Spring Security 4.X).
 
@@ -684,9 +684,9 @@ Change all the places where above URL and parameter name are used.
 
 
 [Step 9] Modification related to omission of ROLE name prefix (ROLE\_)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-From 5.1.0 (Spring Security 4.X), when Spring Security function is used, it is possible to omit prefix （ROLE\_) while specifying ROLE name.
+From 5.1.0 (Spring Security 4.X), when Spring Security function is used, it is possible to omit prefix (ROLE\_) while specifying ROLE name.
 
 **[Procedure's required cases]**
 
@@ -741,7 +741,7 @@ Modification is not required since prefix of ROLE name which is used in the user
 
 
 [Step 10] Modification associated with package change of Spring Security
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0 (Spring Security 4.X), packages for ``AuthenticationPrincipal`` and ``AuthenticationPrincipalArgumentResolver`` are changed.
 
@@ -769,7 +769,7 @@ Modify package name as shown below.
 
 
 [Step 11] Modification associated with change in default value of use-expressions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0 (Spring Security 4.X), default value of ``use-expressions`` changed from ``false`` to ``true``.
 
@@ -803,7 +803,7 @@ Explicitly set ``use-expressions="false"``
 
 
 [Step 12] Modification associated with change in default value of disable-url-rewriting
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0 (Spring Security 4.X), default value of ``disable-url-rewriting`` changed from ``false`` to ``true``.
 
@@ -837,7 +837,7 @@ Explicitly set ``disable-url-rewriting="false"``
 
 
 [Step 13] Delete access-denied-page attribute
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0 (Spring Security 4.X), ``access-denied-page`` attribute is deleted.
 
@@ -868,7 +868,7 @@ Change HTTP elements of Spring Security as shown below.
 
 
 [Step 14] Delete path-type attribute
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0 (Spring Security 4.X), ``path-type`` attribute is deleted.
 
@@ -902,7 +902,7 @@ Use ``request-matcher`` attribute instead of ``path-type`` attribute as shown be
 
 
 [Step 15] Modification associated with change in default setting of csrf
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0 (Spring Security 4.X), CSRF function is enabled by default in Spring Security.
 
@@ -933,7 +933,7 @@ When ``csrf`` element is used in Spring Security, modification is required when 
 
 
 [Step 16] Modification associated with change in the default setting of headers
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0 (Spring Security 4.X), a function which sets a secure HTTP response header is enabled by default in Spring Security.
 Following HTTP response headers are set by default.
@@ -986,7 +986,7 @@ Perform individual settings after overriding default settings by ``defaults-disa
 
 
 [Step 17] Setting defaultFetchSize
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``defaultFetchSize``  can be used from 5.1.0 (Mybatis 3.3.0).
 By setting ``defaultFetchSize``, a default ``fetchSize`` can be set for all the queries.
@@ -1001,7 +1001,7 @@ For modification method, refer fetchSize setting of guideline. ( `English <http:
 
 
 [Step 18] Changes in setting due to update to MyBatis3.3.0
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0, default setting of library used for achieving "Lazy Load" is changed from CGLIB to JAVASSIST due to update to MyBaits3.3.0.
  
@@ -1009,8 +1009,8 @@ From 5.1.0, default setting of library used for achieving "Lazy Load" is changed
  
 Application of this procedure is optional. Implementation of procedure is not necessary in the 2 cases given below.
  
-  * Not-applicable case １: When "Lazy Load" is not used
-  * Not-applicable case 2 :"Lazy Load" is used, however, when a library to be explicitly used is specified by "dependency" of ``pom.xml`` setting file and "proxyFactory" of ``mybatis-config.xml`` setting file.
+  * Not-applicable case 1 : When "Lazy Load" is not used
+  * Not-applicable case 2 : "Lazy Load" is used, however, when a library to be explicitly used is specified by "dependency" of ``pom.xml`` setting file and "proxyFactory" of ``mybatis-config.xml`` setting file.
  
 The case when the procedure becomes necessary is the case when "Lazy Load" is achieved by using a default library (when a library setting is not implemented explicitly).
 Implement any of the two procedures given below depending on the requirement in 5.1.0.
@@ -1139,7 +1139,7 @@ Check version of cglib to be added for each project.
 
 
 [Step 19] Generic handling of ResultHandler
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0 (MyBatis 3.3.0), ``org.apache.ibatis.session.ResultHandler`` became a class which is generically handled.
 
@@ -1185,7 +1185,7 @@ Perform generic handling for ``ResultHandler`` and ``ResultContext`` as given be
 
 
 [Step 20] Modification associated with deletion of ExistInCodeListValidatorForString
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0, ``ExistInCodeListValidatorForString`` is deleted, and ``ExistInCodeListValidatorForCharSequence`` is added instead.
 
@@ -1211,7 +1211,7 @@ Replace ``ExistInCodeListValidatorForString`` with ``ExistInCodeListValidatorFor
 
 
 [Step 21] Modification associated with deprecation of RedirectAuthenticationHandler
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0, ``RedirectAuthenticationHandler`` is deprecated.
 
@@ -1249,7 +1249,7 @@ Replace ``RedirectAuthenticationHandler`` with ``SavedRequestAwareAuthentication
 
 
 [Step 22] Update Java version to 1.8
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0, version of Java which use Blank project is changed to 1.8.
 
@@ -1288,7 +1288,7 @@ Modify Java version to 1.8 as shown below, in any of the following files.
 
 
 [Step 23] Setting Servlet 3.0 which disables URL rewriting
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 From 5.1.0, setting of Servlet 3.0 which disables URL rewriting is included.
 For detailed information, refer `GitHub multi#179 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/179>`_ .
@@ -1338,7 +1338,7 @@ Add settings for any of the following files.
 
 
 [Step 24] Organising source for various XML files
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In 5.1.0, indent of various XML files is adjusted and namespaces which are not used, are deleted for source organization.
  
@@ -1356,7 +1356,7 @@ Refer following for modification methods.
 
 
 [Step 25] Add message for new annotation
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In 5.1.0, following new annotations are added.
 
@@ -1389,7 +1389,7 @@ Add settings in any of the following files.
 
 
 [Step 26] Delete auto-config attribute setting
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``auto-config`` attribute of ``http`` element of Spring Security recommends default (``false``) setting in the guideline.
 Therefore, from Blank project of 5.1.0, setting which sets ``auto-config`` attribute to ``true`` is deleted.
@@ -1427,7 +1427,7 @@ For details of each element, refer auto-config attribute of guideline. ( `Englis
 
 
 [Step 27] Change property name of build-helper-maven-plugin version
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In Blank project of 5.1.0, wrongly set property name which defines ``build-helper-maven-plugin`` version corrected from "-maven-plugi" to " **-maven-plugin** ".
 
@@ -1498,7 +1498,7 @@ Modify property name as shown below, for any of the following files.
 
 
 [Step 28] Add maven-failsafe-plugin
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``maven-failsafe-plugin`` is added to Blank project of 5.1.0 to execute goal ``integration-test`` of Maven.
 
@@ -1544,7 +1544,7 @@ Add and set ``maven-failsafe-plugin`` and ``maven-surefire-plugin`` as given bel
 
 
 [Step 29] Delete onError setting of sql-maven-plugin
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``onError`` setting of ``sql-maven-plugin`` of Maven is deleted from Blank project, from 5.1.0
 to not to allow completion of build by ignoring SQL error at the time of Maven build.
@@ -1555,7 +1555,7 @@ Although application of this procedure is optional, modification given next is r
  
 **[Modification method]**
 
-Delete ``onError`` setting of ``sql-maven-plugin` as shown below, in the following file.
+Delete ``onError`` setting of ``sql-maven-plugin`` as shown below, in the following file.
  
 * ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-initdb/pom.xml``
 
@@ -1606,7 +1606,7 @@ Appendix for 5.1.0
 --------------------------------------------------------------------------------
 
 Updating libraries while using Eclipse WTP Project
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This update procedure is for the Eclipse WTP project
 downloaded from 'release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>'_.
