@@ -5,7 +5,7 @@ Migrating Guide
 --------------------------------------------------------------------------------
 
 * 5.0.1 to 5.1.0 (TBD English / `Japanese <Migration-Guide-5.1.0_ja>`__)
-* 5.0.1 to 5.0.2 (TBD English / `Japanese <Migration-Guide-5.0.2_ja>`__)
+* 5.0.1 to 5.0.2 (`English <Migration-Guide-5.0.2_en>`__ / `Japanese <Migration-Guide-5.0.2_ja>`__)
 * 5.0.0 to 5.0.1 (`English <Migration-Guide-5.0.1>`__ / `Japanese <Migration-Guide-5.0.1_ja>`__)
 * 1.0.1 to 5.0.0 (`English <Migration-Guide-5.0.0>`__ / `Japanese <Migration-Guide-5.0.0_ja>`__)
 
