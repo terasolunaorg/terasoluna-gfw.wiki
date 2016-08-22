@@ -692,14 +692,10 @@ terasoluna-gfw-commonの場合下記のように修正を行ってください�
 
 .. code-block:: xml
 
-   <!-- JavaEE/SE APIs -->
-   <!--  Required only for Tomcat. If run on other J2EE server,
-       remove this dependency and use provided tag libraries. -->
    <dependency>
        <groupId>org.apache.taglibs</groupId>
        <artifactId>taglibs-standard-jstlel</artifactId>
    </dependency>
-   <!-- == End Tomcat == -->
 
 
 [Step 10] formatterの設定更新
