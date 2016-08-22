@@ -550,7 +550,7 @@ CVE-2016-3092で報告されている脆弱性は発生しない。
 
 意図的に\ ``Apache Commons Fileupload``\ のバージョンを変更する場合は、当該脆弱性が対処されているバージョンを指定すること。
 
-詳細は[\ `5.1.0 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_\ ]
+詳細は[\ `File Upload Warning <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_\ ]
 
 
 [Step 7] SqlSessionTemplateをBean定義すると、アプリケーション終了時にWARNログが出力されるバグの解消に伴う暫定対処解除
