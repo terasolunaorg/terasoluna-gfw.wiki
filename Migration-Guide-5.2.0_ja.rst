@@ -546,12 +546,12 @@ spring-mvc.xmlに下記設定を追加してください。
 **[手順が必要なケース]**
 
 5.2.0が準拠しているSpring IO Platform 2.0.6.RELEASEで管理されているバージョンの\ ``Apache Commons Fileupload``\ を使用すれば、
-CVE-2016-3092で報告されている脆弱性は発生しない。
+CVE-2016-3092で報告されている脆弱性は発生しません。
 
-意図的に\ ``Apache Commons Fileupload``\ のバージョンを変更する場合は、当該脆弱性が対処されているバージョンを指定すること。
+意図的に\ ``Apache Commons Fileupload``\ のバージョンを変更する場合は、当該脆弱性が対処されているバージョンを指定してください。
 
 詳細は[\ `File Upload Warning <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_\ ]
-
+を参照してください。
 
 [Step 7] SqlSessionTemplateをBean定義すると、アプリケーション終了時にWARNログが出力されるバグの解消に伴う暫定対処解除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
