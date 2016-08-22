@@ -245,8 +245,8 @@ Date and Time API（JSR-310）への対応
       - EclipseWTP Project
     * - 8.
       - 共通ライブラリのプロジェクト構造変更に伴う設定更新
-      - **Required**
-      - **Required**
+      - **Optional**
+      - **Optional**
       - **-**
     * - 9.
       - \ ``taglibs-standard-jstlel``\ の追加
