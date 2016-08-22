@@ -244,37 +244,38 @@ Date and Time API（JSR-310）への対応
       - MavenSingle Project
       - EclipseWTP Project
     * - 8.
-      - 共通ライブラリのプロジェクト構造変更に伴う設定更新
-      - **Optional**
-      - **Optional**
-      - **-**
-    * - 9.
       - \ ``taglibs-standard-jstlel``\ の追加
       - **Required by case**
       - **Required by case**
       - **-**
-    * - 10.
+    * - 9.
       - formatterの設定更新
       - **Required by case**
       - **Required by case**
       - **-**
-    * - 11.
+    * - 10.
       - \ ``MassagePanelTag``\ の仕様変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 12.
-      - \ ``@TransactionTokenCheck``\のtype属性、\ ``TransactionTokenType.CHECK``\ の追加に伴う修正
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - 13.
+    * - 11.
       - \ ``TransactionTokenContext``\ の非推奨化に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-      
-      
+    * - 12.
+      - 共通ライブラリのプロジェクト構造変更に伴う設定更新
+      - **Optional**
+      - **Optional**
+      - **-**
+    * - 13.
+      - \ ``@TransactionTokenCheck``\のtype属性、\ ``TransactionTokenType.CHECK``\ の追加に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
+
+
+
 [Step 1] 依存ライブラリを更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。
@@ -439,6 +440,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [\ `HTTP Proxyサーバの設定方法 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#http-proxy>`_\ ]
 を参照してください。
 
+
 [Step 3] HTTPレスポンスヘッダの変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.0から、Spring Frameworkを4.2.7へ更新したことでHTTPレスポンスヘッダの出力内容が変更になりました。
@@ -467,6 +469,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 .. code-block:: text
 
    Cache-Control:no-store
+
 
 [Step 4] [CVE-2016-5007] MVC Path Matching Inconsistencyの脆弱性解決のための設定
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -556,6 +559,7 @@ CVE-2016-3092で報告されている脆弱性は発生しません。
 詳細は[\ `File Upload Warning <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_\ ]
 を参照してください。
 
+
 [Step 7] SqlSessionTemplateをBean定義すると、アプリケーション終了時にWARNログが出力されるバグの解消に伴う暫定対処解除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.0から、MyBatis Springを1.2.5へ更新したことでバグの修正が行われました。
@@ -592,7 +596,89 @@ SpringのApplicationContextの終了処理時に呼び出されるメソッド�
    </bean>
 
 
-[Step 8] 共通ライブラリのプロジェクト構造変更に伴う設定更新
+[Step 8] taglibs-standard-jstlelの追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**[手順が必要なケース]**
+
+* APサーバがTomcatでJSPを使用している場合、修正が必要です。
+
+**[修正方法]**
+
+以下の通り\ ``taglibs-standard-jstlel``\ を\ ``dependency``\ に追加してください。
+
+【修正後】
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
+* (\ ``$YOUR_SINGLE_PROJECT/pom.xml``\ )
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>org.apache.taglibs</groupId>
+       <artifactId>taglibs-standard-jstlel</artifactId>
+   </dependency>
+
+
+[Step 9] formatterの設定更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.2.0から、共通ライブラリのプロジェクト構造が変更になり、
+\ ``formatter-maven-plugin``\がブランクプロジェクトから参照できなくなりました。
+
+**[手順が必要なケース]**
+
+* ブランクプロジェクトから\ ``formatter-maven-plugin``\ を使用していた場合、修正が必要です。
+
+**[修正方法]**
+
+pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
+
+.. code-block:: xml
+
+   <plugin>
+       <groupId>net.revelc.code</groupId>
+       <artifactId>formatter-maven-plugin</artifactId>
+       <version>${formatter-maven-plugin.version}</version>
+       <configuration>
+           <configFile>${your voluntary directory}/formatter.xml
+           </configFile>
+           <lineEnding>CRLF</lineEnding>
+       </configuration>
+   </plugin>
+
+詳細は[\formatter-maven-plugin ` <http://code.revelc.net/formatter-maven-plugin/formatter-maven-plugin/index.html>`_\ ]を参照してください。
+
+
+[Step 10] MassagePanelTagの仕様変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**[手順が必要なケース]**
+
+* \ ``MassagePanelTag``\ の仕様を意識したテスト等の実装を行っている場合、修正が必要です。
+
+**[仕様変更内容]**
+
+値が空の場合、\ ``<div/>``\ を出力していましたが、
+空の場合でも完全タグ\ ``<div></div>``\ を出力するように変更しました。
+
+詳細は以下を参照してください。
+* [\ `#554 <https://github.com/terasolunaorg/terasoluna-gfw/issues/554>`_\ ] MessagePanelTag doesn't close with </div> when it's empty
+
+
+[Step 11] TransactionTokenContextの非推奨化に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.2.0から、\ ``TransactionTokenContext``\ が非推奨になりました。
+
+**[手順が必要なケース]**
+
+* \ ``TransactionTokenContext``\を使用していた場合、使用しないよう修正が必要です。
+
+**[備考]**
+
+\ ``TransactionTokenContext``\ が提供していたアプリケーション向けAPIを使用した場合、
+\ ``TransactionToken``\ を正しい状態に維持できなくなるなど、フレームワーク内部の挙動に影響を及ぼすような作り込ができてしまうことから、
+当該APIを利用しないことを推奨します。
+
+
+[Step 12] 共通ライブラリのプロジェクト構造変更に伴う設定更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.0から、共通ライブラリのプロジェクト構造が変更されたことに伴って、
 設定ファイルを更新する必要があります。
@@ -678,73 +764,7 @@ terasoluna-gfw-commonの場合下記のように修正を行ってください�
    </dependency>
 
 
-[Step 9] taglibs-standard-jstlelの追加
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-**[手順が必要なケース]**
-
-* APサーバがTomcatでJSPを使用している場合、修正が必要です。
-
-**[修正方法]**
-
-以下の通り\ ``taglibs-standard-jstlel``\ を\ ``dependency``\ に追加してください。
-
-【修正後】
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
-* (\ ``$YOUR_SINGLE_PROJECT/pom.xml``\ )
-
-.. code-block:: xml
-
-   <dependency>
-       <groupId>org.apache.taglibs</groupId>
-       <artifactId>taglibs-standard-jstlel</artifactId>
-   </dependency>
-
-
-[Step 10] formatterの設定更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.2.0から、共通ライブラリのプロジェクト構造が変更になり、
-\ ``formatter-maven-plugin``\がブランクプロジェクトから参照できなくなりました。
-
-**[手順が必要なケース]**
-
-* ブランクプロジェクトから\ ``formatter-maven-plugin``\ を使用していた場合、修正が必要です。
-
-**[修正方法]**
-
-pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
-
-.. code-block:: xml
-
-   <plugin>
-       <groupId>net.revelc.code</groupId>
-       <artifactId>formatter-maven-plugin</artifactId>
-       <version>${formatter-maven-plugin.version}</version>
-       <configuration>
-           <configFile>${your voluntary directory}/formatter.xml
-           </configFile>
-           <lineEnding>CRLF</lineEnding>
-       </configuration>
-   </plugin>
-
-詳細は[\formatter-maven-plugin ` <http://code.revelc.net/formatter-maven-plugin/formatter-maven-plugin/index.html>`_\ ]を参照してください。
-
-[Step 11] MassagePanelTagの仕様変更に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-**[手順が必要なケース]**
-
-* \ ``MassagePanelTag``\ の仕様を意識したテスト等の実装を行っている場合、修正が必要です。
-
-**[仕様変更内容]**
-
-値が空の場合、\ ``<div/>``\ を出力していましたが、
-空の場合でも完全タグ\ ``<div></div>``\ を出力するように変更しました。
-
-詳細は以下を参照してください。
-* [\ `#554 <https://github.com/terasolunaorg/terasoluna-gfw/issues/554>`_\ ] MessagePanelTag doesn't close with </div> when it's empty
-
-
-[Step 12] @TransactionTokenCheckのtype属性、TransactionTokenType.CHECKの追加に伴う修正
+[Step 13] @TransactionTokenCheckのtype属性、TransactionTokenType.CHECKの追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順が必要なケース]**
 
@@ -757,21 +777,6 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
 詳細は、
 \ `@TransactionTokenCheckアノテーションの属性について <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/DoubleSubmitProtection.html#transactiontokencheck>`_\
 の項番3、typeの\ ``CHECK``\ を参照してください。
-
-
-[Step 13] TransactionTokenContextの非推奨化に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.2.0から、\ ``TransactionTokenContext``\ が非推奨になりました。
-
-**[手順が必要なケース]**
-
-* \ ``TransactionTokenContext``\を使用していた場合、使用しないよう修正が必要です。
-
-**[備考]**
-
-\ ``TransactionTokenContext``\ が提供していたアプリケーション向けAPIを使用した場合、
-\ ``TransactionToken``\ を正しい状態に維持できなくなるなど、フレームワーク内部の挙動に影響を及ぼすような作り込ができてしまうことから、
-当該APIを利用しないことを推奨します。
 
 
 5.2.0用のAppendix
