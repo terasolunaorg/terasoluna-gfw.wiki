@@ -232,9 +232,9 @@ Date and Time API（JSR-310）への対応
       - **Required by case**
     * - 8.
       - \ ``@TransactionTokenCheck``\のtype属性、\ ``TransactionTokenType.CHECK``\ の追加に伴う修正
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
+      - **Optional**
+      - **Optional**
+      - **Optional**
     * - 9.
       - \ ``TransactionTokenContext``\ の非推奨化に伴う修正
       - **Required by case**
