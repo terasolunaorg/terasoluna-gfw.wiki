@@ -400,34 +400,6 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E6%9B%B4%E6%96%B0>`_ を参照してください。
 
 
-* 修正例
-
-terasoluna-gfw-commonの場合下記のように修正を行ってください。
-
-【修正前】
-
-* pom.xml
-
-.. code-block:: xml
-
-   <dependency>
-       <groupId>org.terasoluna.gfw</groupId>
-       <artifactId>terasoluna-gfw-common</artifactId>
-   </dependency>
-
-【修正後】
-
-* pom.xml
-
-.. code-block:: xml
-
-   <dependency>
-       <groupId>org.terasoluna.gfw</groupId>
-       <artifactId>terasoluna-gfw-common-dependencies</artifactId>    <!-- ### 修正箇所 ### -->
-       <type>pom</type>    <!-- ### 追加箇所 ### -->
-   </dependency>
-
-
 [Step 2] RestClientのHTTPプロキシ設定の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.0から、アプリケーション全体に影響を与えてしまうため、
@@ -678,6 +650,33 @@ Maven Projectを利用している場合、この手順の適用は必須です�
       - terasoluna-gfw-jpa
       - terasoluna-gfw-jpa-dependencies
       - \*
+
+* 修正例
+
+terasoluna-gfw-commonの場合下記のように修正を行ってください。
+
+【修正前】
+
+* pom.xml
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>org.terasoluna.gfw</groupId>
+       <artifactId>terasoluna-gfw-common</artifactId>
+   </dependency>
+
+【修正後】
+
+* pom.xml
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>org.terasoluna.gfw</groupId>
+       <artifactId>terasoluna-gfw-common-dependencies</artifactId>    <!-- ### 修正箇所 ### -->
+       <type>pom</type>    <!-- ### 追加箇所 ### -->
+   </dependency>
 
 
 [Step 11] taglibs-standard-jstlelの追加
