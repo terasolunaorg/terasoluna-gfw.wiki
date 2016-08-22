@@ -1068,33 +1068,231 @@ Eclipseが起動している場合、Eclipseを終了します。
       - Non
       - MB3
       - JPA
-    * - H2 Database Engine
-      - h2-1.4.187.jar
-      - h2-1.4.190.jar
-      -
-      - \*
-      - \*
-    * - JUnit
-      - junit-4.11
-      - junit-4.12
-      - \*
-      - \*
-      - \*
-    * - Mockito
-      - mockito-core-1.10.8.jar
-      - mockito-core-1.10.19.jar
-      - \*
-      - \*
-      - \*
     * - Spring TestContext Framework
-      - spring-test-4.1.7.RELEASE.jar
       - spring-test-4.2.4.RELEASE.jar
+      - spring-test-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - Tomcat Embed El
-      - tomcat-embed-el-7.0.59.jar
       - tomcat-embed-el-8.0.30.jar
+      - tomcat-embed-el-8.0.36.jar
+      - \*
+      - \*
+      - \*
+    * - Apache HTTPClient
+      - 
+      - httpclient-4.5.2.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - httpcore-4.4.5.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - httpmime-4.5.2.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - commons-codec-1.10.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - commons-exec-1.3.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - commons-logging-1.2.jar
+      - \*
+      - \*
+      - \*
+    * - CSS Parser
+      - 
+      - cssparser-0.9.16.jar
+      - \*
+      - \*
+      - \*
+    * - Gson
+      - 
+      - gson-2.3.1.jar
+      - \*
+      - \*
+      - \*
+    * - HtmlUnit
+      - 
+      - htmlunit-2.18.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - htmlunit-core-js-2.17.jar
+      - \*
+      - \*
+      - \*
+    * - Jetty
+      - 
+      - jetty-io-9.2.17.v20160517.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - jetty-util-9.2.17.v20160517.jar
+      - \*
+      - \*
+      - \*
+    * - JNA
+      - 
+      - jna-4.1.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - jna-platform-4.1.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - nekohtml-1.9.22.jar
+      - \*
+      - \*
+      - \*
+    * - nekoHTML
+      - 
+      - netty-3.5.2.Final.jar
+      - \*
+      - \*
+      - \*
+    * - jmtask
+      - 
+      - sac-1.3.jar
+      - \*
+      - \*
+      - \*
+    * - Code Generation Library
+      - 
+      - cglib-nodep-2.1_3.jar
+      - \*
+      - \*
+      - \*
+    * - serializer-2.7.2.jar
+      - 
+      - serializer-2.7.2.jar
+      - \*
+      - \*
+      - \*
+    * - Selenium
+      - 
+      - selenium-api-2.46.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - selenium-chrome-driver-2.46.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - selenium-firefox-driver-2.46.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - selenium-htmlunit-driver-2.46.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - selenium-ie-driver-2.46.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - selenium-java-2.46.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - selenium-leg-rc-2.46.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - selenium-remote-driver-2.46.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - selenium-safari-driver-2.46.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - selenium-support-2.46.0.jar
+      - \*
+      - \*
+      - \*
+    * - Webbit
+      - 
+      - webbit-0.4.14.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - websocket-api-9.2.17.v20160517.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - websocket-client-9.2.17.v20160517.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - websocket-common-9.2.17.v20160517.jar
+      - \*
+      - \*
+      - \*
+    * - Xalan
+      - 
+      - xalan-2.7.2.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - xercesImpl-2.11.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - xml-apis-1.4.01.jar
       - \*
       - \*
       - \*
@@ -1115,312 +1313,13 @@ Eclipseが起動している場合、Eclipseを終了します。
       - Non
       - MB3
       - JPA
-    * - TERASOLUNA Server Framework for Java (5.x) Common Library
-      - terasoluna-gfw-common-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-common-5.1.0.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
     * - 
-      - terasoluna-gfw-jodatime-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-jodatime-5.1.0.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - terasoluna-gfw-jpa-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-jpa-5.1.0.RELEASE-sources.jar
       - 
       - 
       - \*
-    * - 
-      - terasoluna-gfw-mybatis3-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-mybatis3-5.1.0.RELEASE-sources.jar
-      - 
       - \*
-      - 
-    * - 
-      - terasoluna-gfw-security-core-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-security-core-5.1.0.RELEASE-sources.jar
       - \*
-      - \*
-      - \*
-    * - 
-      - terasoluna-gfw-security-web-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-security-web-5.1.0.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - terasoluna-gfw-web-5.0.1.RELEASE-sources.jar
-      - terasoluna-gfw-web-5.1.0.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - 
-      - terasoluna-gfw-web-jsp-5.1.0.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Spring Framework
-      - spring-aop-4.1.7.RELEASE-sources.jar
-      - spring-aop-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-aspects-4.1.7.RELEASE-sources.jar
-      - spring-aspects-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-beans-4.1.7.RELEASE-sources.jar
-      - spring-beans-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-context-4.1.7.RELEASE-sources.jar
-      - spring-context-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-context-support-4.1.7.RELEASE-sources.jar
-      - spring-context-support-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-core-4.1.7.RELEASE-sources.jar
-      - spring-core-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-expression-4.1.7.RELEASE-sources.jar
-      - spring-expression-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-jdbc-4.1.7.RELEASE-sources.jar
-      - spring-jdbc-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-orm-4.1.7.RELEASE-sources.jar
-      - spring-orm-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-tx-4.1.7.RELEASE-sources.jar
-      - spring-tx-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-web-4.1.7.RELEASE-sources.jar
-      - spring-web-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-webmvc-4.1.7.RELEASE-sources.jar
-      - spring-webmvc-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Spring Data Commons
-      - spring-data-commons-1.9.3.RELEASE-sources.jar
-      - spring-data-commons-1.11.2.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Spring Security
-      - spring-security-acl-3.2.7.RELEASE-sources.jar
-      - spring-security-acl-4.0.3.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-security-config-3.2.7.RELEASE-sources.jar
-      - spring-security-config-4.0.3.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-security-core-3.2.7.RELEASE-sources.jar
-      - spring-security-core-4.0.3.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-security-taglibs-3.2.7.RELEASE-sources.jar
-      - spring-security-taglibs-4.0.3.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-security-web-3.2.7.RELEASE-sources.jar
-      - spring-security-web-4.0.3.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Spring Data JPA
-      - spring-data-jpa-1.7.3.RELEASE-sources.jar
-      - spring-data-jpa-1.9.2.RELEASE-sources.jar
-      - 
-      - 
-      - \*
-    * - Hibernate ORM
-      - hibernate-core-4.3.10.Final-sources.jar
-      - hibernate-core-4.3.11.Final-sources.jar
-      - 
-      - 
-      - \*
-    * - 
-      - hibernate-entitymanager-4.3.10.Final-sources.jar
-      - hibernate-entitymanager-4.3.11.Final-sources.jar
-      - 
-      - 
-      - \*
-    * - Hibernate Validator
-      - hibernate-validator-5.1.3.Final-sources.jar
-      - hibernate-validator-5.2.2.Final-sources.jar
-      - \*
-      - \*
-      - \*
-    * - ClassMate
-      - classmate-1.0.0-sources.jar
-      - classmate-1.1.0-sources.jar
-      - \*
-      - \*
-      - \*
-    * - AspectJ
-      - aspectjrt-1.8.6-sources.jar
-      - aspectjrt-1.8.7-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - aspectjweaver-1.8.6-sources.jar
-      - aspectjweaver-1.8.7-sources.jar
-      - \*
-      - \*
-      - \*
-    * - SLF4J
-      - jcl-over-slf4j-1.7.12-sources.jar
-      - jcl-over-slf4j-1.7.13-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - slf4j-api-1.7.12-sources.jar
-      - slf4j-api-1.7.13-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Jackson
-      - jackson-annotations-2.4.6-sources.jar
-      - jackson-annotations-2.6.4-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - jackson-core-2.4.6-sources.jar
-      - jackson-core-2.6.4-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - jackson-databind-2.4.6-sources.jar
-      - jackson-databind-2.6.4-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - jackson-datatype-joda-2.4.6-sources.jar
-      - jackson-datatype-joda-2.6.4-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Jboss Logging
-      - jboss-logging-3.1.3.GA-sources.jar
-      - jboss-logging-3.3.0.Final-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Joda Time
-      - joda-time-2.5-sources.jar
-      - joda-time-2.8.2-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Apache Commons Collections
-      - commons-collections-3.2.1-sources.jar
-      - commons-collections-3.2.2-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Apache Commons Dbcp2
-      - commons-dbcp2-2.0.1-sources.jar
-      - commons-dbcp2-2.1.1-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Apache Commons Pool2
-      - commons-pool2-2.2-sources.jar
-      - commons-pool2-2.4.2-sources.jar
-      - \*
-      - \*
-      - \*
-    * - MyBatis3
-      - mybatis-3.2.8-sources.jar
-      - mybatis-3.3.0-sources.jar
-      - 
-      - \*
-      - 
-    * - MyBatis3 Spring
-      - mybatis-spring-1.2.2-sources.jar
-      - mybatis-spring-1.2.3-sources.jar
-      - 
-      - \*
-      - 
-    * - H2 Database Engine
-      - h2-1.4.187-sources.jar
-      - h2-1.4.190-sources.jar
-      -
-      - \*
-      - \*
-    * - JUnit
-      - junit-4.11-sources.jar
-      - junit-4.12-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Mockito
-      - mockito-core-1.10.8-sources.jar
-      - mockito-core-1.10.19-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Spring TestContext Framework
-      - spring-test-4.1.7.RELEASE-sources.jar
-      - spring-test-4.2.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Tomcat Embed El
-      - tomcat-embed-el-7.0.59-sources.jar
-      - tomcat-embed-el-8.0.30-sources.jar
-      - \*
-      - \*
-      - \*
+
 
 [Step 6]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
