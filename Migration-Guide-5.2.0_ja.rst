@@ -428,8 +428,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
  
    // omitted
 
-   System.setProperty("http.proxyHost", proxyHost); // (1)
-   System.setProperty("http.proxyPort", proxyPort); // (2)
+   System.setProperty("http.proxyHost", proxyHost);
+   System.setProperty("http.proxyPort", proxyPort);
 
 
 【修正後】
