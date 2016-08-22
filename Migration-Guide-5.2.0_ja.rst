@@ -818,281 +818,239 @@ Eclipseが起動している場合、Eclipseを終了します。
       - MB3
       - JPA
     * - TERASOLUNA Server Framework for Java (5.x) Common Library
-      - terasoluna-gfw-common-5.0.1.RELEASE.jar
       - terasoluna-gfw-common-5.1.0.RELEASE.jar
+      - terasoluna-gfw-common-5.2.0.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - terasoluna-gfw-jodatime-5.0.1.RELEASE.jar
       - terasoluna-gfw-jodatime-5.1.0.RELEASE.jar
+      - terasoluna-gfw-jodatime-5.2.0-SNAPSHOT.jar
+      - \*
+      - \*
+      - \*
+    * - terasoluna-gfw-security-core-5.1.0.RELEASE.jar
+      - 
+      - 
       - \*
       - \*
       - \*
     * - 
-      - terasoluna-gfw-jpa-5.0.1.RELEASE.jar
-      - terasoluna-gfw-jpa-5.1.0.RELEASE.jar
-      - 
-      - 
-      - \*
-    * - 
-      - terasoluna-gfw-mybatis3-5.0.1.RELEASE.jar
-      - terasoluna-gfw-mybatis3-5.1.0.RELEASE.jar
-      - 
-      - \*
-      - 
-    * - 
-      - terasoluna-gfw-security-core-5.0.1.RELEASE.jar
-      - terasoluna-gfw-security-core-5.1.0.RELEASE.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - terasoluna-gfw-security-web-5.0.1.RELEASE.jar
       - terasoluna-gfw-security-web-5.1.0.RELEASE.jar
+      - terasoluna-gfw-security-web-5.2.0-RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - terasoluna-gfw-web-5.0.1.RELEASE.jar
       - terasoluna-gfw-web-5.1.0.RELEASE.jar
+      - terasoluna-gfw-web-5.2.0-RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - 
       - terasoluna-gfw-web-jsp-5.1.0.RELEASE.jar
+      - terasoluna-gfw-web-jsp-5.2.0-RELEASE.jar
       - \*
       - \*
       - \*
     * - Spring Framework
-      - spring-aop-4.1.7.RELEASE.jar
       - spring-aop-4.2.4.RELEASE.jar
+      - spring-aop-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-aspects-4.1.7.RELEASE.jar
       - spring-aspects-4.2.4.RELEASE.jar
+      - spring-aspects-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-beans-4.1.7.RELEASE.jar
       - spring-beans-4.2.4.RELEASE.jar
+      - spring-beans-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-context-4.1.7.RELEASE.jar
       - spring-context-4.2.4.RELEASE.jar
+      - spring-context-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-context-support-4.1.7.RELEASE.jar
       - spring-context-support-4.2.4.RELEASE.jar
+      - spring-context-support-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-core-4.1.7.RELEASE.jar
       - spring-core-4.2.4.RELEASE.jar
+      - spring-core-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-expression-4.1.7.RELEASE.jar
       - spring-expression-4.2.4.RELEASE.jar
+      - spring-expression-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-jdbc-4.1.7.RELEASE.jar
       - spring-jdbc-4.2.4.RELEASE.jar
+      - spring-jdbc-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-orm-4.1.7.RELEASE.jar
       - spring-orm-4.2.4.RELEASE.jar
+      - spring-orm-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-tx-4.1.7.RELEASE.jar
       - spring-tx-4.2.4.RELEASE.jar
+      - spring-tx-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-web-4.1.7.RELEASE.jar
       - spring-web-4.2.4.RELEASE.jar
+      - spring-web-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-webmvc-4.1.7.RELEASE.jar
       - spring-webmvc-4.2.4.RELEASE.jar
+      - spring-webmvc-4.2.7.RELEASE.jar
       - \*
       - \*
       - \*
     * - Spring Data Commons
-      - spring-data-commons-1.9.3.RELEASE.jar
       - spring-data-commons-1.11.2.RELEASE.jar
+      - spring-data-commons-1.11.4.RELEASE.jar
       - \*
       - \*
       - \*
     * - Spring Security
-      - spring-security-acl-3.2.7.RELEASE.jar
       - spring-security-acl-4.0.3.RELEASE.jar
+      - spring-security-acl-4.0.4.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-security-config-3.2.7.RELEASE.jar
       - spring-security-config-4.0.3.RELEASE.jar
+      - spring-security-config-4.0.4.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-security-core-3.2.7.RELEASE.jar
       - spring-security-core-4.0.3.RELEASE.jar
+      - spring-security-core-4.0.4.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-security-taglibs-3.2.7.RELEASE.jar
       - spring-security-taglibs-4.0.3.RELEASE.jar
+      - spring-security-taglibs-4.0.4.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-security-web-3.2.7.RELEASE.jar
       - spring-security-web-4.0.3.RELEASE.jar
+      - spring-security-web-4.0.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * - Spring Data JPA
-      - spring-data-jpa-1.7.3.RELEASE.jar
-      - spring-data-jpa-1.9.2.RELEASE.jar
-      - 
-      - 
-      - \*
-    * - Hibernate ORM
-      - hibernate-core-4.3.10.Final.jar
-      - hibernate-core-4.3.11.Final.jar
-      - 
-      - 
-      - \*
-    * - 
-      - hibernate-entitymanager-4.3.10.Final.jar
-      - hibernate-entitymanager-4.3.11.Final.jar
-      - 
-      - 
-      - \*
-    * - Hibernate Validator
-      - hibernate-validator-5.1.3.Final.jar
+    * - Hibernate
       - hibernate-validator-5.2.2.Final.jar
-      - \*
-      - \*
-      - \*
-    * - ClassMate
-      - classmate-1.0.0.jar
-      - classmate-1.1.0.jar
+      - hibernate-validator-5.2.4.Final.jar
       - \*
       - \*
       - \*
     * - AspectJ
-      - aspectjrt-1.8.6.jar
       - aspectjrt-1.8.7.jar
+      - aspectjrt-1.8.9.jar
       - \*
       - \*
       - \*
     * - 
-      - aspectjweaver-1.8.6.jar
       - aspectjweaver-1.8.7.jar
-      - \*
-      - \*
-      - \*
-    * - SLF4J
-      - jcl-over-slf4j-1.7.12.jar
-      - jcl-over-slf4j-1.7.13.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - slf4j-api-1.7.12.jar
-      - slf4j-api-1.7.13.jar
+      - aspectjweaver-1.8.9.jar
       - \*
       - \*
       - \*
     * - Jackson
-      - jackson-annotations-2.4.6.jar
       - jackson-annotations-2.6.4.jar
+      - jackson-annotations-2.6.7.jar
       - \*
       - \*
       - \*
     * - 
-      - jackson-core-2.4.6.jar
       - jackson-core-2.6.4.jar
+      - jackson-core-2.6.7.jar
       - \*
       - \*
       - \*
     * - 
-      - jackson-databind-2.4.6.jar
       - jackson-databind-2.6.4.jar
+      - jackson-databind-2.6.7.jar
       - \*
       - \*
       - \*
     * - 
-      - jackson-datatype-joda-2.4.6.jar
       - jackson-datatype-joda-2.6.4.jar
+      - jackson-datatype-joda-2.6.7.jar
       - \*
       - \*
       - \*
-    * - Jboss Logging
-      - jboss-logging-3.1.3.GA.jar
-      - jboss-logging-3.3.0.Final.jar
-      - \*
-      - \*
-      - \*
-    * - Joda Time
-      - joda-time-2.5.jar
-      - joda-time-2.8.2.jar
-      - \*
-      - \*
-      - \*
-    * - Apache Commons Collections
-      - commons-collections-3.2.1.jar
-      - commons-collections-3.2.2.jar
-      - \*
-      - \*
-      - \*
-    * - Apache Commons Dbcp2
-      - commons-dbcp2-2.0.1.jar
-      - commons-dbcp2-2.1.1.jar
-      - \*
-      - \*
-      - \*
-    * - Apache Commons Pool2
-      - commons-pool2-2.2.jar
-      - commons-pool2-2.4.2.jar
-      - \*
-      - \*
-      - \*
-    * - MyBatis3
-      - mybatis-3.2.8.jar
-      - mybatis-3.3.0.jar
+    * - 
       - 
+      - jackson-datatype-jsr310-2.6.7.jar
       - \*
-      - 
-    * - MyBatis3 Spring
-      - mybatis-spring-1.2.2.jar
-      - mybatis-spring-1.2.3.jar
-      - 
       - \*
-      - 
+      - \*
+    * - SLF4J
+      - jcl-over-slf4j-1.7.13.jar
+      - jcl-over-slf4j-1.7.21.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - slf4j-api-1.7.13.jar
+      - slf4j-api-1.7.21.jar
+      - \*
+      - \*
+      - \*
+    * - Logback
+      - logback-classic-1.1.3.jar
+      - logback-classic-1.1.7.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - logback-core-1.1.3.jar
+      - logback-core-1.1.7.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat
+      - tomcat-el-api-8.0.30.jar
+      - tomcat-el-api-8.0.36.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-jsp-api-8.0.30.jar
+      - tomcat-jsp-api-8.0.36.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-servlet-api-8.0.30.jar
+      - tomcat-servlet-api-8.0.36.jar
+      - \*
+      - \*
+      - \*
 
 
 [Step 4]
