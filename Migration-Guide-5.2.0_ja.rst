@@ -172,7 +172,7 @@ Date and Time API（JSR-310）への対応
       - **Required by case**
       - **Required by case**
 
-**[Apache Commons Fileupload]**
+**[Spring Security]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
@@ -185,6 +185,28 @@ Date and Time API（JSR-310）への対応
       - MavenSingle Project
       - EclipseWTP Project
     * - 4.
+      - [\ `CVE-2016-5007 <https://pivotal.io/jp/security/cve-2016-5007>`_\ ] MVC Path Matching Inconsistencyの脆弱性解決のための設定
+      - **Required**
+      - **Required**
+      - **Required**
+    * - 5.
+      - Spring Securityの\ ``authentication-failure-url``\ 改善に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
+**[Apache Commons Fileupload]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 6.
       - [\ `CVE-2016-3092 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-3092>`_\ ] Apache Commons Fileuploadの脆弱性解決のための設定
       - **Required by case**
       - **Required by case**
@@ -202,7 +224,7 @@ Date and Time API（JSR-310）への対応
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 5.
+    * - 7.
       - \ ``SqlSessionTemplate``\ をBean定義すると、アプリケーション終了時にWARNログが出力されるバグの解消に伴う暫定対処解除
       - **Required by case**
       - **Required by case**
@@ -220,59 +242,36 @@ Date and Time API（JSR-310）への対応
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 6.
-      - formatterの設定更新
-      - **Required by case**
-      - **Required by case**
-      - **-**
-    * - 7.
-      - \ ``MassagePanelTag``\ の仕様変更に伴う修正
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
     * - 8.
-      - \ ``@TransactionTokenCheck``\のtype属性、\ ``TransactionTokenType.CHECK``\ の追加に伴う修正
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - 9.
-      - \ ``TransactionTokenContext``\ の非推奨化に伴う修正
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-
-**[Blank project]**
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 10 45 15 15 15
-
-    * - ステップ
-      - 手順
-      - MavenMultiple Projects
-      - MavenSingle Project
-      - EclipseWTP Project
-    * - 10.
       - 共通ライブラリのプロジェクト構造変更に伴う設定更新
       - **Required**
       - **Required**
       - **-**
-    * - 11.
+    * - 9.
       - \ ``taglibs-standard-jstlel``\ の追加
       - **Required by case**
       - **Required by case**
       - **-**
+    * - 10.
+      - formatterの設定更新
+      - **Required by case**
+      - **Required by case**
+      - **-**
+    * - 11.
+      - \ ``MassagePanelTag``\ の仕様変更に伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - 12.
-      - [\ `CVE-2016-5007 <https://pivotal.io/jp/security/cve-2016-5007>`_\ ] MVC Path Matching Inconsistencyの脆弱性解決のための設定
-      - **Required**
-      - **Required**
-      - **Required**
+      - \ ``@TransactionTokenCheck``\のtype属性、\ ``TransactionTokenType.CHECK``\ の追加に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
     * - 13.
-      - Spring Securityの\ ``authentication-failure-url``\ 改善に伴う修正
-      - **Optional**
-      - **Optional**
-      - **Optional**
+      - \ ``TransactionTokenContext``\ の非推奨化に伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
       
       
 [Step 1] 依存ライブラリを更新
@@ -468,8 +467,78 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
    Cache-Control:no-store
 
+[Step 4] [CVE-2016-5007] MVC Path Matching Inconsistencyの脆弱性解決のための設定
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**[手順が必要なケース]**
 
-[Step 4] CVE-2016-3092 Apache Commons Fileuploadの脆弱性解決のための設定
+* この手順の適用は必須です。
+
+**[修正方法]**
+
+spring-mvc.xmlに下記設定を追加してください。
+
+【修正前】
+
+.. code-block:: xml
+
+   <mvc:annotation-driven>
+      <!-- omitted -->
+   </mvc:annotation-driven>
+
+【修正後】
+
+.. code-block:: xml
+
+   <mvc:annotation-driven>
+      <!-- omitted -->
+      <!-- workarround to CVE-2016-5007. -->
+      <mvc:path-matching path-matcher="pathMatcher" />
+   </mvc:annotation-driven>
+
+
+   <!-- Setting PathMatcher. -->
+   <bean id="pathMatcher" class="org.springframework.util.AntPathMatcher">
+       <property name="trimTokens" value="false" />
+   </bean>
+
+
+[Step 5] Spring Securityのauthentication-failure-url改善に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.2.0で、Spring Securityを4.0.4へ更新したことで下記バグ修正が取り込まれました。
+
+* Java Configを使用した場合は上記動作となるが、XMLを使用してBean定義を行うと\ ``"error"``\ パラメータが付与されない。
+
+**[手順が必要なケース]**
+
+* この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+**[修正方法]**
+
+\ ``authentication-failure-url`` \属性に遷移先のパスを明示的に指定する必要がなくなりました。
+
+詳細は、[\ `定義方法による挙動の差異 <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#id11>`_\ ]
+を参照してください。
+
+
+* spring-security.xmlの定義例
+
+【修正前】
+
+.. code-block:: xml
+
+   <sec:form-login login-page="/login/loginForm"
+     login-processing-url="/login"
+     authentication-failure-url="/login/loginForm?error" />
+
+【修正後】
+
+.. code-block:: xml
+
+   <sec:form-login login-page="/login/loginForm"
+     login-processing-url="/login" />
+
+
+[Step 6] CVE-2016-3092 Apache Commons Fileuploadの脆弱性解決のための設定
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.0から、Spring IO Platformを2.0.6.RELEASEへ更新し、下記脆弱性の取り込みが行われました。
 [\ `CVE-2016-3092 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-3092>`_\ ] Apache Commons Fileupload information disclosure vulnerability
@@ -484,7 +553,7 @@ CVE-2016-3092で報告されている脆弱性は発生しない。
 詳細は[\ `5.1.0 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_\ ]
 
 
-[Step 5] SqlSessionTemplateをBean定義すると、アプリケーション終了時にWARNログが出力されるバグの解消に伴う暫定対処解除
+[Step 7] SqlSessionTemplateをBean定義すると、アプリケーション終了時にWARNログが出力されるバグの解消に伴う暫定対処解除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.0から、MyBatis Springを1.2.5へ更新したことでバグの修正が行われました。
 
@@ -520,80 +589,7 @@ SpringのApplicationContextの終了処理時に呼び出されるメソッド�
    </bean>
 
 
-[Step 6] formatterの設定更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.2.0から、共通ライブラリのプロジェクト構造が変更になり、
-\ ``formatter-maven-plugin``\がブランクプロジェクトから参照できなくなりました。
-
-**[手順が必要なケース]**
-
-* ブランクプロジェクトから\ ``formatter-maven-plugin``\ を使用していた場合、修正が必要です。
-
-**[修正方法]**
-
-pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
-
-.. code-block:: xml
-
-   <plugin>
-       <groupId>net.revelc.code</groupId>
-       <artifactId>formatter-maven-plugin</artifactId>
-       <version>${formatter-maven-plugin.version}</version>
-       <configuration>
-           <configFile>${your voluntary directory}/formatter.xml
-           </configFile>
-           <lineEnding>CRLF</lineEnding>
-       </configuration>
-   </plugin>
-
-
-
-[Step 7] MassagePanelTagの仕様変更に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-**[手順が必要なケース]**
-
-* \ ``MassagePanelTag``\ の仕様を意識したテスト等の実装を行っている場合、修正が必要です。
-
-**[仕様変更内容]**
-
-値が空の場合、\ ``<div/>``\ を出力していましたが、
-空の場合でも完全タグ\ ``<div></div>``\ を出力するように変更しました。
-
-詳細は以下を参照してください。
-* [\ `#554 <https://github.com/terasolunaorg/terasoluna-gfw/issues/554>`_\ ] MessagePanelTag doesn't close with </div> when it's empty
-
-
-[Step 8] @TransactionTokenCheckのtype属性、TransactionTokenType.CHECKの追加に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-**[手順が必要なケース]**
-
-* この手順の適用は任意です。必要に応じて、確認を行ってください
-
-**[仕様変更内容]**
-
- \ ``@TransactionTokenCheck``\ のtype属性に\ ``TransactionTokenType.CHECK``\ が追加されました。
-
-詳細は、
-\ `@TransactionTokenCheckアノテーションの属性について <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/DoubleSubmitProtection.html#transactiontokencheck>`_\
-の項番3、typeの\ ``CHECK``\ を参照してください。
-
-
-[Step 9] TransactionTokenContextの非推奨化に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.2.0から、\ ``TransactionTokenContext``\ が非推奨になりました。
-
-**[手順が必要なケース]**
-
-* \ ``TransactionTokenContext``\を使用していた場合、使用しないよう修正が必要です。
-
-**[備考]**
-
-\ ``TransactionTokenContext``\ が提供していたアプリケーション向けAPIを使用した場合、
-\ ``TransactionToken``\ を正しい状態に維持できなくなるなど、フレームワーク内部の挙動に影響を及ぼすような作り込ができてしまうことから、
-当該APIを利用しないことを推奨します。
-
-
-[Step 10] 共通ライブラリのプロジェクト構造変更に伴う設定更新
+[Step 8] 共通ライブラリのプロジェクト構造変更に伴う設定更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.0から、共通ライブラリのプロジェクト構造が変更されたことに伴って、
 設定ファイルを更新する必要があります。
@@ -679,7 +675,7 @@ terasoluna-gfw-commonの場合下記のように修正を行ってください�
    </dependency>
 
 
-[Step 11] taglibs-standard-jstlelの追加
+[Step 9] taglibs-standard-jstlelの追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順が必要なケース]**
 
@@ -706,76 +702,77 @@ terasoluna-gfw-commonの場合下記のように修正を行ってください�
    <!-- == End Tomcat == -->
 
 
-[Step 12] [CVE-2016-5007] MVC Path Matching Inconsistencyの脆弱性解決のための設定
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-**[手順が必要なケース]**
-
-* この手順の適用は必須です。
-
-**[修正方法]**
-
-spring-mvc.xmlに下記設定を追加してください。
-
-【修正前】
-
-.. code-block:: xml
-
-   <mvc:annotation-driven>
-      <!-- omitted -->
-   </mvc:annotation-driven>
-
-【修正後】
-
-.. code-block:: xml
-
-   <mvc:annotation-driven>
-      <!-- omitted -->
-      <!-- workarround to CVE-2016-5007. -->
-      <mvc:path-matching path-matcher="pathMatcher" />
-   </mvc:annotation-driven>
-
-
-   <!-- Setting PathMatcher. -->
-   <bean id="pathMatcher" class="org.springframework.util.AntPathMatcher">
-       <property name="trimTokens" value="false" />
-   </bean>
-
-
-[Step 13] Spring Securityのauthentication-failure-url改善に伴う修正
+[Step 10] formatterの設定更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.2.0で、Spring Securityを4.0.4へ更新したことで下記バグ修正が取り込まれました。
-
-* Java Configを使用した場合は上記動作となるが、XMLを使用してBean定義を行うと\ ``"error"``\ パラメータが付与されない。
+5.2.0から、共通ライブラリのプロジェクト構造が変更になり、
+\ ``formatter-maven-plugin``\がブランクプロジェクトから参照できなくなりました。
 
 **[手順が必要なケース]**
 
-* この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+* ブランクプロジェクトから\ ``formatter-maven-plugin``\ を使用していた場合、修正が必要です。
 
 **[修正方法]**
 
-\ ``authentication-failure-url`` \属性に遷移先のパスを明示的に指定する必要がなくなりました。
-
-詳細は、[\ `定義方法による挙動の差異 <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#id11>`_\ ]
-を参照してください。
-
-
-* spring-security.xmlの定義例
-
-【修正前】
+pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
 
 .. code-block:: xml
 
-   <sec:form-login login-page="/login/loginForm"
-     login-processing-url="/login"
-     authentication-failure-url="/login/loginForm?error" />
+   <plugin>
+       <groupId>net.revelc.code</groupId>
+       <artifactId>formatter-maven-plugin</artifactId>
+       <version>${formatter-maven-plugin.version}</version>
+       <configuration>
+           <configFile>${your voluntary directory}/formatter.xml
+           </configFile>
+           <lineEnding>CRLF</lineEnding>
+       </configuration>
+   </plugin>
 
-【修正後】
 
-.. code-block:: xml
 
-   <sec:form-login login-page="/login/loginForm"
-     login-processing-url="/login" />
+[Step 11] MassagePanelTagの仕様変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**[手順が必要なケース]**
 
+* \ ``MassagePanelTag``\ の仕様を意識したテスト等の実装を行っている場合、修正が必要です。
+
+**[仕様変更内容]**
+
+値が空の場合、\ ``<div/>``\ を出力していましたが、
+空の場合でも完全タグ\ ``<div></div>``\ を出力するように変更しました。
+
+詳細は以下を参照してください。
+* [\ `#554 <https://github.com/terasolunaorg/terasoluna-gfw/issues/554>`_\ ] MessagePanelTag doesn't close with </div> when it's empty
+
+
+[Step 12] @TransactionTokenCheckのtype属性、TransactionTokenType.CHECKの追加に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**[手順が必要なケース]**
+
+* この手順の適用は任意です。必要に応じて、確認を行ってください
+
+**[仕様変更内容]**
+
+ \ ``@TransactionTokenCheck``\ のtype属性に\ ``TransactionTokenType.CHECK``\ が追加されました。
+
+詳細は、
+\ `@TransactionTokenCheckアノテーションの属性について <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/DoubleSubmitProtection.html#transactiontokencheck>`_\
+の項番3、typeの\ ``CHECK``\ を参照してください。
+
+
+[Step 13] TransactionTokenContextの非推奨化に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.2.0から、\ ``TransactionTokenContext``\ が非推奨になりました。
+
+**[手順が必要なケース]**
+
+* \ ``TransactionTokenContext``\を使用していた場合、使用しないよう修正が必要です。
+
+**[備考]**
+
+\ ``TransactionTokenContext``\ が提供していたアプリケーション向けAPIを使用した場合、
+\ ``TransactionToken``\ を正しい状態に維持できなくなるなど、フレームワーク内部の挙動に影響を及ぼすような作り込ができてしまうことから、
+当該APIを利用しないことを推奨します。
 
 
 5.2.0用のAppendix [TODO] 
