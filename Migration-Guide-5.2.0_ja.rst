@@ -773,7 +773,7 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
 当該APIを利用しないことを推奨します。
 
 
-5.2.0用のAppendix [TODO] 
+5.2.0用のAppendix
 --------------------------------------------------------------------------------
 
 Eclipse WTP Project使用時のライブラリ更新
@@ -1128,7 +1128,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - HtmlUnit
+    * - Html Unit
       - 
       - htmlunit-2.18.jar
       - \*
@@ -1164,19 +1164,19 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - 
+    * - nekoHTML
       - 
       - nekohtml-1.9.22.jar
       - \*
       - \*
       - \*
-    * - nekoHTML
-      - Netty
+    * - Netty
+      - 
       - netty-3.5.2.Final.jar
       - \*
       - \*
       - \*
-    * - jmtask
+    * - JMTast
       - 
       - sac-1.3.jar
       - \*
@@ -1188,7 +1188,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - Serializer
+    * - serializer-2.7.2.jar
       - 
       - serializer-2.7.2.jar
       - \*
@@ -1260,7 +1260,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - WebSocket
+    * - 
       - 
       - websocket-api-9.2.17.v20160517.jar
       - \*
@@ -1278,19 +1278,19 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - xalan
+    * - Xalan
       - 
       - xalan-2.7.2.jar
       - \*
       - \*
       - \*
-    * - 
+    * - Xerces
       - 
       - xercesImpl-2.11.0.jar
       - \*
       - \*
       - \*
-    * - 
+    * - XML Apis
       - 
       - xml-apis-1.4.01.jar
       - \*
@@ -1625,7 +1625,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - jmtask
+    * - JMTask
       - 
       - sac-1.3-sources.jar
       - \*
@@ -1739,21 +1739,21 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - xalan
+    * - Xalan
       - 
       - xalan-2.7.2-sources.jar
       - \*
       - \*
       - \*
-    * - 
+    * - Xerces
       - 
       - xercesImpl-2.11.0-sources.jar
       - \*
       - \*
       - \*
-    * - 
+    * - XML Apis
       - 
-      - xercesImpl-2.11.0-sources.jar
+      - xml-apis-1.4.01-sources.jar
       - \*
       - \*
       - \*
@@ -1779,308 +1779,699 @@ Eclipseが起動している場合、Eclipseを終了します。
       - MB3
       - JPA
     * - TERASOLUNA Server Framework for Java (5.x) Common Library
-      - terasoluna-gfw-common-5.0.1.RELEASE
       - terasoluna-gfw-common-5.1.0.RELEASE
+      - terasoluna-gfw-common-5..0.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - terasoluna-gfw-jodatime-5.0.1.RELEASE
       - terasoluna-gfw-jodatime-5.1.0.RELEASE
+      - terasoluna-gfw-jodatime-5.2.0.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - terasoluna-gfw-jpa-5.0.1.RELEASE
-      - terasoluna-gfw-jpa-5.1.0.RELEASE
-      - 
-      - 
-      - \*
-    * - 
-      - terasoluna-gfw-mybatis3-5.0.1.RELEASE
-      - terasoluna-gfw-mybatis3-5.1.0.RELEASE
-      - 
-      - \*
-      - 
-    * - 
-      - terasoluna-gfw-security-core-5.0.1.RELEASE
-      - terasoluna-gfw-security-core-5.1.0.RELEASE
-      - \*
-      - \*
-      - \*
-    * - 
-      - terasoluna-gfw-security-web-5.0.1.RELEASE
       - terasoluna-gfw-security-web-5.1.0.RELEASE
+      - terasoluna-gfw-security-web-5.2.0.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - terasoluna-gfw-web-5.0.1.RELEASE
       - terasoluna-gfw-web-5.1.0.RELEASE
+      - terasoluna-gfw-web-5.2.0.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - 
       - terasoluna-gfw-web-jsp-5.1.0.RELEASE
+      - terasoluna-gfw-web-jsp-5.2.0.RELEASE
       - \*
       - \*
       - \*
     * - Spring Framework
-      - spring-aop-4.1.7.RELEASE
       - spring-aop-4.2.4.RELEASE
+      - spring-aop-4.2.7.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - spring-aspects-4.1.7.RELEASE
       - spring-aspects-4.2.4.RELEASE
+      - spring-aspects-4.2.7.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - spring-beans-4.1.7.RELEASE
       - spring-beans-4.2.4.RELEASE
+      - spring-beans-4.2.7.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - spring-context-4.1.7.RELEASE
       - spring-context-4.2.4.RELEASE
+      - spring-context-4.2.7.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - spring-context-support-4.1.7.RELEASE
       - spring-context-support-4.2.4.RELEASE
+      - spring-context-support-4.2.7.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - spring-core-4.1.7.RELEASE
-      - spring-core-4.2.4.RELEASE
+      - spring-core-4.2.4.RELEASE-sources.jar
+      - spring-core-4.2.7.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * - 
-      - spring-expression-4.1.7.RELEASE
-      - spring-expression-4.2.4.RELEASE
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-jdbc-4.1.7.RELEASE
-      - spring-jdbc-4.2.4.RELEASE
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-orm-4.1.7.RELEASE
-      - spring-orm-4.2.4.RELEASE
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-tx-4.1.7.RELEASE
-      - spring-tx-4.2.4.RELEASE
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-web-4.1.7.RELEASE
-      - spring-web-4.2.4.RELEASE
-      - \*
-      - \*
-      - \*
-    * - 
-      - spring-webmvc-4.1.7.RELEASE
-      - spring-webmvc-4.2.4.RELEASE
-      - \*
-      - \*
-      - \*
-    * - Spring Data Commons
-      - spring-data-commons-1.9.3.RELEASE
       - spring-data-commons-1.11.2.RELEASE
+      - spring-data-commons-1.11.4.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-expression-4.2.4.RELEASE
+      - spring-expression-4.2.7.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-jdbc-4.2.4.RELEASE
+      - spring-jdbc-4.2.7.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-orm-4.2.4.RELEASE
+      - spring-orm-4.2.7.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-tx-4.2.4.RELEASE-sources
+      - spring-tx-4.2.7.RELEASE-sources
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-web-4.2.4.RELEASE
+      - spring-web-4.2.7.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-webmvc-4.2.4.RELEASE-sources
+      - spring-webmvc-4.2.7.RELEASE-sources
       - \*
       - \*
       - \*
     * - Spring Security
-      - spring-security-acl-3.2.7.RELEASE
       - spring-security-acl-4.0.3.RELEASE
+      - spring-security-acl-4.0.4.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - spring-security-config-3.2.7.RELEASE
       - spring-security-config-4.0.3.RELEASE
+      - spring-security-config-4.0.4.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - spring-security-core-3.2.7.RELEASE
       - spring-security-core-4.0.3.RELEASE
+      - spring-security-core-4.0.4.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - spring-security-taglibs-3.2.7.RELEASE
       - spring-security-taglibs-4.0.3.RELEASE
+      - spring-security-taglibs-4.0.4.RELEASE
       - \*
       - \*
       - \*
     * - 
-      - spring-security-web-3.2.7.RELEASE
       - spring-security-web-4.0.3.RELEASE
-      - \*
-      - \*
-      - \*
-    * - Spring Data JPA
-      - spring-data-jpa-1.7.3.RELEASE
-      - spring-data-jpa-1.9.2.RELEASE
-      - 
-      - 
-      - \*
-    * - Hibernate ORM
-      - hibernate-core-4.3.10.Final
-      - hibernate-core-4.3.11.Final
-      - 
-      - 
-      - \*
-    * - 
-      - hibernate-entitymanager-4.3.10.Final
-      - hibernate-entitymanager-4.3.11.Final
-      - 
-      - 
-      - \*
-    * - Hibernate Validator
-      - hibernate-validator-5.1.3.Final
-      - hibernate-validator-5.2.2.Final
-      - \*
-      - \*
-      - \*
-    * - ClassMate
-      - classmate-1.0.0
-      - classmate-1.1.0
-      - \*
-      - \*
-      - \*
-    * - AspectJ
-      - aspectjrt-1.8.6
-      - aspectjrt-1.8.7
-      - \*
-      - \*
-      - \*
-    * - 
-      - aspectjweaver-1.8.6
-      - aspectjweaver-1.8.7
-      - \*
-      - \*
-      - \*
-    * - SLF4J
-      - jcl-over-slf4j-1.7.12
-      - jcl-over-slf4j-1.7.13
-      - \*
-      - \*
-      - \*
-    * - 
-      - slf4j-api-1.7.12
-      - slf4j-api-1.7.13
-      - \*
-      - \*
-      - \*
-    * - Jackson
-      - jackson-annotations-2.4.6
-      - jackson-annotations-2.6.4
-      - \*
-      - \*
-      - \*
-    * - 
-      - jackson-core-2.4.6
-      - jackson-core-2.6.4
-      - \*
-      - \*
-      - \*
-    * - 
-      - jackson-databind-2.4.6
-      - jackson-databind-2.6.4
-      - \*
-      - \*
-      - \*
-    * - 
-      - jackson-datatype-joda-2.4.6
-      - jackson-datatype-joda-2.6.4
-      - \*
-      - \*
-      - \*
-    * - Jboss Logging
-      - jboss-logging-3.1.3.GA
-      - jboss-logging-3.3.0.Final
-      - \*
-      - \*
-      - \*
-    * - Joda Time
-      - joda-time-2.5
-      - joda-time-2.8.2
-      - \*
-      - \*
-      - \*
-    * - Apache Commons Collections
-      - commons-collections-3.2.1
-      - commons-collections-3.2.2
-      - \*
-      - \*
-      - \*
-    * - Apache Commons Dbcp2
-      - commons-dbcp2-2.0.1
-      - commons-dbcp2-2.1.1
-      - \*
-      - \*
-      - \*
-    * - Apache Commons Pool2
-      - commons-pool2-2.2
-      - commons-pool2-2.4.2
-      - \*
-      - \*
-      - \*
-    * - MyBatis3
-      - mybatis-3.2.8
-      - mybatis-3.3.0
-      - 
-      - \*
-      - 
-    * - MyBatis3 Spring
-      - mybatis-spring-1.2.2
-      - mybatis-spring-1.2.3
-      - 
-      - \*
-      - 
-    * - H2 Database Engine
-      - h2-1.4.187
-      - h2-1.4.190
-      - 
-      - \*
-      - \*
-    * - JUnit
-      - junit-4.11
-      - junit-4.12
-      - \*
-      - \*
-      - \*
-    * - Mockito
-      - mockito-core-1.10.8
-      - mockito-core-1.10.19
+      - spring-security-web-4.0.4.RELEASE
       - \*
       - \*
       - \*
     * - Spring TestContext Framework
-      - spring-test-4.1.7.RELEASE
       - spring-test-4.2.4.RELEASE
+      - spring-test-4.2.7.RELEASE
       - \*
       - \*
       - \*
-    * - Tomcat Embed El
-      - tomcat-embed-el-7.0.59
+    * - Hibernate
+      - hibernate-validator-5.2.2.Final
+      - hibernate-validator-5.2.4.Final
+      - \*
+      - \*
+      - \*
+    * - AspectJ
+      - aspectjrt-1.8.7
+      - aspectjrt-1.8.9
+      - \*
+      - \*
+      - \*
+    * - 
+      - aspectjweaver-1.8.7
+      - aspectjweaver-1.8.9
+      - \*
+      - \*
+      - \*
+    * - Jackson
+      - jackson-annotations-2.6.4
+      - jackson-annotations-2.6.7
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-core-2.6.4
+      - jackson-core-2.6.7
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-databind-2.6.4
+      - jackson-databind-2.6.7
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-datatype-joda-2.6.4
+      - jackson-datatype-joda-2.6.7
+      - \*
+      - \*
+      - \*
+    * - SLF4
+      - jcl-over-slf4j-1.7.13
+      - jcl-over-slf4j-1.7.21
+      - \*
+      - \*
+      - \*
+    * - 
+      - slf4j-api-1.7.13
+      - slf4j-api-1.7.21
+      - \*
+      - \*
+      - \*
+    * - Logback
+      - logback-classic-1.1.3
+      - logback-classic-1.1.7
+      - \*
+      - \*
+      - \*
+    * - 
+      - logback-core-1.1.3
+      - logback-core-1.1.7
+      - \*
+      - \*
+      - \*
+    * - Tomcat
+      - tomcat-el-api-8.0.30
+      - tomcat-el-api-8.0.36
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-jsp-api-8.0.30
+      - tomcat-jsp-api-8.0.36
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-servlet-api-8.0.30
+      - tomcat-servlet-api-8.0.36
+      - \*
+      - \*
+      - \*
+    * - 
       - tomcat-embed-el-8.0.30
+      - tomcat-embed-el-8.0.36
       - \*
       - \*
       - \*
+
+
+[Step 7]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjarファイル)を削除してください。
+
+* ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
+
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.55\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 30 55 5 5 5
+
+    * - ライブラリ名
+      - 削除対象jarファイルのプレフィックス
+      - Non
+      - MB3
+      - JPA
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - terasoluna-gfw-jodatime-5.1.0.RELEASE
+      - \*
+      - \*
+      - \*
+
+**[修正方法]**
+
+``.classpath``
+
+.. code-block:: xml
+
+    <!-- ### 以下のクラスパスエントリーの削除が必要 ### -->
+
+    <!-- omitted -->
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/terasoluna-gfw-security-core-5.1.0.RELEASE.jar"
+                sourcepath="libsrc/terasoluna-gfw-security-core-5.1.0.RELEASE-sources.jar" />
+
+
+``build.xml``
+
+.. code-block:: xml
+
+    <!-- ### 以下のクラスパスエントリーの削除が必要 ### -->
+
+    <path id="build.classpath">
+        <!-- omitted -->
+        <pathelement location="${lib.dir}/terasoluna-gfw-security-core-5.1.0.RELEASE.jar"/>
+        <!-- omitted -->
+    </path>
+
+
+[Step 8]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル以下)を追加してください。
+
+* ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
+
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.55\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 30 55 5 5 5
+
+    * - ライブラリ名
+      - 追加対象jarファイルのプレフィックス
+      - Non
+      - MB3
+      - JPA
+    * - Apache HTTPClient
+      - httpclient-4.5.2
+      - \*
+      - \*
+      - \*
+    * - 
+      - httpcore-4.4.5
+      - \*
+      - \*
+      - \*
+    * - 
+      - httpmime-4.5.2
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-codec-1.10
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-exec-1.3
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-logging
+      - \*
+      - \*
+      - \*
+    * - Jackson
+      - jackson-datatype-jsr310-2.6.7
+      - \*
+      - \*
+      - \*
+    * - CSS Parser
+      - cssparser-0.9.16
+      - \*
+      - \*
+      - \*
+    * - Gson
+      - gson-2.3.1-sources
+      - \*
+      - \*
+      - \*
+    * - HTML Unit
+      - htmlunit-2.18-sources
+      - \*
+      - \*
+      - \*
+    * - HTML Unit
+      - htmlunit-core-js-2.17
+      - \*
+      - \*
+      - \*
+    * - Jetty
+      - jetty-io-9.2.17.v20160517
+      - \*
+      - \*
+      - \*
+    * - 
+      - jetty-util-9.2.17.v20160517
+      - \*
+      - \*
+      - \*
+    * - JNA
+      - jna-4.1.0.
+      - \*
+      - \*
+      - \*
+    * - 
+      - jna-platform-4.1.0
+      - \*
+      - \*
+      - \*
+    * - NEKO Html
+      - nekohtml-1.9.22
+      - \*
+      - \*
+      - \*
+    * - Netty
+      - netty-3.5.2.Final
+      - \*
+      - \*
+      - \*
+    * - JMTask
+      - sac-1.3
+      - \*
+      - \*
+      - \*
+    * - Selenium
+      - selenium-api-2.46.0
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-chrome-driver-2.46.0
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-firefox-driver-2.46.0
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-htmlunit-driver-2.46.0
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-ie-driver-2.46.0
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-ie-driver-2.46.0-sources
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-java-2.46.0-sources
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-leg-rc-2.46.0-sources
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-remote-driver-2.46.0
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-safari-driver-2.46.0
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-support-2.46.0
+      - \*
+      - \*
+      - \*
+    * - Serializer
+      - serializer-2.7.2
+      - \*
+      - \*
+      - \*
+    * - Webbit
+      - webbit-0.4.14.jar
+      - \*
+      - \*
+      - \*
+    * - Websocket
+      - websocket-api-9.2.17.v20160517
+      - \*
+      - \*
+      - \*
+    * - 
+      - websocket-client-9.2.17.v20160517
+      - \*
+      - \*
+      - \*
+    * - 
+      - websocket-common-9.2.17.v20160517
+      - \*
+      - \*
+      - \*
+    * - Xalan
+      - xalan-2.7.2.jar
+      - \*
+      - \*
+      - \*
+    * - Xerces
+      - xercesImpl-2.11.0
+      - \*
+      - \*
+      - \*
+    * - Xml Apis
+      - xml-apis-1.4.01
+      - \*
+      - \*
+      - \*
+
+
+**[修正方法]**
+
+``.classpath``
+
+.. code-block:: xml
+
+    <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
+
+    <!-- omitted -->
+
+     <classpathentry kind="lib"
+        path="testlib/httpclient-4.5.2.jar"
+        sourcepath="libsrc/httpclient-4.5.2-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/httpcore-4.4.5.jar"
+        sourcepath="libsrc/httpcore-4.4.5-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/httpmime-4.5.2.jar"
+        sourcepath="libsrc/httpmime-4.5.2-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/commons-codec-1.10.jar"
+        sourcepath="libsrc/commons-codec-1.10-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/commons-exec-1.3.jar"
+        sourcepath="libsrc/commons-exec-1.3-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/commons-logging-1.2.jar"
+        sourcepath="libsrc/commons-logging-1.2-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/jackson-datatype-jsr310-2.6.7.jar"
+        sourcepath="libsrc/jackson-datatype-jsr310-2.6.7-sources.jar" />
+        path="testlib/cglib-nodep-2.1_3.jar"
+        sourcepath="libsrc/cglib-nodep-2.1_3-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/cssparser-0.9.16.jar"
+        sourcepath="libsrc/cssparser-0.9.16-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/gson-2.3.1.jar"
+        sourcepath="libsrc/gson-2.3.1-sources.jar" />
+        path="testlib/htmlunit-2.18.jar"
+        sourcepath="libsrc/htmlunit-2.18-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/htmlunit-core-js-2.17.jar"
+        sourcepath="libsrc/htmlunit-core-js-2.17-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/jetty-io-9.2.17.v20160517.jar"
+        sourcepath="libsrc/jetty-io-9.2.17.v20160517-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/jetty-util-9.2.17.v20160517.jar"
+        sourcepath="libsrc/jetty-util-9.2.17.v20160517-sources.jar" />
+        
+    <classpathentry kind="lib"
+        path="testlib/jna-4.1.0.jar"
+        sourcepath="libsrc/jna-4.1.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/jna-platform-4.1.0.jar"
+        sourcepath="libsrc/jna-platform-4.1.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/nekohtml-1.9.22.jar"
+        sourcepath="libsrc/nekohtml-1.9.22-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/netty-3.5.2.Final.jar"
+        sourcepath="libsrc/netty-3.5.2.Final-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/sac-1.3.jar"
+        sourcepath="libsrc/sac-1.3-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/selenium-api-2.46.0.jar"
+        sourcepath="libsrc/selenium-api-2.46.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/selenium-chrome-driver-2.46.0.jar"
+        sourcepath="libsrc/selenium-chrome-driver-2.46.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/selenium-firefox-driver-2.46.0.jar"
+        sourcepath="libsrc/selenium-firefox-driver-2.46.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/selenium-htmlunit-driver-2.46.0.jar"
+        sourcepath="libsrc/selenium-htmlunit-driver-2.46.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/selenium-ie-driver-2.46.0.jar"
+        sourcepath="libsrc/selenium-ie-driver-2.46.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/selenium-java-2.46.0.jar"
+        sourcepath="libsrc/selenium-java-2.46.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/selenium-leg-rc-2.46.0.jar"
+        sourcepath="libsrc/selenium-leg-rc-2.46.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/selenium-remote-driver-2.46.0.jar"
+        sourcepath="libsrc/selenium-remote-driver-2.46.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/selenium-safari-driver-2.46.0.jar"
+        sourcepath="libsrc/selenium-safari-driver-2.46.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/selenium-support-2.46.0.jar"
+        sourcepath="libsrc/selenium-support-2.46.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/serializer-2.7.2.jar"
+        sourcepath="libsrc/serializer-2.7.2-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/webbit-0.4.14.jar"
+        sourcepath="libsrc/webbit-0.4.14-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/websocket-api-9.2.17.v20160517.jar"
+        sourcepath="libsrc/websocket-api-9.2.17.v20160517-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/websocket-client-9.2.17.v20160517.jar"
+        sourcepath="libsrc/websocket-client-9.2.17.v20160517-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/websocket-common-9.2.17.v20160517.jar"
+        sourcepath="libsrc/websocket-common-9.2.17.v20160517-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/xalan-2.7.2.jar"
+        sourcepath="libsrc/xalan-2.7.2-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/xercesImpl-2.11.0.jar"
+        sourcepath="libsrc/xercesImpl-2.11.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/xml-apis-1.4.01.jar"
+        sourcepath="libsrc/xml-apis-1.4.01-sources.jar" />
+
+    <!-- omitted -->
+
+``build.xml``
+
+.. code-block:: xml
+
+    <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
+
+    <path id="build.classpath">
+        <!-- omitted -->
+        <pathelement location="${lib.dir}/jackson-datatype-jsr310-2.6.7.jar"/>
+        <pathelement location="${testlib.dir}/cglib-nodep-2.1_3.jar"/>
+        <pathelement location="${testlib.dir}/commons-codec-1.10.jar"/>
+        <pathelement location="${testlib.dir}/commons-exec-1.3.jar"/>
+        <pathelement location="${testlib.dir}/commons-logging-1.2.jar"/>
+        <pathelement location="${testlib.dir}/cssparser-0.9.16.jar"/>
+        <pathelement location="${testlib.dir}/gson-2.3.1.jar"/>
+        <pathelement location="${testlib.dir}/htmlunit-2.18.jar"/>
+        <pathelement location="${testlib.dir}/htmlunit-core-js-2.17.jar"/>
+        <pathelement location="${testlib.dir}/httpclient-4.5.2.jar"/>
+        <pathelement location="${testlib.dir}/httpcore-4.4.5.jar"/>
+        <pathelement location="${testlib.dir}/httpmime-4.5.2.jar"/>
+        <pathelement location="${testlib.dir}/jetty-io-9.2.17.v20160517.jar"/>
+        <pathelement location="${testlib.dir}/jetty-util-9.2.17.v20160517.jar"/>
+        <pathelement location="${testlib.dir}/jna-4.1.0.jar"/>
+        <pathelement location="${testlib.dir}/jna-platform-4.1.0.jar"/>
+        <pathelement location="${testlib.dir}/nekohtml-1.9.22.jar"/>
+        <pathelement location="${testlib.dir}/netty-3.5.2.Final.jar"/>
+        <pathelement location="${testlib.dir}/sac-1.3.jar"/>
+        <pathelement location="${testlib.dir}/sac-1.3.jar"/>
+        <pathelement location="${testlib.dir}/selenium-api-2.46.0.jar"/>
+        <pathelement location="${testlib.dir}/selenium-chrome-driver-2.46.0.jar"/>
+        <pathelement location="${testlib.dir}/selenium-firefox-driver-2.46.0.jar"/>
+        <pathelement location="${testlib.dir}/selenium-htmlunit-driver-2.46.0.jar"/>
+        <pathelement location="${testlib.dir}/selenium-ie-driver-2.46.0.jar"/>
+        <pathelement location="${testlib.dir}/selenium-java-2.46.0.jar"/>
+        <pathelement location="${testlib.dir}/selenium-leg-rc-2.46.0.jar"/>
+        <pathelement location="${testlib.dir}/selenium-remote-driver-2.46.0.jar"/>
+        <pathelement location="${testlib.dir}/selenium-safari-driver-2.46.0.jar"/>
+        <pathelement location="${testlib.dir}/selenium-support-2.46.0.jar"/>
+        <pathelement location="${testlib.dir}/serializer-2.7.2.jar"/>
+        <pathelement location="${testlib.dir}/webbit-0.4.14.jar"/>
+        <pathelement location="${testlib.dir}/websocket-api-9.2.17.v20160517.jar"/>
+        <pathelement location="${testlib.dir}/websocket-client-9.2.17.v20160517.jar"/>
+        <pathelement location="${testlib.dir}/websocket-common-9.2.17.v20160517.jar"/>
+        <pathelement location="${testlib.dir}/xalan-2.7.2.jar"/>
+        <pathelement location="${testlib.dir}/xercesImpl-2.11.0.jar"/>
+        <pathelement location="${testlib.dir}/xml-apis-1.4.01.jar"/>
+        <!-- omitted -->
+    </path>
+
