@@ -1051,6 +1051,24 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - MyBatis
+      - mybatis-3.3.0.jar
+      - mybatis-3.3.1.jar
+      - \
+      - \*
+      - \
+    * - 
+      - mybatis-spring-1.2.3.jar
+      - mybatis-spring-1.2.5.jar
+      - \
+      - \*
+      - \
+    * - 
+      - 
+      - mybatis-typehandlers-jsr310-1.0.1.jar
+      - \
+      - \*
+      - \
 
 
 [Step 4]
@@ -1757,6 +1775,24 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - MyBatis
+      - mybatis-3.3.0-sources.jar
+      - mybatis-3.3.1-sources.jar
+      - \
+      - \*
+      - \
+    * - 
+      - mybatis-spring-1.2.3-sources.jar
+      - mybatis-spring-1.2.5-sources.jar
+      - \
+      - \*
+      - \
+    * - 
+      - 
+      - mybatis-typehandlers-jsr310-1.0.1-sources.jar
+      - \
+      - \*
+      - \
 
 
 [Step 6]
@@ -2012,6 +2048,18 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - MyBatis
+      - mybatis-3.3.0
+      - mybatis-3.3.1
+      - \
+      - \*
+      - \
+    * - 
+      - mybatis-spring-1.2.3
+      - mybatis-spring-1.2.5
+      - \
+      - \*
+      - \
 
 
 [Step 7]
@@ -2268,6 +2316,11 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
       - \*
       - \*
       - \*
+    * - MyBatis
+      - mybatis-typehandlers-jsr310-1.0.1
+      - \
+      - \*
+      - \
 
 
 **[修正方法]**
@@ -2424,6 +2477,10 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
         path="testlib/xml-apis-1.4.01.jar"
         sourcepath="libsrc/xml-apis-1.4.01-sources.jar" />
 
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/mybatis-typehandlers-jsr310-1.0.1.jar"
+        sourcepath="libsrc/mybatis-typehandlers-jsr310-1.0.1-sources.jar" />
+
     <!-- omitted -->
 
 ``build.xml``
@@ -2472,6 +2529,7 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
         <pathelement location="${testlib.dir}/xalan-2.7.2.jar"/>
         <pathelement location="${testlib.dir}/xercesImpl-2.11.0.jar"/>
         <pathelement location="${testlib.dir}/xml-apis-1.4.01.jar"/>
+        <pathelement location="${lib.dir}/mybatis-typehandlers-jsr310-1.0.1.jar"/>
         <!-- omitted -->
     </path>
 
