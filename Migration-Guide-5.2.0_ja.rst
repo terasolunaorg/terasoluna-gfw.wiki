@@ -728,7 +728,7 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
        </configuration>
    </plugin>
 
-
+詳細は[\formatter-maven-plugin ` <http://code.revelc.net/formatter-maven-plugin/formatter-maven-plugin/index.html>`_\ ]を参照してください。
 
 [Step 11] MassagePanelTagの仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
