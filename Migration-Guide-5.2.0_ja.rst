@@ -830,12 +830,24 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - terasoluna-gfw-security-core-5.1.0.RELEASE.jar
+    * - 
+      - terasoluna-gfw-security-core-5.1.0.RELEASE.jar
       - 
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-mybatis3-5.1.0.RELEASE.jar
       - 
+      - \
       - \*
+      - \
+    * - 
+      - terasoluna-gfw-jpa-5.1.0.RELEASE.jar
+      - 
+      - \
       - \*
-      - \*
+      - \
     * - 
       - terasoluna-gfw-security-web-5.1.0.RELEASE.jar
       - terasoluna-gfw-security-web-5.2.0-RELEASE.jar
@@ -925,6 +937,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - spring-webmvc-4.2.7.RELEASE.jar
       - \*
       - \*
+      - \*
+    * - Spring Data JPA
+      - spring-data-jpa-1.9.2.RELEASE.jar
+      - spring-data-jpa-1.9.4.RELEASE.jar
+      - \
+      - \
       - \*
     * - Spring Data Commons
       - spring-data-commons-1.11.2.RELEASE.jar
@@ -1315,6 +1333,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - H2 Database Engine
+      - h2-1.4.190.jar
+      - h2-1.4.192.jar
+      - \
+      - \*
+      - \*
 
 
 [Step 5]
@@ -1445,6 +1469,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - spring-webmvc-4.2.7.RELEASE-sources.jar
       - \*
       - \*
+      - \*
+    * - Spring Data JPA
+      - spring-data-jpa-1.9.2.RELEASE-sources.jar
+      - spring-data-jpa-1.9.4.RELEASE-sources.jar
+      - \
+      - \
       - \*
     * - Spring Security
       - spring-security-acl-4.0.3.RELEASE-sources.jar
@@ -1800,6 +1830,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
+    * - H2 Database Engine
+      - h2-1.4.190-sources.jar
+      - h2-1.4.192-sources.jar
+      - \
+      - \*
+      - \*
 
 
 [Step 6]
@@ -1928,6 +1964,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - spring-webmvc-4.2.7.RELEASE-sources
       - \*
       - \*
+      - \*
+    * - 
+      - spring-data-jpa-1.9.2.RELEASE
+      - spring-data-jpa-1.9.4.RELEASE
+      - \
+      - \
       - \*
     * - Spring Security
       - spring-security-acl-4.0.3.RELEASE
@@ -2067,7 +2109,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
-
+    * - H2 Database Engine
+      - h2-1.4.190
+      - h2-1.4.192
+      - \
+      - \*
+      - \*
 
 [Step 7]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -2088,9 +2135,19 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
       - MB3
       - JPA
     * - TERASOLUNA Server Framework for Java (5.x) Common Library
-      - terasoluna-gfw-jodatime-5.1.0.RELEASE
+      - terasoluna-gfw-security-core-5.1.0.RELEASE
       - \*
       - \*
+      - \*
+    * - 
+      - terasoluna-gfw-mybatis3-5.1.0.RELEASE
+      - \
+      - \*
+      - \
+    * - 
+      - terasoluna-gfw-jpa-5.1.0.RELEASE
+      - \
+      - \
       - \*
 
 **[修正方法]**
@@ -2107,6 +2164,13 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
         path="src/main/webapp/WEB-INF/lib/terasoluna-gfw-security-core-5.1.0.RELEASE.jar"
                 sourcepath="libsrc/terasoluna-gfw-security-core-5.1.0.RELEASE-sources.jar" />
 
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/terasoluna-gfw-mybatis3-5.1.0.RELEASE.jar"
+        sourcepath="libsrc/terasoluna-gfw-mybatis3-5.1.0.RELEASE-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/terasoluna-gfw-jpa-5.1.0.RELEASE.jar"
+        sourcepath="libsrc/terasoluna-gfw-jpa-5.1.0.RELEASE-sources.jar" />
 
 ``build.xml``
 
@@ -2117,8 +2181,12 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
     <path id="build.classpath">
         <!-- omitted -->
         <pathelement location="${lib.dir}/terasoluna-gfw-security-core-5.1.0.RELEASE.jar"/>
+        <pathelement location="${lib.dir}/terasoluna-gfw-mybatis3-5.1.0.RELEASE.jar"/>
+        <pathelement location="${lib.dir}/terasoluna-gfw-jpa-5.1.0.RELEASE.jar"/>
         <!-- omitted -->
     </path>
+
+
 
 
 [Step 8]
@@ -2367,6 +2435,8 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
     <classpathentry kind="lib"
         path="src/main/webapp/WEB-INF/lib/jackson-datatype-jsr310-2.6.7.jar"
         sourcepath="libsrc/jackson-datatype-jsr310-2.6.7-sources.jar" />
+
+    <classpathentry kind="lib"
         path="testlib/cglib-nodep-2.1_3.jar"
         sourcepath="libsrc/cglib-nodep-2.1_3-sources.jar" />
 
@@ -2377,6 +2447,8 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
     <classpathentry kind="lib"
         path="testlib/gson-2.3.1.jar"
         sourcepath="libsrc/gson-2.3.1-sources.jar" />
+
+    <classpathentry kind="lib"
         path="testlib/htmlunit-2.18.jar"
         sourcepath="libsrc/htmlunit-2.18-sources.jar" />
 
