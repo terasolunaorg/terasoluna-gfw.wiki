@@ -819,7 +819,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - 
       - terasoluna-gfw-jodatime-5.1.0.RELEASE.jar
-      - terasoluna-gfw-jodatime-5.2.0-SNAPSHOT.jar
+      - terasoluna-gfw-jodatime-5.2.0-RELEASE.jar
       - \*
       - \*
       - \*
