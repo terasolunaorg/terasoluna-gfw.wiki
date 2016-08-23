@@ -437,7 +437,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 【修正後】
 
 修正後の実装についてはガイドライン
-[\ `HTTP Proxyサーバの設定方法 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#http-proxy>`_\ ]
+[\ `HTTP Proxyサーバの設定方法 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`_\ ]
 を参照してください。
 
 
@@ -452,7 +452,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 **[変更内容]**
 
 詳細は下記ガイドライン
-[\ `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#http>`_\ ]
+[\ `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#exception-handling-http-response-cache>`_\ ]
 を参照してください。
 
 【変更前】
@@ -506,7 +506,7 @@ spring-mvc.xmlに下記設定を追加してください。
    </bean>
 
 
-詳細は、[\ `アクセスポリシーを適用するWebリソースの指定 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/Security/Authorization.html#id9>`_\ ]
+詳細は、[\ `アクセスポリシーを適用するWebリソースの指定 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/Security/Authorization.html#access-policy-designate-web-resource>`_\ ]
 Warningを参照してください。
 
 
@@ -524,7 +524,8 @@ Warningを参照してください。
 
 \ ``authentication-failure-url`` \属性に遷移先のパスを明示的に指定する必要がなくなりました。
 
-詳細は、[\ `定義方法による挙動の差異 <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#id11>`_\ ]
+詳細は、認証失敗時のレスポンス
+[\ `定義方法による挙動の差異 <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationscreenflowonfailuredefaultbehavior>`_\ ]
 を参照してください。
 
 
@@ -770,7 +771,7 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
  \ ``@TransactionTokenCheck``\ のtype属性に\ ``TransactionTokenType.CHECK``\ が追加されました。
 
 詳細は、
-\ `@TransactionTokenCheckアノテーションの属性について <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/DoubleSubmitProtection.html#transactiontokencheck>`_\
+\ `@TransactionTokenCheckアノテーションの属性について <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`_\
 の項番3、typeの\ ``CHECK``\ を参照してください。
 
 
