@@ -797,7 +797,7 @@ Eclipse WTP Project使用時のライブラリ更新
 
 [Step 1]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-`Eclipse WTP Project of 5.1.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.1.0.RELEASE>`_ をダウンロードしてください。
+`Eclipse WTP Project of 5.2.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.2.0.RELEASE>`_ をダウンロードしてください。
 
 [Step 2]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
