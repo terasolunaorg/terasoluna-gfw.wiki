@@ -497,15 +497,17 @@ spring-mvc.xmlに下記設定を追加してください。
 
    <mvc:annotation-driven>
       <!-- omitted -->
-      <!-- workarround to CVE-2016-5007. -->
       <mvc:path-matching path-matcher="pathMatcher" />
    </mvc:annotation-driven>
 
 
-   <!-- Setting PathMatcher. -->
    <bean id="pathMatcher" class="org.springframework.util.AntPathMatcher">
        <property name="trimTokens" value="false" />
    </bean>
+
+
+詳細は、[\ `アクセスポリシーを適用するWebリソースの指定 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/Security/Authorization.html#id9>`_\ ]
+Warningを参照してください。
 
 
 [Step 5] Spring Securityのauthentication-failure-url改善に伴う修正
