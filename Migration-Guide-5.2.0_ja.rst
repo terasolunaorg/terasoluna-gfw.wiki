@@ -634,6 +634,8 @@ SpringのApplicationContextの終了処理時に呼び出されるメソッド�
 
 pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
 
+* 設定例
+
 .. code-block:: xml
 
    <plugin>
@@ -641,8 +643,7 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
        <artifactId>formatter-maven-plugin</artifactId>
        <version>${formatter-maven-plugin.version}</version>
        <configuration>
-           <configFile>${your voluntary directory}/formatter.xml
-           </configFile>
+           <configFile>${project.basedir}/../eclipse/formatter.xml</configFile>     <!-- ### formatter.xmlのディレクトリを指定 ### -->
            <lineEnding>CRLF</lineEnding>
        </configuration>
    </plugin>
