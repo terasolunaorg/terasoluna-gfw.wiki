@@ -819,7 +819,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - 
       - terasoluna-gfw-jodatime-5.1.0.RELEASE.jar
-      - terasoluna-gfw-jodatime-5.2.0-RELEASE.jar
+      - terasoluna-gfw-jodatime-5.2.0.RELEASE.jar
       - \*
       - \*
       - \*
@@ -843,19 +843,19 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - 
       - terasoluna-gfw-security-web-5.1.0.RELEASE.jar
-      - terasoluna-gfw-security-web-5.2.0-RELEASE.jar
+      - terasoluna-gfw-security-web-5.2.0.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
       - terasoluna-gfw-web-5.1.0.RELEASE.jar
-      - terasoluna-gfw-web-5.2.0-RELEASE.jar
+      - terasoluna-gfw-web-5.2.0.RELEASE.jar
       - \*
       - \*
       - \*
     * - 
       - terasoluna-gfw-web-jsp-5.1.0.RELEASE.jar
-      - terasoluna-gfw-web-jsp-5.2.0-RELEASE.jar
+      - terasoluna-gfw-web-jsp-5.2.0.RELEASE.jar
       - \*
       - \*
       - \*
@@ -1351,31 +1351,31 @@ Eclipseが起動している場合、Eclipseを終了します。
       - JPA
     * - TERASOLUNA Server Framework for Java (5.x) Common Library
       - terasoluna-gfw-common-5.1.0.RELEASE-sources.jar
-      - terasoluna-gfw-common-5.2.0-RELEASE-sources.jar
+      - terasoluna-gfw-common-5.2.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * - 
       - terasoluna-gfw-jodatime-5.1.0.RELEASE-sources.jar
-      - terasoluna-gfw-jodatime-5.2.0-RELEASE-sources.jar
+      - terasoluna-gfw-jodatime-5.2.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * - 
       - terasoluna-gfw-security-web-5.1.0.RELEASE-sources.jar
-      - terasoluna-gfw-security-web-5.2.0-RELEASE-sources.jar
+      - terasoluna-gfw-security-web-5.2.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * - 
       - terasoluna-gfw-web-5.1.0.RELEASE-sources.jar
-      - terasoluna-gfw-web-5.2.0-RELEASE-sources.jar
+      - terasoluna-gfw-web-5.2.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
     * - 
       - terasoluna-gfw-web-jsp-5.1.0.RELEASE-sources.jar
-      - terasoluna-gfw-web-jsp-5.2.0-RELEASE-sources.jar
+      - terasoluna-gfw-web-jsp-5.2.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
@@ -1852,7 +1852,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - JPA
     * - TERASOLUNA Server Framework for Java (5.x) Common Library
       - terasoluna-gfw-common-5.1.0.RELEASE
-      - terasoluna-gfw-common-5..0.RELEASE
+      - terasoluna-gfw-common-5.2.0.RELEASE
       - \*
       - \*
       - \*
