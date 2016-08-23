@@ -2408,6 +2408,21 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
 
     <!-- omitted -->
 
+    <classpathentry kind="lib"
+        path="testlib/commons-logging-1.2.jar"
+        sourcepath="libsrc/commons-logging-1.2-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/mybatis-typehandlers-jsr310-1.0.1.jar"
+        sourcepath="libsrc/mybatis-typehandlers-jsr310-1.0.1-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/jackson-datatype-jsr310-2.6.7.jar"
+        sourcepath="libsrc/jackson-datatype-jsr310-2.6.7-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/cglib-nodep-2.1_3.jar"
+        sourcepath="libsrc/cglib-nodep-2.1_3-sources.jar" />
      <classpathentry kind="lib"
         path="testlib/httpclient-4.5.2.jar"
         sourcepath="libsrc/httpclient-4.5.2-sources.jar" />
@@ -2427,18 +2442,6 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
     <classpathentry kind="lib"
         path="testlib/commons-exec-1.3.jar"
         sourcepath="libsrc/commons-exec-1.3-sources.jar" />
-
-    <classpathentry kind="lib"
-        path="testlib/commons-logging-1.2.jar"
-        sourcepath="libsrc/commons-logging-1.2-sources.jar" />
-
-    <classpathentry kind="lib"
-        path="src/main/webapp/WEB-INF/lib/jackson-datatype-jsr310-2.6.7.jar"
-        sourcepath="libsrc/jackson-datatype-jsr310-2.6.7-sources.jar" />
-
-    <classpathentry kind="lib"
-        path="testlib/cglib-nodep-2.1_3.jar"
-        sourcepath="libsrc/cglib-nodep-2.1_3-sources.jar" />
 
     <classpathentry kind="lib"
         path="testlib/cssparser-0.9.16.jar"
@@ -2556,10 +2559,6 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
         path="testlib/xml-apis-1.4.01.jar"
         sourcepath="libsrc/xml-apis-1.4.01-sources.jar" />
 
-    <classpathentry kind="lib"
-        path="src/main/webapp/WEB-INF/lib/mybatis-typehandlers-jsr310-1.0.1.jar"
-        sourcepath="libsrc/mybatis-typehandlers-jsr310-1.0.1-sources.jar" />
-
     <!-- omitted -->
 
 ``build.xml``
@@ -2571,6 +2570,7 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
     <path id="build.classpath">
         <!-- omitted -->
         <pathelement location="${lib.dir}/jackson-datatype-jsr310-2.6.7.jar"/>
+        <pathelement location="${lib.dir}/mybatis-typehandlers-jsr310-1.0.1.jar"/>
         <pathelement location="${testlib.dir}/cglib-nodep-2.1_3.jar"/>
         <pathelement location="${testlib.dir}/commons-codec-1.10.jar"/>
         <pathelement location="${testlib.dir}/commons-exec-1.3.jar"/>
@@ -2608,7 +2608,6 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
         <pathelement location="${testlib.dir}/xalan-2.7.2.jar"/>
         <pathelement location="${testlib.dir}/xercesImpl-2.11.0.jar"/>
         <pathelement location="${testlib.dir}/xml-apis-1.4.01.jar"/>
-        <pathelement location="${lib.dir}/mybatis-typehandlers-jsr310-1.0.1.jar"/>
         <!-- omitted -->
     </path>
 
