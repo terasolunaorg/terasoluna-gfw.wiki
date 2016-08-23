@@ -846,8 +846,8 @@ Eclipseが起動している場合、Eclipseを終了します。
       - terasoluna-gfw-jpa-5.1.0.RELEASE.jar
       - 
       - \
-      - \*
       - \
+      - \*
     * - 
       - terasoluna-gfw-security-web-5.1.0.RELEASE.jar
       - terasoluna-gfw-security-web-5.2.0-RELEASE.jar
