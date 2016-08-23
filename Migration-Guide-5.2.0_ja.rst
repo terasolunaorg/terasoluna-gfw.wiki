@@ -748,7 +748,7 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
 **[備考]**
 
 \ ``TransactionTokenContext``\ が提供していたアプリケーション向けAPIを使用した場合、
-\ ``TransactionToken``\ を正しい状態に維持できなくなるなど、フレームワーク内部の挙動に影響を及ぼすような作り込ができてしまうことから、
+\ ``TransactionToken``\ を正しい状態に維持できなくなるなど、フレームワーク内部の挙動に影響を及ぼすような作り込みができてしまうことから、
 当該APIを利用しないことを推奨します。
 
 
