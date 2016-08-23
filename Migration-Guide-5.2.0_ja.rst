@@ -697,47 +697,39 @@ Maven Projectを利用している場合、この手順の適用は必須です�
 
 該当箇所全てに対して修正を実施してください。
 
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.15\linewidth}
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}
 .. list-table::
     :header-rows: 1
-    :widths: 10 30 30 15
+    :widths: 10 30 30
 
     * - 項番
       - 変更対象文字
       - 変更文字
-      - type追加
     * - 1.
       - terasoluna-gfw-common
       - terasoluna-gfw-common-dependencies
-      - \*
     * - 2.
       - terasoluna-gfw-jodatime
       - terasoluna-gfw-jodatime-dependencies
-      - \*
     * - 3.
       - terasoluna-gfw-web
       - terasoluna-gfw-web-dependencies
-      - \*
     * - 4.
       - terasoluna-gfw-web-jsp
       - terasoluna-gfw-web-jsp-dependencies
-      - \*
     * - 5.
       - terasoluna-gfw-security-web
       - terasoluna-gfw-security-web-dependencies
-      - \*
     * - 6.
       - terasoluna-gfw-security-core
       - terasoluna-gfw-security-core-dependencies
-      - \*
     * - 7.
       - terasoluna-gfw-mybatis3
       - terasoluna-gfw-mybatis3-dependencies
-      - \*
     * - 8.
       - terasoluna-gfw-jpa
       - terasoluna-gfw-jpa-dependencies
-      - \*
+
 
 * 修正例
 
