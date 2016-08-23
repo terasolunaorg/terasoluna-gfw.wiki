@@ -1603,8 +1603,14 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - Jetty
+      - 
       - jetty-io-9.2.17.v20160517-sources.jar
-      - jetty-io-9.2.17.v20160517-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - jetty-util-9.2.17.v20160517-sources.jar
       - \*
       - \*
       - \*
