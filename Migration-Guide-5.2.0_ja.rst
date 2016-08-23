@@ -244,12 +244,12 @@ Date and Time API（JSR-310）への対応
       - MavenSingle Project
       - EclipseWTP Project
     * - 8.
-      - \ ``taglibs-standard-jstlel``\ の追加
-      - **Required by case**
-      - **Required by case**
+      - 共通ライブラリのプロジェクト構造変更に伴う設定更新
+      - **Required**
+      - **Required**
       - **-**
     * - 9.
-      - formatterの設定更新
+      - \ ``taglibs-standard-jstlel``\ の追加
       - **Required by case**
       - **Required by case**
       - **-**
@@ -259,15 +259,15 @@ Date and Time API（JSR-310）への対応
       - **Required by case**
       - **Required by case**
     * - 11.
+      - formatterの設定更新
+      - **Required by case**
+      - **Required by case**
+      - **-**
+    * - 12.
       - \ ``TransactionTokenContext``\ の非推奨化に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 12.
-      - 共通ライブラリのプロジェクト構造変更に伴う設定更新
-      - **Optional**
-      - **Optional**
-      - **-**
     * - 13.
       - \ ``@TransactionTokenCheck``\のtype属性、\ ``TransactionTokenType.CHECK``\ の追加に伴う修正
       - **Optional**
@@ -598,90 +598,7 @@ SpringのApplicationContextの終了処理時に呼び出されるメソッド�
    </bean>
 
 
-[Step 8] taglibs-standard-jstlelの追加
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-**[手順が必要なケース]**
-
-* APサーバがTomcatでJSPを使用している場合、修正が必要です。
-
-**[修正方法]**
-
-以下の通り\ ``taglibs-standard-jstlel``\ を\ ``dependency``\ に追加してください。
-
-【修正後】
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
-* (\ ``$YOUR_SINGLE_PROJECT/pom.xml``\ )
-
-.. code-block:: xml
-
-   <dependency>
-       <groupId>org.apache.taglibs</groupId>
-       <artifactId>taglibs-standard-jstlel</artifactId>
-   </dependency>
-
-
-[Step 9] formatterの設定更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.2.0から、共通ライブラリのプロジェクト構造が変更になり、
-\ ``formatter-maven-plugin``\がブランクプロジェクトから参照できなくなりました。
-
-**[手順が必要なケース]**
-
-* ブランクプロジェクトから\ ``formatter-maven-plugin``\ を使用していた場合、修正が必要です。
-
-**[修正方法]**
-
-pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
-
-* 設定例
-
-.. code-block:: xml
-
-   <plugin>
-       <groupId>net.revelc.code</groupId>
-       <artifactId>formatter-maven-plugin</artifactId>
-       <version>${formatter-maven-plugin.version}</version>
-       <configuration>
-           <configFile>${project.basedir}/../eclipse/formatter.xml</configFile>     <!-- ### formatter.xmlのディレクトリを指定 ### -->
-           <lineEnding>CRLF</lineEnding>
-       </configuration>
-   </plugin>
-
-詳細は[\formatter-maven-plugin ` <http://code.revelc.net/formatter-maven-plugin/formatter-maven-plugin/index.html>`_\ ]を参照してください。
-
-
-[Step 10] MassagePanelTagの仕様変更に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-**[手順が必要なケース]**
-
-* \ ``MassagePanelTag``\ の仕様を意識したテスト等の実装を行っている場合、修正が必要です。
-
-**[仕様変更内容]**
-
-値が空の場合、\ ``<div/>``\ を出力していましたが、
-空の場合でも完全タグ\ ``<div></div>``\ を出力するように変更しました。
-
-詳細は以下を参照してください。
-* [\ `#554 <https://github.com/terasolunaorg/terasoluna-gfw/issues/554>`_\ ] MessagePanelTag doesn't close with </div> when it's empty
-
-
-[Step 11] TransactionTokenContextの非推奨化に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.2.0から、\ ``TransactionTokenContext``\ が非推奨になりました。
-
-**[手順が必要なケース]**
-
-* \ ``TransactionTokenContext``\を使用していた場合、使用しないよう修正が必要です。
-
-**[備考]**
-
-\ ``TransactionTokenContext``\ が提供していたアプリケーション向けAPIを使用した場合、
-\ ``TransactionToken``\ を正しい状態に維持できなくなるなど、フレームワーク内部の挙動に影響を及ぼすような作り込ができてしまうことから、
-当該APIを利用しないことを推奨します。
-
-
-[Step 12] 共通ライブラリのプロジェクト構造変更に伴う設定更新
+[Step 8] 共通ライブラリのプロジェクト構造変更に伴う設定更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.0から、共通ライブラリのプロジェクト構造が変更されたことに伴って、
 設定ファイルを更新する必要があります。
@@ -757,6 +674,89 @@ terasoluna-gfw-commonの場合下記のように修正を行ってください�
        <artifactId>terasoluna-gfw-common-dependencies</artifactId>    <!-- ### 修正箇所 ### -->
        <type>pom</type>    <!-- ### 追加箇所 ### -->
    </dependency>
+
+
+[Step 9] taglibs-standard-jstlelの追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**[手順が必要なケース]**
+
+* APサーバがTomcatでJSPを使用している場合、修正が必要です。
+
+**[修正方法]**
+
+以下の通り\ ``taglibs-standard-jstlel``\ を\ ``dependency``\ に追加してください。
+
+【修正後】
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
+* (\ ``$YOUR_SINGLE_PROJECT/pom.xml``\ )
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>org.apache.taglibs</groupId>
+       <artifactId>taglibs-standard-jstlel</artifactId>
+   </dependency>
+
+
+[Step 10] MassagePanelTagの仕様変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**[手順が必要なケース]**
+
+* \ ``MassagePanelTag``\ の仕様を意識したテスト等の実装を行っている場合、修正が必要です。
+
+**[仕様変更内容]**
+
+値が空の場合、\ ``<div/>``\ を出力していましたが、
+空の場合でも完全タグ\ ``<div></div>``\ を出力するように変更しました。
+
+詳細は以下を参照してください。
+* [\ `#554 <https://github.com/terasolunaorg/terasoluna-gfw/issues/554>`_\ ] MessagePanelTag doesn't close with </div> when it's empty
+
+
+[Step 11] formatterの設定更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.2.0から、共通ライブラリのプロジェクト構造が変更になり、
+\ ``formatter-maven-plugin``\がブランクプロジェクトから参照できなくなりました。
+
+**[手順が必要なケース]**
+
+* ブランクプロジェクトから\ ``formatter-maven-plugin``\ を使用していた場合、修正が必要です。
+
+**[修正方法]**
+
+pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
+
+* 設定例
+
+.. code-block:: xml
+
+   <plugin>
+       <groupId>net.revelc.code</groupId>
+       <artifactId>formatter-maven-plugin</artifactId>
+       <version>${formatter-maven-plugin.version}</version>
+       <configuration>
+           <configFile>${project.basedir}/../eclipse/formatter.xml</configFile>     <!-- ### formatter.xmlのディレクトリを指定 ### -->
+           <lineEnding>CRLF</lineEnding>
+       </configuration>
+   </plugin>
+
+詳細は[\formatter-maven-plugin ` <http://code.revelc.net/formatter-maven-plugin/formatter-maven-plugin/index.html>`_\ ]を参照してください。
+
+
+[Step 12] TransactionTokenContextの非推奨化に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.2.0から、\ ``TransactionTokenContext``\ が非推奨になりました。
+
+**[手順が必要なケース]**
+
+* \ ``TransactionTokenContext``\を使用していた場合、使用しないよう修正が必要です。
+
+**[備考]**
+
+\ ``TransactionTokenContext``\ が提供していたアプリケーション向けAPIを使用した場合、
+\ ``TransactionToken``\ を正しい状態に維持できなくなるなど、フレームワーク内部の挙動に影響を及ぼすような作り込ができてしまうことから、
+当該APIを利用しないことを推奨します。
 
 
 [Step 13] @TransactionTokenCheckのtype属性、TransactionTokenType.CHECKの追加に伴う修正
