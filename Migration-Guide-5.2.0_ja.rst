@@ -13,7 +13,6 @@
 5.2.0での主な変更点は以下の通りです。
 
 .. migration_overview_5.2.0_spring_fw:
-.. migration_overview_5.2.0_spring_security:
 .. migration_overview_5.2.0_spring_io
 .. migration_overview_5.2.0_mybatis:
 .. migration_overview_5.2.0_jsr310:
@@ -28,14 +27,6 @@ Spring Frameworkを4.2.7へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.0から、Spring Framework 4.2.7.RELEASEへ更新しました。
 
-
-.. _migration_overview_5.2.0_spring_security:
-
-Spring Securityを4.0.4更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.2.0から、Spring Securityを4.0.4.RELEASEへ更新しました。
-
-
 .. _migration_overview_5.2.0_spring_io:
 
 Spring IO Platformを2.0.6へ更新
@@ -46,6 +37,7 @@ Spring IO Platformを2.0.6へ更新
 
 結果として以下のライブラリも更新しました。
 
+* Spring Securityを4.0.4.RELEASEへ更新
 * Spring Data Commonsを1.11.4RELEASEへ更新
 * Spring Data JPAを1.9.4.RELEASEへ更新
 * AspectJを1.8.9へ更新
