@@ -2241,6 +2241,11 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
       - \*
       - \*
       - \*
+    * - Code Generation Library
+      - cglib-nodep-2.1_3
+      - \*
+      - \*
+      - \*
     * - CSS Parser
       - cssparser-0.9.16
       - \*
@@ -2408,21 +2413,6 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
 
     <!-- omitted -->
 
-    <classpathentry kind="lib"
-        path="testlib/commons-logging-1.2.jar"
-        sourcepath="libsrc/commons-logging-1.2-sources.jar" />
-
-    <classpathentry kind="lib"
-        path="src/main/webapp/WEB-INF/lib/mybatis-typehandlers-jsr310-1.0.1.jar"
-        sourcepath="libsrc/mybatis-typehandlers-jsr310-1.0.1-sources.jar" />
-
-    <classpathentry kind="lib"
-        path="src/main/webapp/WEB-INF/lib/jackson-datatype-jsr310-2.6.7.jar"
-        sourcepath="libsrc/jackson-datatype-jsr310-2.6.7-sources.jar" />
-
-    <classpathentry kind="lib"
-        path="testlib/cglib-nodep-2.1_3.jar"
-        sourcepath="libsrc/cglib-nodep-2.1_3-sources.jar" />
      <classpathentry kind="lib"
         path="testlib/httpclient-4.5.2.jar"
         sourcepath="libsrc/httpclient-4.5.2-sources.jar" />
@@ -2442,6 +2432,18 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
     <classpathentry kind="lib"
         path="testlib/commons-exec-1.3.jar"
         sourcepath="libsrc/commons-exec-1.3-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/commons-logging-1.2.jar"
+        sourcepath="libsrc/commons-logging-1.2-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/jackson-datatype-jsr310-2.6.7.jar"
+        sourcepath="libsrc/jackson-datatype-jsr310-2.6.7-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/cglib-nodep-2.1_3.jar"
+        sourcepath="libsrc/cglib-nodep-2.1_3-sources.jar" />
 
     <classpathentry kind="lib"
         path="testlib/cssparser-0.9.16.jar"
@@ -2559,6 +2561,10 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
         path="testlib/xml-apis-1.4.01.jar"
         sourcepath="libsrc/xml-apis-1.4.01-sources.jar" />
 
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/mybatis-typehandlers-jsr310-1.0.1.jar"
+        sourcepath="libsrc/mybatis-typehandlers-jsr310-1.0.1-sources.jar" />
+
     <!-- omitted -->
 
 ``build.xml``
@@ -2569,26 +2575,24 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
 
     <path id="build.classpath">
         <!-- omitted -->
-        <pathelement location="${lib.dir}/jackson-datatype-jsr310-2.6.7.jar"/>
-        <pathelement location="${lib.dir}/mybatis-typehandlers-jsr310-1.0.1.jar"/>
-        <pathelement location="${testlib.dir}/cglib-nodep-2.1_3.jar"/>
+        <pathelement location="${testlib.dir}/httpclient-4.5.2.jar"/>
+        <pathelement location="${testlib.dir}/httpcore-4.4.5.jar"/>
+        <pathelement location="${testlib.dir}/httpmime-4.5.2.jar"/>
         <pathelement location="${testlib.dir}/commons-codec-1.10.jar"/>
         <pathelement location="${testlib.dir}/commons-exec-1.3.jar"/>
         <pathelement location="${testlib.dir}/commons-logging-1.2.jar"/>
+        <pathelement location="${lib.dir}/jackson-datatype-jsr310-2.6.7.jar"/>
+        <pathelement location="${testlib.dir}/cglib-nodep-2.1_3.jar"/>
         <pathelement location="${testlib.dir}/cssparser-0.9.16.jar"/>
         <pathelement location="${testlib.dir}/gson-2.3.1.jar"/>
         <pathelement location="${testlib.dir}/htmlunit-2.18.jar"/>
         <pathelement location="${testlib.dir}/htmlunit-core-js-2.17.jar"/>
-        <pathelement location="${testlib.dir}/httpclient-4.5.2.jar"/>
-        <pathelement location="${testlib.dir}/httpcore-4.4.5.jar"/>
-        <pathelement location="${testlib.dir}/httpmime-4.5.2.jar"/>
         <pathelement location="${testlib.dir}/jetty-io-9.2.17.v20160517.jar"/>
         <pathelement location="${testlib.dir}/jetty-util-9.2.17.v20160517.jar"/>
         <pathelement location="${testlib.dir}/jna-4.1.0.jar"/>
         <pathelement location="${testlib.dir}/jna-platform-4.1.0.jar"/>
         <pathelement location="${testlib.dir}/nekohtml-1.9.22.jar"/>
         <pathelement location="${testlib.dir}/netty-3.5.2.Final.jar"/>
-        <pathelement location="${testlib.dir}/sac-1.3.jar"/>
         <pathelement location="${testlib.dir}/sac-1.3.jar"/>
         <pathelement location="${testlib.dir}/selenium-api-2.46.0.jar"/>
         <pathelement location="${testlib.dir}/selenium-chrome-driver-2.46.0.jar"/>
@@ -2608,6 +2612,7 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
         <pathelement location="${testlib.dir}/xalan-2.7.2.jar"/>
         <pathelement location="${testlib.dir}/xercesImpl-2.11.0.jar"/>
         <pathelement location="${testlib.dir}/xml-apis-1.4.01.jar"/>
+        <pathelement location="${lib.dir}/mybatis-typehandlers-jsr310-1.0.1.jar"/>
         <!-- omitted -->
     </path>
 
