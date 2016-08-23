@@ -691,8 +691,8 @@ Maven Projectを利用している場合、この手順の適用は必須です�
 
 **[修正方法]**
 
-* \ ``pom.xml``\ の\ ``dependency``\ を下記表の通り置換する
-* 置換した\ ``dependency``\ に\ ``type=pom``\ を追加する
+* \ ``pom.xml``\ の\ ``dependency``\ を下記表の通り変更する
+* 変更した\ ``dependency``\ に\ ``type=pom``\ を追加する
 
 該当箇所全てに対して修正を実施してください。
 
@@ -702,8 +702,8 @@ Maven Projectを利用している場合、この手順の適用は必須です�
     :widths: 10 30 30 15
 
     * - 項番
-      - 置換対象文字
-      - 置換文字
+      - 変更対象文字
+      - 変更文字
       - type追加
     * - 1.
       - terasoluna-gfw-common
