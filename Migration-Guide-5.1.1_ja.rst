@@ -328,16 +328,43 @@ Warningを参照してください。
 [Step 4] CVE-2016-3092 Apache Commons Fileuploadの脆弱性解決のための設定
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 下記脆弱性への対処が必要な場合があります。
+
 [\ `CVE-2016-3092 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-3092>`_\ ] Apache Commons Fileupload information disclosure vulnerability
 
 **[手順が必要なケース]**
 
-Tomcatを使用する場合、7.0系は7.0.70以上、8.0系は8.0.36以上、8.5系は8.5.3以上を使用する必要があります。
+5.1.1が準拠しているSpring IO Platform 2.0.1.RELEASEで管理されているバージョンの\ ``Apache Commons Fileupload``\ を使用した場合、
+CVE-2016-3092で報告されている脆弱性が発生します。
 
-条件を満たしていない場合、上記バージョンを満たすTomcatを使用してください。
+また、独自に\ ``Apache Commons Fileupload``\ のバージョンを変更して使用している場合も同様です。
 
 詳細は[\ `File Upload Warning <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_\ ]
 を参照してください。
+
+**[修正方法]**
+
+\ ``Apache Commons Fileupload``\ を使用する場合、バージョン1.3.2以上を使用します。
+
+【修正前】
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>commons-fileupload</groupId>
+       <artifactId>commons-fileupload</artifactId>
+       <version>1.3.1</version>
+   </dependency>
+
+【修正後】
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>commons-fileupload</groupId>
+       <artifactId>commons-fileupload</artifactId>
+       <version>1.3.2</version>
+   </dependency>
+
 
 [Step 5] SqlSessionTemplateをBean定義すると、アプリケーション終了時にWARNログが出力されるバグの解消に伴う暫定対処解除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
