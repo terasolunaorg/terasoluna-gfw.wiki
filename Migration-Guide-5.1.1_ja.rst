@@ -257,7 +257,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 **[修正方法]**
 
-\ ``RestTemplate``\ 毎にHTTP Proxyサーバの設定を行うことのできる\ ``RequestFactory``\ プロパティに設定するよう修正を行ってください。
+\ ``SimpleClientHttpRequestFactory``\ または\ ``HttpComponentsClientHttpRequestFactory``\ を使用し、
+\ ``RestTemplate``\ 毎にHTTP Proxyサーバの設定を行うよう修正を行ってください。
 
 【修正前】
 
