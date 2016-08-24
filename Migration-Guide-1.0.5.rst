@@ -85,8 +85,8 @@ Migration procedures are as follows.
     :header-rows: 1
     :widths: 10 45 15 15 15
 
-    * - ステップ
-      - 手順
+    * - Step
+      - Procedure
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
@@ -196,7 +196,7 @@ For update procedures, refer to \ :ref:`Eclipse_WTP_Project`\.
 
 [Step 2] Remove the security vulnerability([CVE-2016-5007] MVC Path Matching Inconsistency)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Change settings for removing the security vulnerability[\ `(CVE-2016-5007) <https://pivotal.io/security/cve-2016-5007>`_\ ].
+Change settings for removing the security vulnerability [\ `(CVE-2016-5007) <https://pivotal.io/security/cve-2016-5007>`_\ ].
 
 **[Procedure's required cases]**
 
@@ -236,11 +236,9 @@ in \ `Access authorization <http://terasolunaorg.github.io/guideline/1.0.5.RELEA
 
 |
 
-[Step 3] CVE-2016-3092 Apache Commons Fileuploadの脆弱性解決のための設定
+[Step 3] Remove the security vulnerability ([CVE-2016-3092] Apache Commons Fileupload)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-下記脆弱性への対処が必要な場合があります。
-
-[\ `CVE-2016-3092 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-3092>`_\ ] Apache Commons Fileupload information disclosure vulnerability
+It may be necessary to apply this procedure for removing the security vulnerability [\ `CVE-2016-3092 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-3092>`_\ ].
 
 **[Procedure's required cases]**
 
