@@ -74,8 +74,8 @@ Date and Time API（JSR-310）への対応
 5.2.0から、共通ライブラリのプロジェクト構造を変更しました。
 詳細は以下を参照してください。
 
-* \ `共通ライブラリの構成要素 5.1.0 <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Overview/FrameworkStack.html#frameworkstack-common-library>`_\
-* \ `共通ライブラリの構成要素 5.2.0 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/Overview/FrameworkStack.html#frameworkstack-common-library>`_\
+* 共通ライブラリの構成要素 5.1.0 ( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/Overview/FrameworkStack.html#frameworkstack-common-library>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Overview/FrameworkStack.html#frameworkstack-common-library>`__ )
+* 共通ライブラリの構成要素 5.2.0 ( `English <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/en/Overview/FrameworkStack.html#frameworkstack-common-library>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/Overview/FrameworkStack.html#frameworkstack-common-library>`__ )
 
 .. _migration_overview_5.2.0_gfw_function:
 
@@ -429,9 +429,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 【修正後】
 
-修正後の実装についてはガイドライン
-[\ `HTTP Proxyサーバの設定方法 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`_\ ]
-を参照してください。
+修正後の実装についてはガイドラインのHTTP Proxyサーバの設定方法を参照してください。
+( `English <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/en/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`__ )
 
 
 [Step 3] HTTPレスポンスヘッダの変更に伴う修正
@@ -444,9 +443,9 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 **[変更内容]**
 
-詳細は下記ガイドライン
-[\ `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#exception-handling-http-response-cache>`_\ ]
-を参照してください。
+詳細はガイドラインのHTTPレスポンスのキャッシュ制御有無を参照してください。
+( `English <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/en/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#exception-handling-http-response-cache>`__ または  `Japanese <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#exception-handling-http-response-cache>`__ )
+
 
 【変更前】
 
@@ -499,8 +498,8 @@ spring-mvc.xmlに下記設定を追加してください。
    </bean>
 
 
-詳細は、[\ `アクセスポリシーを適用するWebリソースの指定 <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/Security/Authorization.html#access-policy-designate-web-resource>`_\ ]
-Warningを参照してください。
+詳細は、アクセスポリシーを適用するWebリソースの指定のWarningを参照してください。
+( `English <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/en/Security/Authorization.html#access-policy-designate-web-resource>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/Security/Authorization.html#access-policy-designate-web-resource>`__ )
 
 
 [Step 5] Spring Securityのauthentication-failure-url改善に伴う修正
@@ -517,8 +516,8 @@ Warningを参照してください。
 
 \ ``authentication-failure-url`` \属性に遷移先のパスを明示的に指定する必要がなくなりました。
 
-詳細は、[\ `定義方法による挙動の差異 <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#id11>`_\ ]
-を参照してください。
+詳細は、ガイドラインの定義方法による挙動の差異を参照してください。
+( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/Security/Authentication.html#id11>`__ または  `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#id11>`__ )
 
 
 * spring-security.xmlの定義例
@@ -551,8 +550,8 @@ CVE-2016-3092で報告されている脆弱性は発生しません。
 
 意図的に\ ``Apache Commons Fileupload``\ のバージョンを変更する場合は、当該脆弱性が対処されているバージョンを指定してください。
 
-詳細は[\ `File Upload Warning <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_\ ]
-を参照してください。
+詳細はガイドライのFile Upload Warningを参照してください。
+( `English <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/en/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`__ )
 
 
 [Step 7] SqlSessionTemplateをBean定義すると、アプリケーション終了時にWARNログが出力されるバグの解消に伴う暫定対処解除
@@ -762,9 +761,9 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
 
  \ ``@TransactionTokenCheck``\ のtype属性に\ ``TransactionTokenType.CHECK``\ が追加されました。
 
-詳細は、
-\ `@TransactionTokenCheckアノテーションの属性について <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`_\
-の項番3、typeの\ ``CHECK``\ を参照してください。
+詳細は、ガイドラインの@TransactionTokenCheckアノテーションの属性についての項番3、typeの\ ``CHECK``\ を参照してください。
+( `English <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/en/ArchitectureInDetail/WebApplicationDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`__ )
+
 
 
 5.2.0用のAppendix
