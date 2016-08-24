@@ -282,9 +282,9 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 【修正後】
 
-修正後の実装についてはガイドライン
-[\ `HTTP Proxyサーバの設定方法 <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`_\ ]
-を参照してください。
+修正後の実装についてはガイドラインのHTTP Proxyサーバの設定方法を参照してください。
+( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/en/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`__ )
+
 
 [Step 3] [CVE-2016-5007] MVC Path Matching Inconsistencyの脆弱性解決のための設定
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -321,8 +321,8 @@ spring-mvc.xmlに下記設定を追加してください。
    </bean>
 
 
-詳細は、[\ `アクセスポリシーを適用するWebリソースの指定 <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/Security/Authorization.html#access-policy-designate-web-resource>`_\ ]
-Warningを参照してください。
+詳細は、アクセスポリシーを適用するWebリソースの指定のWarningを参照してください。
+( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/en/Security/Authorization.html#access-policy-designate-web-resource>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/Security/Authorization.html#access-policy-designate-web-resource>`__ )
 
 
 [Step 4] CVE-2016-3092 Apache Commons Fileuploadの脆弱性解決のための設定
@@ -338,8 +338,9 @@ CVE-2016-3092で報告されている脆弱性が発生します。
 
 また、独自に\ ``Apache Commons Fileupload``\ のバージョンを変更して使用している場合も同様です。
 
-詳細は[\ `File Upload Warning <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_\ ]
-を参照してください。
+詳細はガイドラインのFile Upload Warningを参照してください。
+( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/en/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`__ )
+
 
 **[修正方法]**
 
@@ -439,9 +440,8 @@ SpringのApplicationContextの終了処理時に呼び出されるメソッド�
 
  \ ``@TransactionTokenCheck``\ のtype属性に\ ``TransactionTokenType.CHECK``\ が追加されました。
 
-詳細は、
-\ `@TransactionTokenCheckアノテーションの属性について <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`_\
-の項番3、typeの\ ``CHECK``\ を参照してください。
+詳細は、ガイドラインの@TransactionTokenCheckアノテーションの属性についての項番3、typeの\ ``CHECK``\ を参照してください。
+( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`__ )
 
 
 5.1.1用のAppendix
