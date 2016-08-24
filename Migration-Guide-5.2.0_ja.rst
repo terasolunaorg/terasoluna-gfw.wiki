@@ -2227,7 +2227,7 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
       - \*
       - \*
     * - 
-      - commons-logging
+      - commons-logging-1.2
       - \*
       - \*
       - \*
