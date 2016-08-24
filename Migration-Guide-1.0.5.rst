@@ -213,7 +213,7 @@ Add the following settings to the spring-mvc.xml.
    </bean>
 
 
-For the detai, please refer to the warning of [\ `Access authorization <http://terasolunaorg.github.io/guideline/1.0.5.RELEASE/ja/Security/Authorization.html#sec-intercept-url>`_\ ]
+For the detail, please refer to the warning of [\ `Access authorization <http://terasolunaorg.github.io/guideline/1.0.5.RELEASE/ja/Security/Authorization.html#sec-intercept-url>`_\ ]
 in [Setting <sec:intercept-url> element].
 
 |
