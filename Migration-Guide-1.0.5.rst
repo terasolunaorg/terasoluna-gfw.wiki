@@ -184,7 +184,7 @@ Change settings for removing the security vulnerability[\ `(CVE-2016-5007) <http
 
 This procedure is required.
 
-**Note, however, that your systems may not operate correctly, if you use a URL with a space.**
+**Note that if URLs contain a space intentionally, your application may not operate as expected when this procedure is applied.**
 
 **[How to fix]**
 
