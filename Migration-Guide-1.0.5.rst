@@ -74,9 +74,9 @@ Migration procedures are as follows.
       - EclipseWTP Project
     * - 2.
       - Remove the security vulnerability([CVE-2016-5007] MVC Path Matching Inconsistency)
-      - Optional
-      - Optional
-      - Optional
+      - **Required**
+      - **Required**
+      - **Required**
 
 
 [Step 1] Update dependency libraries
