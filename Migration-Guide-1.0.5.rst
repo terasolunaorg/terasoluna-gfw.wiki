@@ -60,7 +60,7 @@ Migration procedures are as follows.
       - **Required**
       - **Required**
 
-**[Improved blank projects]**
+**[Spring Security]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
@@ -77,6 +77,24 @@ Migration procedures are as follows.
       - **Required**
       - **Required**
       - **Required**
+
+**[Apache Commons Fileupload]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 3.
+      - Remove the security vulnerability ([\ `CVE-2016-3092 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-3092>`_\ ] Apache Commons Fileupload)
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 [Step 1] Update dependency libraries
@@ -186,7 +204,7 @@ This procedure is required.
 
 **Note that if URLs contain a space intentionally, your application may not operate as expected when this procedure is applied.**
 
-**[How to fix]**
+**[Modification method]**
 
 Add the following settings to the spring-mvc.xml.
 
@@ -215,6 +233,45 @@ Add the following settings to the spring-mvc.xml.
 
 For the detail, please refer to the warning of [Setting <sec:intercept-url> element] 
 in \ `Access authorization <http://terasolunaorg.github.io/guideline/1.0.5.RELEASE/ja/Security/Authorization.html#sec-intercept-url>`_\.
+
+|
+
+[Step 3] CVE-2016-3092 Apache Commons Fileuploadの脆弱性解決のための設定
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+下記脆弱性への対処が必要な場合があります。
+
+[\ `CVE-2016-3092 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-3092>`_\ ] Apache Commons Fileupload information disclosure vulnerability
+
+**[Procedure's required cases]**
+
+Modification is required when \ ``Apache Commons Fileupload``\ (version 1.3.1 or lower) is used.
+
+For the detail, please refer to[\ `File Upload Warning <http://terasolunaorg.github.io/guideline/1.0.5.RELEASE/ja/ArchitectureInDetail/FileUpload.html#overview>`_\ ].
+
+**[Modification method]**
+
+Upgrade \ ``Apache Commons Fileupload``\ to 1.3.2 or later.
+
+**[Before correction]**
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>commons-fileupload</groupId>
+       <artifactId>commons-fileupload</artifactId>
+       <version>1.3.1</version>
+   </dependency>
+
+**[after correction]**
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>commons-fileupload</groupId>
+       <artifactId>commons-fileupload</artifactId>
+       <version>1.3.2</version>
+   </dependency>
+
 
 |
 
