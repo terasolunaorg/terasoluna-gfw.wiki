@@ -516,8 +516,7 @@ Warningを参照してください。
 
 \ ``authentication-failure-url`` \属性に遷移先のパスを明示的に指定する必要がなくなりました。
 
-詳細は、認証失敗時のレスポンス
-[\ `定義方法による挙動の差異 <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationscreenflowonfailuredefaultbehavior>`_\ ]
+詳細は、[\ `定義方法による挙動の差異 <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#id11>`_\ ]
 を参照してください。
 
 
