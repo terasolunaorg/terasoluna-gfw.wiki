@@ -283,7 +283,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 【修正後】
 
 修正後の実装についてはガイドラインのHTTP Proxyサーバの設定方法を参照してください。
-( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/en/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`__ )
+( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/en/ArchitectureInDetail/RestClient.html#restclientproxysettings>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/RestClient.html#restclientproxysettings>`__ )
 
 
 [Step 3] [CVE-2016-5007] MVC Path Matching Inconsistencyの脆弱性解決のための設定
@@ -339,7 +339,7 @@ CVE-2016-3092で報告されている脆弱性が発生します。
 また、独自に\ ``Apache Commons Fileupload``\ のバージョンを変更して使用している場合も同様です。
 
 詳細はガイドラインのFile Upload Warningを参照してください。
-( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/en/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`__ )
+( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/en/ArchitectureInDetail/FileUpload.html#overview>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/FileUpload.html#overview>`__ )
 
 
 **[修正方法]**
