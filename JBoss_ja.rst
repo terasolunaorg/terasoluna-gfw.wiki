@@ -92,11 +92,49 @@ jboss-deployment-structure.xmlの作成と設定
 URIエンコーディングの設定
 ====================================================================================================================
 | JBoss環境において、リクエストパラメータにマルチバイト文字を含む場合、文字化けが発生する。
-| これを回避するためには、以下のURIエンコーディングの設定が必要となる。
+| これを回避するためのには、URIエンコーディングの設定が必要となる。
+| 以下に2つの設定例を示す。
 
-文字コードを固定する場合
+
+URI中のクエリストリングの文字コードに、リクエストの文字コードを適用する場合
 --------------------------------------------------------------------------------
-文字コードを固定するには、\ ``org.apache.catalina.connector.URI_ENCODING``\ を使用する。
+| URI中のクエリストリングの文字コードに、リクエストの文字コードを適用するには、
+| アプリケーションで\ ``ServletRequest#setCharacterEncoding(String)``\ を使用して文字コードを設定し、
+| \ ``org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING=true``\を適用する。
+
+* 設定例
+
+
+.. code-block:: java
+
+   request.setCharacterEncoding("Windows-31J");
+
+|
+
+``{JBOSS_HOME}/standalone/configuration/standalone.xml``
+
+\ ``<extensions>``\ タグの次に以下の設定を追加する
+
+
+.. code-block:: xml
+
+    <!--omitted-->
+    </extensions>
+
+    <system-properties>
+        <property name="org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING" value="true"/>
+    </system-properties>
+
+|
+
+上記例では、"Windows-31J"が適用される。
+
+| 文字コードを設定しない場合は、デフォルトである"ISO-8859-1"が適用されてしまう。
+| \ ``ServletRequest#setCharacterEncoding(String)``\ を使用する場合は、必ずリクエストの文字コードを設定すること。
+
+URI中のクエリストリングの文字コードを直接指定する場合
+--------------------------------------------------------------------------------
+URI中のクエリストリングの文字コードを直接指定するには、\ ``org.apache.catalina.connector.URI_ENCODING``\ を使用する。
 
 * 設定例
 
@@ -118,72 +156,6 @@ URIエンコーディングの設定
 
 上記例では、"UTF-8"が適用される。
 
-
-文字コードを固定／動的に設定する場合
---------------------------------------------------------------------------------
-| 文字コードを固定、もしくは動的に設定する場合、
-| アプリケーションで\ ``ServletRequest#setCharacterEncoding(String)``\ を使用して文字コードを設定し、
-| \ ``org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING=true``\を適用する。
-
-* 設定例
-
-.. code-block:: java
-
-   request.setCharacterEncoding("Windows-31J");
-
-|
-
-
-``{JBOSS_HOME}/standalone/configuration/standalone.xml``
-
-\ ``<extensions>``\ タグの次に以下の設定を追加する
-
-
-.. code-block:: xml
-
-    <!--omitted-->
-    </extensions>
-
-    <system-properties>
-        <property name="org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING" value="true"/>
-    </system-properties>
-
-|
-
-上記例では、"Windows-31J"が適用される。
-\ ``ServletRequest#setCharacterEncoding(String)``\ で文字コードを設定しない場合は、デフォルトである"ISO-8859-1"が適用される。
-
-
-また、\ ``org.apache.catalina.connector.URI_ENCODING``\を使用することで、デフォルト文字コードを設定することができる。
-
-* 設定例
-
-.. code-block:: java
-
-   request.setCharacterEncoding("Windows-31J");
-
-|
-
-
-``{JBOSS_HOME}/standalone/configuration/standalone.xml``
-
-\ ``<extensions>``\ タグの次に以下の設定を追加する
-
-
-.. code-block:: xml
-
-    <!--omitted-->
-    </extensions>
-
-    <system-properties>
-        <property name="org.apache.catalina.connector.URI_ENCODING" value="UTF-8"/>
-        <property name="org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING" value="true"/>
-    </system-properties>
-
-|
-
-上記例では、"Windows-31J"が適用される。
-\ ``ServletRequest#setCharacterEncoding(String)``\ で文字コードを設定しない場合は、設定したデフォルト文字コードである"UTF-8"が適用される。
 
 |
 
