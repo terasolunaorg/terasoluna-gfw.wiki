@@ -196,7 +196,7 @@ For update procedures, refer to \ :ref:`Eclipse_WTP_Project`\.
 
 [Step 2] Remove the security vulnerability([CVE-2016-5007] MVC Path Matching Inconsistency)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Change settings for removing the security vulnerability [\ `(CVE-2016-5007) <https://pivotal.io/security/cve-2016-5007>`_\ ].
+Change settings for removing the security vulnerability [\ `CVE-2016-5007 <https://pivotal.io/security/cve-2016-5007>`_\ ].
 
 **[Procedure's required cases]**
 
@@ -231,8 +231,7 @@ Add the following settings to the spring-mvc.xml.
    </bean>
 
 
-For the detail, please refer to the warning of [Setting <sec:intercept-url> element] 
-in \ `Access authorization <http://terasolunaorg.github.io/guideline/1.0.5.RELEASE/ja/Security/Authorization.html#sec-intercept-url>`_\.
+For the detail, please refer to the warning of [Setting <sec:intercept-url> element] in Access authorization. ( `English <http://terasolunaorg.github.io/guideline/1.0.5.RELEASE/en/Security/Authorization.html#authorization-intercept-url>`__ or `Japanese <http://terasolunaorg.github.io/guideline/1.0.5.RELEASE/ja/Security/Authorization.html#authorization-intercept-url>`__ )
 
 |
 
@@ -244,7 +243,7 @@ It may be necessary to apply this procedure for removing the security vulnerabil
 
 Modification is required when \ ``Apache Commons Fileupload``\ (version 1.3.1 or lower) is used.
 
-For the detail, please refer to[\ `File Upload Warning <http://terasolunaorg.github.io/guideline/1.0.5.RELEASE/ja/ArchitectureInDetail/FileUpload.html#overview>`_\ ].
+For the detail, please refer to the warning File Upload. (  `English <http://terasolunaorg.github.io/guideline/1.0.5.RELEASE/en/ArchitectureInDetail/FileUpload.html#overview>`__ or `Japanese <http://terasolunaorg.github.io/guideline/1.0.5.RELEASE/ja/ArchitectureInDetail/FileUpload.html#overview>`__ )
 
 **[Modification method]**
 
