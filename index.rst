@@ -15,6 +15,7 @@ Contents:
     Migration-Guide-5.0.0_ja
     Migration-Guide-5.0.1
     Migration-Guide-5.0.0
+    Migration-Guide-1.0.5
     Migration-Guide-1.0.4
     Migration-Guide-1.0.3
     Migration-Guide-1.0.2
