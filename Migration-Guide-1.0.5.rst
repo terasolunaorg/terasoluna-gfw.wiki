@@ -16,7 +16,7 @@ Main changes in version 1.0.5 are following.
 * Improved blank projects
 
 
-Updated Spring Framework to 3.2.17
+Updated the Spring Framework to 3.2.17
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 From version 1.0.5, Spring Framework has been updated to 3.2.17.RELEASE.
 
