@@ -932,17 +932,17 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - Spring Data JPA
-      - spring-data-jpa-1.9.2.RELEASE.jar
-      - spring-data-jpa-1.9.4.RELEASE.jar
-      - \
-      - \
-      - \*
     * - Spring Data Commons
       - spring-data-commons-1.11.2.RELEASE.jar
       - spring-data-commons-1.11.4.RELEASE.jar
       - \*
       - \*
+      - \*
+    * - Spring Data JPA
+      - spring-data-jpa-1.9.2.RELEASE.jar
+      - spring-data-jpa-1.9.4.RELEASE.jar
+      - \
+      - \
       - \*
     * - Spring Security
       - spring-security-acl-4.0.3.RELEASE.jar
@@ -1417,12 +1417,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - spring-data-commons-1.11.2.RELEASE-sources.jar
-      - spring-data-commons-1.11.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
       - spring-expression-4.2.4.RELEASE-sources.jar
       - spring-expression-4.2.7.RELEASE-sources.jar
       - \*
@@ -1455,6 +1449,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - 
       - spring-webmvc-4.2.4.RELEASE-sources.jar
       - spring-webmvc-4.2.7.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Spring Data Commons
+      - spring-data-commons-1.11.2.RELEASE-sources.jar
+      - spring-data-commons-1.11.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
@@ -1918,12 +1918,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - spring-data-commons-1.11.2.RELEASE
-      - spring-data-commons-1.11.4.RELEASE
-      - \*
-      - \*
-      - \*
-    * - 
       - spring-expression-4.2.4.RELEASE
       - spring-expression-4.2.7.RELEASE
       - \*
@@ -1956,6 +1950,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - 
       - spring-webmvc-4.2.4.RELEASE-sources
       - spring-webmvc-4.2.7.RELEASE-sources
+      - \*
+      - \*
+      - \*
+    * - Spring Data Commons
+      - spring-data-commons-1.11.2.RELEASE
+      - spring-data-commons-1.11.4.RELEASE
       - \*
       - \*
       - \*
