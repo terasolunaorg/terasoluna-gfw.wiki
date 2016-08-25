@@ -430,7 +430,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 【修正後】
 
 修正後の実装についてはガイドラインのHTTP Proxyサーバの設定方法を参照してください。
-( `English <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/en/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#RestClientProxySettings>`__ )
+( `English <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/en/ArchitectureInDetail/WebServiceDetail/RestClient.html#restclientproxysettings>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.2.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#restclientproxysettings>`__ )
 
 
 [Step 3] HTTPレスポンスヘッダの変更に伴う修正
@@ -517,7 +517,7 @@ spring-mvc.xmlに下記設定を追加してください。
 \ ``authentication-failure-url`` \属性に遷移先のパスを明示的に指定する必要がなくなりました。
 
 詳細は、ガイドラインの定義方法による挙動の差異を参照してください。
-( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/Security/Authentication.html#id11>`__ または  `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#id11>`__ )
+( `English <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/en/Security/Authentication.html#id2>`__ または  `Japanese <http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/Security/Authentication.html#id11>`__ )
 
 
 * spring-security.xmlの定義例
