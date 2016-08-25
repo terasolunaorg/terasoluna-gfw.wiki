@@ -1441,12 +1441,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - spring-security-web-4.0.3.RELEASE-sources.jar
-      - spring-security-web-4.0.4.RELEASE-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
       - spring-tx-4.2.4.RELEASE-sources.jar
       - spring-tx-4.2.7.RELEASE-sources.jar
       - \*
@@ -1494,6 +1488,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - 
+      - spring-security-web-4.0.3.RELEASE-sources.jar
+      - spring-security-web-4.0.4.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
     * - Spring TestContext Framework
       - spring-test-4.2.4.RELEASE-sources.jar
       - spring-test-4.2.7.RELEASE-sources.jar
@@ -1515,36 +1515,6 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - 
       - aspectjweaver-1.8.7-sources.jar
       - aspectjweaver-1.8.9-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Code Generation Library
-      - 
-      - cglib-nodep-2.1_3-sources.jar
-      - \*
-      - \*
-      - \*
-    * - CSS Parser
-      - 
-      - cssparser-0.9.16-sources.jar
-      - \*
-      - \*
-      - \*
-    * - Gson
-      - 
-      - gson-2.3.1-sources.jar
-      - \*
-      - \*
-      - \*
-    * - HtmlUnit
-      - 
-      - htmlunit-2.18-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - 
-      - htmlunit-core-js-2.17-sources.jar
       - \*
       - \*
       - \*
@@ -1611,6 +1581,36 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - 
       - 
       - jackson-datatype-jsr310-2.6.7-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Code Generation Library
+      - 
+      - cglib-nodep-2.1_3-sources.jar
+      - \*
+      - \*
+      - \*
+    * - CSS Parser
+      - 
+      - cssparser-0.9.16-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Gson
+      - 
+      - gson-2.3.1-sources.jar
+      - \*
+      - \*
+      - \*
+    * - HtmlUnit
+      - 
+      - htmlunit-2.18-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - 
+      - htmlunit-core-js-2.17-sources.jar
       - \*
       - \*
       - \*
@@ -1959,7 +1959,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - 
+    * - Spring Data JPA
       - spring-data-jpa-1.9.2.RELEASE
       - spring-data-jpa-1.9.4.RELEASE
       - \
@@ -2255,7 +2255,7 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
       - \*
       - \*
       - \*
-    * - HTML Unit
+    * - 
       - htmlunit-core-js-2.17
       - \*
       - \*
