@@ -77,7 +77,7 @@ Starting WLST console
 
 .. code-block:: none
 
-    $ source <WebLogic_HOME>/server/bin/setWLSEnv.sh
+    $ source <WL_HOME>/server/bin/setWLSEnv.sh
     $ java weblogic.WLST
 
 Run WLST command and set BASIC authentication to OFF
