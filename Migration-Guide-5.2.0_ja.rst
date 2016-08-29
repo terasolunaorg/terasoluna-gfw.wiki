@@ -708,6 +708,7 @@ terasoluna-gfw-commonの場合下記のように修正を行ってください�
 空の場合でも完全タグ\ ``<div></div>``\ を出力するように変更しました。
 
 詳細は以下を参照してください。
+
 * [\ `#554 <https://github.com/terasolunaorg/terasoluna-gfw/issues/554>`_\ ] MessagePanelTag doesn't close with </div> when it's empty
 
 
@@ -722,7 +723,7 @@ terasoluna-gfw-commonの場合下記のように修正を行ってください�
 
 **[修正方法]**
 
-pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
+ブランクプロジェクトのルートpomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
 
 * 設定例
 
@@ -731,14 +732,14 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
    <plugin>
        <groupId>net.revelc.code</groupId>
        <artifactId>formatter-maven-plugin</artifactId>
-       <version>${formatter-maven-plugin.version}</version>
+       <version>0.5.2</version>     <!-- ### 任意のバージョンを指定 ### -->
        <configuration>
            <configFile>${project.basedir}/../eclipse/formatter.xml</configFile>     <!-- ### formatter.xmlのディレクトリを指定 ### -->
            <lineEnding>CRLF</lineEnding>
        </configuration>
    </plugin>
 
-詳細は[\formatter-maven-plugin ` <http://code.revelc.net/formatter-maven-plugin/formatter-maven-plugin/index.html>`_\ ]を参照してください。
+詳細は\ `formatter-maven-plugin <http://code.revelc.net/formatter-maven-plugin/formatter-maven-plugin/index.html>`_\ を参照してください。
 
 
 [Step 12] Seleniumの設定更新
@@ -751,7 +752,7 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
 
 **[修正方法]**
 
-pomに\ ``selenium-java``\ を追加してください。
+ブランクプロジェクトのルートpomに\ ``selenium-java``\ を追加してください。
 
 * 設定例
 
@@ -760,11 +761,11 @@ pomに\ ``selenium-java``\ を追加してください。
    <dependency>
        <groupId>org.seleniumhq.selenium</groupId>
        <artifactId>selenium-java</artifactId>
-       <version>2.46.0</version>
+       <version>2.46.0</version>     <!-- ### 任意のバージョンを指定 ### -->
        <scope>test</scope>
    </dependency>
 
-詳細は[\SeleniumHQ - Maven Information ` <http://docs.seleniumhq.org/download/maven.jsp>`_\ ]を参照してください。
+詳細は\ `SeleniumHQ - Maven Information <http://docs.seleniumhq.org/download/maven.jsp>`_\ を参照してください。
 
 
 [Step 13] TransactionTokenContextの非推奨化に伴う修正
