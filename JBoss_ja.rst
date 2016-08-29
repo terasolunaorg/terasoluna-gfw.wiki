@@ -92,8 +92,23 @@ jboss-deployment-structure.xmlの作成と設定
 URIエンコーディングの設定
 ====================================================================================================================
 | JBoss環境において、リクエストパラメータにマルチバイト文字を含む場合、文字化けが発生する。
-| これを回避するためには、以下のURIエンコーディングの設定が必要となる。
+| これを回避するためのには、以下のURIエンコーディングの設定が必要となる。
 
+#. デフォルトの文字コードを\ ``org.apache.catalina.connector.URI_ENCODING``\ を使用して設定する
+#. さらにリクエストごとに文字コード設定している場合、\ ``org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING``\ を使用してリクエストに文字コードを適用する
+
+設定方法は、以下を参照されたい。
+
+#. \ :ref:`set_encording_default`\ 
+#. \ :ref:`set_encording_request`\ 
+
+.. _set_encording_default:
+
+URIにデフォルトの文字コードを指定する方法
+--------------------------------------------------------------------------------
+\ ``org.apache.catalina.connector.URI_ENCODING``\ を使用し、URIのデフォルトの文字コードを設定する。
+
+* 設定例
 
 ``{JBOSS_HOME}/standalone/configuration/standalone.xml``
 
@@ -102,6 +117,41 @@ URIエンコーディングの設定
 
 .. code-block:: xml
 
+    <!--omitted-->
+    </extensions>
+
+    <system-properties>
+        <property name="org.apache.catalina.connector.URI_ENCODING" value="UTF-8"/>
+    </system-properties>
+
+|
+
+上記例では、"UTF-8"が適用される。
+
+.. _set_encording_request:
+
+URI中のリクエストパラメータの文字コードに、リクエストの文字コードを適用する方法
+--------------------------------------------------------------------------------
+アプリケーションで\ ``ServletRequest#setCharacterEncoding(String)``\を使用してリクエストごとに文字コード設定を行っている場合、
+\ ``org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING``\を使用して、リクエストの文字コードをURIリクエストパラメータに適応させる。
+
+* 設定例
+
+
+.. code-block:: java
+
+   request.setCharacterEncoding("Windows-31J");
+
+|
+
+``{JBOSS_HOME}/standalone/configuration/standalone.xml``
+
+\ ``<extensions>``\ タグの次に以下の設定を追加する
+
+
+.. code-block:: xml
+
+    <!--omitted-->
     </extensions>
 
     <system-properties>
@@ -109,6 +159,13 @@ URIエンコーディングの設定
         <property name="org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING" value="true"/>
     </system-properties>
 
+|
+
+上記例では、"Windows-31J"が適用される。
+
+| リクエストに文字コードを設定しない場合は、\ ``org.apache.catalina.connector.URI_ENCODING``\で指定した"UTF-8"が適用される。
+
+|
 
 ファイルアップロード（Commons FileUpload）の設定
 ====================================================================================================================
