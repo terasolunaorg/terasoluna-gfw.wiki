@@ -51,12 +51,14 @@ jboss-deployment-structure.xmlの作成と設定
                <module name="org.apache.commons.logging" /><!-- (5) -->
            </exclusions>
            <dependencies>
-               <module name="javax.annotation.api" /><!-- (6) -->
-               <module name="javax.servlet.api" /><!-- (7) -->
-               <module name="javax.servlet.jsp.api" /><!-- (7) -->
+               <module name="org.apache.activemq" /><!-- (6) -->
+               <module name="javax.jms.api" /><!-- (6) -->
+               <module name="javax.annotation.api" /><!-- (7) -->
+               <module name="javax.servlet.api" /><!-- (8) -->
+               <module name="javax.servlet.jsp.api" /><!-- (8) -->
            </dependencies>
            <exclude-subsystems>
-             <subsystem name="jpa" /><!-- (8) -->
+             <subsystem name="jpa" /><!-- (9) -->
            </exclude-subsystems>
        </deployment>
    </jboss-deployment-structure>
@@ -82,10 +84,12 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (5)
      - | JBossのApache Commons Loggingライブラリを除外する設定。この設定を行わない場合、アプリケーションログにSpring Frameworkのログが出力されない。
    * - | (6)
-     - | JBossのjavax.annotation.apiライブラリを参照する設定。この設定を行わない場合、\ ``@Resource``\ アノテーションによるインジェクションが動作しない。
+     - | JBossのjavax.jms.apiおよびorg.apache.activemqライブラリを参照する設定。この設定を行わない場合、Connection Factoryの定義に必要なクラスが存在しないため、ClassNotFoundExceptionが発生する。
    * - | (7)
-     - | JBossのServletライブラリを参照する設定。(1)、(2)を合わせて設定すると、必要なServletライブリも除外されてしまうため、参照設定を個別に追加している。
+     - | JBossのjavax.annotation.apiライブラリを参照する設定。この設定を行わない場合、\ ``@Resource``\ アノテーションによるインジェクションが動作しない。
    * - | (8)
+     - | JBossのServletライブラリを参照する設定。(1)、(2)を合わせて設定すると、必要なServletライブリも除外されてしまうため、参照設定を個別に追加している。
+   * - | (9)
      - | JBossのJPAサブシステムが働かないように除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。(O/R MapperとしてJPAを使う場合は本設定が必要)
 
 
