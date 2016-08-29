@@ -2,7 +2,7 @@ Precautions for using WebLogic
 ********************************************************************************
 
 .. list-table:: Version information of check environment
-    :widths: 20 20 20 20 20 20
+    :widths: 12 12 12 12 12 14 14 12
     :header-rows: 1
 
     * - terasoluan-gfw
@@ -19,7 +19,7 @@ Precautions for using WebLogic
       - WebLogic 12.2.1
       - Oracle 12.1.0.2.0
       - Firefox ESR 38 (38.5.0)
-      - postfix 2.6.6
+      - Postfix 2.6.6 + Dovecot 2.0.9
       - ActiveMQ 5.12.3
 
 Adding weblogic.xml

@@ -2,7 +2,7 @@ WebLogicを利用する際の注意点
 ********************************************************************************
 
 .. list-table:: 確認環境のバージョン情報
-    :widths: 20 20 20 20 20 20
+    :widths: 12 12 12 12 12 14 14 12
     :header-rows: 1
 
     * - terasoluan-gfw
@@ -19,7 +19,7 @@ WebLogicを利用する際の注意点
       - WebLogic 12.2.1
       - Oracle 12.1.0.2.0
       - Firefox ESR 38 (38.5.0)
-      - postfix 2.6.6
+      - Postfix 2.6.6 + Dovecot 2.0.9
       - ActiveMQ 5.12.3
 
 weblogic.xmlの追加
