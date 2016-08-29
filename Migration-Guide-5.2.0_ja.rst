@@ -256,11 +256,16 @@ Date and Time API（JSR-310）への対応
       - **Required by case**
       - **-**
     * - 12.
+      - Seleniumの設定更新
+      - **Required by case**
+      - **Required by case**
+      - **-**
+    * - 13.
       - \ ``TransactionTokenContext``\ の非推奨化に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 13.
+    * - 14.
       - \ ``@TransactionTokenCheck``\のtype属性、\ ``TransactionTokenType.CHECK``\ の追加に伴う修正
       - **Optional**
       - **Optional**
@@ -736,7 +741,33 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
 詳細は[\formatter-maven-plugin ` <http://code.revelc.net/formatter-maven-plugin/formatter-maven-plugin/index.html>`_\ ]を参照してください。
 
 
-[Step 12] TransactionTokenContextの非推奨化に伴う修正
+[Step 12] Seleniumの設定更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.2.0から、\ ``Selenium``\の定義を共通ライブラリからブランクプロジェクトへ移動しました。
+
+**[手順が必要なケース]**
+
+* \ ``Selenium``\ を使用していた場合、修正が必要です。
+
+**[修正方法]**
+
+pomに\ ``selenium-java``\ を追加してください。
+
+* 設定例
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>org.seleniumhq.selenium</groupId>
+       <artifactId>selenium-java</artifactId>
+       <version>2.46.0</version>
+       <scope>test</scope>
+   </dependency>
+
+詳細は[\SeleniumHQ - Maven Information ` <http://docs.seleniumhq.org/download/maven.jsp>`_\ ]を参照してください。
+
+
+[Step 13] TransactionTokenContextの非推奨化に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.0から、\ ``TransactionTokenContext``\ が非推奨になりました。
 
@@ -751,7 +782,7 @@ pomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のデ�
 当該APIを利用しないことを推奨します。
 
 
-[Step 13] @TransactionTokenCheckのtype属性、TransactionTokenType.CHECKの追加に伴う修正
+[Step 14] @TransactionTokenCheckのtype属性、TransactionTokenType.CHECKの追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順が必要なケース]**
 
