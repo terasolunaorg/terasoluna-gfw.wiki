@@ -723,21 +723,27 @@ terasoluna-gfw-commonの場合下記のように修正を行ってください�
 
 **[修正方法]**
 
-ブランクプロジェクトのルートpomに\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
+ブランクプロジェクトのルートpomの\ ``pluginManagement``\ 要素内に
+\ ``formatter-maven-plugin``\ を追加し、formatter.xmlを任意のディレクトリに設置してください。
 
 * 設定例
 
 .. code-block:: xml
 
-   <plugin>
-       <groupId>net.revelc.code</groupId>
-       <artifactId>formatter-maven-plugin</artifactId>
-       <version>0.5.2</version>     <!-- ### 任意のバージョンを指定 ### -->
-       <configuration>
-           <configFile>${project.basedir}/../eclipse/formatter.xml</configFile>     <!-- ### formatter.xmlのディレクトリを指定 ### -->
-           <lineEnding>CRLF</lineEnding>
-       </configuration>
-   </plugin>
+   <pluginManagement>
+      <!-- omitted -->
+      <plugin>
+          <groupId>net.revelc.code</groupId>
+          <artifactId>formatter-maven-plugin</artifactId>
+          <version>0.5.2</version>     <!-- ### 任意のバージョンを指定 ### -->
+          <configuration>
+              <configFile>${project.basedir}/../eclipse/formatter.xml</configFile>     <!-- ### formatter.xmlのディレクトリを指定 ### -->
+              <lineEnding>CRLF</lineEnding>
+          </configuration>
+      </plugin>
+      <!-- omitted -->
+   </pluginManagement>
+
 
 詳細は\ `formatter-maven-plugin <http://code.revelc.net/formatter-maven-plugin/formatter-maven-plugin/index.html>`_\ を参照してください。
 
