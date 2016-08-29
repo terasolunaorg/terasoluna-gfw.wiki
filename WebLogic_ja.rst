@@ -11,12 +11,16 @@ WebLogicを利用する際の注意点
       - WebLogic
       - RDBMS
       - Browser
+      - Mail Server
+      - Message Queue
     * - 5.2.0.RELEASE
       - CentOS 6.5
       - OracleJDK 8u91
       - WebLogic 12.2.1
       - Oracle 12.1.0.2.0
       - Firefox ESR 38 (38.5.0)
+      - postfix 2.6.6
+      - ActiveMQ 5.12.3
 
 weblogic.xmlの追加
 ================================================================================
