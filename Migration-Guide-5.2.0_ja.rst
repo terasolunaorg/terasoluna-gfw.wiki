@@ -761,12 +761,15 @@ terasoluna-gfw-commonの場合下記のように修正を行ってください�
    <dependency>
        <groupId>org.seleniumhq.selenium</groupId>
        <artifactId>selenium-java</artifactId>
-       <version>2.46.0</version>     <!-- ### 任意のバージョンを指定 ### -->
+       <version>2.46.0</version>
        <scope>test</scope>
    </dependency>
 
 詳細は\ `SeleniumHQ - Maven Information <http://docs.seleniumhq.org/download/maven.jsp>`_\ を参照してください。
 
+**ブラウザ、テストコードを変更せずに動作させたい場合は、**
+\ ``version=2.46.0``\ 
+**を指定してください。**
 
 [Step 13] TransactionTokenContextの非推奨化に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
