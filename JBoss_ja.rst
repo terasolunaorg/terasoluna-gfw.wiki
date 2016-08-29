@@ -92,16 +92,21 @@ jboss-deployment-structure.xmlの作成と設定
 URIエンコーディングの設定
 ====================================================================================================================
 | JBoss環境において、リクエストパラメータにマルチバイト文字を含む場合、文字化けが発生する。
-| これを回避するためのには、URIエンコーディングの設定が必要となる。
+| これを回避するためのには、以下のURIエンコーディングの設定が必要となる。
 
-#. システムデフォルトの文字コードを\ ``org.apache.catalina.connector.URI_ENCODING``\ を使用して設定する
+#. デフォルトの文字コードを\ ``org.apache.catalina.connector.URI_ENCODING``\ を使用して設定する
 #. さらにリクエストごとに文字コード設定している場合、\ ``org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING``\ を使用してリクエストに文字コードを適用する
+
+設定方法は、以下を参照されたい。
+
+#. \ :ref:`set_encording_default`\ 
+#. \ :ref:`set_encording_request`\ 
 
 .. _set_encording_default:
 
-URI中のリクエストパラメータの文字コードを直接指定する方法
+URIにデフォルトの文字コードを指定する方法
 --------------------------------------------------------------------------------
-URI中のリクエストパラメータの文字コードを直接指定するには、\ ``org.apache.catalina.connector.URI_ENCODING``\ を使用する。
+\ ``org.apache.catalina.connector.URI_ENCODING``\ を使用し、URIのデフォルトの文字コードを設定する。
 
 * 設定例
 
@@ -127,9 +132,8 @@ URI中のリクエストパラメータの文字コードを直接指定する�
 
 URI中のリクエストパラメータの文字コードに、リクエストの文字コードを適用する方法
 --------------------------------------------------------------------------------
-| URI中のリクエストパラメータの文字コードに、リクエストの文字コードを適用するには、
-| アプリケーションで\ ``ServletRequest#setCharacterEncoding(String)``\ を使用して文字コードを設定し、
-| \ ``org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING=true``\を適用する。
+アプリケーションで\ ``ServletRequest#setCharacterEncoding(String)``\を使用してリクエストごとに文字コード設定を行っている場合、
+\ ``org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING``\を使用して、リクエストの文字コードをURIリクエストパラメータに適応させる。
 
 * 設定例
 
@@ -151,6 +155,7 @@ URI中のリクエストパラメータの文字コードに、リクエスト�
     </extensions>
 
     <system-properties>
+        <property name="org.apache.catalina.connector.URI_ENCODING" value="UTF-8"/>
         <property name="org.apache.catalina.connector.USE_BODY_ENCODING_FOR_QUERY_STRING" value="true"/>
     </system-properties>
 
@@ -158,8 +163,7 @@ URI中のリクエストパラメータの文字コードに、リクエスト�
 
 上記例では、"Windows-31J"が適用される。
 
-| 文字コードを設定しない場合は、デフォルトである"ISO-8859-1"が適用されてしまう。
-| \ ``ServletRequest#setCharacterEncoding(String)``\ を使用する場合は、必ずリクエストの文字コードを設定すること。
+| リクエストに文字コードを設定しない場合は、\ ``org.apache.catalina.connector.URI_ENCODING``\で指定した"UTF-8"が適用される。
 
 |
 
