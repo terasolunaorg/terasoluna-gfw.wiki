@@ -418,7 +418,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 .. code-block:: java
 
-   //omitted
+   // omitted
 
    @Value("${api.proxy.host}")
    String proxyHost;
@@ -752,18 +752,26 @@ terasoluna-gfw-commonの場合下記のように修正を行ってください�
 
 **[修正方法]**
 
-ブランクプロジェクトのルートpomに\ ``selenium-java``\ を追加してください。
+ブランクプロジェクトのルートpomの\ ``dependencyManagement``\ 要素内に
+\ ``selenium-java``\ を追加してください。
 
 * 設定例
 
 .. code-block:: xml
 
-   <dependency>
-       <groupId>org.seleniumhq.selenium</groupId>
-       <artifactId>selenium-java</artifactId>
-       <version>2.46.0</version>
-       <scope>test</scope>
-   </dependency>
+   <dependencyManagement>
+      <dependencies>
+      <!-- omitted -->
+         <dependency>
+             <groupId>org.seleniumhq.selenium</groupId>
+             <artifactId>selenium-java</artifactId>
+             <version>2.46.0</version>
+             <scope>test</scope>
+         </dependency>
+      <!- omitted -->
+      </dependencies>
+   </dependencyManagement>
+
 
 詳細は\ `SeleniumHQ - Maven Information <http://docs.seleniumhq.org/download/maven.jsp>`_\ を参照してください。
 
