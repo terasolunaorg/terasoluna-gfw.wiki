@@ -441,7 +441,7 @@ SpringのApplicationContextの終了処理時に呼び出されるメソッド�
  \ ``@TransactionTokenCheck``\ のtype属性に\ ``TransactionTokenType.CHECK``\ が追加されました。
 
 詳細は、ガイドラインの@TransactionTokenCheckアノテーションの属性についての項番3、typeの\ ``CHECK``\ を参照してください。
-( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`__ )
+( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/en/ArchitectureInDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`__ )
 
 
 5.1.1用のAppendix
