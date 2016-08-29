@@ -2,7 +2,7 @@ Precautions for using WebLogic
 ********************************************************************************
 
 .. list-table:: Version information of check environment
-    :widths: 20 20 20 20 20 20
+    :widths: 12 12 12 12 12 14 14 12
     :header-rows: 1
 
     * - terasoluan-gfw
@@ -11,12 +11,16 @@ Precautions for using WebLogic
       - WebLogic
       - RDBMS
       - Browser
-    * - 5.1.0.RELEASE
+      - Mail Server
+      - Message Queue
+    * - 5.2.0.RELEASE
       - CentOS 6.5
-      - OracleJDK 8u65
+      - OracleJDK 8u91
       - WebLogic 12.2.1
       - Oracle 12.1.0.2.0
       - Firefox ESR 38 (38.5.0)
+      - Postfix 2.6.6 + Dovecot 2.0.9
+      - ActiveMQ 5.12.3
 
 Adding weblogic.xml
 ================================================================================
@@ -73,7 +77,7 @@ Starting WLST console
 
 .. code-block:: none
 
-    $ source <WebLogic_HOME>/server/bin/setWLSEnv.sh
+    $ source <WL_HOME>/server/bin/setWLSEnv.sh
     $ java weblogic.WLST
 
 Run WLST command and set BASIC authentication to OFF

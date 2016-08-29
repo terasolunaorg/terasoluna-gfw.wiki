@@ -2,7 +2,7 @@ JBoss EAPを利用する際の注意点
 ********************************************************************************
 
 .. list-table:: 確認環境のバージョン情報
-    :widths: 20 20 20 20 20 20
+    :widths: 12 12 12 14 12 12 14 12
     :header-rows: 1
 
     * - terasoluan-gfw
@@ -11,12 +11,16 @@ JBoss EAPを利用する際の注意点
       - JBoss
       - RDBMS
       - Browser
-    * - 5.1.0.RELEASE
+      - Mail Server
+      - Message Queue
+    * - 5.2.0.RELEASE
       - CentOS 6.5
-      - OpenJDK 8u65
+      - OpenJDK 8u91
       - JBoss EAP 6.4.0.CVE-2015-7501
-      - PostgreSQL 9.4.5
+      - PostgreSQL 9.5.3
       - Firefox ESR 38 (38.5.0)
+      - Postfix 2.6.6 + Dovecot 2.0.9
+      - ActiveMQ 5.12.3
 
 はじめに
 ====================================================================================================================
