@@ -259,7 +259,7 @@ Upgrade \ ``Apache Commons Fileupload``\ to 1.3.2 or later.
        <version>1.3.1</version>
    </dependency>
 
-**[after correction]**
+**[After correction]**
 
 .. code-block:: xml
 
