@@ -414,6 +414,7 @@ SpringのApplicationContextの終了処理時に呼び出されるメソッド�
 空の場合でも完全タグ\ ``<div></div>``\ を出力するように変更しました。
 
 詳細は以下を参照してください。
+
 * [\ `#554 <https://github.com/terasolunaorg/terasoluna-gfw/issues/554>`_\ ] MessagePanelTag doesn't close with </div> when it's empty
 
 [Step 7] TransactionTokenContextの非推奨化に伴う修正
