@@ -253,7 +253,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 **[手順が必要なケース]**
 
-* RestClientのHTTPプロキシの設定をシステムプロパティに行っている場合、この手順の適用推奨します。
+RestClientのHTTPプロキシの設定をシステムプロパティに行っている場合、この手順の適用推奨します。
 
 **[修正方法]**
 
@@ -290,7 +290,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順が必要なケース]**
 
-* この手順の適用は必須です。
+この手順の適用は必須です。
 
 **ただし、意図的にスペースの入ったURLを使用している場合、これを適用することでシステムが正常に動作しなくなる可能性があるのでご注意ください。**
 
@@ -406,7 +406,7 @@ SpringのApplicationContextの終了処理時に呼び出されるメソッド�
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順が必要なケース]**
 
-* \ ``MassagePanelTag``\ の仕様を意識したテスト等の実装を行っている場合、修正が必要です。
+\ ``MassagePanelTag``\ の仕様を意識したテスト等の実装を行っている場合、修正が必要です。
 
 **[仕様変更内容]**
 
@@ -423,7 +423,7 @@ SpringのApplicationContextの終了処理時に呼び出されるメソッド�
 
 **[手順が必要なケース]**
 
-* \ ``TransactionTokenContext``\を使用していた場合、使用しないよう修正が必要です。
+\ ``TransactionTokenContext``\を使用していた場合、使用しないよう修正が必要です。
 
 **[備考]**
 
@@ -435,11 +435,11 @@ SpringのApplicationContextの終了処理時に呼び出されるメソッド�
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順が必要なケース]**
 
-* この手順の適用は任意です。必要に応じて、確認を行ってください
+この手順の適用は任意です。必要に応じて、確認を行ってください
 
 **[仕様変更内容]**
 
- \ ``@TransactionTokenCheck``\ のtype属性に\ ``TransactionTokenType.CHECK``\ が追加されました。
+\ ``@TransactionTokenCheck``\ のtype属性に\ ``TransactionTokenType.CHECK``\ が追加されました。
 
 詳細は、ガイドラインの@TransactionTokenCheckアノテーションの属性についての項番3、typeの\ ``CHECK``\ を参照してください。
 ( `English <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/en/ArchitectureInDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`__ または `Japanese <http://terasolunaorg.github.io/guideline/5.1.1.RELEASE/ja/ArchitectureInDetail/DoubleSubmitProtection.html#transaction-token-check-attribute>`__ )
