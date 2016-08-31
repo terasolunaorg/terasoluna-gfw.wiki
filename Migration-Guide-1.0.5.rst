@@ -192,7 +192,7 @@ Update pom file in your project. (``$YOUR_SINGLE_PROJECT/pom.xml``)
 This update procedure is for Eclipse WTP project which is downloaded
 from the `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_.
 
-For update procedures, refer to \ :ref:`Eclipse_WTP_Project`\.
+For update procedures, refer to `Update libraries for using Eclipse WTP Project <#update-libraries-for-using-eclipse-wtp-project>`_ .
 
 [Step 2] Remove the security vulnerability([CVE-2016-5007] MVC Path Matching Inconsistency)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -274,8 +274,6 @@ Upgrade \ ``Apache Commons Fileupload``\ to 1.3.2 or later.
 
 Appendix for 1.0.5
 --------------------------------------------------------------------------------
-
-.. _Eclipse_WTP_Project:
 
 Update libraries for using Eclipse WTP Project
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

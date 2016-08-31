@@ -395,7 +395,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 この更新手順は、`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 からダウンロードしたEclipse WTPプロジェクト向けです。
 
-更新手順は、 \ :ref:`Eclipse_WTP_Project`\ を参照してください。
+更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project%E4%BD%BF%E7%94%A8%E6%99%82%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E6%9B%B4%E6%96%B0>`_ を参照してください。
 
 
 [Step 2] RestClientのHTTPプロキシ設定の変更
@@ -818,8 +818,6 @@ Seleniumを使用していた場合、修正が必要です。
 
 5.2.0用のAppendix
 --------------------------------------------------------------------------------
-
-.. _Eclipse_WTP_Project:
 
 Eclipse WTP Project使用時のライブラリ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
