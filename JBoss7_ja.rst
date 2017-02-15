@@ -21,3 +21,14 @@ JBoss EAPを利用する際の注意点
       - Firefox ESR 38 (38.5.0)
       - Postfix 2.10.1 + Dovecot 2.1.10
       - ActiveMQ 5.13.4
+
+はじめに
+====================================================================================================================
+
+JBoss EAP(JBoss Enterprise Application Platform)7.0環境においてTERASOLUNA Server Framework for Java (5.x)を使用する場合、
+以下の設定が必要となる。
+
+* \ ``jboss-deployment-structure.xml``\ の作成と設定
+* URIエンコーディングの設定
+* ファイルアップロードの設定
+
