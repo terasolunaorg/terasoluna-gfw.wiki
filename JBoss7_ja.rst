@@ -90,4 +90,29 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (8)
      - | JBossのJAX-RSサブシステムが働かないように除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。
 
+URIエンコーディングの設定
+====================================================================================================================
+| JBoss環境において、デフォルトのURIエンコーディングはUTF-8に設定されている。
+| これを変更するためには、以下の設定が必要となる。
+
+サブシステムundertowの<http-listener>タグに次のパラメータを追加する
+
+* 設定例
+
+``{JBOSS_HOME}/standalone/configuration/standalone.xml``
+
+.. code-block:: xml
+
+    <!--omitted-->
+    
+    <subsystem xmlns="urn:jboss:domain:undertow:3.1">
+        <buffer-cache name="default"/>
+        <server name="default-server">
+            <http-listener name="default" url-charset="Shift_JIS" socket-binding="http" redirect-socket="https"/>
+
+            <!--omitted-->
+
+|
+
+上記例では、"Shift_JIS"が適用される。
 
