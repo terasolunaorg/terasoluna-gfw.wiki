@@ -52,14 +52,13 @@ jboss-deployment-structure.xmlの作成と設定
                <module name="javax.faces.api" /><!-- (2) -->
                <module name="org.slf4j" /><!-- (3) -->
                <module name="org.hibernate.validator" /><!-- (4) -->
-               <module name="org.apache.commons.logging" /><!-- (5) -->
+               <module name="org.jboss.logging" /><!-- (5) -->
+               <module name="javax.inject.api" /> <!-- (6) -->
            </exclusions>
            <dependencies>
-               <module name="org.apache.activemq" /><!-- (6) -->
-               <module name="javax.jms.api" /><!-- (6) -->
-               <module name="javax.annotation.api" /><!-- (7) -->
-               <module name="javax.servlet.api" /><!-- (8) -->
-               <module name="javax.servlet.jsp.api" /><!-- (8) -->
+               <module name="org.apache.activemq" /><!-- (7) -->
+               <module name="javax.jms.api" /><!-- (7) -->
+               <module name="javax.annotation.api" /><!-- (8) -->
            </dependencies>
            <exclude-subsystems>
              <subsystem name="jpa" /><!-- (9) -->
@@ -82,17 +81,17 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (2)
      - | JBossのJavaServer Facesライブラリを除外する設定。Bean Validationライブラリの競合を避けるため、(1)と合わせて設定する必要がある。
    * - | (3)
-     - | JBossのSLF4Jライブラリを除外する設定。この設定を行わない場合、アプリケーションログが出力されない。
+     - | JBossのSLF4Jライブラリを除外する設定。この設定を行わない場合、アプリケーションログが正常に出力されない。
    * - | (4)
      - | JBossのHibernate Validatorライブラリを除外する設定。この設定を行わない場合、Hibernate Validatorが正常に動作しない。
    * - | (5)
-     - | JBossのApache Commons Loggingライブラリを除外する設定。この設定を行わない場合、アプリケーションログにSpring Frameworkのログが出力されない。
+     - | JBossのLoggingライブラリを除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。
    * - | (6)
-     - | JBossのjavax.jms.apiおよびorg.apache.activemqライブラリを参照する設定。この設定を行わない場合、Connection Factoryの定義に必要なクラスが存在しないため、ClassNotFoundExceptionが発生する。
+     - | JBossのjavax.Inject.apiライブラリを除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定する。
    * - | (7)
-     - | JBossのjavax.annotation.apiライブラリを参照する設定。この設定を行わない場合、\ ``@Resource``\ アノテーションによるインジェクションが動作しない。
+     - | JBossのjavax.jms.apiおよびorg.apache.activemqライブラリを参照する設定。この設定を行わない場合、Connection Factoryの定義に必要なクラスが存在しないため、ClassNotFoundExceptionが発生する。
    * - | (8)
-     - | JBossのServletライブラリを参照する設定。(1)、(2)を合わせて設定すると、必要なServletライブリも除外されてしまうため、参照設定を個別に追加している。
+     - | JBossのjavax.annotation.apiライブラリを参照する設定。この設定を行わない場合、\ ``@Resource``\ アノテーションによるインジェクションが動作しない。
    * - | (9)
      - | JBossのJPAサブシステムが働かないように除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。(O/R MapperとしてJPAを使う場合は本設定が必要)
 
