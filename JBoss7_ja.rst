@@ -58,8 +58,8 @@ jboss-deployment-structure.xmlの作成と設定
                <module name="javax.jms.api" /><!-- (6) -->
            </dependencies>
            <exclude-subsystems>
-               <subsystem name="jpa" /><!-- (7) -->
-               <subsystem name="jaxrs" /><!-- (8) -->
+               <subsystem name="jaxrs" /><!-- (7) -->
+               <subsystem name="jpa" /><!-- (8) -->
            </exclude-subsystems>
        </deployment>
    </jboss-deployment-structure>
@@ -85,9 +85,9 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (6)
      - | JBossのjavax.jms.apiおよびorg.apache.activemqモジュールを参照する設定。この設定を行わない場合、Connection Factoryの定義に必要なクラスが存在しないため、ClassNotFoundExceptionが発生する。(JMSプロバイダとしてApache ActiveMQを使う場合は本設定が必要)
    * - | (7)
-     - | JBossのJPAサブシステムが働かないように除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定。(O/R MapperとしてJPAを使う場合は本設定を推奨)
-   * - | (8)
      - | JBossのJAX-RSサブシステムが働かないように除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。
+   * - | (8)
+     - | JBossのJPAサブシステムが働かないように除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定。(O/R MapperとしてJPAを使う場合は本設定を推奨)
 
 サーブレットコンテナのデフォルトエンコーディングの設定
 ====================================================================================================================
