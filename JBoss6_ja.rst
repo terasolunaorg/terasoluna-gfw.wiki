@@ -50,9 +50,9 @@ jboss-deployment-structure.xmlの作成と設定
            <exclusions>
                <module name="javaee.api" /><!-- (1) -->
                <module name="javax.faces.api" /><!-- (2) -->
-               <module name="org.slf4j" /><!-- (3) -->
-               <module name="org.hibernate.validator" /><!-- (4) -->
-               <module name="org.jboss.logging" /><!-- (5) -->
+               <module name="org.jboss.logging" /><!-- (3) -->
+               <module name="org.slf4j" /><!-- (4) -->
+               <module name="org.hibernate.validator" /><!-- (5) -->
                <module name="javax.inject.api" /> <!-- (6) -->
            </exclusions>
            <dependencies>
@@ -81,11 +81,11 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (2)
      - | JBossのJavaServer Facesモジュールを除外する設定。Bean Validationライブラリの競合を避けるため、(1)と合わせて設定する必要がある。
    * - | (3)
-     - | JBossのSLF4Jモジュールを除外する設定。この設定を行わない場合、アプリケーションログが正常に出力されない。
-   * - | (4)
-     - | JBossのHibernate Validatorモジュールを除外する設定。この設定を行わない場合、Hibernate Validatorが正常に動作しない。
-   * - | (5)
      - | JBossのLoggingモジュールを除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。
+   * - | (4)
+     - | JBossのSLF4Jモジュールを除外する設定。この設定を行わない場合、アプリケーションログが正常に出力されない。
+   * - | (5)
+     - | JBossのHibernate Validatorモジュールを除外する設定。この設定を行わない場合、Hibernate Validatorが正常に動作しない。
    * - | (6)
      - | JBossのjavax.Inject.apiモジュールを除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定する。
    * - | (7)
