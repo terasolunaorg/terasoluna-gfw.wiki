@@ -85,7 +85,7 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (6)
      - | JBossのjavax.jms.apiおよびorg.apache.activemqモジュールを参照する設定。この設定を行わない場合、Connection Factoryの定義に必要なクラスが存在しないため、ClassNotFoundExceptionが発生する。(JMSプロバイダとしてApache ActiveMQを使う場合は本設定が必要)
    * - | (7)
-     - | JBossのJAX-RSサブシステムが働かないように除外する設定。この設定を行わない場合、Jackson2.0のバージョンが競合するため、NullPointerExceptionが発生する。(Jackson2.0を使う場合は本設定が必要)
+     - | JBossのJAX-RSサブシステムが働かないように除外する設定。この設定を行わない場合、Jacksonのバージョンが競合するため、NullPointerExceptionが発生する。(Jacksonを使う場合は本設定が必要)
    * - | (8)
      - | JBossのJPAサブシステムが働かないように除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定。(O/R MapperとしてJPAを使う場合は本設定を推奨)
 
