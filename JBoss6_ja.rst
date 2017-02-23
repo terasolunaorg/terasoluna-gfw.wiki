@@ -61,7 +61,7 @@ jboss-deployment-structure.xmlの作成と設定
                <module name="javax.annotation.api" /><!-- (8) -->
            </dependencies>
            <exclude-subsystems>
-             <subsystem name="jpa" /><!-- (9) -->
+               <subsystem name="jpa" /><!-- (9) -->
            </exclude-subsystems>
        </deployment>
    </jboss-deployment-structure>
