@@ -84,10 +84,10 @@ jboss-deployment-structure.xmlの作成と設定
      - | JBossのjavax.validation.apiモジュールを除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定する。
    * - | (6)
      - | JMSプロバイダとしてApache ActiveMQを使い、リソースアダプタをJBossで設定してアプリケーションからJNDI参照する場合に、ActiveMQ ResourceAdapterをモジュールとして追加する必要がある。（ここではモジュールを追加するディレクトリを\ ``${JBOSS_HOME}/modules/system/layers/base/org/apache/activemq``\としている。）
-       | この場合、JBossのjavax.jms.apiおよび追加したActiveMQモジュールを参照する設定を追加しないと、Connection Factoryの定義に必要なクラスが存在しないため、ClassNotFoundExceptionが発生する。
+       | この場合、JBossのjavax.jms.apiおよび追加したActiveMQモジュールを参照する設定を追加しないと、Connection Factoryの定義に必要なクラスが存在しないため、エラーが発生する。
        | ResourceAdapterをモジュールとして追加する方法については、\ `Resource Adapters <https://access.redhat.com/documentation/en-us/red_hat_jboss_enterprise_application_platform/7.0/html/configuring_messaging/resource_adapters>`_\を参照されたい。
    * - | (7)
-     - | JBossのJAX-RSサブシステムが働かないように除外する設定。この設定を行わない場合、Jacksonのバージョンが競合するため、NullPointerExceptionが発生する。(Jacksonを使う場合は本設定が必要)
+     - | JBossのJAX-RSサブシステムが働かないように除外する設定。この設定を行わない場合、Jacksonのバージョンが競合するため、エラーが発生する。(Jacksonを使う場合は本設定が必要)
    * - | (8)
      - | JBossのJPAサブシステムが働かないように除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定。(O/R MapperとしてJPAを使う場合は本設定を推奨)
 
