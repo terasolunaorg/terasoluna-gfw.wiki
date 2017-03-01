@@ -72,21 +72,21 @@ jboss-deployment-structure.xmlの作成と設定
    * - 項番
      - 説明
    * - | (1)
-     - | JBossのHibernate Validatorモジュールを除外する設定。この設定を行わない場合、Hibernate Validatorが正常に動作しない。
+     - | Hibernate Validatorが正常に動作しないため、Hibernate Validatorモジュールを除外する。
    * - | (2)
-     - | JBossのSLF4Jモジュールを除外する設定。この設定を行わない場合、アプリケーションログが正常に出力されない。
+     - | アプリケーションログが正常に出力されないため、SLF4Jモジュールを除外する。
    * - | (3)
-     - | JBossのjavax.inject.apiモジュールを除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定する。
+     - | バージョンアップ時にエラーが発生する可能性があるため、javax.inject.apiモジュールを除外する。
    * - | (4)
-     - | JBossのloggingモジュールを除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定する。
+     - | バージョンアップ時にエラーが発生する可能性があるため、JBoss Loggingモジュールを除外する。
    * - | (5)
-     - | JBossのjavax.validation.apiモジュールを除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定する。
+     - | バージョンアップ時にエラーが発生する可能性があるため、javax.validation.apiモジュールを除外する。
    * - | (6)
-     - | JBossのjavax.jms.apiモジュールを参照する設定。この設定を行わない場合、Connection Factoryの定義に必要なクラスが存在しないため、エラーが発生する。
+     - | Connection Factoryの定義に必要なクラスが存在せずエラーが発生するため、javax.jms.apiモジュールを参照する。
    * - | (7)
-     - | JBossのJAX-RSサブシステムが働かないように除外する設定。この設定を行わない場合、Jacksonのバージョンが競合するため、エラーが発生する。(Jacksonを使う場合は本設定が必要)
+     - | Jacksonのバージョンが競合しエラーが発生するため、JAX-RSサブシステムが働かないように除外する。(Jacksonを使う場合は本設定が必要)
    * - | (8)
-     - | JBossのJPAサブシステムが働かないように除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定。(O/R MapperとしてJPAを使う場合は本設定を推奨)
+     - | バージョンアップ時にエラーが発生する可能性があるため、JPAサブシステムが働かないように除外する。(O/R MapperとしてJPAを使う場合は本設定を推奨)
 
 | JMSプロバイダとしてApache ActiveMQを使う場合は、アプリケーションにActiveMQに関連するjarを含めるか、JBossのリソースアダプタの仕組みを利用して追加したActiveMQモジュールをjmsと同様に参照する必要がある。
 | JBossのリソースアダプタの仕組みについては、\ `Resource Adapters <https://access.redhat.com/documentation/en-us/red_hat_jboss_enterprise_application_platform/7.0/html/configuring_messaging/resource_adapters>`_\を参照されたい。
