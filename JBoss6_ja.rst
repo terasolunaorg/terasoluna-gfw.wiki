@@ -176,6 +176,6 @@ URI中のリクエストパラメータの文字コードに、リクエスト�
 | Commons FileUploadを使用することで、この問題を回避することができる。
 | 使用方法は以下ガイドラインの説明を参照。
 
-http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/ArchitectureInDetail/FileUpload.html#file-upload-usage-commons-fileupload
+http://terasolunaorg.github.io/guideline/5.3.0.RELEASE/ja/ArchitectureInDetail/FileUpload.html#file-upload-usage-commons-fileupload
 
 
