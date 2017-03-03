@@ -13,14 +13,14 @@ Precautions for using WebLogic
       - Browser
       - Mail Server
       - Message Queue
-    * - 5.2.0.RELEASE
-      - CentOS 6.5
-      - OracleJDK 8u91
-      - WebLogic 12.2.1
+    * - 5.3.0.RELEASE
+      - CentOS 7.2
+      - OracleJDK 8u111
+      - WebLogic 12.2.1.2
       - Oracle 12.1.0.2.0
       - Firefox ESR 38 (38.5.0)
-      - Postfix 2.6.6 + Dovecot 2.0.9
-      - ActiveMQ 5.12.3
+      - Postfix 2.10.1 + Dovecot 2.1.10
+      - ActiveMQ 5.13.4
 
 Adding weblogic.xml
 ================================================================================
