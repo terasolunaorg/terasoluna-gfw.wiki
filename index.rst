@@ -24,5 +24,6 @@ Contents:
     Migration-Guide-1.0.1
     WebLogic_ja
     WebLogic_en
+    JBoss7_ja
     JBoss_ja
     JBoss_en

@@ -24,4 +24,5 @@ Notes for each application server
 ================================================================================
 
 * WebLogic (`English <WebLogic_en>`__ / `Japanese <WebLogic_ja>`__)
-* JBoss (`English <JBoss_en>`__ / `Japanese <JBoss_ja>`__)
+* JBoss7.0 (English (Comming Soon) / `Japanese <JBoss7_ja>`__)
+* JBoss    (`English <JBoss_en>`__ / `Japanese <JBoss_ja>`__)
