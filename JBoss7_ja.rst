@@ -82,7 +82,7 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (5)
      - | バージョンアップ時にエラーが発生する可能性があるため、javax.validation.apiモジュールを除外する。
    * - | (6)
-     - | Connection Factoryの定義に必要なクラスが存在せずエラーが発生するため、javax.jms.apiモジュールを参照する。
+     - | クラスパス上にJMSのAPIクラスが必要なため、javax.jms.apiモジュールを参照する。(JMSを使う場合は本設定が必要)
    * - | (7)
      - | Jacksonのバージョンが競合しエラーが発生するため、JAX-RSサブシステムが働かないように除外する。(Jacksonを使う場合は本設定が必要)
    * - | (8)
