@@ -76,17 +76,17 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (2)
      - | アプリケーションログが正常に出力されないため、SLF4Jモジュールを除外する。
    * - | (3)
-     - | 5.3.0.RELEASEでは除外しなくても問題は無いが、バージョンアップ時にエラーが発生する可能性があるため、javax.inject.apiモジュールを除外する。
+     - | javax.inject.apiのバージョンが競合しエラーが発生する場合があるため、javax.inject.apiモジュールを除外する。（5.3.0.RELEASEでは除外しなくてもエラーは発生しない）
    * - | (4)
-     - | 5.3.0.RELEASEでは除外しなくても問題は無いが、バージョンアップ時にエラーが発生する可能性があるため、JBoss Loggingモジュールを除外する。
+     - | JBoss Loggingのバージョンが競合しエラーが発生する場合があるため、JBoss Loggingモジュールを除外する。（5.3.0.RELEASEでは除外しなくてもエラーは発生しない）
    * - | (5)
-     - | 5.3.0.RELEASEでは除外しなくても問題は無いが、バージョンアップ時にエラーが発生する可能性があるため、javax.validation.apiモジュールを除外する。
+     - | javax.validation.apiのバージョンが競合しエラーが発生する場合があるため、javax.validation.apiモジュールを除外する。（5.3.0.RELEASEでは除外しなくてもエラーは発生しない）
    * - | (6)
      - | クラスパス上にJMSのAPIクラスが必要なため、javax.jms.apiモジュールを参照する。(JMSを使う場合は本設定が必要) [1] 
    * - | (7)
      - | Jacksonのバージョンが競合しエラーが発生するため、JAX-RSサブシステムが働かないように除外する。(Jacksonを使う場合は本設定が必要)
    * - | (8)
-     - | 5.3.0.RELEASEでは除外しなくても問題は無いが、バージョンアップ時にエラーが発生する可能性があるため、JPAサブシステムが働かないように除外する。(O/R MapperとしてJPAを使う場合は本設定を推奨)
+     - | javax.persistence.api・Javassistのバージョンが競合しエラーが発生する場合があるため、JPAサブシステムが働かないように除外する。(5.3.0.RELEASEでは除外しなくてもエラーは発生しないが、O/R MapperとしてJPAを使う場合は本設定を推奨)
 
 | [1]
 | アプリケーション内でApache AcriveMQ固有のクラスを使用する場合は、JBossのリソースアダプタの仕組みを利用するために追加したActiveMQモジュールを"javax.jms.api"モジュールと同様の方法で参照する必要がある（JBossのリソースアダプタの仕組みについては、\ `Resource Adapters <https://access.redhat.com/documentation/en-us/red_hat_jboss_enterprise_application_platform/7.0/html/configuring_messaging/resource_adapters>`_\を参照されたい）。
