@@ -80,7 +80,7 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (4)
      - | JBoss Loggingのバージョンが競合しエラーが発生する場合があるため、JBoss Loggingモジュールを除外する。（5.3.0.RELEASEでは除外しなくてもエラーは発生しない）
    * - | (5)
-     - | javax.validation.apiのバージョンが競合しエラーが発生する場合があるため、javax.validation.apiモジュールを除外する。（5.3.0.RELEASEでは除外しなくてもエラーは発生しない）
+     - | javax.validation.apiのバージョンが競合しエラーが発生する場合があるため、javax.validation.apiモジュールを除外する。（5.3.0.RELEASEでは除外しなくてもエラーは発生しないが、入力チェックにBean Validationを使う場合は本設定を推奨）
    * - | (6)
      - | クラスパス上にJMSのAPIクラスが必要なため、javax.jms.apiモジュールを参照する。(JMSを使う場合は本設定が必要) [1] 
    * - | (7)
