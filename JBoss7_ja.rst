@@ -82,14 +82,15 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (5)
      - | 5.3.0.RELEASEでは除外しなくても問題は無いが、バージョンアップ時にエラーが発生する可能性があるため、javax.validation.apiモジュールを除外する。
    * - | (6)
-     - | クラスパス上にJMSのAPIクラスが必要なため、javax.jms.apiモジュールを参照する。(JMSを使う場合は本設定が必要)
+     - | クラスパス上にJMSのAPIクラスが必要なため、javax.jms.apiモジュールを参照する。(JMSを使う場合は本設定が必要) [1] 
    * - | (7)
      - | Jacksonのバージョンが競合しエラーが発生するため、JAX-RSサブシステムが働かないように除外する。(Jacksonを使う場合は本設定が必要)
    * - | (8)
      - | 5.3.0.RELEASEでは除外しなくても問題は無いが、バージョンアップ時にエラーが発生する可能性があるため、JPAサブシステムが働かないように除外する。(O/R MapperとしてJPAを使う場合は本設定を推奨)
 
-| JMSプロバイダとしてApache ActiveMQを使う場合は、アプリケーションにActiveMQに関連するjarを含めるか、JBossのリソースアダプタの仕組みを利用して追加したActiveMQモジュールをjmsと同様に参照する必要がある。
-| JBossのリソースアダプタの仕組みについては、\ `Resource Adapters <https://access.redhat.com/documentation/en-us/red_hat_jboss_enterprise_application_platform/7.0/html/configuring_messaging/resource_adapters>`_\を参照されたい。
+| [1]
+| アプリケーション内でApache AcriveMQ固有のクラスを使用する場合は、JBossのリソースアダプタの仕組みを利用するために追加したActiveMQモジュールを"javax.jms.api"モジュールと同様の方法で参照する必要がある（JBossのリソースアダプタの仕組みについては、\ `Resource Adapters <https://access.redhat.com/documentation/en-us/red_hat_jboss_enterprise_application_platform/7.0/html/configuring_messaging/resource_adapters>`_\を参照されたい）。
+| なお、ActiveMQに関連するjarファイルをwarファイルの中に含める方法もあるが、この方法での動作検証は行っていない。
 
 サーブレットコンテナのデフォルトエンコーディングの設定
 ====================================================================================================================
