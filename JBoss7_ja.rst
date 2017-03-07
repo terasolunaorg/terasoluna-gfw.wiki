@@ -76,17 +76,17 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (2)
      - | アプリケーションログが正常に出力されないため、SLF4Jモジュールを除外する。
    * - | (3)
-     - | バージョンアップ時にエラーが発生する可能性があるため、javax.inject.apiモジュールを除外する。
+     - | 5.3.0.RELEASEでは除外しなくても問題は無いが、バージョンアップ時にエラーが発生する可能性があるため、javax.inject.apiモジュールを除外する。
    * - | (4)
-     - | バージョンアップ時にエラーが発生する可能性があるため、JBoss Loggingモジュールを除外する。
+     - | 5.3.0.RELEASEでは除外しなくても問題は無いが、バージョンアップ時にエラーが発生する可能性があるため、JBoss Loggingモジュールを除外する。
    * - | (5)
-     - | バージョンアップ時にエラーが発生する可能性があるため、javax.validation.apiモジュールを除外する。
+     - | 5.3.0.RELEASEでは除外しなくても問題は無いが、バージョンアップ時にエラーが発生する可能性があるため、javax.validation.apiモジュールを除外する。
    * - | (6)
      - | クラスパス上にJMSのAPIクラスが必要なため、javax.jms.apiモジュールを参照する。(JMSを使う場合は本設定が必要)
    * - | (7)
      - | Jacksonのバージョンが競合しエラーが発生するため、JAX-RSサブシステムが働かないように除外する。(Jacksonを使う場合は本設定が必要)
    * - | (8)
-     - | バージョンアップ時にエラーが発生する可能性があるため、JPAサブシステムが働かないように除外する。(O/R MapperとしてJPAを使う場合は本設定を推奨)
+     - | 5.3.0.RELEASEでは除外しなくても問題は無いが、バージョンアップ時にエラーが発生する可能性があるため、JPAサブシステムが働かないように除外する。(O/R MapperとしてJPAを使う場合は本設定を推奨)
 
 | JMSプロバイダとしてApache ActiveMQを使う場合は、アプリケーションにActiveMQに関連するjarを含めるか、JBossのリソースアダプタの仕組みを利用して追加したActiveMQモジュールをjmsと同様に参照する必要がある。
 | JBossのリソースアダプタの仕組みについては、\ `Resource Adapters <https://access.redhat.com/documentation/en-us/red_hat_jboss_enterprise_application_platform/7.0/html/configuring_messaging/resource_adapters>`_\を参照されたい。
