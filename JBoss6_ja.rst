@@ -56,7 +56,6 @@ jboss-deployment-structure.xmlの作成と設定
                <module name="javax.inject.api" /> <!-- (6) -->
            </exclusions>
            <dependencies>
-               <module name="org.apache.activemq" /><!-- (7) -->
                <module name="javax.jms.api" /><!-- (7) -->
                <module name="javax.annotation.api" /><!-- (8) -->
            </dependencies>
@@ -76,25 +75,27 @@ jboss-deployment-structure.xmlの作成と設定
    * - 項番
      - 説明
    * - | (1)
-     - | JBossのJava EEモジュールを除外する設定。Bean Validationライブラリ、JPAライブラリの競合を避けるために設定。
-       | この設定を行わない場合、WARのデプロイ時にエラーが発生する。
+     - | Bean Validation・JPAのバージョンが競合しエラーが発生するため、Java EEモジュールを除外する。（入力チェックにBean Validationを使う、またはO/R MapperとしてJPAを使う場合は本設定が必要）
    * - | (2)
-     - | JBossのJavaServer Facesモジュールを除外する設定。Bean Validationライブラリの競合を避けるため、(1)と合わせて設定する必要がある。
+     - | Bean Validationのバージョンが競合しエラーが発生するため、JavaServer Facesモジュールを除外する。(1)と合わせて設定する必要がある。（入力チェックにBean Validationを使う場合は本設定が必要）
    * - | (3)
-     - | JBossのLoggingモジュールを除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。
+     - | JBoss Loggingのバージョンが競合しエラーが発生するため、JBoss Loggingモジュールを除外する。
    * - | (4)
-     - | JBossのSLF4Jモジュールを除外する設定。この設定を行わない場合、アプリケーションログが正常に出力されない。
+     - | アプリケーションログが正常に出力されないため、SLF4Jモジュールを除外する。
    * - | (5)
-     - | JBossのHibernate Validatorモジュールを除外する設定。この設定を行わない場合、Hibernate Validatorが正常に動作しない。
+     - | Hibernate Validatorが正常に動作しないため、Hibernate Validatorモジュールを除外する。
    * - | (6)
-     - | JBossのjavax.Inject.apiモジュールを除外する設定。現段階では除外しなくても問題は無いが、バージョンアップ時にエラーが起こる可能性を避けるために設定する。
+     - | javax.inject.apiのバージョンが競合しエラーが発生する場合があるため、javax.inject.apiモジュールを除外する。（5.3.0.RELEASEでは除外しなくてもエラーは発生しない）
    * - | (7)
-     - | JBossのjavax.jms.apiおよびorg.apache.activemqモジュールを参照する設定。この設定を行わない場合、Connection Factoryの定義に必要なクラスが存在しないため、ClassNotFoundExceptionが発生する。(JMSプロバイダとしてApache ActiveMQを使う場合は本設定が必要)
+     - | クラスパス上にJMSのAPIクラスが必要なため、javax.jms.apiモジュールを参照する。(JMSを使う場合は本設定が必要) [1] 
    * - | (8)
-     - | JBossのjavax.annotation.apiモジュールを参照する設定。この設定を行わない場合、\ ``@Resource``\ アノテーションによるインジェクションが動作しない。
+     - | \ ``@Resource``\ アノテーションによるインジェクションが動作しないため、javax.annotation.apiモジュールを参照する。
    * - | (9)
-     - | JBossのJPAサブシステムが働かないように除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。(O/R MapperとしてJPAを使う場合は本設定が必要)
+     - | JPAのバージョンが競合しエラーが発生するため、JPAサブシステムが働かないように除外する。(O/R MapperとしてJPAを使う場合は本設定が必要)
 
+| [1]
+| JMSプロバイダとしてApache ActiveMQを使う場合は、アプリケーションにActiveMQに関連するjarを含めるか、JBossのリソースアダプタの仕組みを利用して追加したActiveMQモジュールをjmsと同様に参照する必要がある。
+| JBossのリソースアダプタの仕組みについては、\ `Resource Adapters <https://access.redhat.com/documentation/en-US/JBoss_Enterprise_Application_Platform/6.4/html/Administration_and_Configuration_Guide/Configure_a_Generic_JMS_Resource_Adapter_for_Use_with_a_Third-party_JMS_Provider.html>`_\を参照されたい。
 
 URIエンコーディングの設定
 ====================================================================================================================
