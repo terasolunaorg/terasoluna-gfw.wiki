@@ -56,8 +56,8 @@ jboss-deployment-structure.xmlの作成と設定
                <module name="javax.inject.api" /> <!-- (6) -->
            </exclusions>
            <dependencies>
-               <module name="javax.jms.api" /><!-- (7) -->
-               <module name="javax.annotation.api" /><!-- (8) -->
+               <module name="javax.annotation.api" /><!-- (7) -->
+               <module name="javax.jms.api" /><!-- (8) -->
            </dependencies>
            <exclude-subsystems>
                <subsystem name="jpa" /><!-- (9) -->
@@ -87,9 +87,9 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (6)
      - | javax.inject.apiのバージョンが競合しエラーが発生する場合があるため、javax.inject.apiモジュールを除外する。（5.3.0.RELEASEでは除外しなくてもエラーは発生しない）
    * - | (7)
-     - | クラスパス上にJMSのAPIクラスが必要なため、javax.jms.apiモジュールを参照する。(JMSを使う場合は本設定が必要) [1] 
-   * - | (8)
      - | \ ``@Resource``\ アノテーションによるインジェクションが動作しないため、javax.annotation.apiモジュールを参照する。
+   * - | (8)
+     - | クラスパス上にJMSのAPIクラスが必要なため、javax.jms.apiモジュールを参照する。(JMSを使う場合は本設定が必要) [1] 
    * - | (9)
      - | JPAのバージョンが競合しエラーが発生するため、JPAサブシステムが働かないように除外する。(O/R MapperとしてJPAを使う場合は本設定が必要)
 
