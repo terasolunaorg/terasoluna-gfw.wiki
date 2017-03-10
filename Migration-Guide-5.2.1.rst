@@ -509,9 +509,7 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
       - MB3
       - JPA
     * - Hamcrest
-      - 
       - hamcrest-library-1.3
-      - \*
       - \*
       - \*
       - \*
