@@ -50,9 +50,9 @@ jboss-deployment-structure.xmlの作成と設定
            <exclusions>
                <module name="javaee.api" /><!-- (1) -->
                <module name="javax.faces.api" /><!-- (2) -->
-               <module name="org.jboss.logging" /><!-- (3) -->
-               <module name="org.slf4j" /><!-- (4) -->
-               <module name="org.hibernate.validator" /><!-- (5) -->
+               <module name="org.hibernate.validator" /><!-- (3) -->
+               <module name="org.jboss.logging" /><!-- (4) -->
+               <module name="org.slf4j" /><!-- (5) -->
                <module name="javax.inject.api" /> <!-- (6) -->
            </exclusions>
            <dependencies>
@@ -79,11 +79,11 @@ jboss-deployment-structure.xmlの作成と設定
    * - | (2)
      - | Bean Validationのバージョンが競合しエラーが発生するため、JavaServer Facesモジュールを除外する。(1)と合わせて設定する必要がある。（入力チェックにBean Validationを使う場合は本設定が必要）
    * - | (3)
-     - | JBoss Loggingのバージョンが競合しエラーが発生するため、JBoss Loggingモジュールを除外する。
-   * - | (4)
-     - | アプリケーションログが正常に出力されないため、SLF4Jモジュールを除外する。
-   * - | (5)
      - | Hibernate Validatorが正常に動作しないため、Hibernate Validatorモジュールを除外する。
+   * - | (4)
+     - | JBoss Loggingのバージョンが競合しエラーが発生するため、JBoss Loggingモジュールを除外する。
+   * - | (5)
+     - | アプリケーションログが正常に出力されないため、SLF4Jモジュールを除外する。
    * - | (6)
      - | javax.inject.apiのバージョンが競合しエラーが発生する場合があるため、javax.inject.apiモジュールを除外する。（5.3.0.RELEASEでは除外しなくてもエラーは発生しない）
    * - | (7)
