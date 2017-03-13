@@ -32,9 +32,9 @@ Spring Frameworkを4.3.5へ更新
 
 .. _migration_overview_5.3.0_spring_io:
 
-Spring IO PlatformをAthens-SR1へ更新
+Spring IO PlatformをAthens-SR2へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.3.0から、Spring IO PlatformをAthens-SR1へ更新しました。
+5.3.0から、Spring IO PlatformをAthens-SR2へ更新しました。
 
 
 .. _migration_overview_5.3.0_mybatis:
