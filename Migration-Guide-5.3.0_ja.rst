@@ -823,7 +823,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。必要に応じて、以下の修正を行ってください。
+この手順の適用は任意です。MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true）を前提としたアプリケーションであれば、以下の修正を行ってください。
 
 **[修正方法]**
 
@@ -833,7 +833,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 * (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
 
 
-MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true）を前提としたアプリケーションであれば、\ ``aggressiveLazyLoading``\の値を\ ``true``\に設定します。
+\ ``aggressiveLazyLoading``\の値を\ ``true``\に設定します。
 
 
 .. code-block:: xml
