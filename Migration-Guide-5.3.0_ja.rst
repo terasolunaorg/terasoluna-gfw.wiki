@@ -812,6 +812,10 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
       <typeHandler handler="org.apache.ibatis.type.OffsetDateTimeTypeHandler" />
       <typeHandler handler="org.apache.ibatis.type.OffsetTimeTypeHandler" />
       <typeHandler handler="org.apache.ibatis.type.ZonedDateTimeTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.YearTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.MonthTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.YearMonthTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.JapaneseDateTypeHandler" />
       <!-- ### 削除箇所 ここまで ### -->
       <!-- omitted -->
   </typeHandlers>
