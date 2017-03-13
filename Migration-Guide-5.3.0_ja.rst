@@ -559,27 +559,6 @@ Spring 4.3以降では、リセットパラメータのデフォルト値（_で
    }
 
 
-テストケースの期待値に\ ``null``\を設定していた場合、\ ``[]``\に修正します。
-
-
-【修正前】
-
-.. code-block:: xml
-
-   <!-- omitted -->
-   assertThat(driver.findElement(By.id("listString")).getText(),is("null");
-   <!-- omitted -->
-
-
-【修正後】
-
-.. code-block:: xml
-
-   <!-- omitted -->
-   assertThat(driver.findElement(By.id("listString")).getText(),is("[]");  <!-- ### 修正箇所 ### -->
-   <!-- omitted -->
-
-
 [Step 6] 致命的なエラーのハンドリング方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Framework 4.3.5となり、致命的なエラーを Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)を使用して捕捉できるようになりました。この変更に伴い、致命的なエラーが意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。
