@@ -12,6 +12,10 @@
 
 5.3.0での主な変更点は以下の通りです。
 
+
+* [\ `#664 <https://github.com/terasolunaorg/terasoluna-gfw/issues/664>`_\ ] Modify pom.xml related to "Maven Central" migration 
+
+
 .. migration_overview_5.3.0_spring_fw:
 .. migration_overview_5.3.0_spring_io:
 .. migration_overview_5.3.0_mybatis:
@@ -50,7 +54,6 @@ MyBatisを3.4.3へ更新
 5.3.0から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
 * [\ `#634 <https://github.com/terasolunaorg/terasoluna-gfw/issues/634>`_\ ] @Compare don't display error message for left property in certain cases
-* [\ `#664 <https://github.com/terasolunaorg/terasoluna-gfw/issues/664>`_\ ] Modify pom.xml related to "Maven Central" migration 
 
 
 
