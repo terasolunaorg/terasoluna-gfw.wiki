@@ -571,6 +571,20 @@ Spring Framework 4.3以降では、リセットパラメータのデフォルト
 **[修正方法]**
 
 
+\ ``SystemExceptionResolver``\の\ ``excludedExceptions``\プロパティに\ ``NestedServletException``\を指定してください。
+
+
+.. code-block:: xml
+
+   <!-- omitted -->
+   <property name="excludedExceptions">
+       <array>
+           <value>org.springframework.web.util.NestedServletException</value>
+       </array>
+   </property>
+   <!-- omitted -->
+
+
 \ ``@ExceptionHandler``\(\ ``NestedServletException.class``\)で\ ``NestedServletException``\をリスローするよう修正してください。
 
 
@@ -586,20 +600,6 @@ Spring Framework 4.3以降では、リセットパラメータのデフォルト
 * (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/spring-mvc.xml``\)
 * (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
 * (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
-
-
-\ ``SystemExceptionResolver``\の\ ``excludedExceptions``\プロパティに\ ``NestedServletException``\を指定してください。
-
-
-.. code-block:: xml
-
-   <!-- omitted -->
-   <property name="excludedExceptions">
-       <array>
-           <value>org.springframework.web.util.NestedServletException</value>
-       </array>
-   </property>
-   <!-- omitted -->
 
 
 [Step 7] POSTメソッドでの<mvc:view-controller>使用不可に伴うControllerクラスの実装
