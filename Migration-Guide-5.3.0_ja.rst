@@ -49,20 +49,8 @@ MyBatisを3.4.3へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
-* [\ `#491 <https://github.com/terasolunaorg/terasoluna-gfw/issues/491>`_\ ] NPE when undeploying app with JPA and StdDateFormat
-* [\ `#561 <https://github.com/terasolunaorg/terasoluna-gfw/issues/561>`_\ ] Inspect the impacts of MyBatis 3.4.0+
-* [\ `#611 <https://github.com/terasolunaorg/terasoluna-gfw/issues/611>`_\ ] Improve unit testing coverage
 * [\ `#634 <https://github.com/terasolunaorg/terasoluna-gfw/issues/634>`_\ ] @Compare don't display error message for left property in certain cases
-* [\ `#640 <https://github.com/terasolunaorg/terasoluna-gfw/issues/640>`_\ ] Update OSS Version for terasoluna-gfw 5.3.0
-* [\ `#642 <https://github.com/terasolunaorg/terasoluna-gfw/issues/642>`_\ ] Update to mybatis-typehandlers-jsr310 1.0.2
-* [\ `#643 <https://github.com/terasolunaorg/terasoluna-gfw/issues/643>`_\ ] Update OSS Version for terasoluna-gfw 5.3.0 (Athens-SR2 & MyBatis 3.4.2 etc...)
-* [\ `#645 <https://github.com/terasolunaorg/terasoluna-gfw/issues/645>`_\ ] Update OSS Version for terasoluna-gfw 1.0.6 (Spring Framework 3.2.18) 
-* [\ `#646 <https://github.com/terasolunaorg/terasoluna-gfw/issues/646>`_\ ] Update to cargo-maven2-plugin 1.6.2
-* [\ `#652 <https://github.com/terasolunaorg/terasoluna-gfw/issues/652>`_\ ] Update to Tomact 8.0.39 for cargo
-* [\ `#663 <https://github.com/terasolunaorg/terasoluna-gfw/issues/663>`_\ ] Remove SonarQube Warning
 * [\ `#664 <https://github.com/terasolunaorg/terasoluna-gfw/issues/664>`_\ ] Modify pom.xml related to "Maven Central" migration 
-* [\ `#665 <https://github.com/terasolunaorg/terasoluna-gfw/issues/665>`_\ ] Modify JavaDoc errors and warnings on 1.0.x using JDK 8
-
 
 
 
