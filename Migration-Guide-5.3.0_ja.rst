@@ -74,14 +74,10 @@ MyBatisを3.4.3へ更新
   [\ `multi#293 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/293>`_\ ] Using DataSourceTransactionManager may be committed on error of commit phase
 * [\ `single#261 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/261>`_\ ]
   [\ `multi#295 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/295>`_\ ] Since Mybatis 3.4.2, setting of aggressiveLazyLoading = false becomes unnecessary
-* [\ `single#263 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/263>`_\ ]
-  [\ `multi#297 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/297>`_\ ] remove -DarchetypeCatalog
 * [\ `single#264 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/264>`_\ ]
   [\ `multi#298 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/298>`_\ ] Modify pom.xml related to "Maven Central" migration 
 * [\ `single#270 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/270>`_\ ]
   [\ `multi#304 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/304>`_\ ] Exclude NestedServletException from handling target of SystemExceptionResolver
-* [\ `single#272 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/272>`_\ ]
-  [\ `multi#307 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/307>`_\ ] Build fails with "mvn archetype:generate"
 
 
 5.2.0から5.3.0への移行手順
