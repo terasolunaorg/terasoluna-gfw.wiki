@@ -140,11 +140,6 @@ MyBatisを3.4.3へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 5.
-      - リセットパラメータのデフォルト値変更に伴う修正
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
 
 
 **[Spring MVC]**
@@ -159,6 +154,11 @@ MyBatisを3.4.3へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
+    * - 5.
+      - リセットパラメータのデフォルト値変更に伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - 6.
       - 致命的なエラーのハンドリング方法変更に伴う修正
       - **Required**
