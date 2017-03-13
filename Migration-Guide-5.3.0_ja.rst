@@ -588,7 +588,7 @@ Spring Framework 4.3以降では、リセットパラメータのデフォルト
 * (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
 
 
-\ ``SystemExceptionResolver``\(\ ``HandlerExceptionResolver``\を継承)の\ ``excludedExceptions``\プロパティに\ ``NestedServletException``\を指定してください。
+\ ``SystemExceptionResolver``\の\ ``excludedExceptions``\プロパティに\ ``NestedServletException``\を指定してください。
 
 
 .. code-block:: xml
