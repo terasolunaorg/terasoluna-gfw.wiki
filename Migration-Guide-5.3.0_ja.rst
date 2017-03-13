@@ -118,11 +118,6 @@ MyBatisを3.4.3へ更新
       - **Required**
       - **Required**
     * - 3.
-      - JDBCドライバーの依存関係設定の修正
-      - **Optional**
-      - **-**
-      - **-**
-    * - 4.
       - Seleniumの依存ライブラリ設定の追加
       - **Optional**
       - **-**
@@ -140,12 +135,12 @@ MyBatisを3.4.3へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 5.
+    * - 4.
       - rollbackOnCommitFailureオプションの設定更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 6.
+    * - 5.
       - リセットパラメータのデフォルト値変更に伴う修正
       - **Required by case**
       - **Required by case**
@@ -164,12 +159,12 @@ MyBatisを3.4.3へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 7.
+    * - 6.
       - 致命的なエラーのハンドリング方法変更に伴う修正
       - **Required**
       - **Required**
       - **Required**
-    * - 8.
+    * - 7.
       - POSTメソッドでの<mvc:view-controller>使用不可に伴うControllerクラスの実装
       - **Required by case**
       - **Required by case**
@@ -187,17 +182,17 @@ MyBatisを3.4.3へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 9.
+    * - 8.
       - BLOB/CLOB用のTypeHandler追加に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 10.
+    * - 9.
       - JSR-310のタイプハンドラ設定を削除
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 11.
+    * - 10.
       - aggressiveLazyLoadingのデフォルト値変更に伴う修正
       - **Required by case**
       - **Required by case**
@@ -434,60 +429,8 @@ Maven Centralリポジトリへの移行にともない、pom.xmlの設定を変
        <!-- omitted -->
    </repository>
 
-[Step 3] JDBCドライバーの依存関係設定の修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-通常、domainプロジェクトはJDBCドライバのクラスに依存しないため、\ ``pom.xml``\に\ ``dependency``\設定は不要です。また、webプロジェクトの\ ``pom.xml``\にも通常は\ ``dependency``\設定は不要ですが、APサーバ提供のJDBCドライバではなくwarファイルにJDBCドライバを追加し使用する場合は、設定が必要になります。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
-
-**[修正方法]**
-
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-domain/pom.xml``\)
-
-\ ``dependency``\全体をコメントアウトし、\ ``scope``\を\ ``test``\に修正してください。
-
-.. code-block:: xml
-
-   <!-- omitted -->
-   <!--         <dependency> -->
-   <!--             <groupId>org.postgresql</groupId> -->
-   <!--             <artifactId>postgresql</artifactId> -->
-   <!--             <scope>test</scope> -->    <!-- ### 修正箇所 ### -->
-   <!--         </dependency> -->
-   <!--         <dependency> -->
-   <!--             <groupId>com.oracle</groupId> -->
-   <!--             <artifactId>ojdbc7</artifactId> -->
-   <!--             <scope>test</scope> -->    <!-- ### 修正箇所 ### -->
-   <!--         </dependency> -->
-   <!-- omitted -->
-
-
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
-
-コメントアウトされた\ ``dependency``\を追加します。warファイルにJDBCドライバを追加する場合、下記のコメントアウトを外してください。
-
-.. code-block:: xml
-
-   <!-- omitted -->
-   <!--         <dependency> -->  
-   <!--             <groupId>org.postgresql</groupId> -->  
-   <!--             <artifactId>postgresql</artifactId> -->  
-   <!--             <scope>runtime</scope> -->  
-   <!--         </dependency> -->  
-   <!--         <dependency> -->  
-   <!--             <groupId>com.oracle</groupId> -->  
-   <!--             <artifactId>ojdbc7</artifactId> -->  
-   <!--             <scope>runtime</scope> -->  
-   <!--         </dependency> -->  
-   <!-- omitted -->
-
-
-[Step 4] Seleniumの依存ライブラリ設定の追加
+[Step 3] Seleniumの依存ライブラリ設定の追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring IO Pratform Athens-SR1となり、Seleniumの依存ライブラリのバージョンが更新されました。これにより既存のテストでエラーが出る可能性があります。
@@ -549,9 +492,7 @@ Selenium 2.53.1以外を利用している場合、Seleniumの依存ライブラ
    <!-- omitted -->
 
 
-
-
-[Step 5] rollbackOnCommitFailureオプションの設定更新
+[Step 4] rollbackOnCommitFailureオプションの設定更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 DataSourceTransactionManager使用時にコミットフェーズでエラーが発生した場合、デフォルト設定だとコミットされてしまう可能性があります。
 
@@ -580,7 +521,7 @@ DataSourceTransactionManagerを利用している場合、この手順の適用�
     </bean>
 
 
-[Step 6] リセットパラメータのデフォルト値変更に伴う修正
+[Step 5] リセットパラメータのデフォルト値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring 4.3以降では、リセットパラメータのデフォルト値（_で始まるリクエストパラメータ）が変更されています。その結果、すべての要素でチェックボックスがチェックされていない場合、コレクションフィールドはnullの代わりに空の要素になります。
 
@@ -639,7 +580,7 @@ Spring 4.3以降では、リセットパラメータのデフォルト値（_で
    <!-- omitted -->
 
 
-[Step 7] 致命的なエラーのハンドリング方法変更に伴う修正
+[Step 6] 致命的なエラーのハンドリング方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Framework 4.3.5となり、致命的なエラーを Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)を使用して捕捉できるようになりました。この変更に伴い、致命的なエラーが意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。
 
@@ -682,7 +623,7 @@ Spring 4.3以降では、リセットパラメータのデフォルト値（_で
    <!-- omitted -->
 
 
-[Step 8] POSTメソッドでの<mvc:view-controller>使用不可に伴うControllerクラスの実装
+[Step 7] POSTメソッドでの<mvc:view-controller>使用不可に伴うControllerクラスの実装
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Framework 4.3.5となり、HTTPメソッドがGETとHEAD以外(POSTなど)でアクセスするページでは\ ``<mvc:view-controller>``\は使用できなくなりました。
 
@@ -832,7 +773,7 @@ HTTPメソッドがGETとHEAD以外(POSTなど)でアクセスするページや
 
 
 
-[Step 9] BLOB/CLOB用のTypeHandler追加に伴う修正
+[Step 8] BLOB/CLOB用のTypeHandler追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、MyBatis 3.4.2となり、JDBC 4.0サポートのJDBCドライバーであれば、BLOB⇔ InputStream  、CLOB⇔ Reader  変換用のタイプハンドラーがデフォルトで有効になりました。その場合、TypeHandlerを新たに実装する必要はありません。
 
@@ -862,7 +803,7 @@ HTTPメソッドがGETとHEAD以外(POSTなど)でアクセスするページや
   </typeHandlers>
 
 
-[Step 10] JSR-310のTypeHandler設定を削除
+[Step 9] JSR-310のTypeHandler設定を削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、MyBatis 3.4.2となり、JSR-310のTypeHandler設定が不要になりました。
 
@@ -895,7 +836,7 @@ HTTPメソッドがGETとHEAD以外(POSTなど)でアクセスするページや
   </typeHandlers>
 
 
-[Step 11] aggressiveLazyLoadingのデフォルト値変更に伴う修正
+[Step 10] aggressiveLazyLoadingのデフォルト値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、MyBatis 3.4.2となり、\ ``aggressiveLazyLoading``\ のデフォルト値がガイドラインで推奨している\ ``false``\に変更されました。
 
