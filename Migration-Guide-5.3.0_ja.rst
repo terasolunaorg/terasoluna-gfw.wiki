@@ -39,9 +39,9 @@ Spring IO PlatformをAthens-SR1へ更新
 
 .. _migration_overview_5.3.0_mybatis:
 
-MyBatisを3.4.3へ更新
+MyBatisを3.4.2へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.3.0から、Spring Framework 4.3.5.RELEASEへ更新しました。
+5.3.0から、MyBatis 3.4.2へ更新しました。 この更新にあわせて、MyBatis Springを1.3.0へ更新しました。
 
 
 
