@@ -614,141 +614,54 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 
 **[修正方法]**
 
+\ ``<mvc:view-controller>``\を使用している場合は、\ ``Controller``\クラスに置き換えてください。
+
 
 例)
 
-ログインページのハンドリング用Controllerクラス
+[修正前]
+
+.. code-block:: xml
+
+
+   <!-- omitted -->
+   <mvc:view-controller path="/login" view-name="login/form" />   <!-- ### 削除箇所 ### -->
+   <mvc:view-controller path="redirect/withgoto/loginWithGoTo" view-name="redirect/withgoto/loginWithGoTo" />
+   <mvc:view-controller path="redirect/withwhitelist/loginWithWhiteList" view-name="redirect/withwhitelist/loginWithWhiteList" />
+   <!-- omitted -->
+
+
+
+[修正後]
+
+\ ``Contoller``\クラスを実装します。
 
 .. code-block:: java
 
 
-   // ommited
    @Controller
    @RequestMapping("/login")
    public class LoginController {
-   
-      // ommited
 
       @RequestMapping
       public String loginForm() {
           return "login/form";
       }
 
-      // ommited
-   }
-
-
-エラーハンドリング用Controllerクラス
-
-.. code-block:: java
-
-
-   // ommited
-   @Controller
-   @RequestMapping("error")
-   public class ErrorController {
-   
-      // ommited
-
-      @RequestMapping("accessDeniedError")
-      public String accessDeniedError() {
-          return "common/error/accessDeniedError";
-      }
-
-      @RequestMapping("resourceNotFoundError")  
-      public String resourceNotFoundError() {
-          return "common/error/resourceNotFoundError";
-      }
-
-      @RequestMapping("systemError")
-      public String systemError() {
-          return "common/error/systemError";
-      }
-
-      @RequestMapping("invalidCsrfTokenError")
-      public String invalidCsrfTokenError() {
-          return "common/error/invalidCsrfTokenError";
-      }
-
-      @RequestMapping("missingCsrfTokenError")
-      public String missingCsrfTokenError() {
-          return "common/error/missingCsrfTokenError";
-      }
-
-      // ommited
    }
 
 
 
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/spring-mvc.xml``\)
-* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
-* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
-
-
-\ ``spring-mvc.xml``\から、\ ``<mvc:view-controller>``\の設定を削除してください。
+\ ``spring-mvc.xml``\から、作成したControllerクラスの\ ``<mvc:view-controller>``\の行を削除してください。
 
 
 .. code-block:: xml
 
 
    <!-- omitted -->
-   <!-- ### 削除箇所 ここから ### -->
-   <mvc:view-controller path="/login" view-name="login/form" />
-   <mvc:view-controller path="/error/accessDeniedError" view-name="common/error/accessDeniedError" />
-   <mvc:view-controller path="/error/resourceNotFoundError" view-name="common/error/resourceNotFoundError" />
-   <mvc:view-controller path="/error/systemError" view-name="common/error/systemError" />
-   <mvc:view-controller path="/error/invalidCsrfTokenError" view-name="common/error/invalidCsrfTokenError" />
-   <mvc:view-controller path="/error/missingCsrfTokenError" view-name="common/error/missingCsrfTokenError" />
-   <!-- ### 削除箇所 ここまで ### -->
+   <mvc:view-controller path="redirect/withgoto/loginWithGoTo" view-name="redirect/withgoto/loginWithGoTo" />
+   <mvc:view-controller path="redirect/withwhitelist/loginWithWhiteList" view-name="redirect/withwhitelist/loginWithWhiteList" />
    <!-- omitted -->
-
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/spring-security.xml``\)
-* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``\)
-* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``\)
-
-
-
-\ ``spring-security.xml``\で、CSRFトークンチェックエラーの遷移先として、\ ``Controller``\クラスで定義したview名を指定してください。
-
-
-.. code-block:: xml
-
-
-   <bean id="accessDeniedHandler" 
-       class="org.springframework.security.web.access.DelegatingAccessDeniedHandler">
-           <!-- omitted -->
-           <property name="errorPage" value="/error/invalidCsrfTokenError" />  <!-- ### 修正箇所 ### --!>
-           <!-- omitted -->
-           <property name="errorPage" value="/error/missingCsrfTokenError" />  <!-- ### 修正箇所 ### --!>
-           <!-- omitted -->
-           <property name="errorPage" value="/error/accessDeniedError" />  <!-- ### 修正箇所 ### --!>
-           <!-- omitted -->
-
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/webapp/WEB-INF/web.xml``\)
-* (\ ``$YOUR_SINGLE_PROJECT/src/main/webapp/WEB-INF/web.xml``\)
-* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/web.xml``\)
-
-
-
-\ ``web.xml``\で、404エラー、\ ``java.lang.Exception``\の遷移先として、\ ``Controller``\クラスで定義したview名を指定してください。
-
-
-.. code-block:: xml
-
-
-       <error-page>
-           <error-code>404</error-code>
-           <location>/error/resourceNotFoundError</location>
-       </error-page>
-       <error-page>
-           <exception-type>java.lang.Exception</exception-type>
-           <location>/error/systemError</location>
-       </error-page>
-
-
-
 
 
 
