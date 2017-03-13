@@ -165,7 +165,7 @@ MyBatisを3.4.3へ更新
       - **Required**
       - **Required**
     * - 7.
-      - POSTメソッドでの<mvc:view-controller>使用不可に伴うControllerクラスの実装
+      - <mvc:view-controller>の仕様変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -602,7 +602,7 @@ Spring Framework 4.3以降では、リセットパラメータのデフォルト
 * (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
 
 
-[Step 7] POSTメソッドでの<mvc:view-controller>使用不可に伴うControllerクラスの実装
+[Step 7] <mvc:view-controller>の仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Framework 4.3.5となり、HTTPメソッドがGETとHEAD以外(POSTなど)でアクセスするページでは\ ``<mvc:view-controller>``\は使用できなくなりました。
 
