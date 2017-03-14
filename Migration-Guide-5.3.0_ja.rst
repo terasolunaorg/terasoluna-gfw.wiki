@@ -613,13 +613,31 @@ Spring Security 4.3では、Spring Securityがデフォルトで使用してい�
 
 **[手順が必要なケース]**
 
-Spring MVCのエンドポイントに記載されたパスパターンと、Bean定義ファイルのアクセスポリシーのパスパターンの大文字・小文字が一致していない場合、この手順の適用は必須です。
+Controllerの\ ``@RequestMapping``\に記載されたパスパターンと、\ ``spring-security.xml``\の\ ``<sec:intercept-url>``\に記載されたパスパターンの大文字・小文字が一致していない場合、この手順の適用は必須です。
+
+
+手順の適用が必要となる例)
+
+
+.. code-block:: java
+
+
+   @RequestMapping(value="/Todo/List")
+      public String viewTodoList(){
+      //...
+   }
+
+
+.. code-block:: xml
+
+    <sec:http>
+        <sec:intercept-url pattern="/todo/list" access="isAuthenticated()" />  <!-- ### パスパターンが小文字になっている ### -->
+        <!-- omitted -->
+    </sec:http>
 
 
 **[修正方法]**
 
-
-例）
 
 以下のように、\ ``/Todo/List``\というパスが割り当てられたSpring MVCのエンドポイントに対してアクセスポリシーを定義する場合は、\ ``<sec:intercept-url>``\タグの \ ``pattern``\属性に指定する値は\ ``/Todo/List``\や\ ``/Todo/*``\など大文字・小文字を揃える必要があります。 
 
@@ -641,24 +659,24 @@ Spring MVCのエンドポイントに記載されたパスパターンと、Bean
 .. code-block:: xml
 
     <sec:http>
-        <sec:intercept-url pattern="/Todo/List" access="isAuthenticated()" />
+        <sec:intercept-url pattern="/Todo/List" access="isAuthenticated()" />  <!-- ### 修正箇所 ### -->
         <!-- omitted -->
     </sec:http>
 
 
 [備考]
 
-pattern属性に\ ``*``\や\ ``**``\などのワイルドカード指定を含めない場合、拡張をつけたパターンと、リクエストパスの末尾に\ ``/``\を付けたパターンに対するアクセスポリシーを追加してください。
+pattern属性に\ ``*``\や\ ``**``\などのワイルドカード指定を含めない場合、拡張子をつけたパターンと、リクエストパスの末尾に\ ``/``\を付けたパターンに対するアクセスポリシーを追加してください。
 
-下記の設定例は、\ ``/restrict``\に対して「\ ``ROLE_ADMIN``\」ロールを持つユーザからのアクセスのみを許可しています。
+下記の設定例は、\ ``/Todo/List``\に対して「\ ``ROLE_ADMIN``\」ロールを持つユーザからのアクセスのみを許可しています。
 
 
 .. code-block:: xml
 
    <sec:http>
-       <sec:intercept-url pattern="/restrict.*" access="hasRole('ADMIN')" />
-       <sec:intercept-url pattern="/restrict/" access="hasRole('ADMIN')" />
-       <sec:intercept-url pattern="/restrict" access="hasRole('ADMIN')" />
+       <sec:intercept-url pattern="/Todo/List.*" access="hasRole('ADMIN')" />
+       <sec:intercept-url pattern="/Todo/List/" access="hasRole('ADMIN')" />
+       <sec:intercept-url pattern="/Todo/List" access="hasRole('ADMIN')" />
        <!-- omitted -->
    </sec:http>
 
