@@ -452,11 +452,14 @@ Maven Centralリポジトリへの移行にともない、pom.xmlの設定を変
 [Step 3] Seleniumの依存ライブラリ設定の追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring IO Pratform Athens-SR2となり、Seleniumの依存ライブラリのバージョンが更新されました。これにより既存のテストでエラーが出る可能性があります。
+Spring IO Pratform Athens-SR2となり、Seleniumの依存ライブラリのバージョンが更新されました。依存ライブラリの一部のバージョン（\ ``2.53.1``\）は、APIおよび動作の下位互換性がないことが判明しています。このままだとTERASOLUNA Server Framework for Java (5.x)とSpring IO Pratform Athens-SR2で異なるバージョンが共存することになり、既存のテストでエラーが出る可能性があります。
+
+ブランクプロジェクトでは、TERASOLUNA Server Framework for Java (5.x)の機能テストで動作検証済みのバージョン（\ ``2.46.0``\）を設定しています。
+
 
 **[手順が必要なケース]**
 
-Selenium 2.53.1（Spring IO Platformで管理しているバージョン）以外を利用している場合、Seleniumの依存ライブラリ設定を追加してください。
+Selenium 2.53.1（Spring IO Platformで管理しているバージョン）以外を利用している場合、Seleniumの依存ライブラリ設定を追加してください。以下、ブランクプロジェクトと設定を合わせるための修正方法となります。
 
 
 **[修正方法]**
@@ -509,6 +512,11 @@ Selenium 2.53.1（Spring IO Platformで管理しているバージョン）以�
       <version>${selenium.version}</version>
    </dependency>
    <!-- omitted -->
+
+
+[備考]
+
+FireFoxのバージョンによっては、Seleniumのバージョン\ ``2.46.0``\が動作しない場合があります。プロジェクトで使用しているFireFoxのバージョンで動作可能なSeleniumのバージョンを選択してください。
 
 
 [Step 4] rollbackOnCommitFailureオプションの設定更新
