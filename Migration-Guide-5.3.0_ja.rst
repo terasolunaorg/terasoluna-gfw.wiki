@@ -608,7 +608,7 @@ Spring Framework 4.3では、\ ``@ModelAttribute``\アノテーションに\ ``b
 
 [Step 6] AntPathRequestMatcherのリクエストマッチングで大文字と小文字が区別されるようになったことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Spring Security 4.3では、Spring Securityがデフォルトで使用している\ ``AntPathRequestMatcher``\のパスマッチングの仕様が大文字・小文字を区別する様になりました。
+Spring Security 4.1では、Spring Securityがデフォルトで使用している\ ``AntPathRequestMatcher``\のパスマッチングの仕様が大文字・小文字を区別する様になりました。
 
 
 **[手順が必要なケース]**
