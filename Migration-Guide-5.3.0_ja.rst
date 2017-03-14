@@ -776,8 +776,6 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 
    <!-- omitted -->
    <mvc:view-controller path="/login" view-name="login/form" />   <!-- ### 削除箇所 ### -->
-   <mvc:view-controller path="redirect/withgoto/loginWithGoTo" view-name="redirect/withgoto/loginWithGoTo" />
-   <mvc:view-controller path="redirect/withwhitelist/loginWithWhiteList" view-name="redirect/withwhitelist/loginWithWhiteList" />
    <!-- omitted -->
 
 
@@ -803,15 +801,6 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 
 
 \ ``spring-mvc.xml``\から、作成したControllerクラスの\ ``<mvc:view-controller>``\の行を削除してください。
-
-
-.. code-block:: xml
-
-
-   <!-- omitted -->
-   <mvc:view-controller path="redirect/withgoto/loginWithGoTo" view-name="redirect/withgoto/loginWithGoTo" />
-   <mvc:view-controller path="redirect/withwhitelist/loginWithWhiteList" view-name="redirect/withwhitelist/loginWithWhiteList" />
-   <!-- omitted -->
 
 
 
