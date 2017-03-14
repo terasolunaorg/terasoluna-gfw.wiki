@@ -580,7 +580,7 @@ Spring Framework 4.3以降では、リセットパラメータのデフォルト
 
 [Step 6] 致命的なエラーのハンドリング方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.3.0から、Spring Framework 4.3となり、ThrowableやError（致命的エラー）を Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)を使用して捕捉するようになりました。この変更に伴い、ThrowableやError（致命的エラー）が意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。 
+5.3.0から、Spring Framework 4.3となり、致命的なエラー(\ ``java.lang.Error``\及びそのサブクラス)や\ ``java.lang.Throwable``\がラップされた\ ``org.springframework.web.util.NestedServletException``\を、Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)を使用して捕捉するようになりました。この変更に伴い、致命的エラーやThrowableが意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。 
 
 
 **[手順が必要なケース]**
@@ -590,21 +590,32 @@ Spring Framework 4.3以降では、リセットパラメータのデフォルト
 **[修正方法]**
 
 
-\ ``SystemExceptionResolver``\の\ ``excludedExceptions``\プロパティに\ ``NestedServletException``\を指定してください。
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/spring-mvc.xml``\)
+* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
+* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
+
+
+\ ``NestedServletException``\がハンドリングされないよう、\ ``SystemExceptionResolver``\の\ ``excludedExceptions``\プロパティに\ ``NestedServletException``\を指定してください。
 
 
 .. code-block:: xml
 
-   <!-- omitted -->
-   <property name="excludedExceptions">
-       <array>
-           <value>org.springframework.web.util.NestedServletException</value>
-       </array>
-   </property>
-   <!-- omitted -->
+
+   <bean id="systemExceptionResolver"
+       class="org.terasoluna.gfw.web.exception.SystemExceptionResolver">
+       <property name="exceptionCodeResolver" ref="exceptionCodeResolver" />
+       <!-- omitted -->
+       <property name="excludedExceptions">
+           <array>
+               <value>org.springframework.web.util.NestedServletException</value>  <!-- ### 追加箇所 ### -->
+           </array>
+       </property>
+       <!-- omitted -->
+   </bean>
 
 
-\ ``@ExceptionHandler``\(\ ``NestedServletException.class``\)で\ ``NestedServletException``\をリスローするよう修正してください。
+
+\ ``@ExceptionHandler``\で\ ``java.lang.Exception``\などの\ ``NestedServletException``\のスーパークラスをハンドリングしている場合、\ ``NestedServletException``\を意図せずハンドリングしてしまうため、\ ``@ExceptionHandler``\(\ ``NestedServletException.class``\)で\ ``NestedServletException``\を再スローするよう修正してください。
 
 
 .. code-block:: java
@@ -614,11 +625,6 @@ Spring Framework 4.3以降では、リセットパラメータのデフォルト
        throw e;
    }
 
-
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/spring-mvc.xml``\)
-* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
-* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
 
 
 [Step 7] <mvc:view-controller>の仕様変更に伴う修正
