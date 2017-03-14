@@ -766,7 +766,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 
 **[手順が必要なケース]**
 
-MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true）を前提としたアプリケーションであるか否かによって、以下の修正を行ってください。
+MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（\ ``true``\）を前提としたアプリケーションであるか否かによって、以下の修正を行ってください。
 
 **[修正方法]**
 
@@ -777,7 +777,7 @@ MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true�
 
 
 
-[MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true）を前提としたアプリケーションの場合]
+[MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（\ ``true``\）を前提としたアプリケーションの場合]
 
 \ ``aggressiveLazyLoading``\の値を\ ``true``\に設定します。
 
@@ -789,7 +789,7 @@ MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true�
     </settings>
 
 
-[MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true）を前提としたアプリケーションでない場合]
+[MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（\ ``true``\）を前提としたアプリケーションでない場合]
 
 以下の設定を削除できます（この手順の適用は任意です）。
 
