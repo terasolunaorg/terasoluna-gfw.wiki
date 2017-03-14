@@ -904,7 +904,7 @@ MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（\ ``tr
 
 
 
-[MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\の設定を省略していた場合(デフォルト値である\ ``true``\を適用していた場合)]
+[\ ``aggressiveLazyLoading``\の設定を省略していた場合(デフォルト値である\ ``true``\を適用していた場合)]
 
 
 \ ``aggressiveLazyLoading``\の値を\ ``true``\に設定します。
@@ -917,7 +917,7 @@ MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（\ ``tr
     </settings>
 
 
-[MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\に\ ``false``\を設定していた場合]
+[\ ``aggressiveLazyLoading``\に\ ``false``\を設定していた場合]
 
 以下の設定を削除できます（この手順の適用は任意です）。
 
