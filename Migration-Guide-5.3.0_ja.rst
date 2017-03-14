@@ -160,6 +160,23 @@ Maven Centralリポジトリへ移行
       - **Required by case**
       - **Required by case**
 
+**[Spring Security]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 5.
+      - AntPathRequestMatcherのリクエストマッチングで大文字と小文字が区別されるようになったことに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Spring MVC]**
 
@@ -173,17 +190,17 @@ Maven Centralリポジトリへ移行
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 5.
+    * - 6.
       - チェックボックスの空送信時のバインド値変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 6.
+    * - 7.
       - 致命的なエラーのハンドリング方法変更に伴う修正
       - **Required**
       - **Required**
       - **Required**
-    * - 7.
+    * - 8.
       - <mvc:view-controller>の仕様変更に伴う修正
       - **Required by case**
       - **Required by case**
@@ -201,17 +218,17 @@ Maven Centralリポジトリへ移行
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 8.
+    * - 9.
       - BLOB/CLOB用のTypeHandler追加に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 9.
+    * - 10.
       - JSR-310のタイプハンドラ設定を削除
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 10.
+    * - 11.
       - aggressiveLazyLoadingのデフォルト値変更に伴う修正
       - **Required by case**
       - **Required by case**
@@ -519,6 +536,7 @@ Selenium 2.53.1（Spring IO Platformで管理しているバージョン）以�
 FireFoxのバージョンによっては、Seleniumのバージョン\ ``2.46.0``\が動作しない場合があります。プロジェクトで使用しているFireFoxのバージョンで動作可能なSeleniumのバージョンを選択してください。
 
 
+
 [Step 4] rollbackOnCommitFailureオプションの設定更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 DataSourceTransactionManager使用時にコミットフェーズでエラーが発生した場合、デフォルト設定だとコミットされてしまう可能性があります。
@@ -548,7 +566,49 @@ DataSourceTransactionManagerを利用している場合、この手順の適用�
     </bean>
 
 
-[Step 5] チェックボックスの空送信時のバインド値変更に伴う修正
+[Step 5] AntPathRequestMatcherのリクエストマッチングで大文字と小文字が区別されるようになったことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Spring Security 4.1以降、Spring Securityがデフォルトで使用している\ ``AntPathRequestMatcher``\のパスマッチングの仕様が大文字・小文字を区別する様になりました。
+
+
+
+
+**[手順が必要なケース]**
+
+Spring MVCのエンドポイントに記載されたパスパターンと、Bean定義ファイルのアクセスポリシーのパスパターンの大文字・小文字が一致していない場合、この手順の適用は必須です。
+
+
+**[修正方法]**
+
+
+例）
+
+以下のように、\ ``/Todo/List``\というパスが割り当てられたSpring MVCのエンドポイントに対してアクセスポリシーを定義する場合は、\ ``<sec:intercept-url>``\タグの \ ``pattern``\属性に指定する値は\ ``/Todo/List``\や\ ``/Todo/*``\など大文字・小文字を揃える必要があります。 
+
+
+.. code-block:: java
+
+
+   @RequestMapping(value="/Todo/List")
+      public String viewTodoList(){
+      //...
+   }
+
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/spring-security.xml``\)
+* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``\)
+* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``\)
+
+
+.. code-block:: xml
+
+    <sec:http>
+        <sec:intercept-url pattern="/Todo/List" access="isAuthenticated()" />
+        <!-- omitted -->
+    </sec:http>
+
+
+[Step 6] チェックボックスの空送信時のバインド値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring Framework 4.3以降では、チェックボックスが空のまま送信された場合、\ ``null``\の代わりに空要素のCollectionオブジェクトがバインドされるようになりました。
 
@@ -587,7 +647,7 @@ Spring Framework 4.3以降では、チェックボックスが空のまま送信
    }
 
 
-[Step 6] 致命的なエラーのハンドリング方法変更に伴う修正
+[Step 7] 致命的なエラーのハンドリング方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Framework 4.3となり、致命的なエラー(\ ``java.lang.Error``\及びそのサブクラス)や\ ``java.lang.Throwable``\がラップされた\ ``org.springframework.web.util.NestedServletException``\を、Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)を使用して捕捉するようになりました。この変更に伴い、致命的エラーやThrowableが意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。 
 
@@ -636,7 +696,7 @@ Spring Framework 4.3以降では、チェックボックスが空のまま送信
 
 
 
-[Step 7] <mvc:view-controller>の仕様変更に伴う修正
+[Step 8] <mvc:view-controller>の仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Framework 4.3となり、\ ``<mvc:view-controller>``\で定義したパスに、POST等更新系のメソッドでアクセスできなくなりました。
 
@@ -699,7 +759,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 
 
 
-[Step 8] BLOB/CLOB用のTypeHandler追加に伴う修正
+[Step 9] BLOB/CLOB用のTypeHandler追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、MyBatis 3.4となり、JDBC 4.0サポートのJDBCドライバーであれば、BLOB⇔ InputStream  、CLOB⇔ Reader  変換用のタイプハンドラーがデフォルトで有効になりました。
 
@@ -731,7 +791,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
   </typeHandlers>
 
 
-[Step 9] JSR-310のTypeHandler設定を削除
+[Step 10] JSR-310のTypeHandler設定を削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、MyBatis 3.4.2となり、JSR-310のTypeHandler設定が不要になりました。
 
@@ -768,7 +828,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
   </typeHandlers>
 
 
-[Step 10] aggressiveLazyLoadingのデフォルト値変更に伴う修正
+[Step 11] aggressiveLazyLoadingのデフォルト値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、MyBatis 3.4.2となり、\ ``aggressiveLazyLoading``\ のデフォルト値がガイドラインで推奨している\ ``false``\に変更されました。
 
