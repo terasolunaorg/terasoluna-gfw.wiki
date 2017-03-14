@@ -138,9 +138,9 @@ Maven Centralリポジトリへ移行
       - **Required**
     * - 3.
       - Seleniumの依存ライブラリ設定の追加
-      - **Optional**
-      - **-**
-      - **-**
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Spring Framework]**
 
