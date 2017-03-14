@@ -704,7 +704,8 @@ Spring Framework 4.3では、チェックボックスが空のまま送信され
 
 [Step 8] 致命的なエラーのハンドリング方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Spring Framework 4.3では、致命的なエラー(\ ``java.lang.Error``\及びそのサブクラス)や\ ``java.lang.Throwable``\がラップされた\ ``org.springframework.web.util.NestedServletException``\を、Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)を使用して捕捉するようになりました。この変更に伴い、致命的エラーやThrowableが意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。 
+Spring Framework 4.3では、Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)が致命的なエラー(\ ``java.lang.Error``\及びそのサブクラス)や\ ``java.lang.Throwable``\がラップされた\ ``org.springframework.web.util.NestedServletException``\を捕捉するようになりました。この変更に伴い、致命的エラーやThrowableが意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。 
+
 
 
 **[手順が必要なケース]**
