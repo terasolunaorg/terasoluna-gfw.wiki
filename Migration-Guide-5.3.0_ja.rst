@@ -13,7 +13,12 @@
 5.3.0での主な変更点は以下の通りです。
 
 
-* [\ `#664 <https://github.com/terasolunaorg/terasoluna-gfw/issues/664>`_\ ] Modify pom.xml related to "Maven Central" migration 
+* Spring Frameworkを4.3.5へ更新
+* Spring Securityを4.1.4へ更新
+* Spring IO PlatformをAthens-SR2へ更新
+* MyBatisを3.4.2へ更新
+* MyBatis Springを1.3.0へ更新
+* Maven Centralリポジトリへ移行
 
 
 .. migration_overview_5.3.0_spring_fw:
@@ -52,7 +57,13 @@ MyBatisを3.4.2へ更新
 5.3.0から、MyBatis 3.4.2へ更新しました。 この更新にあわせて、MyBatis Springを1.3.0へ更新しました。
 
 
+.. _migration_overview_5.3.0_maven_central:
 
+Maven Centralリポジトリへ移行
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.3.0から、リモートリポジトリをMaven Centralリポジトリへ移行しました。
+
+* [\ `#664 <https://github.com/terasolunaorg/terasoluna-gfw/issues/664>`_\ ] Modify pom.xml related to "Maven Central" migration 
 
 
 .. _migration_overview_5.3.0_gfw_function:
