@@ -1,4 +1,4 @@
-JBoss EAP 6.4を利用する際の注意点
+JBoss EAP 6を利用する際の注意点
 ********************************************************************************
 
 .. list-table:: 確認環境のバージョン情報
@@ -25,7 +25,7 @@ JBoss EAP 6.4を利用する際の注意点
 はじめに
 ====================================================================================================================
 
-JBoss EAP(JBoss Enterprise Application Platform)6.4環境においてTERASOLUNA Server Framework for Java (5.x)を使用する場合、
+JBoss EAP(JBoss Enterprise Application Platform)6環境においてTERASOLUNA Server Framework for Java (5.x)を使用する場合、
 以下の設定が必要となる。
 
 * \ ``jboss-deployment-structure.xml``\ の作成と設定
