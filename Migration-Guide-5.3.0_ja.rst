@@ -17,6 +17,7 @@
 
 
 .. migration_overview_5.3.0_spring_fw:
+.. migration_overview_5.3.0_spring_security:
 .. migration_overview_5.3.0_spring_io:
 .. migration_overview_5.3.0_mybatis:
 .. migration_overview_5.3.0_gfw_function:
@@ -28,6 +29,13 @@
 Spring Frameworkを4.3.5へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Framework 4.3.5.RELEASEへ更新しました。
+
+
+.. _migration_overview_5.3.0_spring_security:
+
+Spring Securityを4.1.4へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.3.0から、Spring Security 4.1.4.RELEASEへ更新しました。
 
 
 .. _migration_overview_5.3.0_spring_io:
@@ -221,8 +229,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - **4.3.5.RELEASE**
       -
     * - Spring Security
-      - 4.3.11.Final
-      - **5.0.11.Final**
+      - 4.0.4.RELEASE
+      - **4.1.4.RELEASE**
       -
     * - Hibernate (ORM)
       - 4.3.11.Final
