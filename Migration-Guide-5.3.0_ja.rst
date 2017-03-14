@@ -646,6 +646,23 @@ Spring MVCのエンドポイントに記載されたパスパターンと、Bean
     </sec:http>
 
 
+[備考]
+
+pattern属性に\ ``*``\や\ ``**``\などのワイルドカード指定を含めない場合、拡張をつけたパターンと、リクエストパスの末尾に\ ``/``\を付けたパターンに対するアクセスポリシーを追加してください。
+
+下記の設定例は、\ ``/restrict``\に対して「\ ``ROLE_ADMIN``\」ロールを持つユーザからのアクセスのみを許可しています。
+
+
+.. code-block:: xml
+
+   <sec:http>
+       <sec:intercept-url pattern="/restrict.*" access="hasRole('ADMIN')" />
+       <sec:intercept-url pattern="/restrict/" access="hasRole('ADMIN')" />
+       <sec:intercept-url pattern="/restrict" access="hasRole('ADMIN')" />
+       <!-- omitted -->
+   </sec:http>
+
+
 [Step 7] チェックボックスの空送信時のバインド値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring Framework 4.3以降では、チェックボックスが空のまま送信された場合、\ ``null``\の代わりに空要素のCollectionオブジェクトがバインドされるようになりました。
