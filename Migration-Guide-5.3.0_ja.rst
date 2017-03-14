@@ -159,6 +159,11 @@ Maven Centralリポジトリへ移行
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 5.
+      - セッションスコープのオプジェクト取得時にリクエストパラメータのバインドを防止する
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Spring Security]**
 
@@ -172,7 +177,7 @@ Maven Centralリポジトリへ移行
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 5.
+    * - 6.
       - AntPathRequestMatcherのリクエストマッチングで大文字と小文字が区別されるようになったことに伴う修正
       - **Required by case**
       - **Required by case**
@@ -190,17 +195,17 @@ Maven Centralリポジトリへ移行
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 6.
+    * - 7.
       - チェックボックスの空送信時のバインド値変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 7.
+    * - 8.
       - 致命的なエラーのハンドリング方法変更に伴う修正
       - **Required**
       - **Required**
       - **Required**
-    * - 8.
+    * - 9.
       - <mvc:view-controller>の仕様変更に伴う修正
       - **Required by case**
       - **Required by case**
@@ -218,17 +223,17 @@ Maven Centralリポジトリへ移行
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 9.
+    * - 10.
       - BLOB/CLOB用のTypeHandler追加に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 10.
+    * - 11.
       - JSR-310のタイプハンドラ設定を削除
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 11.
+    * - 12.
       - aggressiveLazyLoadingのデフォルト値変更に伴う修正
       - **Required by case**
       - **Required by case**
@@ -566,11 +571,44 @@ DataSourceTransactionManagerを利用している場合、この手順の適用�
     </bean>
 
 
-[Step 5] AntPathRequestMatcherのリクエストマッチングで大文字と小文字が区別されるようになったことに伴う修正
+[Step 5] セッションスコープのオプジェクト取得時にリクエストパラメータのバインドを防止する
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Spring Framework 4.3から、\ ``@ModelAttribute``\アノテーションに\ ``binding``\属性が追加され、引数にリクエストパラメータをバインドするか否かを指定できる様になりました。Spring Framework 4.2以前では、オブジェクトをハンドラメソッドの引数として受け取る際、その引数にリクエストパラメータがバインドされる可能性があります。
+
+
+**[手順が必要なケース]**
+
+セッションスコープに格納しているオブジェクトをハンドラメソッドの引数として受け取るよう実装している場合、この手順の適用は必須です。
+
+
+**[修正方法]**
+
+
+\ ``entity``\という属性名に\ ``false``\を指定することで、セッションスコープに格納しているオブジェクトをリクエストパラメータのバインドを防止しつつ、タイプセーフにセッションスコープに格納しているオブジェクトを取得できます。
+
+
+例)
+
+
+.. code-block:: java
+
+
+   @RequestMapping(value = "save", method = RequestMethod.POST)
+   public String save(@Validated({ Wizard1.class, Wizard2.class,
+           Wizard3.class }) WizardForm form,
+           BindingResult result,
+           @ModelAttribute(binding = false) Entity entity,  <!-- ### 設定箇所 ### -->
+           RedirectAttributes redirectAttributes) {
+       // ...
+       return "redirect:/wizard/save?complete";
+   }
+
+
+
+
+[Step 6] AntPathRequestMatcherのリクエストマッチングで大文字と小文字が区別されるようになったことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring Security 4.1以降、Spring Securityがデフォルトで使用している\ ``AntPathRequestMatcher``\のパスマッチングの仕様が大文字・小文字を区別する様になりました。
-
-
 
 
 **[手順が必要なケース]**
@@ -608,7 +646,7 @@ Spring MVCのエンドポイントに記載されたパスパターンと、Bean
     </sec:http>
 
 
-[Step 6] チェックボックスの空送信時のバインド値変更に伴う修正
+[Step 7] チェックボックスの空送信時のバインド値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring Framework 4.3以降では、チェックボックスが空のまま送信された場合、\ ``null``\の代わりに空要素のCollectionオブジェクトがバインドされるようになりました。
 
@@ -647,7 +685,7 @@ Spring Framework 4.3以降では、チェックボックスが空のまま送信
    }
 
 
-[Step 7] 致命的なエラーのハンドリング方法変更に伴う修正
+[Step 8] 致命的なエラーのハンドリング方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Framework 4.3となり、致命的なエラー(\ ``java.lang.Error``\及びそのサブクラス)や\ ``java.lang.Throwable``\がラップされた\ ``org.springframework.web.util.NestedServletException``\を、Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)を使用して捕捉するようになりました。この変更に伴い、致命的エラーやThrowableが意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。 
 
@@ -696,7 +734,7 @@ Spring Framework 4.3以降では、チェックボックスが空のまま送信
 
 
 
-[Step 8] <mvc:view-controller>の仕様変更に伴う修正
+[Step 9] <mvc:view-controller>の仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Framework 4.3となり、\ ``<mvc:view-controller>``\で定義したパスに、POST等更新系のメソッドでアクセスできなくなりました。
 
@@ -759,7 +797,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 
 
 
-[Step 9] BLOB/CLOB用のTypeHandler追加に伴う修正
+[Step 10] BLOB/CLOB用のTypeHandler追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、MyBatis 3.4となり、JDBC 4.0サポートのJDBCドライバーであれば、BLOB⇔ InputStream  、CLOB⇔ Reader  変換用のタイプハンドラーがデフォルトで有効になりました。
 
@@ -791,7 +829,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
   </typeHandlers>
 
 
-[Step 10] JSR-310のTypeHandler設定を削除
+[Step 11] JSR-310のTypeHandler設定を削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、MyBatis 3.4.2となり、JSR-310のTypeHandler設定が不要になりました。
 
@@ -828,7 +866,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
   </typeHandlers>
 
 
-[Step 11] aggressiveLazyLoadingのデフォルト値変更に伴う修正
+[Step 12] aggressiveLazyLoadingのデフォルト値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、MyBatis 3.4.2となり、\ ``aggressiveLazyLoading``\ のデフォルト値がガイドラインで推奨している\ ``false``\に変更されました。
 
