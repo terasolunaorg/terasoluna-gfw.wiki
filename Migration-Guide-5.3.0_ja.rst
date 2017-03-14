@@ -549,7 +549,7 @@ Spring Framework 4.3以降では、リセットパラメータのデフォルト
 
 .. code-block:: java
 
-   static class SampleForm {
+   public class SampleForm {
        @NotNull
        private List<String> list;
        // ...
@@ -560,7 +560,7 @@ Spring Framework 4.3以降では、リセットパラメータのデフォルト
 
 .. code-block:: java
 
-   static class SampleForm {
+   public class SampleForm {
        @NotEmpty // 修正箇所
        private List<String> list;
        // ...
