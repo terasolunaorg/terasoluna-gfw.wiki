@@ -759,7 +759,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true）を前提としたアプリケーションであれば、以下の修正を行ってください。
+MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true）を前提としたアプリケーションであるか否かによって、以下の修正を行ってください。
 
 **[修正方法]**
 
@@ -768,6 +768,9 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 * (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
 * (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
 
+
+
+[MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true）を前提としたアプリケーションの場合]
 
 \ ``aggressiveLazyLoading``\の値を\ ``true``\に設定します。
 
@@ -779,13 +782,17 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
     </settings>
 
 
-そうでなければ、設定を削除できます。
+[MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（true）を前提としたアプリケーションでない場合]
+
+以下の設定を削除できます（この手順の適用は任意です）。
+
 
 .. code-block:: xml
 
     <settings>
         <setting name="aggressiveLazyLoading" value="false"/>  <!-- ### 削除箇所 ### -->
     </settings>
+
 
 
 5.3.0用のAppendix
