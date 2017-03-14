@@ -456,7 +456,7 @@ Spring IO Pratform Athens-SR2となり、Seleniumの依存ライブラリのバ�
 
 **[手順が必要なケース]**
 
-Selenium 2.53.1以外を利用している場合、Seleniumの依存ライブラリ設定を追加してください。
+Selenium 2.53.1（Spring IO Platformで管理しているバージョン）以外を利用している場合、Seleniumの依存ライブラリ設定を追加してください。
 
 
 **[修正方法]**
