@@ -384,7 +384,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 この更新手順は、`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 からダウンロードしたEclipse WTPプロジェクト向けです。
 
-更新手順は、 \ :ref:`Eclipse_WTP_Project`\ を参照してください。
+更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project使用時のライブラリ更新>`_ を参照してください。
 
 
 [Step 2] Maven Central移行に伴うpom.xmlの変更
