@@ -884,8 +884,6 @@ MyBatis 3.4.2では、JSR-310用のTypeHandlerが自動で登録されるよう�
       <typeHandler handler="org.apache.ibatis.type.ZonedDateTimeTypeHandler" />
       <typeHandler handler="org.apache.ibatis.type.YearTypeHandler" />
       <typeHandler handler="org.apache.ibatis.type.MonthTypeHandler" />
-      <typeHandler handler="org.apache.ibatis.type.YearMonthTypeHandler" />
-      <typeHandler handler="org.apache.ibatis.type.JapaneseDateTypeHandler" />
       <!-- ### 削除箇所 ここまで ### -->
       <!-- omitted -->
   </typeHandlers>
