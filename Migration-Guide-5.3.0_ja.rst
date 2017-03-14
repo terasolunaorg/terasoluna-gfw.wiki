@@ -746,7 +746,6 @@ Spring Framework 4.3では、Spring MVCの例外ハンドラ(\ ``HandlerExceptio
 
    <bean id="systemExceptionResolver"
        class="org.terasoluna.gfw.web.exception.SystemExceptionResolver">
-       <property name="exceptionCodeResolver" ref="exceptionCodeResolver" />
        <!-- omitted -->
        <property name="excludedExceptions">
            <array>
@@ -758,8 +757,7 @@ Spring Framework 4.3では、Spring MVCの例外ハンドラ(\ ``HandlerExceptio
 
 
 
-\ ``@ExceptionHandler``\で\ ``java.lang.Exception``\などの\ ``NestedServletException``\のスーパークラスをハンドリングしている場合、\ ``NestedServletException``\を意図せずハンドリングしてしまうため、\ ``@ExceptionHandler``\(\ ``NestedServletException.class``\)で\ ``NestedServletException``\を再スローするよう修正してください。
-
+\ ``@ExceptionHandler``\で\ ``java.lang.Exception``\などの\ ``NestedServletException``\のスーパークラスをハンドリングしている場合、\ ``NestedServletException``\を意図せずハンドリングしてしまうため、\ ``NestedServletException``\をハンドリングして再スローする\ ``@ExceptionHandler``\メソッドを実装してください。
 
 .. code-block:: java
 
