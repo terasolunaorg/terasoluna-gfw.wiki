@@ -474,7 +474,7 @@ Maven Centralリポジトリへの移行にともない、pom.xmlの設定を変
 [Step 3] Seleniumの依存ライブラリ設定の追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring IO Pratform Athens-SR2では、Seleniumの依存ライブラリのバージョンが更新されました。依存ライブラリの一部のバージョン（\ ``2.53.1``\）は、APIおよび動作の下位互換性がないことが判明しています。このままだとTERASOLUNA Server Framework for Java (5.x)とSpring IO Pratform Athens-SR2で異なるバージョンが共存することになり、既存のテストでエラーが出る可能性があります。
+Spring IO Platform Athens-SR2では、Seleniumの依存ライブラリのバージョンが更新されました。依存ライブラリの一部のバージョン（\ ``2.53.1``\）は、APIおよび動作の下位互換性がないことが判明しています。このままだとTERASOLUNA Server Framework for Java (5.x)とSpring IO Platform Athens-SR2で異なるバージョンが共存することになり、既存のテストでエラーが出る可能性があります。
 
 ブランクプロジェクトでは、TERASOLUNA Server Framework for Java (5.x)の機能テストで動作検証済みのバージョン（\ ``2.46.0``\）を設定しています。
 
@@ -798,7 +798,7 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 
 [修正後]
 
-\ ``Contoller``\クラスを実装します。
+\ ``Controller``\クラスを実装します。
 
 .. code-block:: java
 
