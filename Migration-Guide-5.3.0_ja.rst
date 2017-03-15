@@ -13,14 +13,15 @@
 5.3.0での主な変更点は以下の通りです。
 
 
+* Maven Centralリポジトリへ移行
 * Spring Frameworkを4.3.5へ更新
 * Spring Securityを4.1.4へ更新
 * Spring IO PlatformをAthens-SR2へ更新
 * MyBatisを3.4.2へ更新
 * MyBatis Springを1.3.0へ更新
-* Maven Centralリポジトリへ移行
 
 
+.. migration_overview_5.3.0_maven_central:
 .. migration_overview_5.3.0_spring_fw:
 .. migration_overview_5.3.0_spring_security:
 .. migration_overview_5.3.0_spring_io:
@@ -28,6 +29,16 @@
 .. migration_overview_5.3.0_mybatis:
 .. migration_overview_5.3.0_gfw_function:
 .. migration_overview_5.3.0_blank:
+
+
+
+.. _migration_overview_5.3.0_maven_central:
+
+Maven Centralリポジトリへ移行
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.3.0から、リモートリポジトリをMaven Centralリポジトリへ移行しました。
+
+* [\ `#664 <https://github.com/terasolunaorg/terasoluna-gfw/issues/664>`_\ ] Modify pom.xml related to "Maven Central" migration 
 
 
 .. _migration_overview_5.3.0_spring_fw:
@@ -63,15 +74,6 @@ MyBatisを3.4.2へ更新
 Hibernateを5.0.11へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Hibernate 5.0.11へ更新しました。
-
-
-.. _migration_overview_5.3.0_maven_central:
-
-Maven Centralリポジトリへ移行
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.3.0から、リモートリポジトリをMaven Centralリポジトリへ移行しました。
-
-* [\ `#664 <https://github.com/terasolunaorg/terasoluna-gfw/issues/664>`_\ ] Modify pom.xml related to "Maven Central" migration 
 
 
 .. _migration_overview_5.3.0_gfw_function:
@@ -135,12 +137,12 @@ Maven Centralリポジトリへ移行
       - MavenSingle Project
       - EclipseWTP Project
     * - 1.
-      - 依存ライブラリを更新
+      - Maven Central移行に伴うpom.xmlの変更
       - **Required**
       - **Required**
       - **Required**
     * - 2.
-      - Maven Central移行に伴うpom.xmlの変更
+      - 依存ライブラリを更新
       - **Required**
       - **Required**
       - **Required**
@@ -204,17 +206,17 @@ Maven Centralリポジトリへ移行
       - MavenSingle Project
       - EclipseWTP Project
     * - 7.
-      - チェックボックスの空送信時のバインド値変更に伴う修正
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - 8.
       - 致命的なエラーのハンドリング方法変更に伴う修正
       - **Required**
       - **Required**
       - **Required**
-    * - 9.
+    * - 8.
       - <mvc:view-controller>の仕様変更に伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 9.
+      - チェックボックスの空送信時のバインド値変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -250,23 +252,100 @@ Maven Centralリポジトリへ移行
       - MavenSingle Project
       - EclipseWTP Project
     * - 11.
-      - BLOB/CLOB用のTypeHandler追加に伴う修正
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - 12.
-      - JSR-310のタイプハンドラ設定を削除
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - 13.
       - aggressiveLazyLoadingのデフォルト値変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 12.
+      - BLOB/CLOB用のTypeHandler追加に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - 13.
+      - JSR-310のタイプハンドラ設定を削除
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
-[Step 1] 依存ライブラリを更新
+[Step 1] Maven Central移行に伴うpom.xmlの変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Maven Centralリポジトリへの移行にともない、pom.xmlの設定を変更します。
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+
+* (\ ``$YOUR_SINGLE_PROJECT_ROOT/pom.xml``\)
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``\)
+* (\ ``$YOUR_ECLIPSE_WTP_PROJECT_ROOT/pom.xml``\)
+
+
+\ ``terasoluna-gfw-releases``\、\ ``terasoluna-gfw-snapshots``\の設定を削除します。
+
+.. code-block:: xml
+
+
+   <repositories>
+       <!-- omitted -->
+       <!-- ### 削除箇所 ここから ### -->
+       <repository>
+           <releases>
+               <enabled>true</enabled>
+           </releases>
+           <snapshots>
+               <enabled>false</enabled>
+           </snapshots>
+           <id>terasoluna-gfw-releases</id>
+           <url>http://repo.terasoluna.org/nexus/content/repositories/terasoluna-gfw-releases/</url>
+       </repository>
+       <!-- ### 削除箇所 ここまで ### -->
+       <!-- omitted -->
+       <!-- ### 削除箇所 ここから ### -->
+       <repository>
+           <releases>
+               <enabled>false</enabled>
+           </releases>
+           <snapshots>
+               <enabled>true</enabled>
+           </snapshots>
+           <id>terasoluna-gfw-snapshots</id>
+           <url>http://repo.terasoluna.org/nexus/content/repositories/terasoluna-gfw-snapshots/</url>
+       </repository>
+       <!-- ### 削除箇所 ここまで ### -->
+       <!-- omitted -->
+   </repositories>
+
+
+
+\ ``sonatype-nexus-snapshots``\の設定を追加します。
+
+.. code-block:: xml
+
+   <repositories>
+       <!-- omitted -->
+       <!-- ### 追加箇所 ここから ### -->
+       <repository>
+           <releases>
+               <enabled>false</enabled>
+           </releases>
+           <snapshots>
+               <enabled>true</enabled>
+           </snapshots>
+           <id>sonatype-nexus-snapshots</id>
+           <name>Sonatype Nexus Snapshots</name>
+           <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+       </repository>
+       <!-- ### 追加箇所 ここまで ### -->
+       <!-- omitted -->
+   </repositories>
+
+
+[Step 2] 依存ライブラリを更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。
 
@@ -383,7 +462,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 この手順の適用は必須です。
 
 
-[Step 1-1] Maven Multiple Projectsを利用している場合
+[Step 2-1] Maven Multiple Projectsを利用している場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`__
@@ -404,7 +483,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <!-- omitted -->
 
 
-[Step 1-2] Maven Single Projectを利用している場合
+[Step 2-2] Maven Single Projectを利用している場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`__
@@ -426,7 +505,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <!-- omitted -->
 
 
-[Step 1-3] Eclipse WTP Projectを利用している場合
+[Step 2-3] Eclipse WTP Projectを利用している場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 この更新手順は、`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
@@ -434,82 +513,6 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project使用時のライブラリ更新>`_ を参照してください。
 
-
-[Step 2] Maven Central移行に伴うpom.xmlの変更
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Maven Centralリポジトリへの移行にともない、pom.xmlの設定を変更します。
-
-**[手順が必要なケース]**
-
-この手順の適用は必須です。
-
-**[修正方法]**
-
-
-* (\ ``$YOUR_SINGLE_PROJECT_ROOT/pom.xml``\)
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``\)
-* (\ ``$YOUR_ECLIPSE_WTP_PROJECT_ROOT/pom.xml``\)
-
-
-\ ``terasoluna-gfw-releases``\、\ ``terasoluna-gfw-snapshots``\の設定を削除します。
-
-.. code-block:: xml
-
-
-   <repositories>
-       <!-- omitted -->
-       <!-- ### 削除箇所 ここから ### -->
-       <repository>
-           <releases>
-               <enabled>true</enabled>
-           </releases>
-           <snapshots>
-               <enabled>false</enabled>
-           </snapshots>
-           <id>terasoluna-gfw-releases</id>
-           <url>http://repo.terasoluna.org/nexus/content/repositories/terasoluna-gfw-releases/</url>
-       </repository>
-       <!-- ### 削除箇所 ここまで ### -->
-       <!-- omitted -->
-       <!-- ### 削除箇所 ここから ### -->
-       <repository>
-           <releases>
-               <enabled>false</enabled>
-           </releases>
-           <snapshots>
-               <enabled>true</enabled>
-           </snapshots>
-           <id>terasoluna-gfw-snapshots</id>
-           <url>http://repo.terasoluna.org/nexus/content/repositories/terasoluna-gfw-snapshots/</url>
-       </repository>
-       <!-- ### 削除箇所 ここまで ### -->
-       <!-- omitted -->
-   </repositories>
-
-
-
-\ ``sonatype-nexus-snapshots``\の設定を追加します。
-
-.. code-block:: xml
-
-   <repositories>
-       <!-- omitted -->
-       <!-- ### 追加箇所 ここから ### -->
-       <repository>
-           <releases>
-               <enabled>false</enabled>
-           </releases>
-           <snapshots>
-               <enabled>true</enabled>
-           </snapshots>
-           <id>sonatype-nexus-snapshots</id>
-           <name>Sonatype Nexus Snapshots</name>
-           <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-       </repository>
-       <!-- ### 追加箇所 ここまで ### -->
-       <!-- omitted -->
-   </repositories>
 
 
 [Step 3] Seleniumの依存ライブラリ設定の追加
@@ -722,46 +725,7 @@ pattern属性に\ ``*``\や\ ``**``\などのワイルドカード指定を含�
    </sec:http>
 
 
-[Step 7] チェックボックスの空送信時のバインド値変更に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Spring Framework 4.3では、チェックボックスが空のまま送信された場合、\ ``null``\の代わりに空要素のCollectionオブジェクトがバインドされるようになりました。
-
-
-**[手順が必要なケース]**
-
-チェックボックス項目の必須チェックを\ ``null``\か否かで行っている場合、この手順の適用は必須です。
-
-
-**[修正方法]**
-
-チェックボックス項目に対する必須チェックを\ ``@NotNull``\ではなく、\ ``@Size``\や\ ``@NotEmpty``\を使用するよう変更してください。
-
-
-例)
-
-【修正前】
-
-.. code-block:: java
-
-   public class SampleForm {
-       @NotNull
-       private List<String> list;
-       // ...
-   }
-
-
-【修正後】
-
-.. code-block:: java
-
-   public class SampleForm {
-       @NotEmpty // 修正箇所
-       private List<String> list;
-       // ...
-   }
-
-
-[Step 8] 致命的なエラーのハンドリング方法変更に伴う修正
+[Step 7] 致命的なエラーのハンドリング方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring Framework 4.3では、Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)が致命的なエラー(\ ``java.lang.Error``\及びそのサブクラス)や\ ``java.lang.Throwable``\がラップされた\ ``org.springframework.web.util.NestedServletException``\を捕捉するようになりました。この変更に伴い、致命的なエラーが意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。 
 
@@ -809,7 +773,7 @@ Spring Framework 4.3では、Spring MVCの例外ハンドラ(\ ``HandlerExceptio
 
 
 
-[Step 9] <mvc:view-controller>の仕様変更に伴う修正
+[Step 8] <mvc:view-controller>の仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring Framework 4.3では、\ ``<mvc:view-controller>``\で定義したパスに、POST等更新系のメソッドでアクセスできなくなりました。
 
@@ -860,6 +824,45 @@ POST等更新系のメソッドでアクセスするページや、フォワー�
 \ ``spring-mvc.xml``\から、作成したControllerクラスの\ ``<mvc:view-controller>``\の行を削除してください。
 
 
+[Step 9] チェックボックスの空送信時のバインド値変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Spring Framework 4.3では、チェックボックスが空のまま送信された場合、\ ``null``\の代わりに空要素のCollectionオブジェクトがバインドされるようになりました。
+
+
+**[手順が必要なケース]**
+
+チェックボックス項目の必須チェックを\ ``null``\か否かで行っている場合、この手順の適用は必須です。
+
+
+**[修正方法]**
+
+チェックボックス項目に対する必須チェックを\ ``@NotNull``\ではなく、\ ``@Size``\や\ ``@NotEmpty``\を使用するよう変更してください。
+
+
+例)
+
+【修正前】
+
+.. code-block:: java
+
+   public class SampleForm {
+       @NotNull
+       private List<String> list;
+       // ...
+   }
+
+
+【修正後】
+
+.. code-block:: java
+
+   public class SampleForm {
+       @NotEmpty // 修正箇所
+       private List<String> list;
+       // ...
+   }
+
+
 [Step 10] PostgreSQL使用時にnowait句が付加されない不具合の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Hibernate 5.0.11では、PostgreSQLで悲観ロックのタイムアウト時間を\ ``0``\に設定しても、SQLに\ ``nowait``\句が付加されない不具合があります(`HHH-10797 <https://hibernate.atlassian.net/browse/HHH-10797>`_)。
@@ -878,74 +881,7 @@ PostgreSQLで\ ``nowait``\句を使用する場合、以下の修正を行って
 * Hibernate 5.2.1以上へバージョンアップする
 
 
-[Step 11] BLOB/CLOB用のTypeHandler追加に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-MyBatis 3.4では、JDBC 4.0サポートのJDBCドライバーであれば、BLOB⇔ InputStream  、CLOB⇔ Reader  変換用のタイプハンドラーがデフォルトで有効になりました。
-
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。独自にTypeHandlerを実装しており、その要件がMyBatisが提供するTypeHandlerで満たせる場合には、次の修正を行ってください。
-
-
-**[修正方法]**
-
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-domain/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
-* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
-* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
-
-
-独自実装したTypeHandlerの設定を削除してください。
-
-
-例)
-
-.. code-block:: xml
-
-  <typeHandlers>
-      <!-- omitted -->
-      <typeHandler handler="xxx.yyy.zzz.CustomTypeHandler" /> <!-- ### 削除箇所 ### -->
-      <!-- omitted -->
-  </typeHandlers>
-
-
-[Step 12] JSR-310のTypeHandler設定を削除
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-MyBatis 3.4.2では、JSR-310用のTypeHandlerが自動で登録されるようになったため、JSR-310のTypeHandler設定が不要になりました。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。必要に応じて、以下の修正を行ってください。
-
-**[修正方法]**
-
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-domain/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
-* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
-* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
-
-
-.. code-block:: xml
-
-  <typeHandlers>
-      <!-- omitted -->
-      <!-- ### 削除箇所 ここから ### -->
-      <typeHandler handler="org.apache.ibatis.type.InstantTypeHandler" />
-      <typeHandler handler="org.apache.ibatis.type.LocalDateTimeTypeHandler" />
-      <typeHandler handler="org.apache.ibatis.type.LocalDateTypeHandler" />
-      <typeHandler handler="org.apache.ibatis.type.LocalTimeTypeHandler" />
-      <typeHandler handler="org.apache.ibatis.type.OffsetDateTimeTypeHandler" />
-      <typeHandler handler="org.apache.ibatis.type.OffsetTimeTypeHandler" />
-      <typeHandler handler="org.apache.ibatis.type.ZonedDateTimeTypeHandler" />
-      <typeHandler handler="org.apache.ibatis.type.YearTypeHandler" />
-      <typeHandler handler="org.apache.ibatis.type.MonthTypeHandler" />
-      <!-- ### 削除箇所 ここまで ### -->
-      <!-- omitted -->
-  </typeHandlers>
-
-
-[Step 13] aggressiveLazyLoadingのデフォルト値変更に伴う修正
+[Step 11] aggressiveLazyLoadingのデフォルト値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 MyBatis 3.4.2では、\ ``aggressiveLazyLoading``\ のデフォルト値がガイドラインで推奨している\ ``false``\に変更されました。
 
@@ -985,6 +921,74 @@ MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（\ ``tr
     <settings>
         <setting name="aggressiveLazyLoading" value="false"/>  <!-- ### 削除箇所 ### -->
     </settings>
+
+
+[Step 12] BLOB/CLOB用のTypeHandler追加に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+MyBatis 3.4では、JDBC 4.0サポートのJDBCドライバーであれば、BLOB⇔ InputStream  、CLOB⇔ Reader  変換用のタイプハンドラーがデフォルトで有効になりました。
+
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。独自にTypeHandlerを実装しており、その要件がMyBatisが提供するTypeHandlerで満たせる場合には、次の修正を行ってください。
+
+
+**[修正方法]**
+
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-domain/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
+* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
+* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
+
+
+独自実装したTypeHandlerの設定を削除してください。
+
+
+例)
+
+.. code-block:: xml
+
+  <typeHandlers>
+      <!-- omitted -->
+      <typeHandler handler="xxx.yyy.zzz.CustomTypeHandler" /> <!-- ### 削除箇所 ### -->
+      <!-- omitted -->
+  </typeHandlers>
+
+
+[Step 13] JSR-310のTypeHandler設定を削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+MyBatis 3.4.2では、JSR-310用のTypeHandlerが自動で登録されるようになったため、JSR-310のTypeHandler設定が不要になりました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、以下の修正を行ってください。
+
+**[修正方法]**
+
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-domain/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
+* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
+* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/mybatis/mybatis-config.xml``\)
+
+
+.. code-block:: xml
+
+  <typeHandlers>
+      <!-- omitted -->
+      <!-- ### 削除箇所 ここから ### -->
+      <typeHandler handler="org.apache.ibatis.type.InstantTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.LocalDateTimeTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.LocalDateTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.LocalTimeTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.OffsetDateTimeTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.OffsetTimeTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.ZonedDateTimeTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.YearTypeHandler" />
+      <typeHandler handler="org.apache.ibatis.type.MonthTypeHandler" />
+      <!-- ### 削除箇所 ここまで ### -->
+      <!-- omitted -->
+  </typeHandlers>
+
 
 
 
