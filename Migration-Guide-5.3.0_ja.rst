@@ -644,7 +644,6 @@ DataSourceTransactionManagerを利用している場合、この手順の適用�
 
 **[修正方法]**
 
-
 引数に付与した\ ``@ModelAttribute``\アノテーションの\ ``binding``\属性に\ ``false``\を指定することで、リクエストパラメータのバインドを防止しつつ、セッションスコープに格納しているオブジェクトをタイプセーフに取得できます。
 
 
@@ -658,7 +657,7 @@ DataSourceTransactionManagerを利用している場合、この手順の適用�
    public String save(@Validated({ Wizard1.class, Wizard2.class,
            Wizard3.class }) WizardForm form,
            BindingResult result,
-           @ModelAttribute(binding = false) Entity entity,  <!-- ### 設定箇所 ### -->
+           @ModelAttribute(binding = false) Entity entity,  // 設定箇所
            RedirectAttributes redirectAttributes) {
        // ...
        return "redirect:/wizard/save?complete";
