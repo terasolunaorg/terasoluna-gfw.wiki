@@ -17,6 +17,7 @@
 * Spring Frameworkを4.3.5へ更新
 * Spring Securityを4.1.4へ更新
 * Spring IO PlatformをAthens-SR2へ更新
+* Hibernateを5.0.11へ更新
 * MyBatisを3.4.2へ更新
 * MyBatis Springを1.3.0へ更新
 
@@ -62,18 +63,18 @@ Spring IO PlatformをAthens-SR2へ更新
 5.3.0から、Spring IO PlatformをAthens-SR2へ更新しました。
 
 
-.. _migration_overview_5.3.0_mybatis:
-
-MyBatisを3.4.2へ更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.3.0から、MyBatis 3.4.2へ更新しました。この更新にあわせて、MyBatis Springを1.3.0へ更新しました。
-
-
 .. _migration_overview_5.3.0_hibernate:
 
 Hibernateを5.0.11へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Hibernate 5.0.11へ更新しました。
+
+
+.. _migration_overview_5.3.0_mybatis:
+
+MyBatisを3.4.2へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.3.0から、MyBatis 3.4.2へ更新しました。この更新にあわせて、MyBatis Springを1.3.0へ更新しました。
 
 
 .. _migration_overview_5.3.0_gfw_function:
