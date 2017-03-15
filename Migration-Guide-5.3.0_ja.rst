@@ -697,6 +697,9 @@ Controllerの\ ``@RequestMapping``\に記載されたパスパターンと、\ `
 
 **[修正方法]**
 
+MVCのエンドポイントに対してアクセスポリシーを定義する場合は、\ ``<sec:intercept-url>``\タグの \ ``pattern``\属性に指定する値は\ ``/Todo/List``\や\ ``/Todo/*``\など大文字・小文字を揃える必要があります。
+
+
 
 * (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/spring-security.xml``\)
 * (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``\)
