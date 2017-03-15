@@ -689,18 +689,6 @@ Controllerの\ ``@RequestMapping``\に記載されたパスパターンと、\ `
 **[修正方法]**
 
 
-以下のように、\ ``/Todo/List``\というパスが割り当てられたSpring MVCのエンドポイントに対してアクセスポリシーを定義する場合は、\ ``<sec:intercept-url>``\タグの \ ``pattern``\属性に指定する値は\ ``/Todo/List``\や\ ``/Todo/*``\など大文字・小文字を揃える必要があります。 
-
-
-.. code-block:: java
-
-
-   @RequestMapping(value="/Todo/List")
-      public String viewTodoList(){
-      //...
-   }
-
-
 * (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/spring-security.xml``\)
 * (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``\)
 * (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-security.xml``\)
@@ -714,7 +702,7 @@ Controllerの\ ``@RequestMapping``\に記載されたパスパターンと、\ `
     </sec:http>
 
 
-[備考]
+**[備考]**
 
 pattern属性に\ ``*``\や\ ``**``\などのワイルドカード指定を含めない場合、拡張子をつけたパターンと、リクエストパスの末尾に\ ``/``\を付けたパターンに対するアクセスポリシーを追加してください。
 
