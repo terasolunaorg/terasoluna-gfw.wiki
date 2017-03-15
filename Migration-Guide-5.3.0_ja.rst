@@ -258,7 +258,7 @@ MyBatisのバージョンアップに伴う変更
       - **Optional**
       - **Optional**
     * - 12.
-      - JSR-310のタイプハンドラ設定を削除
+      - JSR-310のTypeHandler設定を削除
       - **Optional**
       - **Optional**
       - **Optional**
@@ -946,7 +946,7 @@ MyBatis 3.4では、JDBC 4.0サポートのJDBCドライバーであれば、BLO
 
 [Step 12] JSR-310のTypeHandler設定を削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-MyBatis 3.4.2では、JSR-310用のTypeHandlerが自動で登録されるようになったため、JSR-310のTypeHandler設定が不要になりました。
+MyBatis 3.4では、JSR-310用のTypeHandlerが自動で登録されるようになったため、JSR-310のTypeHandler設定が不要になりました。
 
 **[手順が必要なケース]**
 
