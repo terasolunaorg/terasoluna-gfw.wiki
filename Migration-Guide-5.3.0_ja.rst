@@ -425,50 +425,65 @@ Maven Centralリポジトリへの移行にともない、pom.xmlの設定を変
 * (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``\)
 * (\ ``$YOUR_ECLIPSE_WTP_PROJECT_ROOT/pom.xml``\)
 
-既存の\ ``terasoluna-gfw-releases``\の設定を削除します。
+
+\ ``terasoluna-gfw-releases``\、\ ``terasoluna-gfw-snapshots``\の設定を削除します。
 
 .. code-block:: xml
 
-   <!-- ### 削除箇所 ここから ### -->
-   <repository>
-       <releases>
-           <enabled>true</enabled>
-       </releases>
-       <snapshots>
-           <enabled>false</enabled>
-       </snapshots>
-       <id>terasoluna-gfw-releases</id>
-       <url>http://repo.terasoluna.org/nexus/content/repositories/terasoluna-gfw-releases/</url>
-   </repository>
-   <!-- ### 削除箇所 ここまで ### -->
 
-既存の\ ``terasoluna-gfw-snapshots``\の設定を削除します。
-
-.. code-block:: xml
-
-   <repository>
+   <repositories>
        <!-- omitted -->
        <!-- ### 削除箇所 ここから ### -->
-       <id>terasoluna-gfw-snapshots</id>
-       <url>http://repo.terasoluna.org/nexus/content/repositories/terasoluna-gfw-snapshots/</url>
+       <repository>
+           <releases>
+               <enabled>true</enabled>
+           </releases>
+           <snapshots>
+               <enabled>false</enabled>
+           </snapshots>
+           <id>terasoluna-gfw-releases</id>
+           <url>http://repo.terasoluna.org/nexus/content/repositories/terasoluna-gfw-releases/</url>
+       </repository>
        <!-- ### 削除箇所 ここまで ### -->
        <!-- omitted -->
-   </repository>
+       <!-- ### 削除箇所 ここから ### -->
+       <repository>
+           <releases>
+               <enabled>false</enabled>
+           </releases>
+           <snapshots>
+               <enabled>true</enabled>
+           </snapshots>
+           <id>terasoluna-gfw-snapshots</id>
+           <url>http://repo.terasoluna.org/nexus/content/repositories/terasoluna-gfw-snapshots/</url>
+       </repository>
+       <!-- ### 削除箇所 ここまで ### -->
+       <!-- omitted -->
+   </repositories>
 
 
-\ ``terasoluna-gfw-snapshots``\の設定を追加します。
+
+\ ``sonatype-nexus-snapshots``\の設定を追加します。
 
 .. code-block:: xml
 
-   <repository>
+   <repositories>
        <!-- omitted -->
        <!-- ### 追加箇所 ここから ### -->
-       <id>sonatype-nexus-snapshots</id>
-       <name>Sonatype Nexus Snapshots</name>
-       <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+       <repository>
+           <releases>
+               <enabled>false</enabled>
+           </releases>
+           <snapshots>
+               <enabled>true</enabled>
+           </snapshots>
+           <id>sonatype-nexus-snapshots</id>
+           <name>Sonatype Nexus Snapshots</name>
+           <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+       </repository>
        <!-- ### 追加箇所 ここまで ### -->
        <!-- omitted -->
-   </repository>
+   </repositories>
 
 
 [Step 3] Seleniumの依存ライブラリ設定の追加
