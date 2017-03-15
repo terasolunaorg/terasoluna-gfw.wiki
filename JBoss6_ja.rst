@@ -1,4 +1,4 @@
-JBoss EAPを利用する際の注意点
+JBoss EAP 6を利用する際の注意点
 ********************************************************************************
 
 .. list-table:: 確認環境のバージョン情報
@@ -13,19 +13,19 @@ JBoss EAPを利用する際の注意点
       - Browser
       - Mail Server
       - Message Queue
-    * - 5.2.0.RELEASE
-      - CentOS 6.5
-      - OpenJDK 8u91
+    * - 5.3.0.RELEASE
+      - CentOS 7.2
+      - OpenJDK 8u111
       - JBoss EAP 6.4.0.CVE-2015-7501
-      - PostgreSQL 9.5.3
+      - PostgreSQL 9.6.1
       - Firefox ESR 38 (38.5.0)
-      - Postfix 2.6.6 + Dovecot 2.0.9
-      - ActiveMQ 5.12.3
+      - Postfix 2.10.1 + Dovecot 2.1.10
+      - ActiveMQ 5.13.4
 
 はじめに
 ====================================================================================================================
 
-JBoss EAP(JBoss Enterprise Application Platform)環境においてTERASOLUNA Server Framework for Java (5.x)を使用する場合、
+JBoss EAP(JBoss Enterprise Application Platform)6環境においてTERASOLUNA Server Framework for Java (5.x)を使用する場合、
 以下の設定が必要となる。
 
 * \ ``jboss-deployment-structure.xml``\ の作成と設定
@@ -36,8 +36,8 @@ JBoss EAP(JBoss Enterprise Application Platform)環境においてTERASOLUNA Ser
 jboss-deployment-structure.xmlの作成と設定
 ====================================================================================================================
 
-| JBossのサーバライブラリとTERASOLUNA Server Framework for Java (5.x)で使用しているライブラリが競合した場合、JBoss側のライブラリが優先されるため、正常に動作しないことがある。
-| そのため、\ ``jboss-deployment-structure.xml``\ を作成し、JBoss側のライブラリを除外（一部、参照）する設定が必要となる。
+| JBossのサーバモジュールとTERASOLUNA Server Framework for Java (5.x)で使用しているライブラリが競合した場合、JBoss側のモジュールが優先されるため、正常に動作しないことがある。
+| そのため、\ ``jboss-deployment-structure.xml``\ を作成し、JBoss側のモジュールを除外（一部、参照）する設定が必要となる。
 | \ ``jboss-deployment-structure.xml``\ は、WEB-INF直下に配置する。
 
 
@@ -50,19 +50,17 @@ jboss-deployment-structure.xmlの作成と設定
            <exclusions>
                <module name="javaee.api" /><!-- (1) -->
                <module name="javax.faces.api" /><!-- (2) -->
-               <module name="org.slf4j" /><!-- (3) -->
-               <module name="org.hibernate.validator" /><!-- (4) -->
-               <module name="org.apache.commons.logging" /><!-- (5) -->
+               <module name="org.hibernate.validator" /><!-- (3) -->
+               <module name="org.jboss.logging" /><!-- (4) -->
+               <module name="org.slf4j" /><!-- (5) -->
+               <module name="javax.inject.api" /> <!-- (6) -->
            </exclusions>
            <dependencies>
-               <module name="org.apache.activemq" /><!-- (6) -->
-               <module name="javax.jms.api" /><!-- (6) -->
                <module name="javax.annotation.api" /><!-- (7) -->
-               <module name="javax.servlet.api" /><!-- (8) -->
-               <module name="javax.servlet.jsp.api" /><!-- (8) -->
+               <module name="javax.jms.api" /><!-- (8) -->
            </dependencies>
            <exclude-subsystems>
-             <subsystem name="jpa" /><!-- (9) -->
+               <subsystem name="jpa" /><!-- (9) -->
            </exclude-subsystems>
        </deployment>
    </jboss-deployment-structure>
@@ -77,25 +75,27 @@ jboss-deployment-structure.xmlの作成と設定
    * - 項番
      - 説明
    * - | (1)
-     - | JBossのJava EEライブラリを除外する設定。Bean Validationライブラリ、JPAライブラリの競合を避けるために設定。
-       | この設定を行わない場合、WARのデプロイ時にエラーが発生する。
+     - | Bean Validation・JPAのバージョンが競合しエラーが発生するため、Java EEモジュールを除外する。（入力チェックにBean Validationを使う、またはO/R MapperとしてJPAを使う場合は本設定が必要）
    * - | (2)
-     - | JBossのJavaServer Facesライブラリを除外する設定。Bean Validationライブラリの競合を避けるため、(1)と合わせて設定する必要がある。
+     - | Bean Validationのバージョンが競合しエラーが発生するため、JavaServer Facesモジュールを除外する。(1)と合わせて設定する必要がある。（入力チェックにBean Validationを使う場合は本設定が必要）
    * - | (3)
-     - | JBossのSLF4Jライブラリを除外する設定。この設定を行わない場合、アプリケーションログが出力されない。
+     - | Hibernate Validatorが正常に動作しないため、Hibernate Validatorモジュールを除外する。
    * - | (4)
-     - | JBossのHibernate Validatorライブラリを除外する設定。この設定を行わない場合、Hibernate Validatorが正常に動作しない。
+     - | JBoss Loggingのバージョンが競合しエラーが発生するため、JBoss Loggingモジュールを除外する。
    * - | (5)
-     - | JBossのApache Commons Loggingライブラリを除外する設定。この設定を行わない場合、アプリケーションログにSpring Frameworkのログが出力されない。
+     - | アプリケーションログが正常に出力されないため、SLF4Jモジュールを除外する。
    * - | (6)
-     - | JBossのjavax.jms.apiおよびorg.apache.activemqライブラリを参照する設定。この設定を行わない場合、Connection Factoryの定義に必要なクラスが存在しないため、ClassNotFoundExceptionが発生する。
+     - | javax.inject.apiのバージョンが競合しエラーが発生する場合があるため、javax.inject.apiモジュールを除外する。（5.3.0.RELEASEでは除外しなくてもエラーは発生しない）
    * - | (7)
-     - | JBossのjavax.annotation.apiライブラリを参照する設定。この設定を行わない場合、\ ``@Resource``\ アノテーションによるインジェクションが動作しない。
+     - | \ ``@Resource``\ アノテーションによるインジェクションが動作しないため、javax.annotation.apiモジュールを参照する。
    * - | (8)
-     - | JBossのServletライブラリを参照する設定。(1)、(2)を合わせて設定すると、必要なServletライブリも除外されてしまうため、参照設定を個別に追加している。
+     - | クラスパス上にJMSのAPIクラスが必要なため、javax.jms.apiモジュールを参照する。(JMSを使う場合は本設定が必要) [1] 
    * - | (9)
-     - | JBossのJPAサブシステムが働かないように除外する設定。この設定を行わない場合、WARのデプロイ時にエラーが発生する。(O/R MapperとしてJPAを使う場合は本設定が必要)
+     - | JPAのバージョンが競合しエラーが発生するため、JPAサブシステムが働かないように除外する。(O/R MapperとしてJPAを使う場合は本設定が必要)
 
+| [1]
+| アプリケーション内でApache ActiveMQ固有のクラスを使用する場合は、JBossのリソースアダプタの仕組みを利用するために追加したActiveMQモジュールを"javax.jms.api"モジュールと同様の方法で参照する必要がある（JBossのリソースアダプタの仕組みについては、\ `Resource Adapters <https://access.redhat.com/documentation/en-us/red_hat_jboss_enterprise_application_platform/7.0/html/configuring_messaging/resource_adapters>`_\を参照されたい）。
+| なお、ActiveMQに関連するjarファイルをwarファイルの中に含める方法もあるが、この方法での動作検証は行っていない。
 
 URIエンコーディングの設定
 ====================================================================================================================
@@ -177,6 +177,6 @@ URI中のリクエストパラメータの文字コードに、リクエスト�
 | Commons FileUploadを使用することで、この問題を回避することができる。
 | 使用方法は以下ガイドラインの説明を参照。
 
-http://terasolunaorg.github.io/guideline/5.1.0.RELEASE/ja/ArchitectureInDetail/FileUpload.html#file-upload-usage-commons-fileupload
+* http://terasolunaorg.github.io/guideline/5.3.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#file-upload-usage-commons-fileupload
 
 
