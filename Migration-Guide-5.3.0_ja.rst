@@ -94,27 +94,35 @@ MyBatisを3.4.2へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
-共通ライブラリの改善に伴う変更
 
-* [\ `single#259 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/259>`_\ ]
-  [\ `multi#293 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/293>`_\ ] Using DataSourceTransactionManager may be committed on error of commit phase
-* [\ `single#261 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/261>`_\ ]
-  [\ `multi#295 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/295>`_\ ] Since Mybatis 3.4.2, setting of aggressiveLazyLoading = false becomes unnecessary
+Maven Centralリポジトリへの移行に伴う変更
+
+* [\ `single#264 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/264>`_\ ]
+  [\ `multi#298 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/298>`_\ ] Modify pom.xml related to "Maven Central" migration
 
 
 Spring IO Platformのバージョンアップに伴う変更
 
 * [\ `single#245 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/245>`_\ ]
   [\ `multi#279 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/279>`_\ ] Selenium version mixed in Spring IO Platform Athens-SR1
+
+
+Spring Frameworkのバージョンアップに伴う変更
+
 * [\ `single#270 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/270>`_\ ]
   [\ `multi#304 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/304>`_\ ] Exclude NestedServletException from handling target of SystemExceptionResolver
 
 
-Maven Centralリポジトリ移行に伴う変更
+MyBatisのバージョンアップに伴う変更
 
-* [\ `single#264 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/264>`_\ ]
-  [\ `multi#298 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/298>`_\ ] Modify pom.xml related to "Maven Central" migration
+* [\ `single#261 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/261>`_\ ]
+  [\ `multi#295 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/295>`_\ ] Since Mybatis 3.4.2, setting of aggressiveLazyLoading = false becomes unnecessary
 
+
+その他の変更
+
+* [\ `single#259 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/259>`_\ ]
+  [\ `multi#293 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/293>`_\ ] Using DataSourceTransactionManager may be committed on error of commit phase
 
 
 
