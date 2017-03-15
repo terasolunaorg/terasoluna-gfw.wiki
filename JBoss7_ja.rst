@@ -1,4 +1,4 @@
-JBoss EAP 7.0を利用する際の注意点
+JBoss EAP 7を利用する際の注意点
 ********************************************************************************
 
 .. list-table:: 確認環境のバージョン情報
@@ -25,7 +25,7 @@ JBoss EAP 7.0を利用する際の注意点
 はじめに
 ====================================================================================================================
 
-JBoss EAP(JBoss Enterprise Application Platform)7.0環境においてTERASOLUNA Server Framework for Java (5.x)を使用する場合、
+JBoss EAP(JBoss Enterprise Application Platform)7環境においてTERASOLUNA Server Framework for Java (5.x)を使用する場合、
 以下の設定が必要となる。
 
 * \ ``jboss-deployment-structure.xml``\ の作成と設定
