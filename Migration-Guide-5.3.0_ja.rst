@@ -14,20 +14,20 @@
 
 
 * Maven Centralリポジトリへ移行
-* Spring Frameworkを4.3.5へ更新
-* Spring Securityを4.1.4へ更新
+* Spring Frameworkを4.3へ更新
+* Spring Securityを4.1へ更新
 * Spring IO PlatformをAthens-SR2へ更新
-* Hibernateを5.0.11へ更新
-* MyBatisを3.4.2へ更新
-* MyBatis Springを1.3.0へ更新
-
+* MyBatisを3.4へ更新
+* Hibernate ORMを5.0へ更新
+* 共通ライブラリの仕様を一部変更
+* ブランクプロジェクトの変更
 
 .. migration_overview_5.3.0_maven_central:
 .. migration_overview_5.3.0_spring_fw:
 .. migration_overview_5.3.0_spring_security:
 .. migration_overview_5.3.0_spring_io:
-.. migration_overview_5.3.0_hibernate:
 .. migration_overview_5.3.0_mybatis:
+.. migration_overview_5.3.0_hibernate:
 .. migration_overview_5.3.0_gfw_function:
 .. migration_overview_5.3.0_blank:
 
@@ -44,14 +44,14 @@ Maven Centralリポジトリへ移行
 
 .. _migration_overview_5.3.0_spring_fw:
 
-Spring Frameworkを4.3.5へ更新
+Spring Frameworkを4.3へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Framework 4.3.5.RELEASEへ更新しました。
 
 
 .. _migration_overview_5.3.0_spring_security:
 
-Spring Securityを4.1.4へ更新
+Spring Securityを4.1へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring Security 4.1.4.RELEASEへ更新しました。
 
@@ -63,18 +63,18 @@ Spring IO PlatformをAthens-SR2へ更新
 5.3.0から、Spring IO PlatformをAthens-SR2へ更新しました。
 
 
-.. _migration_overview_5.3.0_hibernate:
-
-Hibernateを5.0.11へ更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.3.0から、Hibernate 5.0.11へ更新しました。
-
-
 .. _migration_overview_5.3.0_mybatis:
 
-MyBatisを3.4.2へ更新
+MyBatisを3.4へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、MyBatis 3.4.2へ更新しました。この更新にあわせて、MyBatis Springを1.3.0へ更新しました。
+
+
+.. _migration_overview_5.3.0_hibernate:
+
+Hibernate ORMを5.0へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.3.0から、Hibernate ORM 5.0.11へ更新しました。
 
 
 .. _migration_overview_5.3.0_gfw_function:
@@ -235,24 +235,6 @@ MyBatisのバージョンアップに伴う変更
       - **Required by case**
       - **Required by case**
 
-**[Hibernate(ORM)]**
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 10 45 15 15 15
-
-    * - ステップ
-      - 手順
-      - MavenMultiple Projects
-      - MavenSingle Project
-      - EclipseWTP Project
-    * - 10.
-      - PostgreSQL使用時にnowait句が付加されない不具合の修正
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-
 **[MyBatis]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -265,21 +247,40 @@ MyBatisのバージョンアップに伴う変更
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 11.
+    * - 10.
       - aggressiveLazyLoadingのデフォルト値変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 12.
+    * - 11.
       - BLOB/CLOB用のTypeHandler追加に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 13.
+    * - 12.
       - JSR-310のタイプハンドラ設定を削除
       - **Optional**
       - **Optional**
       - **Optional**
+
+
+**[Hibernate ORM]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 13.
+      - PostgreSQL使用時にnowait句が付加されない不具合の修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 [Step 1] Maven Central移行に伴うpom.xmlの変更
@@ -385,7 +386,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - 4.0.4.RELEASE
       - **4.1.4.RELEASE**
       -
-    * - Hibernate (ORM)
+    * - Hibernate ORM
       - 4.3.11.Final
       - **5.0.11.Final**
       -
@@ -870,25 +871,7 @@ Spring Framework 4.3では、チェックボックスが空のまま送信され
    }
 
 
-[Step 10] PostgreSQL使用時にnowait句が付加されない不具合の修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Hibernate 5.0.11では、PostgreSQLで悲観ロックのタイムアウト時間を\ ``0``\に設定しても、SQLに\ ``nowait``\句が付加されない不具合があります(`HHH-10797 <https://hibernate.atlassian.net/browse/HHH-10797>`_)。
-
-
-**[手順が必要なケース]**
-
-PostgreSQLで\ ``nowait``\句を使用する場合、以下の修正を行ってください。
-
-
-**[修正方法]**
-
-以下のいずれかを実施してください。
-
-* Hibernate提供の\ ``Dialect``\クラスにパッチを適用して使う
-* Hibernate 5.2.1以上へバージョンアップする
-
-
-[Step 11] aggressiveLazyLoadingのデフォルト値変更に伴う修正
+[Step 10] aggressiveLazyLoadingのデフォルト値変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 MyBatis 3.4.2では、\ ``aggressiveLazyLoading``\ のデフォルト値がガイドラインで推奨している\ ``false``\に変更されました。
 
@@ -930,7 +913,7 @@ MyBatis 3.4.1以前の\ ``aggressiveLazyLoading``\のデフォルト値（\ ``tr
     </settings>
 
 
-[Step 12] BLOB/CLOB用のTypeHandler追加に伴う修正
+[Step 11] BLOB/CLOB用のTypeHandler追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 MyBatis 3.4では、JDBC 4.0サポートのJDBCドライバーであれば、BLOB⇔ InputStream  、CLOB⇔ Reader  変換用のタイプハンドラーがデフォルトで有効になりました。
 
@@ -962,7 +945,7 @@ MyBatis 3.4では、JDBC 4.0サポートのJDBCドライバーであれば、BLO
   </typeHandlers>
 
 
-[Step 13] JSR-310のTypeHandler設定を削除
+[Step 12] JSR-310のTypeHandler設定を削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 MyBatis 3.4.2では、JSR-310用のTypeHandlerが自動で登録されるようになったため、JSR-310のTypeHandler設定が不要になりました。
 
@@ -996,6 +979,23 @@ MyBatis 3.4.2では、JSR-310用のTypeHandlerが自動で登録されるよう�
       <!-- omitted -->
   </typeHandlers>
 
+
+[Step 13] PostgreSQL使用時にnowait句が付加されない不具合の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Hibernate ORM 5.0.11では、PostgreSQLで悲観ロックのタイムアウト時間を\ ``0``\に設定しても、SQLに\ ``nowait``\句が付加されない不具合があります(`HHH-10797 <https://hibernate.atlassian.net/browse/HHH-10797>`_)。
+
+
+**[手順が必要なケース]**
+
+PostgreSQLで\ ``nowait``\句を使用する場合、以下の修正を行ってください。
+
+
+**[修正方法]**
+
+以下のいずれかを実施してください。
+
+* Hibernate ORM 提供の\ ``Dialect``\クラスにパッチを適用して使う
+* Hibernate ORM 5.2.1以上へバージョンアップする
 
 
 
