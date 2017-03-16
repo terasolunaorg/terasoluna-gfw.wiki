@@ -39,7 +39,7 @@ Maven Centralリポジトリへ移行
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、リモートリポジトリをMaven Centralリポジトリへ移行しました。
 
-* [\ `#664 <https://github.com/terasolunaorg/terasoluna-gfw/issues/664>`_\ ] Modify pom.xml related to "Maven Central" migration
+* [\ `#664 <https://github.com/terasolunaorg/terasoluna-gfw/issues/664>`_\ ] Modify pom.xml related to "Maven Central" migration 
 
 
 .. _migration_overview_5.3.0_spring_fw:
@@ -453,7 +453,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     * - classmate
       - 1.1.0
       - **1.3.3**
-      -
+      - 
     * - geronimo
       - **-**
       - **1.1.1**
@@ -461,15 +461,15 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     * - MyBatis3
       - 3.3.1
       - **3.4.2**
-      -
+      - 
     * - MyBatis3 Spring
       - 1.2.5
       - **1.3.1**
-      -
+      - 
     * - Mybatis TypeHandlers JSR-310
       - 1.0.1
       - **1.0.2**
-      -
+      - 
 
 
 
@@ -622,7 +622,7 @@ DataSourceTransactionManagerを利用している場合、この手順の適用�
 
 \ ``rollbackOnCommitFailure``\プロパティを\ ``true``\にする必要があります。
 
-
+ 
 .. code-block:: xml
 
     <bean id="transactionManager"
@@ -734,7 +734,7 @@ pattern属性に\ ``*``\や\ ``**``\などのワイルドカード指定を含�
 
 [Step 7] 致命的なエラーのハンドリング方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Spring Framework 4.3では、Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)が致命的なエラー(\ ``java.lang.Error``\及びそのサブクラス)や\ ``java.lang.Throwable``\がラップされた\ ``org.springframework.web.util.NestedServletException``\を捕捉するようになりました。この変更に伴い、致命的なエラーが意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。
+Spring Framework 4.3では、Spring MVCの例外ハンドラ(\ ``HandlerExceptionResolver``\)が致命的なエラー(\ ``java.lang.Error``\及びそのサブクラス)や\ ``java.lang.Throwable``\がラップされた\ ``org.springframework.web.util.NestedServletException``\を捕捉するようになりました。この変更に伴い、致命的なエラーが意図せずハンドリングされ、サーブレットコンテナに通知できなくなる可能性があります。 
 
 
 
@@ -1059,25 +1059,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-jodatime-5.2.0.RELEASE.jar
       - terasoluna-gfw-jodatime-5.3.0.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-security-web-5.2.0.RELEASE.jar
       - terasoluna-gfw-security-web-5.3.0.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-web-5.2.0.RELEASE.jar
       - terasoluna-gfw-web-5.3.0.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-web-jsp-5.2.0.RELEASE.jar
       - terasoluna-gfw-web-jsp-5.3.0.RELEASE.jar
       - \*
@@ -1089,67 +1089,67 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-aspects-4.2.7.RELEASE.jar
       - spring-aspects-4.3.5.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-beans-4.2.7.RELEASE.jar
       - spring-beans-4.3.5.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-4.2.7.RELEASE.jar
       - spring-context-4.3.5.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-support-4.2.7.RELEASE.jar
       - spring-context-support-4.3.5.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-core-4.2.7.RELEASE.jar
       - spring-core-4.3.5.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-expression-4.2.7.RELEASE.jar
       - spring-expression-4.3.5.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-jdbc-4.2.7.RELEASE.jar
       - spring-jdbc-4.3.5.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-orm-4.2.7.RELEASE.jar
       - spring-orm-4.3.5.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-tx-4.2.7.RELEASE.jar
       - spring-tx-4.3.5.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-web-4.2.7.RELEASE.jar
       - spring-web-4.3.5.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-webmvc-4.2.7.RELEASE.jar
       - spring-webmvc-4.3.5.RELEASE.jar
       - \*
@@ -1173,25 +1173,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-config-4.0.4.RELEASE.jar
       - spring-security-config-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-core-4.0.4.RELEASE.jar
       - spring-security-core-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-taglibs-4.0.4.RELEASE.jar
       - spring-security-taglibs-4.1.4.RELEASE.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-web-4.0.4.RELEASE.jar
       - spring-security-web-4.1.4.RELEASE.jar
       - \*
@@ -1203,25 +1203,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-core-2.6.7.jar
       - jackson-core-2.8.5.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-databind-2.6.7.jar
       - jackson-databind-2.8.5.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-datatype-joda-2.6.7.jar
       - jackson-datatype-joda-2.8.5.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-datatype-jsr310-2.6.7.jar
       - jackson-datatype-jsr310-2.8.5.jar
       - \*
@@ -1233,7 +1233,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - slf4j-api-1.7.21.jar
       - slf4j-api-1.7.22.jar
       - \*
@@ -1245,7 +1245,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - logback-core-1.1.7.jar
       - logback-core-1.1.8.jar
       - \*
@@ -1257,13 +1257,13 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tomcat-jsp-api-8.0.36.jar
       - tomcat-jsp-api-8.5.6.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tomcat-servlet-api-8.0.36.jar
       - tomcat-servlet-api-8.5.6.jar
       - \*
@@ -1275,13 +1275,13 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
-    * -
+    * - 
       - mybatis-spring-1.2.5.jar
       - mybatis-spring-1.3.1.jar
       - \
       - \*
       - \
-    * -
+    * - 
       - mybatis-typehandlers-jsr310-1.0.1.jar
       - mybatis-typehandlers-jsr310-1.0.2.jar
       - \
@@ -1293,25 +1293,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \
       - \*
-    * -
+    * - 
       - hibernate-core-4.3.11.Final.jar
       - hibernate-core-5.0.11.Final.jar
       - \
       - \
       - \*
-    * -
+    * - 
       - hibernate-entitymanager-4.3.11.Final.jar
       - hibernate-entitymanager-5.0.11.Final.jar
       - \
       - \
       - \*
-    * -
+    * - 
       - javassist-3.18.1-GA.jar
       - javassist-3.20.0-GA.jar
       - \
       - \
       - \*
-    * -
+    * - 
       - jandex-1.1.0.Final.jar
       - jandex-2.0.0.Final.jar
       - \
@@ -1323,25 +1323,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-core-3.0.5.jar
       - tiles-core-3.0.7.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-jsp-3.0.5.jar
       - tiles-jsp-3.0.7.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-servlet-3.0.5.jar
       - tiles-servlet-3.0.7.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-template-3.0.5.jar
       - tiles-template-3.0.7.jar
       - \*
@@ -1384,20 +1384,20 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - Apache Geronimo
-      -
+      - 
       - geronimo-jta_1.1_spec-1.1.1.jar
       - \
       - \
       - \*
     * - Jboss Logging 3
       - jboss-logging-annotations-1.2.0.Final.jar
-      -
+      - 
       - \
       - \
       - \*
     * - Java Transaction API 1.2
       - jboss-transaction-api_1.2_spec-1.0.0.Final.jar
-      -
+      - 
       - \
       - \
       - \*
@@ -1407,7 +1407,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \
       - \*
-    * -
+    * - 
       - usertype.spi-3.2.0.GA.jar
       - usertype.spi-5.0.0.GA.jar
       - \
@@ -1466,7 +1466,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jetty-util-9.2.17.v20160517.jar
       - jetty-util-9.3.14.v20161028.jar
       - \*
@@ -1490,13 +1490,13 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - websocket-client-9.2.17.v20160517.jar
       - websocket-client-9.3.14.v20161028.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - websocket-common-9.2.17.v20160517.jar
       - websocket-common-9.3.14.v20161028.jar
       - \*
@@ -1504,12 +1504,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Apache Commons Logging
       - commons-logging-1.2.jar
-      -
+      - 
       - \*
       - \*
       - \*
     * - Hamcrest
-      -
+      - 
       - hamcrest-library-1.3.jar
       - \*
       - \*
@@ -1549,25 +1549,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-jodatime-5.2.0.RELEASE-sources.jar
       - terasoluna-gfw-jodatime-5.3.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-security-web-5.2.0.RELEASE-sources.jar
       - terasoluna-gfw-security-web-5.3.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-web-5.2.0.RELEASE-sources.jar
       - terasoluna-gfw-web-5.3.0.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-web-jsp-5.2.0.RELEASE-sources.jar
       - terasoluna-gfw-web-jsp-5.3.0.RELEASE-sources.jar
       - \*
@@ -1579,67 +1579,67 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-aspects-4.2.7.RELEASE-sources.jar
       - spring-aspects-4.3.5.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-beans-4.2.7.RELEASE-sources.jar
       - spring-beans-4.3.5.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-4.2.7.RELEASE-sources.jar
       - spring-context-4.3.5.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-support-4.2.7.RELEASE-sources.jar
       - spring-context-support-4.3.5.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-core-4.2.7.RELEASE-sources.jar
       - spring-core-4.3.5.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-expression-4.2.7.RELEASE-sources.jar
       - spring-expression-4.3.5.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-jdbc-4.2.7.RELEASE-sources.jar
       - spring-jdbc-4.3.5.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-orm-4.2.7.RELEASE-sources.jar
       - spring-orm-4.3.5.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-tx-4.2.7.RELEASE-sources.jar
       - spring-tx-4.3.5.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-web-4.2.7.RELEASE-sources.jar
       - spring-web-4.3.5.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-webmvc-4.2.7.RELEASE-sources.jar
       - spring-webmvc-4.3.5.RELEASE-sources.jar
       - \*
@@ -1663,25 +1663,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-config-4.0.4.RELEASE-sources.jar
       - spring-security-config-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-core-4.0.4.RELEASE-sources.jar
       - spring-security-core-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-taglibs-4.0.4.RELEASE-sources.jar
       - spring-security-taglibs-4.1.4.RELEASE-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-web-4.0.4.RELEASE-sources.jar
       - spring-security-web-4.1.4.RELEASE-sources.jar
       - \*
@@ -1699,25 +1699,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-core-2.6.7-sources.jar
       - jackson-core-2.8.5-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-databind-2.6.7-sources.jar
       - jackson-databind-2.8.5-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-datatype-joda-2.6.7-sources.jar
       - jackson-datatype-joda-2.8.5-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-datatype-jsr310-2.6.7-sources.jar
       - jackson-datatype-jsr310-2.8.5-sources.jar
       - \*
@@ -1747,7 +1747,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - slf4j-api-1.7.21-sources.jar
       - slf4j-api-1.7.22-sources.jar
       - \*
@@ -1759,7 +1759,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jetty-util-9.2.17.v20160517-sources.jar
       - jetty-util-9.3.14.v20161028-sources.jar
       - \*
@@ -1777,7 +1777,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - logback-core-1.1.7-sources.jar
       - logback-core-1.1.8-sources.jar
       - \*
@@ -1795,19 +1795,19 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tomcat-embed-el-8.0.36-sources.jar
       - tomcat-embed-el-8.5.6-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tomcat-jsp-api-8.0.36-sources.jar
       - tomcat-jsp-api-8.5.6-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tomcat-servlet-api-8.0.36-sources.jar
       - tomcat-servlet-api-8.5.6-sources.jar
       - \*
@@ -1819,13 +1819,13 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - websocket-client-9.2.17.v20160517-sources.jar
       - websocket-client-9.3.14.v20161028-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - websocket-common-9.2.17.v20160517-sources.jar
       - websocket-common-9.3.14.v20161028-sources.jar
       - \*
@@ -1837,13 +1837,13 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
-    * -
+    * - 
       - mybatis-spring-1.2.5-sources.jar
       - mybatis-spring-1.3.1-sources.jar
       - \
       - \*
       - \
-    * -
+    * - 
       - mybatis-typehandlers-jsr310-1.0.1-sources.jar
       - mybatis-typehandlers-jsr310-1.0.2-sources.jar
       - \
@@ -1855,25 +1855,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \
       - \*
-    * -
+    * - 
       - hibernate-core-4.3.11.Final-sources.jar
       - hibernate-core-5.0.11.Final-sources.jar
       - \
       - \
       - \*
-    * -
+    * - 
       - hibernate-entitymanager-4.3.11.Final-sources.jar
       - hibernate-entitymanager-5.0.11.Final-sources.jar
       - \
       - \
       - \*
-    * -
+    * - 
       - jandex-1.1.0.Final-sources.jar
       - jandex-2.0.0.Final-sources.jar
       - \
       - \
       - \*
-    * -
+    * - 
       - javassist-3.18.1-GA-sources.jar
       - javassist-3.20.0-GA-sources.jar
       - \
@@ -1885,25 +1885,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-core-3.0.5-sources.jar
       - tiles-core-3.0.7-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-jsp-3.0.5-sources.jar
       - tiles-jsp-3.0.7-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-servlet-3.0.5-sources.jar
       - tiles-servlet-3.0.7-sources.jar
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-template-3.0.5-sources.jar
       - tiles-template-3.0.7-sources.jar
       - \*
@@ -1941,31 +1941,31 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Apache Commons Logging
       - commons-logging-1.2-sources.jar
-      -
+      - 
       - \*
       - \*
       - \*
     * - Apache Geronimo
-      -
+      - 
       - geronimo-jta_1.1_spec-1.1.1-sources.jar
       - \
       - \
       - \*
     * - Hamcrest
-      -
+      - 
       - hamcrest-library-1.3-sources.jar
       - \*
       - \*
       - \*
     * - Jboss Logging 3
       - jboss-logging-annotations-1.2.0.Final-sources.jar
-      -
+      - 
       - \
       - \
       - \*
     * - Java Transaction API 1.2
       - jboss-transaction-api_1.2_spec-1.0.0.Final-sources.jar
-      -
+      - 
       - \
       - \
       - \*
@@ -1987,7 +1987,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \
       - \*
-    * -
+    * - 
       - usertype.spi-3.2.0.GA-sources.jar
       - usertype.spi-5.0.0.GA-sources.jar
       - \
@@ -2027,25 +2027,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-jodatime-5.2.0.RELEASE
       - terasoluna-gfw-jodatime-5.3.0.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-security-web-5.2.0.RELEASE
       - terasoluna-gfw-security-web-5.3.0.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-web-5.2.0.RELEASE
       - terasoluna-gfw-web-5.3.0.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - terasoluna-gfw-web-jsp-5.2.0.RELEASE
       - terasoluna-gfw-web-jsp-5.3.0.RELEASE
       - \*
@@ -2057,67 +2057,67 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-aspects-4.2.7.RELEASE
       - spring-aspects-4.3.5.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-beans-4.2.7.RELEASE
       - spring-beans-4.3.5.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-4.2.7.RELEASE
       - spring-context-4.3.5.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-context-support-4.2.7.RELEASE
       - spring-context-support-4.3.5.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-core-4.2.7.RELEASE
       - spring-core-4.3.5.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-expression-4.2.7.RELEASE
       - spring-expression-4.3.5.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-jdbc-4.2.7.RELEASE
       - spring-jdbc-4.3.5.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-orm-4.2.7.RELEASE
       - spring-orm-4.3.5.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-tx-4.2.7.RELEASE
       - spring-tx-4.3.5.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-web-4.2.7.RELEASE
       - spring-web-4.3.5.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-webmvc-4.2.7.RELEASE
       - spring-webmvc-4.3.5.RELEASE
       - \*
@@ -2141,25 +2141,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-config-4.0.4.RELEASE
       - spring-security-config-4.1.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-core-4.0.4.RELEASE
       - spring-security-core-4.1.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-taglibs-4.0.4.RELEASE
       - spring-security-taglibs-4.1.4.RELEASE
       - \*
       - \*
       - \*
-    * -
+    * - 
       - spring-security-web-4.0.4.RELEASE
       - spring-security-web-4.1.4.RELEASE
       - \*
@@ -2177,25 +2177,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-core-2.6.7
       - jackson-core-2.8.5
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-databind-2.6.7
       - jackson-databind-2.8.5
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-datatype-joda-2.6.7
       - jackson-datatype-joda-2.8.5
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jackson-datatype-jsr310-2.6.7
       - jackson-datatype-jsr310-2.8.5
       - \*
@@ -2207,7 +2207,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - slf4j-api-1.7.21
       - slf4j-api-1.7.22
       - \*
@@ -2237,7 +2237,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - jetty-util-9.2.17.v20160517
       - jetty-util-9.3.14.v20161028
       - \*
@@ -2255,7 +2255,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - logback-core-1.1.7
       - logback-core-1.1.8
       - \*
@@ -2273,19 +2273,19 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tomcat-embed-el-8.0.36
       - tomcat-embed-el-8.5.6
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tomcat-jsp-api-8.0.36
       - tomcat-jsp-api-8.5.6
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tomcat-servlet-api-8.0.36
       - tomcat-servlet-api-8.5.6
       - \*
@@ -2297,13 +2297,13 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - websocket-client-9.2.17.v20160517
       - websocket-client-9.3.14.v20161028
       - \*
       - \*
       - \*
-    * -
+    * - 
       - websocket-common-9.2.17.v20160517
       - websocket-common-9.3.14.v20161028
       - \*
@@ -2315,13 +2315,13 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
-    * -
+    * - 
       - mybatis-spring-1.2.5
       - mybatis-spring-1.3.1
       - \
       - \*
       - \
-    * -
+    * - 
       - mybatis-typehandlers-jsr310-1.0.1
       - mybatis-typehandlers-jsr310-1.0.2
       - \
@@ -2333,25 +2333,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \
       - \*
-    * -
+    * - 
       - hibernate-core-4.3.11.Final
       - hibernate-core-5.0.11.Final
       - \
       - \
       - \*
-    * -
+    * - 
       - hibernate-entitymanager-4.3.11.Final
       - hibernate-entitymanager-5.0.11.Final
       - \
       - \
       - \*
-    * -
+    * - 
       - jandex-1.1.0.Final
       - jandex-2.0.0.Final
       - \
       - \
       - \*
-    * -
+    * - 
       - javassist-3.18.1-GA
       - javassist-3.20.0-GA
       - \
@@ -2363,25 +2363,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-core-3.0.5
       - tiles-core-3.0.7
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-jsp-3.0.5
       - tiles-jsp-3.0.7
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-servlet-3.0.5
       - tiles-servlet-3.0.7
       - \*
       - \*
       - \*
-    * -
+    * - 
       - tiles-template-3.0.5
       - tiles-template-3.0.7
       - \*
@@ -2435,7 +2435,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \
       - \*
-    * -
+    * - 
       - usertype.spi-3.2.0.GA
       - usertype.spi-5.0.0.GA
       - \
@@ -2566,7 +2566,7 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
      <classpathentry kind="lib"
         path="src/main/webapp/WEB-INF/lib/geronimo-jta_1.1_spec-1.1.1.jar"
         sourcepath="libsrc/geronimo-jta_1.1_spec-1.1.1-sources.jar" />
-
+ 
      <classpathentry kind="lib"
         path="testlib/htmlunit-2.21.jar"
         sourcepath="libsrc/htmlunit-2.21-sources.jar" />
