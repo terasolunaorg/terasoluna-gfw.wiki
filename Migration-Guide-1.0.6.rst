@@ -1282,13 +1282,13 @@ Please add reference library(jar files below) in Eclipse WTP project setting.
       - \*
 
 
-**[修正方法]**
+**[Modification method]**
 
 ``.classpath``
 
 .. code-block:: xml
 
-    <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
+    <!-- ### The following class path entries needs to be added ### -->
 
     <!-- omitted -->
 
@@ -1416,7 +1416,7 @@ Please add reference library(jar files below) in Eclipse WTP project setting.
 
 .. code-block:: xml
 
-    <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
+    <!-- ### The following class path entries needs to be added ### -->
 
     <path id="build.classpath">
         <!-- omitted -->
