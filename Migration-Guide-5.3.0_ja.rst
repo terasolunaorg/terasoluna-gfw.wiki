@@ -981,20 +981,67 @@ MyBatis 3.4では、JSR-310用のTypeHandlerが自動で登録されるように
 
 [Step 13] PostgreSQL使用時にnowait句が付加されない不具合の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Hibernate ORM 5.0.11では、PostgreSQLで悲観ロックのタイムアウト時間を\ ``0``\に設定しても、SQLに\ ``nowait``\句が付加されない不具合があります(`HHH-10797 <https://hibernate.atlassian.net/browse/HHH-10797>`_)。
+Hibernate ORM 5.0では、PostgreSQLで\ ``nowait``\を使用するよう設定しても、場合によってはSQLに\ ``nowait``\句が付加されない不具合があります(`HHH-10797 <https://hibernate.atlassian.net/browse/HHH-10797>`_)。
+
 
 
 **[手順が必要なケース]**
 
-PostgreSQLで\ ``nowait``\句を使用する場合、以下の修正を行ってください。
+Spring Data JPAを使用し、かつPostgreSQLで\ ``nowait``\を使用するよう設定しており、以下のケースのいずれかに該当する場合は、[修正方法]に記載の対策を検討してください。
+
+
+* \ ``@Query``\を使用して明示的にJPQLを指定しているケース
+
+.. code-block:: java
+
+  @Lock(LockModeType.PESSIMISTIC_WRITE)
+  @QueryHints(@QueryHint(name = "javax.persistence.lock.timeout", value = "0"))
+  @Query("SELECT t FROM Todo t WHERE t.id = :id")
+  Todo findOneForUpdate(@Param("id") Integer id);
+
+
+* Spring Data JPAがJPQLを組み立てるケース
+
+以下、\ ``JpaRepository#findAll``\の例
+
+.. code-block:: java
+
+  @Lock(LockModeType.PESSIMISTIC_WRITE)
+  @QueryHints(@QueryHint(name = "javax.persistence.lock.timeout", value = "0"))
+  List<Todo> findAll();
+
 
 
 **[修正方法]**
 
-以下のいずれかを実施してください。
+以下のいずれかを対策を検討し、実施の必要性を判断してください。
 
 * Hibernate ORM 提供の\ ``Dialect``\クラスにパッチを適用して使う
-* Hibernate ORM 5.2.1以上へバージョンアップする
+* Hibernate ORM 5.2.1以降、およびusertype 6.0.0以降へバージョンアップする
+
+
+Hibernate ORM + usertypeを更新する場合のpomの定義例
+
+
+.. code-block:: xml
+
+  <!-- omitted -->
+  <dependency>
+      <groupId>org.hibernate</groupId>
+      <artifactId>hibernate-entitymanager</artifactId>
+      <version>5.2.1.Final</version>
+  </dependency>
+  <dependency>
+      <groupId>org.hibernate</groupId>
+      <artifactId>hibernate-core</artifactId>
+      <version>5.2.1.Final</version>
+  </dependency>
+  <dependency>
+      <groupId>org.jadira.usertype</groupId>
+      <artifactId>usertype.core</artifactId>
+      <version>6.0.0.GA</version>
+  </dependency>
+  <!-- omitted -->
 
 
 
