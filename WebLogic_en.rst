@@ -1,4 +1,4 @@
-Precautions for using WebLogic
+Precautions for using WebLogic12
 ********************************************************************************
 
 .. list-table:: Version information of check environment
