@@ -337,7 +337,7 @@ Maven Centralリポジトリへの移行にともない、pom.xmlの設定を変
 
 
 
-スナップショットを使いたい場合は、設定を追加します（以下は、\ ``sonatype-nexus-snapshots``\の設定例）。
+SNAPSHOTバージョンのライブラリを利用したい場合は、設定を追加します（以下は、\ ``sonatype-nexus-snapshots``\の設定例）。
 
 
 .. code-block:: xml
