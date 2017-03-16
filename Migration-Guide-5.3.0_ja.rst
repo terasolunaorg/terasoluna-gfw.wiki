@@ -16,7 +16,7 @@
 * Maven Centralリポジトリへ移行
 * Spring Frameworkを4.3へ更新
 * Spring Securityを4.1へ更新
-* Spring IO PlatformをAthens-SR2へ更新
+* Spring IO PlatformをAthensへ更新
 * MyBatisを3.4へ更新
 * Hibernate ORMを5.0へ更新
 * 共通ライブラリの仕様を一部変更
@@ -58,7 +58,7 @@ Spring Securityを4.1へ更新
 
 .. _migration_overview_5.3.0_spring_io:
 
-Spring IO PlatformをAthens-SR2へ更新
+Spring IO PlatformをAthensへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.3.0から、Spring IO PlatformをAthens-SR2へ更新しました。
 
