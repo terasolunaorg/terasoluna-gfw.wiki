@@ -12,17 +12,13 @@
 
 5.2.1での主な変更点は以下の通りです。
 
-.. migration_overview_5.2.1_spring_fw:
+
+* 共通ライブラリの仕様を一部変更
+* ブランクプロジェクトの変更
+
+
 .. migration_overview_5.2.1_gfw_function:
 .. migration_overview_5.2.1_blank:
-
-
-.. _migration_overview_5.2.1_spring_fw:
-
-Spring Frameworkを4.2.7へ更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.2.1から、Spring Framework 4.2.7.RELEASEへ更新しました。
-
 
 
 .. _migration_overview_5.2.1_gfw_function:
@@ -31,13 +27,7 @@ Spring Frameworkを4.2.7へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.1から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
-* [\ `#611 <https://github.com/terasolunaorg/terasoluna-gfw/issues/611>`_\ ] Improve unit testing coverage
 * [\ `#634 <https://github.com/terasolunaorg/terasoluna-gfw/issues/634>`_\ ] @Compare don't display error message for left property in certain cases
-* [\ `#646 <https://github.com/terasolunaorg/terasoluna-gfw/issues/646>`_\ ] Update to cargo-maven2-plugin 1.6.2
-* [\ `#652 <https://github.com/terasolunaorg/terasoluna-gfw/issues/652>`_\ ] Update to Tomact 8.0.39 for cargo
-* [\ `#663 <https://github.com/terasolunaorg/terasoluna-gfw/issues/663>`_\ ] Remove SonarQube Warning
-
-
 
 
 
@@ -47,19 +37,8 @@ Spring Frameworkを4.2.7へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.2.1から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
-
-* [\ `single#237 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/237>`_\ ] Resolve the difference between the settings of web-multi-blank
-* [\ `multi#273 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/273>`_\ ] Improve dependency settings to JDBC drivers
-* [\ `single#247 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/247>`_\ ] 
-  [\ `multi#281 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/281>`_\ ] Typo in spring-mvc.xml
-* [\ `single#248 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/248>`_\ ] 
-  [\ `multi#282 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/282>`_\ ] Update Postgresql JDBC Driver version
 * [\ `single#259 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/259>`_\ ] 
   [\ `multi#293 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/293>`_\ ] Using DataSourceTransactionManager may be committed on error of commit phase
-* [\ `single#263 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/263>`_\ ] 
-  [\ `multi#297 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/297>`_\ ] remove -DarchetypeCatalog
-* [\ `single#272 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/272>`_\ ] 
-  [\ `multi#307 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/307>`_\ ] Build fails with "mvn archetype:generate"
 
 
 
