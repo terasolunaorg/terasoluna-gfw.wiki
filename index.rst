@@ -25,5 +25,6 @@ Contents:
     WebLogic_ja
     WebLogic_en
     JBoss7_ja
+    JBoss7_en
     JBoss6_ja
     JBoss6_en
