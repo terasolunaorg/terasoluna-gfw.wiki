@@ -1,7 +1,7 @@
 Migrating Guide
 ================================================================================
 
-5.0.x
+5.x
 --------------------------------------------------------------------------------
 
 * 5.1.0 to 5.2.0 (English (Coming Soon) / `Japanese <Migration-Guide-5.2.0_ja>`__)
@@ -11,7 +11,7 @@ Migrating Guide
 * 5.0.0 to 5.0.1 (`English <Migration-Guide-5.0.1>`__ / `Japanese <Migration-Guide-5.0.1_ja>`__)
 * 1.0.1 to 5.0.0 (`English <Migration-Guide-5.0.0>`__ / `Japanese <Migration-Guide-5.0.0_ja>`__)
 
-1.0.x
+1.x
 --------------------------------------------------------------------------------
 
 * `1.0.4 to 1.0.5 <Migration-Guide-1.0.5>`_
