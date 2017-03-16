@@ -25,4 +25,4 @@ Notes for each application server
 
 * WebLogic (`English <WebLogic_en>`__ / `Japanese <WebLogic_ja>`__)
 * JBoss EAP 7 (English (Comming Soon) / `Japanese <JBoss7_ja>`__)
-* JBoss EAP 6 (`English <JBoss6_en>`__ / `Japanese <JBoss6_ja>`__)
+* JBoss EAP 6 (English (Coming Soon) / `Japanese <JBoss6_ja>`__)
