@@ -71,12 +71,6 @@
       - **Required**
       - **Required**
       - **Required**
-    * - 2.
-      - JDBCドライバーの依存関係設定の修正
-      - **Optional**
-      - **-**
-      - **-**
-
 
 
 **[Spring Framework]**
@@ -91,11 +85,11 @@
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 3.
-      - rollbackOnCommitFailureプロパティをtrueに設定
-      - **Required**
-      - **Required**
-      - **Required**
+    * - 2.
+      - rollbackOnCommitFailureオプションの設定更新
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 
@@ -173,62 +167,11 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 この更新手順は、`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 からダウンロードしたEclipse WTPプロジェクト向けです。
 
-更新手順は、 \ :ref:`Eclipse_WTP_Project`\ を参照してください。
+更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project使用時のライブラリ更新>`_ を参照してください。
 
 
-[Step 2] JDBCドライバーの依存関係設定の修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-通常、domainプロジェクトはJDBCドライバのクラスに依存しないため、\ ``pom.xml``\に\ ``dependency``\設定は不要です。また、webプロジェクトの\ ``pom.xml``\にも通常は\ ``dependency``\設定は不要ですが、APサーバ提供のJDBCドライバではなくwarファイルにJDBCドライバを追加し使用する場合は、設定が必要になります。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
-
-**[修正方法]**
-
-以下の通り、修正してください。
-
-
- (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-domain/pom.xml``\)
-\ ``dependency``\全体をコメントアウトし、\ ``scope``\を\ ``test``\に修正してください。
-
-.. code-block:: xml
-
-   <!-- omitted -->
-   <!--         <dependency> -->
-   <!--             <groupId>org.postgresql</groupId> -->
-   <!--             <artifactId>postgresql</artifactId> -->
-   <!--             <scope>test</scope> -->    <!-- ### 修正箇所 ### -->
-   <!--         </dependency> -->
-   <!--         <dependency> -->
-   <!--             <groupId>com.oracle</groupId> -->
-   <!--             <artifactId>ojdbc7</artifactId> -->
-   <!--             <scope>test</scope> -->    <!-- ### 修正箇所 ### -->
-   <!--         </dependency> -->
-   <!-- omitted -->
-
-
- (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/xxx-web/pom.xml``\)
-コメントアウトされた\ ``dependency``\を追加する。warファイルにJDBCドライバを追加する場合、下記のコメントアウトを外してください。
-
-.. code-block:: xml
-
-   <!-- omitted -->
-   <!--         <dependency> -->  
-   <!--             <groupId>org.postgresql</groupId> -->  
-   <!--             <artifactId>postgresql</artifactId> -->  
-   <!--             <scope>runtime</scope> -->  
-   <!--         </dependency> -->  
-   <!--         <dependency> -->  
-   <!--             <groupId>com.oracle</groupId> -->  
-   <!--             <artifactId>ojdbc7</artifactId> -->  
-   <!--             <scope>runtime</scope> -->  
-   <!--         </dependency> -->  
-   <!-- omitted -->
-
-
-[Step 3] rollbackOnCommitFailureオプションの設定更新
+[Step 2] rollbackOnCommitFailureオプションの設定更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 DataSourceTransactionManager使用時にコミットフェーズでエラーが発生した場合、デフォルト設定だとコミットされてしまう可能性があります。
 
@@ -239,20 +182,23 @@ DataSourceTransactionManagerを利用している場合、この手順の適用�
 
 **[修正方法]**
 
-\ ``rollbackOnCommitFailure``\プロパティを\ ``true``\にする必要があります。
 
-\ ``projectName-env/src/main/resources/META-INF/spring/projectName-env.xml``\を下記のとおり変更します。
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-env/src/main/resources/META-INF/spring/projectName-env.xml``\)
+* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/projectName-env.xml``\)
+* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/projectName-env.xml``\)
+
+
+\ ``rollbackOnCommitFailure``\プロパティを\ ``true``\にする必要があります。
 
  
 .. code-block:: xml
 
-   <!-- omitted -->
     <bean id="transactionManager"
         class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
         <property name="dataSource" ref="dataSource" />
         <property name="rollbackOnCommitFailure" value="true" />    <!-- ### 追加箇所 ### -->
     </bean>
-   <!-- omitted -->
+
 
 
 5.2.1用のAppendix
