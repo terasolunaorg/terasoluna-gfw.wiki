@@ -7,8 +7,12 @@ Contents:
     :maxdepth: 1
     :numbered:
 
+    Migration-Guide-5.3.0_ja
+    Migration-Guide-5.2.1_ja
     Migration-Guide-5.2.0_ja
+    Migration-Guide-5.2.0_en
     Migration-Guide-5.1.1_ja
+    Migration-Guide-5.1.1_en
     Migration-Guide-5.1.0_ja
     Migration-Guide-5.1.0_en
     Migration-Guide-5.0.2_ja
@@ -17,6 +21,7 @@ Contents:
     Migration-Guide-5.0.0_ja
     Migration-Guide-5.0.1
     Migration-Guide-5.0.0
+    Migration-Guide-1.0.6
     Migration-Guide-1.0.5
     Migration-Guide-1.0.4
     Migration-Guide-1.0.3
@@ -25,5 +30,6 @@ Contents:
     WebLogic_ja
     WebLogic_en
     JBoss7_ja
+    JBoss7_en
     JBoss6_ja
     JBoss6_en
