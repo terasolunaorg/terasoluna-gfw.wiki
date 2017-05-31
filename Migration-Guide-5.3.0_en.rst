@@ -828,7 +828,7 @@ Implement \ ``Controller``\ class.
 
 
 
-Delete \ ``<mvc:view-controller>``\  line of the created Controller class from \ ``spring-mvc.xml``.
+Delete \ ``<mvc:view-controller>``\  line of the created Controller class from \ ``spring-mvc.xml``\.
 
 
 [Step 9] Modify, as per the change in binding value while sending empty checkbox.
@@ -914,7 +914,7 @@ Following settings can be deleted. (Application of this procedure is mandatory).
 
 [Step 11] Modify, in accordance with the addition of TypeHandler for BLOB/CLOB
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In MyBatis 3.4, type handlers for converting BLOB ÅÃ InputStream and  CLOB ÅÃ Reader are valid by default, in case of JDBC driver with JDBC 4.0 support.
+In MyBatis 3.4, type handlers for converting BLOB ÔøΩÔøΩ InputStream and  CLOB ÔøΩÔøΩ Reader are valid by default, in case of JDBC driver with JDBC 4.0 support.
 
 
 **[When procedure is required]**
