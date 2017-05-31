@@ -1,5 +1,5 @@
 Migration guideline from 5.2.0 to 5.3.0
-    =====================================
+=================================================
 
 .. only:: html
 
@@ -8,7 +8,7 @@ Migration guideline from 5.2.0 to 5.3.0
     :local:
 
 Major changes in 5.3.0
-    --------------------
+------------------------
 
 Major changes in 5.3.0 are as follows.
 
@@ -127,7 +127,7 @@ Other changes
 
 
 Procedure for migration from 5.2.0 to 5.3.0
-    --------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Migration procedure is as follows.
 
@@ -160,108 +160,108 @@ Migration procedure is as follows.
       - **Required**
       - **Required**
       - **Required**
-     * - 3.
-       - Add the dependent library settings of Selenium
-       - **Required by case**
-       - **Required by case**
-       - **Required by case**
+    * - 3.
+      - Add the dependent library settings of Selenium
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Spring Framework]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
-   :header-rows: 1
-   :widths: 10 45 15 15 15
+    :header-rows: 1
+    :widths: 10 45 15 15 15
 
-        * - Step
-          - Procedure
-          - MavenMultiple Projects
-          - MavenSingle Project
-          - EclipseWTP Project
-        * - 4.
-          - Update settings of rollbackOnCommitFailure option
-          - **Required by case**
-          - **Required by case**
-          - **Required by case**
-        * - 5.
-          - Avoid binding of request parameters while fetching the session scope objects
-          - **Optional**
-          - **Optional**
-          - **Optional**
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 4.
+      - Update settings of rollbackOnCommitFailure option
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 5.
+      - Avoid binding of request parameters while fetching the session scope objects
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Security]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
-   :header-rows: 1
-   :widths: 10 45 15 15 15
+    :header-rows: 1
+    :widths: 10 45 15 15 15
 
-        * - Step
-          - Procedure
-          - MavenMultiple Projects
-          - MavenSingle Project
-          - EclipseWTP Project
-        * - 6.
-          - Modify in accordance with the differentiation of uppercase and lowercase characters in request matching of AntPathRequestMatcher.
-          - **Required by case**
-          - **Required by case**
-          - **Required by case**
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 6.
+      - Modify in accordance with the differentiation of uppercase and lowercase characters in request matching of AntPathRequestMatcher.
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Spring MVC]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
-   :header-rows: 1
-   :widths: 10 45 15 15 15
+    :header-rows: 1
+    :widths: 10 45 15 15 15
 
-        * - Step
-          - Procedure
-          - MavenMultiple Projects
-          - MavenSingle Project
-          - EclipseWTP Project
-        * - 7.
-          - Modify as per the change in method of handling fatal errors
-          - **Required**
-          - **Required**
-          - **Required**
-        * - 8.
-          - Modify as per the change in <mvc:view-controller> specifications
-          - **Required by case**
-          - **Required by case**
-          - **Required by case**
-        * - 9.
-          - Modify as per the change in binding value while sending empty checkbox
-          - **Required by case**
-          - **Required by case**
-          - **Required by case**
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 7.
+      - Modify as per the change in method of handling fatal errors
+      - **Required**
+      - **Required**
+      - **Required**
+    * - 8.
+      - Modify as per the change in <mvc:view-controller> specifications
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 9.
+      - Modify as per the change in binding value while sending empty checkbox
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[MyBatis]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
-   :header-rows: 1
-   :widths: 10 45 15 15 15
+    :header-rows: 1
+    :widths: 10 45 15 15 15
 
-        * - Step
-          - Procedure
-          - MavenMultiple Projects
-          - MavenSingle Project
-          - EclipseWTP Project
-        * - 10.
-          - Modify as per the change in default value of aggressiveLazyLoading
-          - **Required by case**
-          - **Required by case**
-          - **Required by case**
-        * - 11.
-          - Modify as per the addition of TypeHandler for BLOB/CLOB
-          - **Optional**
-          - **Optional**
-          - **Optional**
-        * - 12.
-          - Delete the settings of TypeHandler of JSR-310
-          - **Optional**
-          - **Optional**
-          - **Optional**
+    * - Step
+      - Procedure
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 10.
+      - Modify as per the change in default value of aggressiveLazyLoading
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 11.
+      - Modify as per the addition of TypeHandler for BLOB/CLOB
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - 12.
+      - Delete the settings of TypeHandler of JSR-310
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Hibernate ORM]**
@@ -271,16 +271,16 @@ Migration procedure is as follows.
    :header-rows: 1
    :widths: 10 45 15 15 15
 
-        * - Step
-          - Procedure
-          - MavenMultiple Projects
-          - MavenSingle Project
-          - EclipseWTP Project
-        * - 13.
-          - Fix the bug that nowait clause is not added while using PostgreSQL
-          - **Required by case**
-          - **Required by case**
-          - **Required by case**
+   * - Step
+     - Procedure
+     - MavenMultiple Projects
+     - MavenSingle Project
+     - EclipseWTP Project
+   * - 13.
+     - Fix the bug that nowait clause is not added while using PostgreSQL
+     - **Required by case**
+     - **Required by case**
+     - **Required by case**
 
 
 [Step 1] Change pom.xml as per the migration of Maven Central
@@ -362,114 +362,114 @@ Add the settings, when library of SNAPSHOT version is to be used. (Setting examp
 
 
 [Step 2] Update dependent library
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Update common library and dependent library of TERASOLUNA Server Framework for Java (5.x).
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
-   :header-rows: 1
-   :widths: 35 25 25 15
+    :header-rows: 1
+    :widths: 35 25 25 15
 
-        * - Library name
-          - Version before update
-          - Version after update
-          - Remarks
-        * - TERASOLUNA Server Framework for Java (5.x) Common Library
-          - 5.2.0.RELEASE
-          - **5.3.0.RELEASE**
-          -
-        * - Spring Framework
-          - 4.2.7.RELEASE
-          - **4.3.5.RELEASE**
-          -
-        * - Spring Security
-          - 4.0.4.RELEASE
-          - **4.1.4.RELEASE**
-          -
-        * - Hibernate ORM
-          - 4.3.11.Final
-          - **5.0.11.Final**
-          -
-        * - Hibernate Commons Annotations
-          - 4.0.5.Final
-          - **5.0.1.Final**
-          -
-        * - Javassist
-          - 3.18.1-GA
-          - **3.20.0-GA**
-          -
-        * - Java Annotation Indexer
-          - 1.1.0.Final
-          - **2.0.0.Final**
-          -
-        * - Spring Data JPA
-          - 1.9.4.RELEASE
-          - **1.10.6.RELEASE**
-          -
-        * - Logback
-          - 1.1.7
-          - **1.1.8**
-          -
-        * - SLF4J
-          - 1.7.21
-          - **1.7.22**
-          -
-        * - Jackson
-          - 2.6.7
-          - **2.8.5**
-          -
-        * - Jackson DataType JSR-310
-          - 2.6.7
-          - **2.8.5**
-          -
-        * - Apache Commons BeanUtils
-          - 1.9.2
-          - **1.9.3**
-          -
-        * - Apache Commons Lang
-          - 3.3.2
-          - **3.4**
-          -
-        * - Joda Time
-          - 2.8.2
-          - **2.9.6**
-          -
-        * - Jadira Usertype
-          - 3.2.0.GA
-          - **5.0.0.GA**
-          -
-        * - Tiles
-          - 3.0.5
-          - **3.0.7**
-          -
-        * - Tiles Autotag Core
-          - 1.1.0
-          - **1.2**
-          -
-        * - commons-io
-          - 2.4
-          - **2.5**
-          -
-        * - classmate
-          - 1.1.0
-          - **1.3.3**
-          - 
-        * - geronimo
-          - **-**
-          - **1.1.1**
-          - Added
-        * - MyBatis3
-          - 3.3.1
-          - **3.4.2**
-          - h
-        * - MyBatis3 Spring
-          - 1.2.5
-          - **1.3.1**
-          - 
-        * - Mybatis TypeHandlers JSR-310
-          - 1.0.1
-          - **1.0.2**
-          - 
+    * - Library name
+      - Version before update
+      - Version after update
+      - Remarks
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - 5.2.0.RELEASE
+      - **5.3.0.RELEASE**
+      -
+    * - Spring Framework
+      - 4.2.7.RELEASE
+      - **4.3.5.RELEASE**
+      -
+    * - Spring Security
+      - 4.0.4.RELEASE
+      - **4.1.4.RELEASE**
+      -
+    * - Hibernate ORM
+      - 4.3.11.Final
+      - **5.0.11.Final**
+      -
+    * - Hibernate Commons Annotations
+      - 4.0.5.Final
+      - **5.0.1.Final**
+      -
+    * - Javassist
+      - 3.18.1-GA
+      - **3.20.0-GA**
+      -
+    * - Java Annotation Indexer
+      - 1.1.0.Final
+      - **2.0.0.Final**
+      -
+    * - Spring Data JPA
+      - 1.9.4.RELEASE
+      - **1.10.6.RELEASE**
+      -
+    * - Logback
+      - 1.1.7
+      - **1.1.8**
+      -
+    * - SLF4J
+      - 1.7.21
+      - **1.7.22**
+      -
+    * - Jackson
+      - 2.6.7
+      - **2.8.5**
+      -
+    * - Jackson DataType JSR-310
+      - 2.6.7
+      - **2.8.5**
+      -
+    * - Apache Commons BeanUtils
+      - 1.9.2
+      - **1.9.3**
+      -
+    * - Apache Commons Lang
+      - 3.3.2
+      - **3.4**
+      -
+    * - Joda Time
+      - 2.8.2
+      - **2.9.6**
+      -
+    * - Jadira Usertype
+      - 3.2.0.GA
+      - **5.0.0.GA**
+      -
+    * - Tiles
+      - 3.0.5
+      - **3.0.7**
+      -
+    * - Tiles Autotag Core
+      - 1.1.0
+      - **1.2**
+      -
+    * - commons-io
+      - 2.4
+      - **2.5**
+      -
+    * - classmate
+      - 1.1.0
+      - **1.3.3**
+      -
+    * - geronimo
+      - **-**
+      - **1.1.1**
+      - Added
+    * - MyBatis3
+      - 3.3.1
+      - **3.4.2**
+      - h
+    * - MyBatis3 Spring
+      - 1.2.5
+      - **1.3.1**
+      -
+    * - Mybatis TypeHandlers JSR-310
+      - 1.0.1
+      - **1.0.2**
+      -
 
 
 
@@ -524,19 +524,19 @@ Change the ``version`` of pom file of project to ``5.3.0.RELEASE``.
 [Step 2-3] When Eclipse WTP Project is being used
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-This update procedure is for the Eclipse WTP project downloaded from `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_.
+This update procedure is for the Eclipse WTP project downloaded from `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_ .
 
 
-Refer to [`Update library while using Eclipse WTP Project <Update library while using #eclipse-wtp-project\>`_] for the update procedure.
+Refer to [`Update library while using Eclipse WTP Project <#Update library while using eclipse-wtp-project>`_] for the update procedure.
 
 
 
 [Step 3] Add the dependent library settings of Selenium
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Selenium related artifacts are added to version control from Spring IO Platform Athens and version \ `` 2.53.1``\  is specified in Athens - SR2.
+Selenium related artifacts are added to version control from Spring IO Platform Athens and version \ ``2.53.1``\  is specified in Athens - SR2.
 
-Since the dependency on \ `` selenium-java 2.46.0`` \  is set in blank project of 5.2.0, versions of Selenium related Artifacts may co-exist if the application created from blank project of 5.2.0 is updated to 5.3.0.
+Since the dependency on \ ``selenium-java 2.46.0`` \  is set in blank project of 5.2.0, versions of Selenium related Artifacts may co-exist if the application created from blank project of 5.2.0 is updated to 5.3.0.
 
 
 
@@ -634,7 +634,7 @@ Application of this procedure is required when DataSourceTransactionManager is b
 
 [Step 5] Avoid binding of request parameters while fetching the objects of session scope.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-When object is received as an argument of handler method, the request parameter is likely to be bound to that argument. In case of version before Spring Framework 4.2, binding was prevented by fetching from `` Model`` \  type argument, however it can be specified whether the request parameter is bound in argument by adding \ `` binding``\  attribute into \`` @ Model Attribute`` \  annotation in the Spring Framework 4.3.
+When object is received as an argument of handler method, the request parameter is likely to be bound to that argument. In case of version before Spring Framework 4.2, binding was prevented by fetching from \ ``Model`` \  type argument, however it can be specified whether the request parameter is bound in argument by adding \ ``binding`` \  attribute into \ ``@ Model Attribute`` \  annotation in the Spring Framework 4.3.
 
 
 **[When procedure is required]**
@@ -644,7 +644,7 @@ Application of this procedure is optional. Make the following modifications when
 
 **[Modification method]**
 
-Binding of request parameters can be avoided and objects stored in session scope can be obtained with type-safety by specifying \ `` false`` \  in \ `` binding`` \  attribute of \ `` @ ModelAttribute`` \  annotation assigned in the argument.
+Binding of request parameters can be avoided and objects stored in session scope can be obtained with type-safety by specifying \ ``false`` \  in \ ``binding`` \  attribute of \ ``@ ModelAttribute`` \  annotation assigned in the argument.
 
 
 Example)
@@ -668,7 +668,7 @@ Example)
 
 [Step 6] Modify in accordance with the differentiation of uppercase and lowercase characters in request matching of AntPathRequestMatcher.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In Spring Security 4.1, the path matching specifications of \ `` AntPathRequestMatcher`` \  in which Spring Security is being used by default are case-sensitive.
+In Spring Security 4.1, the path matching specifications of \ ``AntPathRequestMatcher`` \  in which Spring Security is being used by default are case-sensitive.
 
 
 **[When procedure is required]**
@@ -717,9 +717,9 @@ When access policy is defined for the endpoint of Spring MVC, uppercase and lowe
 
 **[Remarks]**
 
-When specification of wildcards such as \ `` * `` \  and \ `` ** `` \  is not included in pattern attribute, add the access policy for the pattern with an extension and for the pattern with \ "` / `` \  at the end of request path.
+When specification of wildcards such as \ ``*`` \  and \ ``**`` \  is not included in pattern attribute, add the access policy for the pattern with an extension and for the pattern with \ ``/`` \  at the end of request path.
 
-Setting example given below shows that only access from users with \ "ROLE_ADMIN"\  role of \ `` Todo / List`` \  is allowed.
+Setting example given below shows that only access from users with \ "ROLE_ADMIN"\  role of \ ``Todo/List`` \  is allowed.
 
 
 .. code-block:: xml
@@ -750,7 +750,7 @@ Application of this procedure is mandatory, when fatal error needs to be notifie
 * (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
 
 
-Specify \"NestedServletException``\ in the \ "excludedExceptions``\  property of \`` SystemExceptionResolver``\, in order to avoid handling of \ ``NestedServletException``\.
+Specify \ ``NestedServletException`` \ in the \ ``excludedExceptions`` \  property of \ ``SystemExceptionResolver`` \ , in order to avoid handling of \ ``NestedServletException``\.
 
 
 .. code-block:: xml
@@ -769,7 +769,7 @@ Specify \"NestedServletException``\ in the \ "excludedExceptions``\  property of
 
 
 
-When the super class of \`` NestedServletException``\ such as \ ``java.lang.Exception``\  is handled by \``@ ExceptionHandler``\ , in such case, \" NestedServletException``\  is handled unintentionally, hence implement the \`` ExceptionHandler``\  method to be thrown again by handling \" NestedServletException``\.
+When the super class of \ ``NestedServletException`` \ such as \ ``java.lang.Exception`` \  is handled by \ ``@ ExceptionHandler`` \ , in such case, \ ``NestedServletException`` \  is handled unintentionally, hence implement the \ ``ExceptionHandler`` \  method to be thrown again by handling \ ``NestedServletException`` \.
 
 .. code-block:: java
 
@@ -787,7 +787,7 @@ In Spring Framework 4.3, it was not possible to access by the method of update s
 
 **[When procedure is required]**
 
-When the pages accessed by method of update system such as POST and the HTTP method of forward source cannot be restricted (such as transition to error page), modify this in order to implement \ ``Controller``\  instead of  \ `` <mvc: view - controller>``\.
+When the pages accessed by method of update system such as POST and the HTTP method of forward source cannot be restricted (such as transition to error page), modify this in order to implement \ ``Controller``\  instead of  \ ``<mvc: view - controller>``\.
 
 
 **[Modification method]**
@@ -832,7 +832,7 @@ Delete \ ``<mvc:view-controller>``\  line of the created Controller class from \
 
 
 [Step 9] Modify, as per the change in binding value while sending empty checkbox.
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 When checkbox was sent empty as it is in Spring Framework 4.3, Collection object with empty element was bound instead of \ ``null``\  .
 
 
@@ -871,12 +871,12 @@ Example)
 
 
 [Step 10] Modify, in accordance with the change in default value of aggressiveLazyLoading
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In MyBatis 3.4.2, the default value of \ `` aggressiveLazyLoading``\  has been changed to \ `` false``\  which is recommended by the guidelines.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In MyBatis 3.4.2, the default value of \ ``aggressiveLazyLoading``\  has been changed to \ ``false``\  which is recommended by the guidelines.
 
 **[When procedure is required]**
 
-Make the following modifications, depending on whether it is an application for which default value (\ ``true``\) of \ `` aggressiveLazyLoading``\  before MyBatis 3.4.1 is assumed.
+Make the following modifications, depending on whether it is an application for which default value (\ ``true``\) of \ ``aggressiveLazyLoading``\  before MyBatis 3.4.1 is assumed.
 
 **[Modification method]**
 
@@ -987,7 +987,7 @@ In Hibernate ORM 5.0.X,  \ ``nowait``\  clause may not be added in the SQL to be
 
 **[When procedure is required]**
 
-As given in the following example, when the pessimistic lock specifying \ "0"\  in timeout is set in order to issue \``nowait``\  clause for PostgreSQL from JPA (Hibernate ORM) and when JPQL is being used, review the measures etc. described in [Modification method].
+As given in the following example, when the pessimistic lock specifying \ ``0`` \  in timeout is set in order to issue \ ``nowait`` \  clause for PostgreSQL from JPA (Hibernate ORM) and when JPQL is being used, review the measures etc. described in [Modification method].
 
 
 .. code-block:: java
@@ -1530,7 +1530,7 @@ Update jar file (delete and then add) of ``$YOUR_ECLIPSE_WTP_PROJECT/testlib``.
 
 [Step 5]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Update jar file (Delete and then add) for storing sources of``$YOUR_ECLIPSE_WTP_PROJECT/libsrc``.
+Update jar file (Delete and then add) for storing sources of \ ``$YOUR_ECLIPSE_WTP_PROJECT/libsrc`` \ .
 
 .. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
 .. list-table::
