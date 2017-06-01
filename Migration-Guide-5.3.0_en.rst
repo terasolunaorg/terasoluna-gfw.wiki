@@ -98,7 +98,7 @@ Some of the configuration files of blank project were changed from 5.3.0.
 Changes as per the migration to Maven Central repository
 
 * [\ `single#264 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/264>`_\ ]
-[\ `multi#298 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/298>`_\ ] Modify pom.xml related to "Maven Central" migration
+  [\ `multi#298 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/298>`_\ ] Modify pom.xml related to "Maven Central" migration
 
 
 Changes as per version-up of Spring IO Platform
