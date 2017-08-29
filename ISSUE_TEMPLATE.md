@@ -1,11 +1,22 @@
+（テンプレートに当てはまらないIssueの場合はテンプレートを削除してIssue作成してください）
 ## Issue Links
-(移行対象Issueのリンク先を記載して下さい)
 - #XXX
 
-## Overview（Migration procedure）
-(移行手順の概要を記載して下さい)
+## Description
 
-## Migrating Guide
-(更新対象の移行ガイドを記載して下さい)
+## Target
+- Migrating Guide
+- Notes for each application server
+
+## Version or Type of application server
+### Version
 - [ ]  5.3.0 to 5.4.0
 - [ ]  5.3.0 to 5.3.1
+
+### Type of application server
+- [ ]  JBoss6_ja
+- [ ]  JBoss6_en
+- [ ]  JBoss7_ja
+- [ ]  JBoss7_en
+- [ ]  WebLogic_ja
+- [ ]  WebLogic_en
