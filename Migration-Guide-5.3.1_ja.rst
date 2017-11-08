@@ -255,6 +255,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - 
+      - terasoluna-gfw-web-jsp-5.3.0.RELEASE-sources.jar
+      - terasoluna-gfw-web-jsp-5.3.1.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
 
 
 [Step 6]
