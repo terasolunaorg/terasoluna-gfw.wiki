@@ -182,6 +182,11 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 5.
+      - OAuthのガイドラインのエラーハンドリング方法追加に伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 [Step 1] 依存ライブラリを更新
@@ -463,6 +468,26 @@ XML(Bean定義)を削除し、\ ``@Transactional``\をトランザクション�
 トランザクション制御に必要となる情報は、\ ``@Transactional``\アノテーションの属性で指定することができます。
 
 詳細については、ガイドラインの `トランザクション管理について <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ImplementationAtEachLayer/DomainLayer.html#transaction-management-declare-transaction-info-label>`_  を参照してください。
+
+
+
+[Step 5] OAuthのガイドラインのエラーハンドリング方法追加に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ガイドラインの `OAuthの実装例 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#how-to-use>`_ にてエラーハンドリングの実装例が追加されました。
+追加前のガイドラインの実装例ではエラーハンドリングが不十分であるため、修正を行う必要があります。
+
+
+**[手順が必要なケース]**
+
+以下のケースと一致する場合、次の修正を行ってください。
+
+* ガイドラインを用いてOAuthを実装し、かつ独自のエラーハンドリングを実装していない。
+
+
+**[修正方法]**
+
+ `OAuthのエラーハンドリング <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#OAuthClientErrorHandlingWithCode>`_ の実装例を確認し、実装を行ってください。
 
 
 
