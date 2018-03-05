@@ -94,9 +94,16 @@ Hibernate ORMを5.0.12へ更新
 * [\ `single#300 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/300>`_\ ]
   [\ `multi#334 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/334>`_\ ] Remove definition of trimTokens
 
+* [\ `single#305 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/305>`_\ ]
+  [\ `multi#341 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/341>`_\ ] Unification of line feed codes
+
 * [\ `single#343 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/343>`_\ ]
   [\ `multi#361 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/360>`_\ ] Add library for Test in pom.xml
 
+ .. note:: 改行コードについて
+
+    | ブランクプロジェクトの改行コードをLFに統一しました。
+    | ブランクプロジェクトのソースコードを使用する場合は、改行コードがCRLFと混在しないように注意してください。
 
 
 5.3.1から5.4.1への移行手順
