@@ -153,6 +153,11 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 0.
+      - 全角半角変換ライブラリのバグ修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Blank project]**
 
@@ -444,6 +449,51 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         <property name="exceptionLogger" ref="exceptionLogger" />
     </bean>
 
+
+[Step 0] 全角半角変換ライブラリのバグ修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+以下のケースと一致する場合は、次の確認を行ってください。
+
+* \ ``org.terasoluna.gfw.common.fullhalf.DefaultFullHalf``\を使用している。
+
+**[仕様変更内容]**
+
+\ ``org.terasoluna.gfw.common.fullhalf.DefaultFullHalf``\のバグが修正されました。
+
+この修正による影響がないか確認を行ってください。
+修正の結果、動作は以下のようになりました。
+
+
+【修正前】
+
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.30\linewidth}
+.. list-table::
+    :header-rows: 1
+    :widths: 30 30
+
+    * - 変換対象文字
+      - 変換後
+    * - べ（ひらがな）
+      - ﾍﾞ（カタカナ）
+    * - ベ（カタカナ）
+      - 変換されない
+
+【修正後】
+
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.30\linewidth}
+.. list-table::
+    :header-rows: 1
+    :widths: 30 30
+
+    * - 変換対象文字
+      - 変換後
+    * - べ（ひらがな）
+      - ﾍﾞ（カタカナ）
+    * - ベ（カタカナ）
+      - ﾍﾞ（カタカナ）
 
 
 [Step 0] cargo-maven2-pluginで使用するTomcatのバージョンの更新
