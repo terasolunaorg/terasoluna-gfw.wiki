@@ -181,6 +181,11 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 0.
+      - パス変数を使用するアクセスポリシー定義の修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Spring Security]**
 
@@ -518,6 +523,62 @@ SOAP Web Serviceの実装で\ ``@Inject``\を使用していると、特定のAP
 **[修正方法]**
 
 SOAPサーバの実装で\ ``@Inject``\を使用している箇所を全て\ ``@Autowired``\に置き換える。
+
+
+
+[Step 0] パス変数を使用するアクセスポリシー定義の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ガイドラインの `パス変数の参照 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id12>`_ の実装例が修正されました。
+
+修正前の実装例では、Spring MVCとSpring Securityのリクエストマッチングの仕組みを吸収するように定義されておらずアクセスポリシーとして不完全であるため修正が必要になります。
+
+
+
+**[手順が必要なケース]**
+
+以下のケースと一致する場合は、次の修正を行ってください。
+
+* アクセスポリシーにパス変数を使用している。
+
+**[修正方法]**
+
+\ ``•spring-security.xml``\のアクセスポリシーの定義を変更してください。
+
+例）
+
+【修正前】
+
+.. code-block:: xml
+
+   <sec:http>
+      <sec:intercept-url pattern="/users/{userName}" access="isAuthenticated() and #userName == principal.username"/>
+      <!-- omitted -->
+   </sec:http>
+
+【修正後】
+
+[ワイルドカードを使用する場合]
+
+.. code-block:: xml
+
+   <sec:http>
+      <sec:intercept-url pattern="/users/{userName}.*"  access="isAuthenticated() and #userName == principal.username"/>
+      <sec:intercept-url pattern="/users/{userName}/**" access="isAuthenticated() and #userName == principal.username"/>
+      <!-- omitted -->
+   </sec:http>
+
+
+[ワイルドカードを使用しない場合]
+
+.. code-block:: xml
+
+   <sec:http>
+      <sec:intercept-url pattern="/users/{userName}.*"  access="isAuthenticated() and #userName == principal.username"/>
+      <sec:intercept-url pattern="/users/{userName}/"   access="isAuthenticated() and #userName == principal.username"/>
+      <sec:intercept-url pattern="/users/{userName}"    access="isAuthenticated() and #userName == principal.username"/>
+      <!-- omitted -->
+   </sec:http>
 
 
 
