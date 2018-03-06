@@ -176,6 +176,11 @@ Hibernate ORMを5.0.12へ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - 0.
+      - SOAP Web ServiceのDI方法の変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Spring Security]**
 
@@ -492,6 +497,27 @@ Spring Framework 4.1では\ ``org.springframework.http.client.support.BasicAutho
        <constructor-arg index="0" value="${api.auth.username}" /><!-- ユーザ名を設定 -->
        <constructor-arg index="1" value="${api.auth.password}" /><!-- パスワードを設定 -->
    </bean>
+
+
+
+[Step 0] SOAP Web ServiceのDI方法の変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SOAP Web Serviceの実装で\ ``@Inject``\を使用していると、特定のAPサーバ上で正しく動作しないことが確認されています。
+これは、SOAPサーバ上の処理はSpringが提供するサーブレットではなく、JAX-WSエンジンが提供するサーブレット上で動作する特徴があり、
+\ ``@Inject``\を使用してSpring管理のBeanをインジェクションするように実装すると、実行環境の各APサーバ（Java EEサポートのAPサーバ）のCDI機能の影響を受けるためです。
+
+
+
+**[手順が必要なケース]**
+
+この手順は任意です。以下のケースと一致し、かつ必要な場合、次の修正を行ってください。
+
+* APサーバにWebSphere Application Server traditionalを使用している。
+
+**[修正方法]**
+
+SOAPサーバの実装で\ ``@Inject``\を使用している箇所を全て\ ``@Autowired``\に置き換える。
 
 
 
