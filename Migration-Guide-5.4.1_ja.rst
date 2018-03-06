@@ -171,6 +171,11 @@ Hibernate ORMを5.0.12へ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - 0.
+      - Basic認証用リクエストヘッダの設定方法の修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Security]**
 
@@ -454,6 +459,39 @@ Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``
        <property name="trimTokens" value="false" />
    </bean>
    <!-- ### 削除箇所 ここまで ### -->
+
+
+
+[Step 0] Basic認証用リクエストヘッダの設定方法の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 4.1では\ ``org.springframework.http.client.support.BasicAuthorizationInterceptor``\ が追加され、独自にBasic認証用のリクエストヘッダ設定処理を実装する必要がなくなりました。
+
+
+
+**[手順が必要なケース]**
+
+独自にBasic認証用のリクエストヘッダ設定処理を実装していた場合、次の修正を適用することを推奨します。
+
+**[修正方法]**
+
+独自に実装したBasic認証用のリクエストヘッダ設定処理（\ ``BasicAuthInterceptor``\）を削除し、\ ``applicationContext.xml``\を以下のように修正する。
+
+
+【修正前】
+
+.. code-block:: xml
+
+   <bean id="basicAuthInterceptor" class="com.example.restclient.BasicAuthInterceptor" />
+
+【修正後】
+
+.. code-block:: xml
+
+   <bean id="basicAuthInterceptor" class="org.springframework.http.client.support.BasicAuthorizationInterceptor">
+       <constructor-arg index="0" value="${api.auth.username}" /><!-- ユーザ名を設定 -->
+       <constructor-arg index="1" value="${api.auth.password}" /><!-- パスワードを設定 -->
+   </bean>
 
 
 
