@@ -154,6 +154,24 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - **Required by case**
 
+**[Blank project]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 0.
+      - CARGOで使用するTomcatのバージョンの更新
+      - **Optional**
+      - **Optional**
+      - -
+
 **[Spring Framework]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -426,6 +444,18 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         <property name="exceptionLogger" ref="exceptionLogger" />
     </bean>
 
+
+
+[Step 0] cargo-maven2-pluginで使用するTomcatのバージョンの更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、確認を行ってください。
+
+**[仕様変更内容]**
+
+cargo-maven2-pluginで使用するTomcatのバージョンをSpring IO Platform Brussels-SR5が依存する8.5.20に更新しました。
 
 
 [Step 3] PathMatcher設定の削除
