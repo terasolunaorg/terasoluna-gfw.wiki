@@ -220,6 +220,11 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - **Required by case**
     * - 0.
+      - SOAPクライアントのタイムアウト設定の修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 0.
       - パス変数を使用するアクセスポリシー定義の修正
       - **Required by case**
       - **Required by case**
@@ -768,6 +773,52 @@ SOAP Web Serviceの実装で\ ``@Inject``\を使用していると、特定のAP
 **[修正方法]**
 
 SOAPサーバの実装で\ ``@Inject``\を使用している箇所を全て\ ``@Autowired``\に置き換える。
+
+
+
+[Step 0] SOAPクライアントのタイムアウト設定の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨設定を変更しました。
+
+変更前は\ ``value-type``\属性で\ ``Integer``\型を指定していましたが、指定しなかった場合\ ``String``\型が適用され、一部のAPサーバを除き\ ``Integer``\、\ ``String``\どちらでも正常に動作するため\ ``value-type``\属性の指定を削除しました。
+
+**[手順が必要なケース]**
+
+この手順は任意です。以下のケースと一致し、かつ必要な場合、次の修正を行ってください。
+
+* 使用しているAPサーバがweblogicではない。（※）
+
+ **（※）** weblogicについてはバグが存在するため対応方法が異なります。 `SOAPクライアントのタイムアウトの設定について <https://github.com/terasolunaorg/terasoluna-gfw/wiki/WebLogic_ja#soap>`_ を参照してください。
+
+**[修正方法]**
+
+\ ``org.springframework.remoting.jaxws.JaxWsPortProxyFactoryBean``\のカスタムプロパティを修正してください。
+
+* (``$YOUR_PROJECT_ROOT/[projectName]-domain/src/main/resources/META-INF/spring/[projectName]-domain.xml``)
+
+【修正前】
+
+.. code-block:: xml
+
+   <property name="customProperties">
+       <map>
+           <entry key="com.sun.xml.internal.ws.connect.timeout" value-type="java.lang.Integer"  value="${webservice.connect.timeout}"/>
+           <entry key="com.sun.xml.internal.ws.request.timeout" value-type="java.lang.Integer"  value="${webservice.request.timeout}"/>
+       </map>
+   </property>
+
+
+【修正後】
+
+.. code-block:: xml
+
+   <property name="customProperties">
+       <map>
+           <entry key="com.sun.xml.internal.ws.connect.timeout" value="${webservice.connect.timeout}"/>
+           <entry key="com.sun.xml.internal.ws.request.timeout" value="${webservice.request.timeout}"/>
+       </map>
+   </property>
 
 
 
