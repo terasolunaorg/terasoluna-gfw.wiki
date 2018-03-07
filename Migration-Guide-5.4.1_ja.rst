@@ -176,6 +176,11 @@ Hibernate ORMを5.0.12へ更新
       - **Optional**
       - **Optional**
       - -
+    * - 0.
+      - Oracle JDBCのグループIDの修正
+      - **Optional**
+      - **Optional**
+      - -
 
 **[Spring Framework]**
 
@@ -506,6 +511,42 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 **[仕様変更内容]**
 
 cargo-maven2-pluginで使用するTomcatのバージョンをSpring IO Platform Brussels-SR5が依存する8.5.20に更新しました。
+
+
+[Step 0] Oracle JDBCのグループIDの修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Blank projectの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグループIDが、公式リポジトリ(Oracle Maven Repository)から取得する場合と異なっていたため修正を行いました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+
+**[修正方法]**
+
+以下のようにグループIDを\ ``com.oracle``\から\ ``com.oracle.jdbc``\に変更してください。
+
+【修正前】
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>com.oracle</groupId>
+       <artifactId>ojdbc7</artifactId>
+       <version>${ojdbc.version}</version>
+   </dependency>
+
+【修正後】
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>com.oracle.jdbc</groupId>
+       <artifactId>ojdbc7</artifactId>
+       <version>${ojdbc.version}</version>
+   </dependency>
+
 
 
 [Step 3] PathMatcher設定の削除
