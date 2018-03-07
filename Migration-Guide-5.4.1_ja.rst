@@ -181,6 +181,11 @@ Hibernate ORMを5.0.12へ更新
       - **Optional**
       - **Optional**
       - -
+    * - 0.
+      - Selenium依存ライブラリのバージョン設定の削除
+      - **Optional**
+      - **Optional**
+      - -
 
 **[Spring Framework]**
 
@@ -547,6 +552,77 @@ Blank projectの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグルー�
        <version>${ojdbc.version}</version>
    </dependency>
 
+
+
+[Step 0] Selenium依存ライブラリのバージョン設定の削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Blank projectが使用するSeleniumのバージョンをSpring IO Platformに準拠するように修正しました。
+
+
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* Seleniumのバージョンに2.53.1より古いものを指定している。
+
+**[修正方法]**
+
+プロジェクトの\ ``pom.xml``\の\ ``dependencyManagement``\タグ内からSeleniumの依存ライブラリ設定を削除してください。
+
+.. code-block:: xml
+
+   <dependencyManagement>
+      <dependencies>
+
+      <!--omitted-->
+      <!-- ### 削除箇所 開始 ### -->
+         <dependency>
+             <groupId>org.seleniumhq.selenium</groupId>
+             <artifactId>selenium-chrome-driver</artifactId>
+             <version>${selenium.version}</version>
+         </dependency>
+         <dependency>
+             <groupId>org.seleniumhq.selenium</groupId>
+             <artifactId>selenium-remote-driver</artifactId>
+             <version>${selenium.version}</version>
+         </dependency>
+         <dependency>
+             <groupId>org.seleniumhq.selenium</groupId>
+             <artifactId>selenium-api</artifactId>
+             <version>${selenium.version}</version>
+         </dependency>
+         <dependency>
+             <groupId>org.seleniumhq.selenium</groupId>
+             <artifactId>selenium-firefox-driver</artifactId>
+             <version>${selenium.version}</version>
+         </dependency>
+         <dependency>
+             <groupId>org.seleniumhq.selenium</groupId>
+             <artifactId>selenium-ie-driver</artifactId>
+             <version>${selenium.version}</version>
+         </dependency>
+         <dependency>
+             <groupId>org.seleniumhq.selenium</groupId>
+             <artifactId>selenium-safari-driver</artifactId>
+             <version>${selenium.version}</version>
+         </dependency>
+         <dependency>
+             <groupId>org.seleniumhq.selenium</groupId>
+             <artifactId>selenium-support</artifactId>
+             <version>${selenium.version}</version>
+         </dependency>
+      <!-- ### 削除箇所 終了 ### -->
+      <!--omitted-->
+
+      </dependencies>
+   </dependencyManagement>
+   <properties>
+      <!--omitted-->
+      <selenium.version>2.46.0</selenium.version> <!-- ### 削除箇所 ### -->
+      <!--omitted-->
+   </properties>
 
 
 [Step 3] PathMatcher設定の削除
