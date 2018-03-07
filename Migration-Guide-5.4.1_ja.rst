@@ -186,6 +186,11 @@ Hibernate ORMを5.0.12へ更新
       - **Optional**
       - **Optional**
       - -
+    * - 0.
+      - maven-surefire-pluginのバージョン定義の追加
+      - **Optional**
+      - -
+      - -
 
 **[Spring Framework]**
 
@@ -623,6 +628,44 @@ Blank projectが使用するSeleniumのバージョンをSpring IO Platformに�
       <selenium.version>2.46.0</selenium.version> <!-- ### 削除箇所 ### -->
       <!--omitted-->
    </properties>
+
+
+
+[Step 0] maven-surefire-pluginのバージョン定義の追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+共通ライブラリの定義と一致するようにmaven-surefire-pluginのバージョンを定義を追加しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+
+**[修正方法]**
+
+プロジェクトの\ ``pom.xml``\に以下の定義を追加してください。
+
+.. code-block:: xml
+
+   <build>
+      <pluginManagement>
+          <plugins>
+              <!--omitted-->
+              <plugin>
+                  <groupId>org.apache.maven.plugins</groupId>
+                  <artifactId>maven-surefire-plugin</artifactId>
+                  <version>${maven-surefire-plugin.version}</version>
+              </plugin>
+              <!--omitted-->
+          </plugins>
+      </pluginManagement>
+   </build>
+   <properties>
+      <!--omitted-->
+      <maven-surefire-plugin.version>2.17</maven-surefire-plugin.version>
+      <!--omitted-->
+   </properties>
+
 
 
 [Step 3] PathMatcher設定の削除
