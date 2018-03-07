@@ -247,6 +247,11 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 0.
+      - OAuthのクライアントでのアクセストークン削除方法の追加
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 [Step 1] 依存ライブラリを更新
@@ -860,6 +865,25 @@ XML(Bean定義)を削除し、\ ``@Transactional``\をトランザクション�
 **[修正方法]**
 
  `OAuthのエラーハンドリング <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#OAuthClientErrorHandlingWithCode>`_ の実装例を確認し、実装を行ってください。
+
+
+
+[Step 0] OAuthのクライアントでのアクセストークン削除方法の追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの `OAuthの実装例 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#how-to-use>`_ にてクライアントでのアクセストークン削除の実装例が追加されました。
+
+
+**[手順が必要なケース]**
+
+以下のケースと一致する場合、次の実装を行ってください。
+
+* 認可サーバでアクセストークンの取り消しを実装している。
+
+
+**[実装方法]**
+
+ `トークンの取り消し（クライアントサーバ） <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthclientserverhowtocanceltoken>`_ の実装例を確認し、実装を行ってください。
 
 
 
