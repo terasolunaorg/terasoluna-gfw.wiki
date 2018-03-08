@@ -166,6 +166,11 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 4.
+      - CARGOで使用するTomcatのバージョンの更新
+      - **Required by case**
+      - **Required by case**
+      - -
 
 **[Blank project]**
 
@@ -179,11 +184,6 @@ Hibernate ORMを5.0.12へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 4.
-      - CARGOで使用するTomcatのバージョンの更新
-      - **Optional**
-      - **Optional**
-      - -
     * - 5.
       - Oracle JDBCのグループIDの修正
       - **Optional**
@@ -534,11 +534,15 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。必要に応じて、確認を行ってください。
+以下のケースと一致する場合は、次の確認を行ってください。
+
+* cargoを利用してテスト等を実施している。
 
 **[仕様変更内容]**
 
 cargo-maven2-pluginで使用するTomcatのバージョンをSpring IO Platform Brussels-SR5が依存する8.5.20に更新しました。
+
+Tomcat8.0系とTomcat8.5系では設定が異なるため、設定ファイルがTomcat8.0系に依存していないか等、確認をする必要があります。
 
 
 [Step 5] Oracle JDBCのグループIDの修正
