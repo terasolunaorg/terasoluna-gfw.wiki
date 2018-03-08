@@ -488,16 +488,16 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 **[手順が必要なケース]**
 
-以下のケースと一致する場合は、次の確認を行ってください。
+以下のいずれかのケースと一致する場合は、次の確認を行ってください。
 
 * \ ``org.terasoluna.gfw.common.fullhalf.DefaultFullHalf``\を使用している。
+* 開発ガイドラインを参考に独自の\ ``FullHalfConverter``\クラスの作成を行っている。
 
 **[仕様変更内容]**
 
-\ ``org.terasoluna.gfw.common.fullhalf.DefaultFullHalf``\のバグが修正されました。
+カタカナの"ベ"が変換されないバグが存在したため、\ ``org.terasoluna.gfw.common.fullhalf.DefaultFullHalf``\、及び\ `独自の全角文字と半角文字のペア定義を登録したFullHalfConverterクラスの作成 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/jaArchitectureInDetail/GeneralFuncDetail/StringProcessing.html#fullhalfconverter>`_\の実装例が以下のように修正されました。
 
 この修正による影響がないか確認を行ってください。
-修正の結果、動作は以下のようになりました。
 
 
 【修正前】
