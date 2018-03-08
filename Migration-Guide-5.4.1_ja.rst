@@ -833,7 +833,7 @@ SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨�
 [Step 12] パス変数を使用するアクセスポリシー定義の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ガイドラインの `パス変数の参照 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id12>`_ の実装例が修正されました。
+開発ガイドラインの `パス変数の参照 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id12>`_ の実装例が修正されました。
 
 修正前の実装例では、Spring MVCとSpring Securityのリクエストマッチングの仕組みを吸収するように定義されておらずアクセスポリシーとして不完全であるため修正が必要になります。
 
@@ -945,23 +945,23 @@ XML(Bean定義)を削除し、\ ``@Transactional``\をトランザクション�
 
    }
 
-詳細については、ガイドラインの `トランザクション管理について <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ImplementationAtEachLayer/DomainLayer.html#transaction-management-declare-transaction-info-label>`_  を参照してください。
+詳細については、開発ガイドラインの `トランザクション管理について <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ImplementationAtEachLayer/DomainLayer.html#transaction-management-declare-transaction-info-label>`_  を参照してください。
 
 
 
 [Step 14] OAuthのエラーハンドリング方法追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ガイドラインの `OAuthの実装例 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#how-to-use>`_ にてエラーハンドリングの実装例が追加されました。
-追加前のガイドラインの実装例ではエラーハンドリングが不十分であるため、修正を行う必要があります。
+開発ガイドラインの `OAuthの実装例 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#how-to-use>`_ にてエラーハンドリングの実装例が追加されました。
+追加前の開発ガイドラインの実装例ではエラーハンドリングが不十分であるため、修正を行う必要があります。
 
 
 **[手順が必要なケース]**
 
 以下のいずれかのケースと一致する場合、次の修正を行ってください。
 
-* ガイドラインに準拠した実装を行い、独自のエラーハンドリングを追加していない。
-* ガイドラインに準拠した実装を行い、独自のエラーハンドリングを追加したが、5.4.1版ガイドラインの実装方針と異なる場合
+* 開発ガイドラインに準拠した実装を行い、独自のエラーハンドリングを追加していない。
+* 開発ガイドラインに準拠した実装を行い、独自のエラーハンドリングを追加したが、5.4.1版開発ガイドラインの実装方針と異なる場合
 
 **[修正方法]**
 

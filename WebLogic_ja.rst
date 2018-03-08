@@ -111,4 +111,4 @@ SOAPクライアントのタイムアウトの設定について
 
 - WebLogicでSOAPクライアントのタイムアウトを設定するには\ ``JaxWsPortProxyFactoryBean``\のカスタムプロパティに対して\ ``value-type``\属性で\ ``Integer``\型を指定する必要がある。プロパティに\ ``value-type``\属性を指定しなかった場合、WebLogicのJAX-WS実装ライブラリが\ ``String``\型から\ ``Integer``\型へのキャストを試みて失敗し、\ ``org.springframework.remoting.RemoteAccessException``\が発生する。
 
-実装方法についてはガイドラインの `タイムアウトの設定 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/SOAP.html#id14>`_ を参照されたい。
+実装方法については開発ガイドラインの `タイムアウトの設定 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/SOAP.html#id14>`_ を参照されたい。
