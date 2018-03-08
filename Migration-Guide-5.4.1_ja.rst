@@ -886,14 +886,56 @@ MyBatis 3.4とMyBatis-Spring 1.3の組み合わせでは、\ ``@Transactional``\
 
 **[手順が必要なケース]**
 
-この手順の適用は任意ですが、トランザクション管理に必要な情報をXMLで宣言している場合は、次の修正を適用することを推奨します。
+この手順の適用は任意ですが、トランザクション管理に必要な情報をXML(bean定義)で宣言している場合は、次の修正を適用することを推奨します。
 
 
 **[修正方法]**
 
 XML(Bean定義)を削除し、\ ``@Transactional``\をトランザクション管理対象とするクラスまたはクラスメソッドに対して指定します。
 
-トランザクション制御に必要となる情報は、\ ``@Transactional``\アノテーションの属性で指定することができます。
+例）
+
+【修正前】
+
+.. code-block:: xml
+
+   <bean id="fooService" class="x.y.service.DefaultFooService"/>
+
+   <tx:advice id="txAdvice" transaction-manager="transactionManager">
+       <tx:attributes>
+           <tx:method name="*" timeout="10"/>
+       </tx:attributes>
+   </tx:advice>
+
+   <aop:config>
+       <aop:pointcut id="fooServiceOperation" expression="execution(* x.y.service.FooService.*(..))"/>
+       <aop:advisor advice-ref="txAdvice" pointcut-ref="fooServiceOperation"/>
+   </aop:config>
+
+   <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+       <property name="dataSource" ref="dataSource"/>
+   </bean>
+
+【修正後】
+
+.. code-block:: xml
+
+   <bean id="fooService" class="x.y.service.DefaultFooService"/>
+
+   <tx:annotation-driven />
+
+   <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+       <property name="dataSource" ref="dataSource"/>
+   </bean>
+
+.. code-block:: java
+
+   @Transactional(timeout = "10")
+   public class DefaultFooService implements FooService {
+
+      //omitted
+
+   }
 
 詳細については、ガイドラインの `トランザクション管理について <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ImplementationAtEachLayer/DomainLayer.html#transaction-management-declare-transaction-info-label>`_  を参照してください。
 
