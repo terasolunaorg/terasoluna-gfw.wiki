@@ -153,7 +153,7 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 0.
+    * - 3.
       - 全角半角変換ライブラリのバグ修正
       - **Required by case**
       - **Required by case**
@@ -171,22 +171,22 @@ Hibernate ORMを5.0.12へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 0.
+    * - 4.
       - CARGOで使用するTomcatのバージョンの更新
       - **Optional**
       - **Optional**
       - -
-    * - 0.
+    * - 5.
       - Oracle JDBCのグループIDの修正
       - **Optional**
       - **Optional**
       - -
-    * - 0.
+    * - 6.
       - Selenium依存ライブラリのバージョン設定の削除
       - **Optional**
       - **Optional**
       - -
-    * - 0.
+    * - 7.
       - maven-surefire-pluginのバージョン定義の追加
       - **Optional**
       - -
@@ -204,27 +204,27 @@ Hibernate ORMを5.0.12へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 3.
+    * - 8.
       - PathMatcher設定の削除
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 0.
+    * - 9.
       - Basic認証用リクエストヘッダの設定方法の修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 0.
+    * - 10.
       - SOAP Web ServiceのDI方法の変更
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 0.
+    * - 11.
       - SOAPクライアントのタイムアウト設定の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 0.
+    * - 12.
       - パス変数を使用するアクセスポリシー定義の修正
       - **Required by case**
       - **Required by case**
@@ -242,17 +242,17 @@ Hibernate ORMを5.0.12へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 4.
+    * - 13.
       - @Transactionalアノテーションのtimeout属性が有効になったことに伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 5.
+    * - 14.
       - OAuthのガイドラインのエラーハンドリング方法追加に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 0.
+    * - 15.
       - OAuthのクライアントでのアクセストークン削除方法の追加
       - **Required by case**
       - **Required by case**
@@ -475,7 +475,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     </bean>
 
 
-[Step 0] 全角半角変換ライブラリのバグ修正
+[Step 3] 全角半角変換ライブラリのバグ修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -521,7 +521,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - ﾍﾞ（カタカナ）
 
 
-[Step 0] cargo-maven2-pluginで使用するTomcatのバージョンの更新
+[Step 4] cargo-maven2-pluginで使用するTomcatのバージョンの更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -533,7 +533,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 cargo-maven2-pluginで使用するTomcatのバージョンをSpring IO Platform Brussels-SR5が依存する8.5.20に更新しました。
 
 
-[Step 0] Oracle JDBCのグループIDの修正
+[Step 5] Oracle JDBCのグループIDの修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Blank projectの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグループIDが、公式リポジトリ(Oracle Maven Repository)から取得する場合と異なっていたため修正を行いました。
@@ -569,7 +569,7 @@ Blank projectの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグルー�
 
 
 
-[Step 0] Selenium依存ライブラリのバージョン設定の削除
+[Step 6] Selenium依存ライブラリのバージョン設定の削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Blank projectが使用するSeleniumのバージョンをSpring IO Platformに準拠するように修正しました。
@@ -641,7 +641,7 @@ Blank projectが使用するSeleniumのバージョンをSpring IO Platformに�
 
 
 
-[Step 0] maven-surefire-pluginのバージョン定義の追加
+[Step 7] maven-surefire-pluginのバージョン定義の追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 共通ライブラリの定義と一致するようにmaven-surefire-pluginのバージョンを定義を追加しました。
@@ -678,7 +678,7 @@ Blank projectが使用するSeleniumのバージョンをSpring IO Platformに�
 
 
 
-[Step 3] PathMatcher設定の削除
+[Step 8] PathMatcher設定の削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``trimTokens``\ プロパティのデフォルト値が\ ``false``\ になったため、明示的に\ ``false``\を設定していた\ ``AntPathMatcher``\の定義が不要となりました。
@@ -722,7 +722,7 @@ Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``
 
 
 
-[Step 0] Basic認証用リクエストヘッダの設定方法の修正
+[Step 9] Basic認証用リクエストヘッダの設定方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 4.1では\ ``org.springframework.http.client.support.BasicAuthorizationInterceptor``\ が追加され、独自にBasic認証用のリクエストヘッダ設定処理を実装する必要がなくなりました。
@@ -755,7 +755,7 @@ Spring Framework 4.1では\ ``org.springframework.http.client.support.BasicAutho
 
 
 
-[Step 0] SOAP Web ServiceのDI方法の変更
+[Step 10] SOAP Web ServiceのDI方法の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 SOAP Web Serviceの実装で\ ``@Inject``\を使用していると、特定のAPサーバ上で正しく動作しないことが確認されています。
@@ -776,7 +776,7 @@ SOAPサーバの実装で\ ``@Inject``\を使用している箇所を全て\ ``@
 
 
 
-[Step 0] SOAPクライアントのタイムアウト設定の修正
+[Step 11] SOAPクライアントのタイムアウト設定の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨設定を変更しました。
@@ -822,7 +822,7 @@ SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨�
 
 
 
-[Step 0] パス変数を使用するアクセスポリシー定義の修正
+[Step 12] パス変数を使用するアクセスポリシー定義の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ガイドラインの `パス変数の参照 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id12>`_ の実装例が修正されました。
@@ -878,7 +878,7 @@ SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨�
 
 
 
-[Step 4] @Transactionalアノテーションのtimeout属性が有効になったことに伴う修正
+[Step 13] @Transactionalアノテーションのtimeout属性が有効になったことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 MyBatis 3.4とMyBatis-Spring 1.3の組み合わせでは、\ ``@Transactional``\ アノテーションの\ ``timeout``\属性が有効になりました。
@@ -899,7 +899,7 @@ XML(Bean定義)を削除し、\ ``@Transactional``\をトランザクション�
 
 
 
-[Step 5] OAuthのガイドラインのエラーハンドリング方法追加に伴う修正
+[Step 14] OAuthのガイドラインのエラーハンドリング方法追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ガイドラインの `OAuthの実装例 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#how-to-use>`_ にてエラーハンドリングの実装例が追加されました。
@@ -919,7 +919,7 @@ XML(Bean定義)を削除し、\ ``@Transactional``\をトランザクション�
 
 
 
-[Step 0] OAuthのクライアントでのアクセストークン削除方法の追加
+[Step 15] OAuthのクライアントでのアクセストークン削除方法の追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの `OAuthの実装例 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#how-to-use>`_ にてクライアントでのアクセストークン削除の実装例が追加されました。
