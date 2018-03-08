@@ -831,9 +831,11 @@ SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨�
 [Step 12] パス変数を使用するアクセスポリシー定義の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-開発ガイドラインの `パス変数の参照 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id12>`_ の実装例が修正されました。
+開発ガイドライン、認可の節の `パス変数の参照 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id12>`_ の実装例が修正されました。
 
-修正前の実装例では、Spring MVCとSpring Securityのリクエストマッチングの仕組みを吸収するように定義されておらずアクセスポリシーとして不完全であるため修正が必要になります。
+この修正は、 `アクセスポリシーを適用するWebリソースの指定  <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id56>`_ のWarningで記載されている内容が、実装例に取り込まれていなかったため行われました。
+
+以前の実装例では、URLに拡張子を含む場合に拡張子がパス変数の一部と認識されてしまい、意図しない認可制御が行われてしまいます。また、URLの最後が拡張子や\ ``/``\で終わる場合にSpring MVCとSpring Securityで解釈が変わることも考慮されていませんでした。
 
 
 
@@ -841,7 +843,7 @@ SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨�
 
 以下のケースと一致する場合は、次の修正を行ってください。
 
-* アクセスポリシーにパス変数を使用している。
+* Spring Securityによる認可制御（\ ``<sec:intercept-url>``\）を実施しており、パスパターン（\ ``pattern``\）にパス変数を使用している。
 
 **[修正方法]**
 
