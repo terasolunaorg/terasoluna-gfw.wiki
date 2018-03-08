@@ -336,6 +336,10 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - 2.8.5
       - **2.8.10**
       -
+    * - Jackson Annotations
+      - 2.8.5
+      - **2.8.0**
+      -
     * - Hibernate Validator
       - 5.2.4.Final
       - **5.3.5.Final**
