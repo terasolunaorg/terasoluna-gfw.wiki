@@ -13,7 +13,7 @@
 5.4.1での主な変更点は以下の通りです。
 
 
-* Spring zFrameworkを4.3.14へ更新
+* Spring Frameworkを4.3.14へ更新
 * Spring Securityを4.2.4へ更新
 * Spring IO PlatformをBrussels-SR5へ更新
 * MyBatisを3.4.5へ更新
@@ -21,14 +21,21 @@
 * 共通ライブラリの仕様を一部変更
 * ブランクプロジェクトの変更
 
+.. migration_overview_5.4.1_spring_io:
 .. migration_overview_5.4.1_spring_fw:
 .. migration_overview_5.4.1_spring_security:
-.. migration_overview_5.4.1_spring_io:
 .. migration_overview_5.4.1_mybatis:
 .. migration_overview_5.4.1_hibernate:
 .. migration_overview_5.4.1_gfw_function:
 .. migration_overview_5.4.1_blank:
 
+
+
+.. _migration_overview_5.4.1_spring_io:
+
+Spring IO PlatformをBrussels-SR5へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.4.1から、Spring IO PlatformをBrussels-SR5へ更新しました。
 
 
 .. _migration_overview_5.4.1_spring_fw:
@@ -37,6 +44,10 @@ Spring Frameworkを4.3.14へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.1から、Spring Framework 4.3.14.RELEASEへ更新しました。
 
+ .. note::
+
+    Spring IO Platform Brussels-SR5ではSpring Framework 4.3.11.RELEASEが使用されますが、共通ライブラリでは独自にバージョン管理を行います。
+
 
 .. _migration_overview_5.4.1_spring_security:
 
@@ -44,12 +55,9 @@ Spring Securityを4.2.4へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.1から、Spring Security 4.2.4.RELEASEへ更新しました。
 
+ .. note::
 
-.. _migration_overview_5.4.1_spring_io:
-
-Spring IO PlatformをBrussels-SR5へ更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.4.1から、Spring IO PlatformをBrussels-SR5へ更新しました。
+    Spring IO Platform Brussels-SR5ではSpring Security 4.2.3.RELEASEが使用されますが、共通ライブラリでは独自にバージョン管理を行います。
 
 
 .. _migration_overview_5.4.1_mybatis:
