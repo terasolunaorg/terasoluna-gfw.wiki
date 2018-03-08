@@ -828,7 +828,7 @@ SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨�
 
 * 使用しているAPサーバがweblogicではない。（※）
 
- **（※）** weblogicについてはバグが存在するため対応方法が異なります。 `SOAPクライアントのタイムアウトの設定について <https://github.com/terasolunaorg/terasoluna-gfw/wiki/WebLogic_ja#soap>`_ を参照してください。
+ **（※）** weblogicについては対応方法が異なります。 `SOAPクライアントのタイムアウトの設定について <https://github.com/terasolunaorg/terasoluna-gfw/wiki/WebLogic_ja#soap>`_ を参照してください。
 
 **[修正方法]**
 
