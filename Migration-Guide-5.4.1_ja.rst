@@ -593,7 +593,7 @@ Blank projectが使用するSeleniumのバージョンをSpring IO Platformに�
 
 この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
 
-* Seleniumのバージョンに2.53.1より古いものを指定している。
+* Seleniumのバージョンに2.53.1を指定しており、今後もSpring IO Platformに準拠したバージョンを使用する。
 
 **[修正方法]**
 
@@ -605,41 +605,54 @@ Blank projectが使用するSeleniumのバージョンをSpring IO Platformに�
       <dependencies>
 
       <!--omitted-->
+         <dependency>
+             <groupId>org.seleniumhq.selenium</groupId>
+             <artifactId>selenium-java</artifactId>
+             <version>${selenium.version}</version>  <!-- ### 削除箇所 ### -->
+             <scope>test</scope>
+         </dependency>
       <!-- ### 削除箇所 開始 ### -->
          <dependency>
              <groupId>org.seleniumhq.selenium</groupId>
              <artifactId>selenium-chrome-driver</artifactId>
              <version>${selenium.version}</version>
+             <scope>test</scope>
          </dependency>
          <dependency>
              <groupId>org.seleniumhq.selenium</groupId>
              <artifactId>selenium-remote-driver</artifactId>
              <version>${selenium.version}</version>
+             <scope>test</scope>
          </dependency>
          <dependency>
              <groupId>org.seleniumhq.selenium</groupId>
              <artifactId>selenium-api</artifactId>
              <version>${selenium.version}</version>
+             <scope>test</scope>
          </dependency>
          <dependency>
              <groupId>org.seleniumhq.selenium</groupId>
              <artifactId>selenium-firefox-driver</artifactId>
              <version>${selenium.version}</version>
+             <scope>test</scope>
          </dependency>
          <dependency>
              <groupId>org.seleniumhq.selenium</groupId>
              <artifactId>selenium-ie-driver</artifactId>
              <version>${selenium.version}</version>
+             <scope>test</scope>
          </dependency>
          <dependency>
              <groupId>org.seleniumhq.selenium</groupId>
              <artifactId>selenium-safari-driver</artifactId>
              <version>${selenium.version}</version>
+             <scope>test</scope>
          </dependency>
          <dependency>
              <groupId>org.seleniumhq.selenium</groupId>
              <artifactId>selenium-support</artifactId>
              <version>${selenium.version}</version>
+             <scope>test</scope>
          </dependency>
       <!-- ### 削除箇所 終了 ### -->
       <!--omitted-->
@@ -651,6 +664,13 @@ Blank projectが使用するSeleniumのバージョンをSpring IO Platformに�
       <selenium.version>2.46.0</selenium.version> <!-- ### 削除箇所 ### -->
       <!--omitted-->
    </properties>
+
+
+**[備考]**
+
+使用するSeleniumのバージョンを独自に設定したい場合は、上記の削除対象を\ ``pom.xml``\に定義し、\ ``selenium.version``\に使用したいバージョンを指定してください。
+
+定義は\ ``selenium-java``\だけでは不十分であり、\ ``selenium-remote-driver``\などのSelenium系ライブラリのバージョンも全て揃える必要があるため注意してください。
 
 
 
