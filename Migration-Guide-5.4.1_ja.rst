@@ -733,7 +733,7 @@ Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``
 [Step 9] Basic認証用リクエストヘッダの設定方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Framework 4.1では\ ``org.springframework.http.client.support.BasicAuthorizationInterceptor``\ が追加され、独自にBasic認証用のリクエストヘッダ設定処理を実装する必要がなくなりました。
+Spring Framework 4.1から\ ``org.springframework.http.client.support.BasicAuthorizationInterceptor``\ が追加され、独自にBasic認証用のリクエストヘッダ設定処理を実装する必要がなくなりました。
 
 
 
