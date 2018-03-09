@@ -195,7 +195,7 @@ Hibernate ORMを5.0.12へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 5.
-      - Logback.xmlにDOCTYPE宣言を追加
+      - logback.xmlにDOCTYPE宣言を追加
       - **Optional**
       - **Optional**
       - **Optional**
@@ -565,10 +565,10 @@ cargo-maven2-pluginで使用するTomcatのバージョンをSpring IO Platform 
 Tomcat8.0系とTomcat8.5系では設定が異なるため、設定ファイルがTomcat8.0系に依存していないか等、確認をする必要があります。
 
 
-[Step 5] Logback.xmlにDOCTYPE宣言を追加
+[Step 5] logback.xmlにDOCTYPE宣言を追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Blank projectの\ ``Logback.xml``\にDOCTYPE宣言を追加しました。DOCTYPE宣言がなくても動作上問題はありませんが、Eclipse等のIDEにてXML構文違反の警告が表示されるため、追加することを推奨します。」
+Blank projectの\ ``logback.xml``\にDOCTYPE宣言を追加しました。DOCTYPE宣言がなくても動作上問題はありませんが、Eclipse等のIDEにてXML構文違反の警告が表示されるため、追加することを推奨します。」
 
 **[手順が必要なケース]**
 
@@ -576,7 +576,7 @@ Blank projectの\ ``Logback.xml``\にDOCTYPE宣言を追加しました。DOCTYP
 
 **[修正方法]**
 
-プロジェクトの\ ``Logback.xml``\に以下の修正を行ってください。
+プロジェクトの\ ``logback.xml``\に以下の修正を行ってください。
 
 .. code-block:: xml
 
