@@ -18,7 +18,7 @@ JBoss EAP 7を利用する際の注意点
       - OpenJDK 8u151
       - JBoss EAP 7.0.0
       - PostgreSQL 9.6.5
-      - Firefox ESR 38 (38.5.0)
+      - Firefox ESR 38 (38.8.0)
       - Postfix 2.10.1 + Dovecot 2.2.10
       - ActiveMQ 5.14.5
 
