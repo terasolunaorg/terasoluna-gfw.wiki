@@ -182,7 +182,7 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - -
 
-**[Blank project]**
+**[ブランクプロジェクト]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
@@ -568,7 +568,7 @@ Tomcat8.0系とTomcat8.5系では設定が異なるため、設定ファイル�
 [Step 5] logback.xmlにDOCTYPE宣言を追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Blank projectの\ ``logback.xml``\にDOCTYPE宣言を追加しました。DOCTYPE宣言がなくても動作上問題はありませんが、Eclipse等のIDEにてXML構文違反の警告が表示されるため、追加することを推奨します。」
+ブランクプロジェクトの\ ``logback.xml``\にDOCTYPE宣言を追加しました。DOCTYPE宣言がなくても動作上問題はありませんが、Eclipse等のIDEにてXML構文違反の警告が表示されるため、追加することを推奨します。」
 
 **[手順が必要なケース]**
 
@@ -592,7 +592,7 @@ Blank projectの\ ``logback.xml``\にDOCTYPE宣言を追加しました。DOCTYP
 
 Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``trimTokens``\ プロパティのデフォルト値が\ ``false``\ になったため、明示的に\ ``false``\を設定していた\ ``AntPathMatcher``\の定義が不要となりました。
 
-Blank projectの5.3.1版までは\ ``trimTokens``\ プロパティに\ ``false``\を設定した\ ``AntPathMatcher``\を定義し、\ ``mvc:annotation-driven``\の\ ``mvc:path-matching``\で適用していました。
+ブランクプロジェクトの5.3.1版までは\ ``trimTokens``\ プロパティに\ ``false``\を設定した\ ``AntPathMatcher``\を定義し、\ ``mvc:annotation-driven``\の\ ``mvc:path-matching``\で適用していました。
 
 5.4.1版からは\ ``AntPathMatcher``\の定義を削除し、Spring MVCのデフォルト設定を利用する形に変更しました。
 
@@ -636,7 +636,7 @@ Blank projectの5.3.1版までは\ ``trimTokens``\ プロパティに\ ``false``
 [Step 7 Oracle JDBCのグループIDの修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Blank projectの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグループIDが、公式リポジトリ(Oracle Maven Repository)から取得する場合と異なっていたため修正を行いました。
+ブランクプロジェクトの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグループIDが、公式リポジトリ(Oracle Maven Repository)から取得する場合と異なっていたため修正を行いました。
 
 **[手順が必要なケース]**
 
@@ -673,7 +673,7 @@ Blank projectの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグルー�
 [Step 8] Selenium依存ライブラリのバージョン設定の削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Blank projectが使用するSeleniumのバージョンをSpring IO Platformに準拠するように修正しました。Spring IO Platform Brussels-SR5は、Selenium 2.53.1を使用しています。
+ブランクプロジェクトが使用するSeleniumのバージョンをSpring IO Platformに準拠するように修正しました。Spring IO Platform Brussels-SR5は、Selenium 2.53.1を使用しています。
 
 
 
@@ -765,7 +765,7 @@ Blank projectが使用するSeleniumのバージョンをSpring IO Platformに�
 [Step 9] maven-surefire-pluginのバージョン定義の追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Blank projectのビルド時にmaven-surefire-pluginのバージョン未定義のWarningが発生していたため、バージョンを定義を追加しました。
+ブランクプロジェクトのビルド時にmaven-surefire-pluginのバージョン未定義のWarningが発生していたため、バージョンを定義を追加しました。
 
 バージョンは共通ライブラリの定義（2.17）と一致するように指定しています。
 
