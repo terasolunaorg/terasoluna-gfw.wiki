@@ -182,7 +182,7 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - -
 
-**[ブランクプロジェクト]**
+**[Blank project]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
