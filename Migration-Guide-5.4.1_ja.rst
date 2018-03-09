@@ -195,12 +195,12 @@ Hibernate ORMを5.0.12へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 5.
-      - logback.xmlにDOCTYPE宣言を追加
+      - mvc:annotation-driven要素から独自のmvc:path-matching定義を削除
       - **Optional**
       - **Optional**
       - **Optional**
     * - 6.
-      - mvc:annotation-driven要素から独自のmvc:path-matching定義を削除
+      - logback.xmlにDOCTYPE宣言を追加
       - **Optional**
       - **Optional**
       - **Optional**
@@ -234,17 +234,17 @@ Hibernate ORMを5.0.12へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 10.
-      - SOAP Web ServiceのDI方法の変更
+      - パス変数を使用するアクセスポリシー定義の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 11.
-      - SOAPクライアントのタイムアウト設定の修正
+      - SOAP Web ServiceのDI方法の変更
       - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 12.
-      - パス変数を使用するアクセスポリシー定義の修正
+      - SOAPクライアントのタイムアウト設定の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -565,29 +565,7 @@ cargo-maven2-pluginで使用するTomcatのバージョンをSpring IO Platform 
 Tomcat8.0系とTomcat8.5系では設定が異なるため、設定ファイルがTomcat8.0系に依存していないか等、確認をする必要があります。
 
 
-[Step 5] logback.xmlにDOCTYPE宣言を追加
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-ブランクプロジェクトの\ ``logback.xml``\にDOCTYPE宣言を追加しました。DOCTYPE宣言がなくても動作上問題はありませんが、Eclipse等のIDEにてXML構文違反の警告が表示されるため、追加することを推奨します。」
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
-
-**[修正方法]**
-
-プロジェクトの\ ``logback.xml``\に以下の修正を行ってください。
-
-.. code-block:: xml
-
-   <?xml version="1.0" encoding="UTF-8"?>
-   <!DOCTYPE configuration> <!-- ### 追加箇所 ### -->
-   <configuration>
-
-   <!-- omitted -->
-
-
-[Step 6] mvc:annotation-driven要素から独自のmvc:path-matching定義を削除
+[Step 5] mvc:annotation-driven要素から独自のmvc:path-matching定義を削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``trimTokens``\ プロパティのデフォルト値が\ ``false``\ になったため、明示的に\ ``false``\を設定していた\ ``AntPathMatcher``\の定義が不要となりました。
@@ -631,6 +609,28 @@ Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``
    </bean>
    <!-- ### 削除箇所 ここまで ### -->
 
+
+
+[Step 6] logback.xmlにDOCTYPE宣言を追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ブランクプロジェクトの\ ``logback.xml``\にDOCTYPE宣言を追加しました。DOCTYPE宣言がなくても動作上問題はありませんが、Eclipse等のIDEにてXML構文違反の警告が表示されるため、追加することを推奨します。」
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+**[修正方法]**
+
+プロジェクトの\ ``logback.xml``\に以下の修正を行ってください。
+
+.. code-block:: xml
+
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE configuration> <!-- ### 追加箇所 ### -->
+   <configuration>
+
+   <!-- omitted -->
 
 
 [Step 7 Oracle JDBCのグループIDの修正
@@ -803,72 +803,7 @@ Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``
 指定するバージョンについては、ビルド時に実際に使用されているバージョンが2.17以外なら、そのバージョンを指定しても問題ありません。
 
 
-[Step 10] SOAP Web ServiceのDI方法の変更
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-SOAP Web Serviceの実装で\ ``@Inject``\を使用していると、特定のAPサーバ上で正しく動作しないことが確認されています。
-これは、SOAPサーバ上の処理はSpringが提供するサーブレットではなく、JAX-WSエンジンが提供するサーブレット上で動作する特徴があり、
-\ ``@Inject``\を使用してSpring管理のBeanをインジェクションするように実装すると、実行環境の各APサーバ（Java EEサポートのAPサーバ）のCDI機能の影響を受けるためです。
-
-
-
-**[手順が必要なケース]**
-
-APサーバのDI機能を無効にしていない場合、上記の影響を受ける可能性があります。必要に応じて次の修正を行ってください。
-
-**[修正方法]**
-
-SOAPサーバの実装で\ ``@Inject``\を使用している箇所を全て\ ``@Autowired``\に置き換える。
-
-
-
-[Step 11] SOAPクライアントのタイムアウト設定の修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨設定を変更しました。
-
-変更前は\ ``value-type``\属性で\ ``Integer``\型を指定していましたが、指定しなかった場合\ ``String``\型が適用され、一部のAPサーバを除き\ ``Integer``\、\ ``String``\どちらでも正常に動作するため\ ``value-type``\属性の指定を削除しました。
-
-**[手順が必要なケース]**
-
-この手順は任意です。以下のケースと一致し、かつ必要な場合、次の修正を行ってください。
-
-* 使用しているAPサーバがweblogicではない。（※）
-
- **（※）** weblogicについては対応方法が異なります。 `SOAPクライアントのタイムアウトの設定について <https://github.com/terasolunaorg/terasoluna-gfw/wiki/WebLogic_ja#soap>`_ を参照してください。
-
-**[修正方法]**
-
-\ ``org.springframework.remoting.jaxws.JaxWsPortProxyFactoryBean``\のカスタムプロパティを修正してください。
-
-* (``$YOUR_PROJECT_ROOT/[projectName]-domain/src/main/resources/META-INF/spring/[projectName]-domain.xml``)
-
-【修正前】
-
-.. code-block:: xml
-
-   <property name="customProperties">
-       <map>
-           <entry key="com.sun.xml.internal.ws.connect.timeout" value-type="java.lang.Integer"  value="${webservice.connect.timeout}"/>
-           <entry key="com.sun.xml.internal.ws.request.timeout" value-type="java.lang.Integer"  value="${webservice.request.timeout}"/>
-       </map>
-   </property>
-
-
-【修正後】
-
-.. code-block:: xml
-
-   <property name="customProperties">
-       <map>
-           <entry key="com.sun.xml.internal.ws.connect.timeout" value="${webservice.connect.timeout}"/>
-           <entry key="com.sun.xml.internal.ws.request.timeout" value="${webservice.request.timeout}"/>
-       </map>
-   </property>
-
-
-
-[Step 12] パス変数を使用するアクセスポリシー定義の修正
+[Step 10] パス変数を使用するアクセスポリシー定義の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Securityによる認可制御（\ ``<sec:intercept-url>``\）における `パス変数の参照 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id12>`_ の実装例が修正されました。
@@ -923,6 +858,71 @@ Spring Securityによる認可制御（\ ``<sec:intercept-url>``\）における
       <sec:intercept-url pattern="/users/{userName}"    access="isAuthenticated() and #userName == principal.username"/>
       <!-- omitted -->
    </sec:http>
+
+
+
+[Step 11] SOAP Web ServiceのDI方法の変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SOAP Web Serviceの実装で\ ``@Inject``\を使用していると、特定のAPサーバ上で正しく動作しないことが確認されています。
+これは、SOAPサーバ上の処理はSpringが提供するサーブレットではなく、JAX-WSエンジンが提供するサーブレット上で動作する特徴があり、
+\ ``@Inject``\を使用してSpring管理のBeanをインジェクションするように実装すると、実行環境の各APサーバ（Java EEサポートのAPサーバ）のCDI機能の影響を受けるためです。
+
+
+
+**[手順が必要なケース]**
+
+APサーバのDI機能を無効にしていない場合、上記の影響を受ける可能性があります。必要に応じて次の修正を行ってください。
+
+**[修正方法]**
+
+SOAPサーバの実装で\ ``@Inject``\を使用している箇所を全て\ ``@Autowired``\に置き換える。
+
+
+
+[Step 12] SOAPクライアントのタイムアウト設定の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨設定を変更しました。
+
+変更前は\ ``value-type``\属性で\ ``Integer``\型を指定していましたが、指定しなかった場合\ ``String``\型が適用され、一部のAPサーバを除き\ ``Integer``\、\ ``String``\どちらでも正常に動作するため\ ``value-type``\属性の指定を削除しました。
+
+**[手順が必要なケース]**
+
+この手順は任意です。以下のケースと一致し、かつ必要な場合、次の修正を行ってください。
+
+* 使用しているAPサーバがweblogicではない。（※）
+
+ **（※）** weblogicについては対応方法が異なります。 `SOAPクライアントのタイムアウトの設定について <https://github.com/terasolunaorg/terasoluna-gfw/wiki/WebLogic_ja#soap>`_ を参照してください。
+
+**[修正方法]**
+
+\ ``org.springframework.remoting.jaxws.JaxWsPortProxyFactoryBean``\のカスタムプロパティを修正してください。
+
+* (``$YOUR_PROJECT_ROOT/[projectName]-domain/src/main/resources/META-INF/spring/[projectName]-domain.xml``)
+
+【修正前】
+
+.. code-block:: xml
+
+   <property name="customProperties">
+       <map>
+           <entry key="com.sun.xml.internal.ws.connect.timeout" value-type="java.lang.Integer"  value="${webservice.connect.timeout}"/>
+           <entry key="com.sun.xml.internal.ws.request.timeout" value-type="java.lang.Integer"  value="${webservice.request.timeout}"/>
+       </map>
+   </property>
+
+
+【修正後】
+
+.. code-block:: xml
+
+   <property name="customProperties">
+       <map>
+           <entry key="com.sun.xml.internal.ws.connect.timeout" value="${webservice.connect.timeout}"/>
+           <entry key="com.sun.xml.internal.ws.request.timeout" value="${webservice.request.timeout}"/>
+       </map>
+   </property>
 
 
 
