@@ -626,7 +626,7 @@ Blank projectの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグルー�
 [Step 7] Selenium依存ライブラリのバージョン設定の削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Blank projectが使用するSeleniumのバージョンをSpring IO Platformに準拠するように修正しました。
+Blank projectが使用するSeleniumのバージョンをSpring IO Platformに準拠するように修正しました。Spring IO Platform Brussels-SR5は、Selenium 2.53.1を使用しています。
 
 
 
@@ -634,7 +634,7 @@ Blank projectが使用するSeleniumのバージョンをSpring IO Platformに�
 
 この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
 
-* Seleniumのバージョンに2.53.1を指定しており、今後もSpring IO Platformに準拠したバージョンを使用する。
+* Spring IO Platformに準拠したバージョンのSeleniumを使用する。
 
 **[修正方法]**
 
