@@ -14,13 +14,13 @@ WebLogic 12cを利用する際の注意点
       - Mail Server
       - Message Queue
     * - 5.4.1.RELEASE
-      - CentOS 7.2
-      - OracleJDK 8u111
+      - CentOS 7.3
+      - OracleJDK 8u151
       - WebLogic 12.2.1.2
       - Oracle 12.1.0.2.0
       - Firefox ESR 38 (38.5.0)
-      - Postfix 2.10.1 + Dovecot 2.1.10
-      - ActiveMQ 5.13.4
+      - Postfix 2.10.1 + Dovecot 2.2.10
+      - ActiveMQ 5.14.5
 
 weblogic.xmlの追加
 ================================================================================
