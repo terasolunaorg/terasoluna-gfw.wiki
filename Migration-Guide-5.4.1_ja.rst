@@ -633,7 +633,7 @@ Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``
    <!-- omitted -->
 
 
-[Step 7 Oracle JDBCのグループIDの修正
+[Step 7] Oracle JDBCのグループIDの修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブランクプロジェクトの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグループIDが、公式リポジトリ(Oracle Maven Repository)から取得する場合と異なっていたため修正を行いました。
