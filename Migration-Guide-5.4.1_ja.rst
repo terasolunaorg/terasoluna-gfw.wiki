@@ -198,27 +198,28 @@ Hibernate ORMを5.0.12へ更新
       - Logback.xmlにDOCTYPE宣言を追加
       - **Optional**
       - **Optional**
-      - -
+      - **Optional**
     * - 6.
-      - Oracle JDBCのグループIDの修正
-      - **Optional**
-      - **Optional**
-      - -
-    * - 7.
-      - Selenium依存ライブラリのバージョン設定の削除
-      - **Optional**
-      - **Optional**
-      - -
-    * - 8.
-      - maven-surefire-pluginのバージョン定義の追加
-      - **Optional**
-      - -
-      - -
-    * - 9.
       - mvc:annotation-driven要素から独自のmvc:path-matching定義を削除
       - **Optional**
       - **Optional**
       - **Optional**
+    * - 7.
+      - Oracle JDBCのグループIDの修正
+      - **Optional**
+      - **Optional**
+      - -
+    * - 8.
+      - Selenium依存ライブラリのバージョン設定の削除
+      - **Optional**
+      - **Optional**
+      - -
+    * - 9.
+      - maven-surefire-pluginのバージョン定義の追加
+      - **Optional**
+      - -
+      - -
+
 
 **[Spring Framework]**
 
@@ -233,25 +234,25 @@ Hibernate ORMを5.0.12へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 10.
-      - Basic認証用リクエストヘッダの設定方法の修正
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - 11.
       - SOAP Web ServiceのDI方法の変更
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 12.
+    * - 11.
       - SOAPクライアントのタイムアウト設定の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 13.
+    * - 12.
       - パス変数を使用するアクセスポリシー定義の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 13.
+      - Basic認証用リクエストヘッダの設定方法の修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Security]**
 
@@ -586,7 +587,53 @@ Blank projectの\ ``Logback.xml``\にDOCTYPE宣言を追加しました。DOCTYP
    <!-- omitted -->
 
 
-[Step 6] Oracle JDBCのグループIDの修正
+[Step 6] mvc:annotation-driven要素から独自のmvc:path-matching定義を削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``trimTokens``\ プロパティのデフォルト値が\ ``false``\ になったため、明示的に\ ``false``\を設定していた\ ``AntPathMatcher``\の定義が不要となりました。
+
+Blank projectの5.3.1版までは\ ``trimTokens``\ プロパティに\ ``false``\を設定した\ ``AntPathMatcher``\を定義し、\ ``mvc:annotation-driven``\の\ ``mvc:path-matching``\で適用していました。
+
+5.4.1版からは\ ``AntPathMatcher``\の定義を削除し、Spring MVCのデフォルト設定を利用する形に変更しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+
+**[修正方法]**
+
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/spring-mvc.xml``\)
+* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
+* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
+
+
+以下の設定を削除してください。
+
+
+.. code-block:: xml
+
+   <mvc:annotation-driven>
+      <!-- omitted -->
+      <!-- ### 削除箇所 ここから ### -->
+      <!-- workaround to CVE-2016-5007. -->
+      <mvc:path-matching path-matcher="pathMatcher" />
+      <!-- ### 削除箇所 ここまで ### -->
+   </mvc:annotation-driven>
+
+   <!-- omitted -->
+
+   <!-- ### 削除箇所 ここから ### -->
+   <!-- Setting PathMatcher. -->
+   <bean id="pathMatcher" class="org.springframework.util.AntPathMatcher">
+       <property name="trimTokens" value="false" />
+   </bean>
+   <!-- ### 削除箇所 ここまで ### -->
+
+
+
+[Step 7 Oracle JDBCのグループIDの修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Blank projectの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグループIDが、公式リポジトリ(Oracle Maven Repository)から取得する場合と異なっていたため修正を行いました。
@@ -623,7 +670,7 @@ Blank projectの\ ``pom.xml``\に記載されている\ ``ojdbc7``\のグルー�
 
 \ ``pom.xml``\に限らず、\ ``com.oracle``\でライブラリをインストールしているSonatype NEXUSなども適宜変更を行ってください。
 
-[Step 7] Selenium依存ライブラリのバージョン設定の削除
+[Step 8] Selenium依存ライブラリのバージョン設定の削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Blank projectが使用するSeleniumのバージョンをSpring IO Platformに準拠するように修正しました。Spring IO Platform Brussels-SR5は、Selenium 2.53.1を使用しています。
@@ -715,7 +762,7 @@ Blank projectが使用するSeleniumのバージョンをSpring IO Platformに�
 
 
 
-[Step 8] maven-surefire-pluginのバージョン定義の追加
+[Step 9] maven-surefire-pluginのバージョン定義の追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Blank projectのビルド時にmaven-surefire-pluginのバージョン未定義のWarningが発生していたため、バージョンを定義を追加しました。
@@ -756,86 +803,7 @@ Blank projectのビルド時にmaven-surefire-pluginのバージョン未定義�
 指定するバージョンについては、ビルド時に実際に使用されているバージョンが2.17以外なら、そのバージョンを指定しても問題ありません。
 
 
-[Step 9] mvc:annotation-driven要素から独自のmvc:path-matching定義を削除
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``trimTokens``\ プロパティのデフォルト値が\ ``false``\ になったため、明示的に\ ``false``\を設定していた\ ``AntPathMatcher``\の定義が不要となりました。
-
-Blank projectの5.3.1版までは\ ``trimTokens``\ プロパティに\ ``false``\を設定した\ ``AntPathMatcher``\を定義し、\ ``mvc:annotation-driven``\の\ ``mvc:path-matching``\で適用していました。
-
-5.4.1版からは\ ``AntPathMatcher``\の定義を削除し、Spring MVCのデフォルト設定を利用する形に変更しました。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
-
-
-**[修正方法]**
-
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/spring-mvc.xml``\)
-* (\ ``$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
-* (\ ``$YOUR_ECLIPSE_WTP_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``\)
-
-
-以下の設定を削除してください。
-
-
-.. code-block:: xml
-
-   <mvc:annotation-driven>
-      <!-- omitted -->
-      <!-- ### 削除箇所 ここから ### -->
-      <!-- workaround to CVE-2016-5007. -->
-      <mvc:path-matching path-matcher="pathMatcher" />
-      <!-- ### 削除箇所 ここまで ### -->
-   </mvc:annotation-driven>
-
-   <!-- omitted -->
-
-   <!-- ### 削除箇所 ここから ### -->
-   <!-- Setting PathMatcher. -->
-   <bean id="pathMatcher" class="org.springframework.util.AntPathMatcher">
-       <property name="trimTokens" value="false" />
-   </bean>
-   <!-- ### 削除箇所 ここまで ### -->
-
-
-
-[Step 10] Basic認証用リクエストヘッダの設定方法の修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Spring Framework 4.1から\ ``org.springframework.http.client.support.BasicAuthorizationInterceptor``\ が追加され、独自にBasic認証用のリクエストヘッダ設定処理を実装する必要がなくなりました。
-
-
-
-**[手順が必要なケース]**
-
-独自にBasic認証用のリクエストヘッダ設定処理を実装していた場合、次の修正を適用することを推奨します。
-
-**[修正方法]**
-
-独自に実装したBasic認証用のリクエストヘッダ設定処理（\ ``BasicAuthInterceptor``\）を削除し、\ ``applicationContext.xml``\を以下のように修正する。
-
-
-【修正前】
-
-.. code-block:: xml
-
-   <bean id="basicAuthInterceptor" class="com.example.restclient.BasicAuthInterceptor" />
-
-【修正後】
-
-.. code-block:: xml
-
-   <bean id="basicAuthInterceptor" class="org.springframework.http.client.support.BasicAuthorizationInterceptor">
-       <constructor-arg index="0" value="${api.auth.username}" /><!-- ユーザ名を設定 -->
-       <constructor-arg index="1" value="${api.auth.password}" /><!-- パスワードを設定 -->
-   </bean>
-
-
-
-[Step 11] SOAP Web ServiceのDI方法の変更
+[Step 10] SOAP Web ServiceのDI方法の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 SOAP Web Serviceの実装で\ ``@Inject``\を使用していると、特定のAPサーバ上で正しく動作しないことが確認されています。
@@ -854,7 +822,7 @@ SOAPサーバの実装で\ ``@Inject``\を使用している箇所を全て\ ``@
 
 
 
-[Step 12] SOAPクライアントのタイムアウト設定の修正
+[Step 11] SOAPクライアントのタイムアウト設定の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨設定を変更しました。
@@ -900,7 +868,7 @@ SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨�
 
 
 
-[Step 13] パス変数を使用するアクセスポリシー定義の修正
+[Step 12] パス変数を使用するアクセスポリシー定義の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Securityによる認可制御（\ ``<sec:intercept-url>``\）における `パス変数の参照 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id12>`_ の実装例が修正されました。
@@ -955,6 +923,39 @@ Spring Securityによる認可制御（\ ``<sec:intercept-url>``\）における
       <sec:intercept-url pattern="/users/{userName}"    access="isAuthenticated() and #userName == principal.username"/>
       <!-- omitted -->
    </sec:http>
+
+
+
+[Step 13] Basic認証用リクエストヘッダの設定方法の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 4.1から\ ``org.springframework.http.client.support.BasicAuthorizationInterceptor``\ が追加され、独自にBasic認証用のリクエストヘッダ設定処理を実装する必要がなくなりました。
+
+
+
+**[手順が必要なケース]**
+
+独自にBasic認証用のリクエストヘッダ設定処理を実装していた場合、次の修正を適用することを推奨します。
+
+**[修正方法]**
+
+独自に実装したBasic認証用のリクエストヘッダ設定処理（\ ``BasicAuthInterceptor``\）を削除し、\ ``applicationContext.xml``\を以下のように修正する。
+
+
+【修正前】
+
+.. code-block:: xml
+
+   <bean id="basicAuthInterceptor" class="com.example.restclient.BasicAuthInterceptor" />
+
+【修正後】
+
+.. code-block:: xml
+
+   <bean id="basicAuthInterceptor" class="org.springframework.http.client.support.BasicAuthorizationInterceptor">
+       <constructor-arg index="0" value="${api.auth.username}" /><!-- ユーザ名を設定 -->
+       <constructor-arg index="1" value="${api.auth.password}" /><!-- パスワードを設定 -->
+   </bean>
 
 
 
