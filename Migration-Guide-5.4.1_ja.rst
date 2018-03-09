@@ -177,7 +177,7 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - **Required by case**
     * - 4.
-      - CARGOで使用するTomcatのバージョンの更新
+      - cargo-maven2-pluginで使用するTomcatのバージョンの更新
       - **Required by case**
       - **Required by case**
       - -
@@ -555,7 +555,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 以下のケースと一致する場合は、次の確認を行ってください。
 
-* cargoを利用してテスト等を実施している。
+* cargo-maven2-pluginを利用してテスト等を実施している。
 
 **[仕様変更内容]**
 
