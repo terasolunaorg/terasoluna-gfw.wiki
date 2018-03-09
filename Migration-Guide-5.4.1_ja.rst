@@ -86,6 +86,8 @@ Hibernate ORMを5.0.12へ更新
 
 * [\ `#741 <https://github.com/terasolunaorg/terasoluna-gfw/issues/741>`_\ ] Update tomcat.version for cargo
 
+* [\ `#747 <https://github.com/terasolunaorg/terasoluna-gfw/issues/747>`_\ ] Wrong full width string in DefaultFullHalf
+
 * [\ `#772 <https://github.com/terasolunaorg/terasoluna-gfw/issues/772>`_\ ] Upgrade to Spring IO Platform Brussels-SR5
 
 * [\ `#797 <https://github.com/terasolunaorg/terasoluna-gfw/issues/797>`_\ ] Update spring and spring security version
@@ -96,8 +98,14 @@ Hibernate ORMを5.0.12へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.1から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
+* [\ `single#287 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/287>`_\ ]
+  [\ `multi#324 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/324>`_\ ] fix ojdbc group ID in pom.xml, match officially group ID
+
 * [\ `single#299 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/299>`_\ ]
   [\ `multi#332 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/332>`_\ ] Warning about Logback.xml appears in Eclipse.
+
+* [\ `single#315 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/315>`_\ ]
+  [\ `multi#333 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/333>`_\ ] Should define the dependency to older version Selenium in blank project
 
 * [\ `single#300 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/300>`_\ ]
   [\ `multi#334 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/334>`_\ ] Remove definition of trimTokens
@@ -107,6 +115,8 @@ Hibernate ORMを5.0.12へ更新
 
 * [\ `single#343 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/343>`_\ ]
   [\ `multi#361 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/360>`_\ ] Add library for Test in pom.xml
+
+* [\ `multi#371 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/371>`_\ ] define maven-surefire-plugin version
 
  .. note:: 改行コードについて
 
@@ -204,6 +214,11 @@ Hibernate ORMを5.0.12へ更新
       - **Optional**
       - -
       - -
+    * - 9.
+      - PathMatcher設定の削除
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Framework]**
 
@@ -217,11 +232,6 @@ Hibernate ORMを5.0.12へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 9.
-      - PathMatcher設定の削除
-      - **Optional**
-      - **Optional**
-      - **Optional**
     * - 10.
       - Basic認証用リクエストヘッダの設定方法の修正
       - **Optional**
