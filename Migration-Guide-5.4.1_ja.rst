@@ -964,10 +964,12 @@ MyBatis 3.4とMyBatis-Spring 1.3の組み合わせでは、\ ``@Transactional``\
 
 **[手順が必要なケース]**
 
-この手順の適用は任意ですが、トランザクション管理に必要な情報をXML(bean定義)で宣言している場合は、次の修正を適用することを推奨します。
+この手順の適用は任意ですが、以下のケースのいずれかと一致する場合は、次の修正を適用することを推奨します。
 
+* トランザクション管理に必要な情報をXML(bean定義)で宣言している。
+* \ ``timeout``\属性が作用しないことの対応として、MyBatisのマッパーXMLでステートメント単位にタイムアウトを指定している。
 
-**[修正方法]**
+**[修正方法：トランザクション管理に必要な情報をXML(bean定義)で宣言している場合]**
 
 XML(Bean定義)を削除し、\ ``@Transactional``\をトランザクション管理対象とするクラスまたはクラスメソッドに対して指定します。
 
@@ -1016,6 +1018,11 @@ XML(Bean定義)を削除し、\ ``@Transactional``\をトランザクション�
    }
 
 詳細については、開発ガイドラインの `トランザクション管理について <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ImplementationAtEachLayer/DomainLayer.html#transaction-management-declare-transaction-info-label>`_  を参照してください。
+
+
+**[修正方法：MyBatisのマッパーXMLでステートメント単位にタイムアウトを指定している場合]**
+
+マッパーXMLでステートメントから\ ``timeout``\属性を削除し、\ ``@Transactional``\に対して\ ``timeout``\属性を指定してください。
 
 
 
