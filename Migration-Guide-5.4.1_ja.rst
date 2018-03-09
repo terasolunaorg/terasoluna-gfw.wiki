@@ -903,7 +903,7 @@ SOAP Web Serviceのクライアントの実装で、タイムアウトの推奨�
 [Step 13] パス変数を使用するアクセスポリシー定義の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-開発ガイドライン、認可の節の `パス変数の参照 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id12>`_ の実装例が修正されました。
+Spring Securityによる認可制御（\ ``<sec:intercept-url>``\）における `パス変数の参照 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id12>`_ の実装例が修正されました。
 
 この修正は、 `アクセスポリシーを適用するWebリソースの指定  <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authorization.html#id56>`_ のWarningで記載されている内容が、実装例に取り込まれていなかったため行われました。
 
