@@ -215,7 +215,7 @@ Hibernate ORMを5.0.12へ更新
       - -
       - -
     * - 9.
-      - PathMatcher設定の削除
+      - mvc:annotation-driven要素から独自のmvc:path-matching定義を削除
       - **Optional**
       - **Optional**
       - **Optional**
@@ -756,12 +756,14 @@ Blank projectのビルド時にmaven-surefire-pluginのバージョン未定義�
 指定するバージョンについては、ビルド時に実際に使用されているバージョンが2.17以外なら、そのバージョンを指定しても問題ありません。
 
 
-[Step 9] PathMatcher設定の削除
+[Step 9] mvc:annotation-driven要素から独自のmvc:path-matching定義を削除
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 4.3では\ ``org.springframework.util.AntPathMatcher``\ の\ ``trimTokens``\ プロパティのデフォルト値が\ ``false``\ になったため、明示的に\ ``false``\を設定していた\ ``AntPathMatcher``\の定義が不要となりました。
 
+Blank projectの5.3.1版までは\ ``trimTokens``\ プロパティに\ ``false``\を設定した\ ``AntPathMatcher``\を定義し、\ ``mvc:annotation-driven``\の\ ``mvc:path-matching``\で適用していました。
 
+5.4.1版からは\ ``AntPathMatcher``\の定義を削除し、Spring MVCのデフォルト設定を利用する形に変更しました。
 
 **[手順が必要なケース]**
 
