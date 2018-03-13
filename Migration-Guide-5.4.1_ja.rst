@@ -1079,14 +1079,14 @@ Spring Security 4.1.0では以下のIssuesが原因でHTTPレスポンスヘッ�
 
 `spring-project/spring-security#2953 <https://github.com/spring-projects/spring-security/issues/2953>`_
 
-5.4.1から、Spring Securityを4.2.4へ更新したことで、以下のIssuesにより発生していたバグの修正が行われました。
+以下のIssuesにおいて、上記バグの修正が行われ、Spring Security 4.2.0以降では発生しなくなりました。
 
 `spring-project/spring-security#3975 <https://github.com/spring-projects/spring-security/issues/3975>`_
 
 
 **[手順が必要なケース]**
 
-Cache-Controlヘッダが正常に出力されないバグに対して対処を行っていた場合、必要に応じて修正を行ってください。
+Cache-Controlヘッダが正常に出力されることによる影響の有無を確認し、ある場合は開発ガイドラインの `ブラウザのセキュリティ対策機能との連携 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/LinkageWithBrowser.html#how-to-use>`_ に従い適切に対応を行ってください。
 
 **[修正方法]**
 
