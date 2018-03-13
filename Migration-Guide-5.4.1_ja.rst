@@ -281,6 +281,11 @@ Hibernate ORMを5.0.12へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 17.
+      - Cache-Controlヘッダが正常に出力されないバグ解消に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 [Step 1] 依存ライブラリを更新
@@ -1065,6 +1070,27 @@ XML(Bean定義)を削除し、\ ``@Transactional``\をトランザクション�
 **[実装方法]**
 
  `トークンの取り消し（クライアントサーバ） <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthclientserverhowtocanceltoken>`_ の実装例を確認し、実装を行ってください。
+
+
+
+[Step 17] Cache-Controlヘッダが正常に出力されないバグ解消に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Spring Security 4.1.0では以下のIssuesが原因でHTTPレスポンスヘッダが正常に出力されないバグが発生していました。
+
+`spring-project/spring-security#2953 <https://github.com/spring-projects/spring-security/issues/2953>`_
+
+以下のIssuesにおいて、上記バグの修正が行われ、Spring Security 4.2.0以降では発生しなくなりました。
+
+`spring-project/spring-security#3975 <https://github.com/spring-projects/spring-security/issues/3975>`_
+
+
+**[手順が必要なケース]**
+
+Cache-Controlヘッダが正常に出力されることによる影響の有無を確認し、ある場合は開発ガイドラインの `ブラウザのセキュリティ対策機能との連携 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/LinkageWithBrowser.html#how-to-use>`_ に従い適切に対応を行ってください。
+
+**[修正方法]**
+
+対処として行った実装を削除してください。
 
 
 
