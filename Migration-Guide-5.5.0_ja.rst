@@ -687,6 +687,30 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - 
+      - httpmime-4.5.3.jar
+      - 
+      - \*
+      - \*
+      - \*
+    * - Jetty
+      - jetty-io-9.4.6.v20170531.jar
+      - 
+      - \*
+      - \*
+      - \*
+    * - 
+      - jetty-util-9.4.6.v20170531.jar
+      - 
+      - \*
+      - \*
+      - \*
+    * - Netty
+      - netty-3.5.7.Final.jar
+      - 
+      - \*
+      - \*
+      - \*
     * - Objenesis
       - objenesis-2.5.1.jar
       - objenesis-2.6.jar
@@ -753,7 +777,24 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-
+    * - Webbit
+      - websocket-api-9.4.6.v20170531.jar
+      - 
+      - \*
+      - \*
+      - \*
+    * - 
+      - websocket-client-9.4.6.v20170531.jar
+      - 
+      - \*
+      - \*
+      - \*
+    * - 
+      - websocket-common-9.4.6.v20170531.jar
+      - 
+      - \*
+      - \*
+      - \*
 
 [Step 5]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -1064,6 +1105,30 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - 
+      - httpmime-4.5.3-sources.jar
+      - 
+      - \*
+      - \*
+      - \*
+    * - Jetty
+      - jetty-io-9.4.6.v20170531-sources.jar
+      - 
+      - \*
+      - \*
+      - \*
+    * - 
+      - jetty-util-9.4.6.v20170531-sources.jar
+      - 
+      - \*
+      - \*
+      - \*
+    * - Netty
+      - netty-3.5.7.Final-sources.jar
+      - 
+      - \*
+      - \*
+      - \*
     * - Objenesis
       - objenesis-2.5.1-sources.jar
       - objenesis-2.6-sources.jar
@@ -1130,7 +1195,24 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-
+    * - Webbit
+      - websocket-api-9.4.6.v20170531-sources.jar
+      - 
+      - \*
+      - \*
+      - \*
+    * - 
+      - websocket-client-9.4.6.v20170531-sources.jar
+      - 
+      - \*
+      - \*
+      - \*
+    * - 
+      - websocket-common-9.4.6.v20170531-sources.jar
+      - 
+      - \*
+      - \*
+      - \*
 
 [Step 6]
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -1445,6 +1527,30 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - 
+      - httpmime-4.5.3
+      - 
+      - \*
+      - \*
+      - \*
+    * - Jetty
+      - jetty-io-9.4.6.v20170531
+      - 
+      - \*
+      - \*
+      - \*
+    * - 
+      - jetty-util-9.4.6.v20170531
+      - 
+      - \*
+      - \*
+      - \*
+    * - Netty
+      - netty-3.5.7.Final
+      - 
+      - \*
+      - \*
+      - \*
     * - Objenesis
       - objenesis-2.5.1
       - objenesis-2.6
@@ -1508,6 +1614,24 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - 
       - selenium-support-2.53.1
       - selenium-support-3.9.1
+      - \*
+      - \*
+      - \*
+    * - Webbit
+      - websocket-api-9.4.6.v20170531
+      - 
+      - \*
+      - \*
+      - \*
+    * - 
+      - websocket-client-9.4.6.v20170531
+      - 
+      - \*
+      - \*
+      - \*
+    * - 
+      - websocket-common-9.4.6.v20170531
+      - 
       - \*
       - \*
       - \*
