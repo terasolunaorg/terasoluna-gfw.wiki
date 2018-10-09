@@ -86,8 +86,8 @@ Hibernate ORMを5.2.17へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.5.0から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
-* [\ `single#xxx <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/xxx>`_\ ]
-  [\ `multi#xxx <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/xxx>`_\ ] xxx
+* [\ `single#370 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/370>`_\ ]
+  [\ `multi#424 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/424>`_\ ] Change password encoder for bcrypt to pbkdf2
 
 *
 
@@ -154,10 +154,10 @@ Hibernate ORMを5.2.17へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - .
-      - 
-      - **Optional**
-      - **Optional**
-      - **Optional**
+      - PasswordEncoderの定義の変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Spring Framework]**
 
@@ -190,7 +190,7 @@ Hibernate ORMを5.2.17へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - .
-      - 
+      - 非推奨のPasswordEncoderが廃止されたことに伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -334,6 +334,255 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 [Step 2] 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Step X] PasswordEncoderの定義の変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+ブランクプロジェクトで定義されている\ ``BCryptPasswordEncoder``\を利用している場合。
+
+**[修正方法]**
+
+\ ``applicationContext.xml``\に定義された\ ``BCryptPasswordEncoder``\を以下のように書き換える。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="passwordEncoder" class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder" /> 
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="passwordEncoder" class="org.springframework.security.crypto.password.DelegatingPasswordEncoder">
+        <constructor-arg name="idForEncode" value="pbkdf2" />
+        <constructor-arg name="idToPasswordEncoder">
+            <map>
+                <entry key="pbkdf2">
+                    <bean class="org.springframework.security.crypto.password.Pbkdf2PasswordEncoder" />
+                </entry>
+            </map>
+        </constructor-arg>
+        <property name="defaultPasswordEncoderForMatches">
+            <bean class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder" />
+        </property>
+    </bean>
+
+詳細については、開発ガイドラインの\ `DelegatingPasswordEncoder <http://terasolunaorg.github.io/guideline/5.5.0.RELEASE/ja/Security/Authentication.html#delegatingpasswordencoder>`_\を参照してください。
+
+
+[Step X] 非推奨アルゴリズムのPasswordEncoderが廃止されたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``PasswordEncoder``\（\ ``ShaPasswordEncoder``\等）を利用している場合。
+
+**[修正方法]**
+
+廃止になった非推奨アルゴリズムの\ ``PasswordEncoder``\の代替として、\ ``MessageDigestPasswordEncoder``\を使用する。
+\ ``MessageDigestPasswordEncoder``\はソルトがランダムに決まる仕様であるため、ランダムソルトを使用する場合、使用しない場合で対応が変わる。
+
+[ランダムソルトを使用する場合]
+
+\ ``MessageDigestPasswordEncoder``\に処理を委譲する\ ``DelegatingPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義する。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id ="passwordEncoder"
+        class="org.springframework.security.authentication.encoding.ShaPasswordEncoder">
+        <constructor-arg value="512" />
+        <property name="iterations" value="1000" />
+    </bean>
+
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="passwordEncoder" class="org.springframework.security.crypto.password.DelegatingPasswordEncoder">
+        <constructor-arg name="idForEncode" value="MD" />
+        <constructor-arg name="idToPasswordEncoder">
+            <map>
+                <entry key="MD">
+                    <bean class="org.springframework.security.crypto.password.MessageDigestPasswordEncoder" />
+                        <constructor-arg name="algorithm" value="SHA-512" />
+                        <property name="iterations" value="1000" />
+                    <bean>
+                </entry>
+            </map>
+        </constructor-arg>
+    </bean>
+
+|
+
+既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\のコンストラクタに以下の処理を追加する。
+
+パスワードにソルトが付与されていない（文字列の先頭が\ ``{``\でない）場合、ソルトとして\ ``username``\をパスワードに先頭に付与する。
+
+* UserDetailsの実装クラスへの処理の追加例
+
+.. code-block:: java
+
+    public class AccountUserDetails implements UserDetails {
+
+        private final Account account;
+        private final Collection<GrantedAuthority> authorities;
+
+        public AccountUserDetails(
+            Account account, Collection<GrantedAuthority> authorities) {
+            this.account = account;
+            // 追加箇所 開始
+            if(!account.getPassword.startsWith("{")){
+                account.setPassword("{" + account.getUsername + "}" + account.getPassword);
+            }
+            // 追加箇所 終了
+            this.authorities = authorities;
+        }
+
+        // ommited
+
+    }
+
+|
+
+spring-security.xmlの定義を以下のように修正する。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="authenticationProvider"
+        class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
+        <!-- omitted -->
+        <property name="saltSource" ref="saltSource" />
+        <property name="userDetailsService" ref="userDetailsService" />
+        <property name="passwordEncoder" ref="passwordEncoder" />
+    </bean>
+
+    <bean id="saltSource"
+        class="org.springframework.security.authentication.dao.ReflectionSaltSource">
+        <property name="userPropertyToUse" value="username" />
+    </bean>
+
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="authenticationProvider"
+        class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
+        <!-- omitted -->
+        <property name="userDetailsService" ref="userDetailsService" />
+        <property name="passwordEncoder" ref="passwordEncoder" />
+    </bean>
+
+|
+
+[ランダムソルトを使用しない場合]
+
+\ ``MessageDigestPasswordEncoder``\を継承したクラスを新たに実装し、固定のソルトを使用できるようにする。
+
+* FixedSaltsMessageDigestPasswordEncoderクラスの実装例
+
+.. code-block:: java
+
+    public class FixedSaltMessageDigestPasswordEncoder implements MessageDigestPasswordEncoder {
+
+        private static final String PREFIX = "{";
+        private static final String SUFFIX = "}";
+        private String salt;
+
+        @Override
+        public String encode(CharSequence rawPassword) {
+            String ConvertSalt = PREFIX + this.salt + SUFFIX;
+            return digest(ConvertSalt, rawPassword);
+        }
+
+        @Override
+        public boolean matches(CharSequence rawPassword, String encodedPassword) {
+            String ConvertSalt = PREFIX + this.salt + SUFFIX;
+            String rawPasswordEncoded = digest(ConvertSalt, rawPassword);
+            return PasswordEncoderUtils.equals(encodedPassword.toString(), rawPasswordEncoded);
+        }
+
+        public void setSalt(String salt) {
+            this.salt = salt;
+        }
+
+    }
+
+|
+
+\ ``FixedSaltMessageDigestPasswordEncoder``\に処理を委譲する\ ``DelegatingPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義する。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id ="passwordEncoder"
+        class="org.springframework.security.authentication.encoding.ShaPasswordEncoder">
+        <constructor-arg value="512" />
+        <property name="iterations" value="1000" />
+    </bean>
+
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="passwordEncoder" class="org.springframework.security.crypto.password.DelegatingPasswordEncoder">
+        <constructor-arg name="idForEncode" value="MD" />
+        <constructor-arg name="idToPasswordEncoder">
+            <map>
+                <entry key="MD">
+                    <bean class="org.springframework.security.crypto.password.MessageDigestPasswordEncoder" />
+                        <constructor-arg name="algorithm" value="SHA-512" />
+                        <property name="iterations" value="1000" />
+                        <property name="salt" value="${salt}" />
+                    <bean>
+                </entry>
+            </map>
+        </constructor-arg>
+    </bean>
+
+|
+
+spring-security.xmlの定義を以下のように修正する。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="authenticationProvider"
+        class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
+        <!-- omitted -->
+        <property name="saltSource" ref="saltSource" />
+        <property name="userDetailsService" ref="userDetailsService" />
+        <property name="passwordEncoder" ref="passwordEncoder" />
+    </bean>
+
+    <bean id="saltSource"
+        class="org.springframework.security.authentication.dao.ReflectionSaltSource">
+        <property name="userPropertyToUse" value="username" />
+    </bean>
+
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="authenticationProvider"
+        class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
+        <!-- omitted -->
+        <property name="userDetailsService" ref="userDetailsService" />
+        <property name="passwordEncoder" ref="passwordEncoder" />
+    </bean>
+
 
 
 5.5.0用のAppendix
