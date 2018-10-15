@@ -389,11 +389,9 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``Passw
 **[修正方法]**
 
 廃止になった非推奨アルゴリズムの\ ``PasswordEncoder``\の代替として、\ ``MessageDigestPasswordEncoder``\を使用する。
-\ ``MessageDigestPasswordEncoder``\はソルトがランダムに決まる仕様であるため、ランダムソルトを使用する場合、使用しない場合で対応が変わる。
+\ ``MessageDigestPasswordEncoder``\はソルトがランダムに決まる仕様であるため、ソルトを指定することはできない。
 
 5.4.1版開発ガイドラインの\ `ShaPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#shapasswordencoder>`_\の実装から移行する場合、以下のように書き換える。
-
-[ランダムソルトを使用する場合]
 
 \ ``MessageDigestPasswordEncoder``\に処理を委譲する\ ``DelegatingPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義する。
 
@@ -490,107 +488,6 @@ spring-security.xmlの定義を以下のように修正する。
     }
 
 |
-
-[ランダムソルトを使用しない場合]
-
-\ ``MessageDigestPasswordEncoder``\を継承したクラスを新たに実装し、固定のソルトを使用できるようにする。
-
-* FixedSaltsMessageDigestPasswordEncoderクラスの実装例
-
-.. code-block:: java
-
-    public class FixedSaltMessageDigestPasswordEncoder implements MessageDigestPasswordEncoder {
-
-        private static final String PREFIX = "{";
-        private static final String SUFFIX = "}";
-        private String salt;
-
-        @Override
-        public String encode(CharSequence rawPassword) {
-            String ConvertSalt = PREFIX + this.salt + SUFFIX;
-            return digest(ConvertSalt, rawPassword);
-        }
-
-        @Override
-        public boolean matches(CharSequence rawPassword, String encodedPassword) {
-            String ConvertSalt = PREFIX + this.salt + SUFFIX;
-            String rawPasswordEncoded = digest(ConvertSalt, rawPassword);
-            return PasswordEncoderUtils.equals(encodedPassword.toString(), rawPasswordEncoded);
-        }
-
-        public void setSalt(String salt) {
-            this.salt = salt;
-        }
-
-    }
-
-|
-
-\ ``FixedSaltMessageDigestPasswordEncoder``\に処理を委譲する\ ``DelegatingPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義する。
-
-【修正前】
-
-.. code-block:: xml
-
-    <bean id ="passwordEncoder"
-        class="org.springframework.security.authentication.encoding.ShaPasswordEncoder">
-        <constructor-arg value="512" />
-        <property name="iterations" value="1000" />
-    </bean>
-
-
-【修正後】
-
-.. code-block:: xml
-
-    <bean id="passwordEncoder" class="org.springframework.security.crypto.password.DelegatingPasswordEncoder">
-        <constructor-arg name="idForEncode" value="MD" />
-        <constructor-arg name="idToPasswordEncoder">
-            <map>
-                <entry key="MD">
-                    <bean class="org.springframework.security.crypto.password.MessageDigestPasswordEncoder" />
-                        <constructor-arg name="algorithm" value="SHA-512" />
-                        <property name="iterations" value="1000" />
-                        <property name="salt" value="${salt}" />
-                    <bean>
-                </entry>
-            </map>
-        </constructor-arg>
-    </bean>
-
-|
-
-spring-security.xmlの定義を以下のように修正する。
-
-【修正前】
-
-.. code-block:: xml
-
-    <bean id="authenticationProvider"
-        class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
-        <!-- omitted -->
-        <property name="saltSource" ref="saltSource" />
-        <property name="userDetailsService" ref="userDetailsService" />
-        <property name="passwordEncoder" ref="passwordEncoder" />
-    </bean>
-
-    <bean id="saltSource"
-        class="org.springframework.security.authentication.dao.ReflectionSaltSource">
-        <property name="userPropertyToUse" value="username" />
-    </bean>
-
-
-【修正後】
-
-.. code-block:: xml
-
-    <bean id="authenticationProvider"
-        class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
-        <!-- omitted -->
-        <property name="userDetailsService" ref="userDetailsService" />
-        <property name="passwordEncoder" ref="passwordEncoder" />
-    </bean>
-
 
 
 5.5.0用のAppendix
