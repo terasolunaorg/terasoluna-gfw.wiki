@@ -391,6 +391,8 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``Passw
 廃止になった非推奨アルゴリズムの\ ``PasswordEncoder``\の代替として、\ ``MessageDigestPasswordEncoder``\を使用する。
 \ ``MessageDigestPasswordEncoder``\はソルトがランダムに決まる仕様であるため、ランダムソルトを使用する場合、使用しない場合で対応が変わる。
 
+5.4.1版開発ガイドラインの\ `ShaPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#shapasswordencoder>`_\の実装から移行する場合、以下のように書き換える。
+
 [ランダムソルトを使用する場合]
 
 \ ``MessageDigestPasswordEncoder``\に処理を委譲する\ ``DelegatingPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義する。
@@ -426,36 +428,6 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``Passw
 
 |
 
-既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\のコンストラクタに以下の処理を追加する。
-
-パスワードにソルトが付与されていない（文字列の先頭が\ ``{``\でない）場合、ソルトとして\ ``username``\をパスワードに先頭に付与する。
-
-* UserDetailsの実装クラスへの処理の追加例
-
-.. code-block:: java
-
-    public class AccountUserDetails implements UserDetails {
-
-        private final Account account;
-        private final Collection<GrantedAuthority> authorities;
-
-        public AccountUserDetails(
-            Account account, Collection<GrantedAuthority> authorities) {
-            this.account = account;
-            // 追加箇所 開始
-            if(!account.getPassword.startsWith("{")){
-                account.setPassword("{" + account.getUsername + "}" + account.getPassword);
-            }
-            // 追加箇所 終了
-            this.authorities = authorities;
-        }
-
-        // ommited
-
-    }
-
-|
-
 spring-security.xmlの定義を以下のように修正する。
 
 【修正前】
@@ -486,6 +458,36 @@ spring-security.xmlの定義を以下のように修正する。
         <property name="userDetailsService" ref="userDetailsService" />
         <property name="passwordEncoder" ref="passwordEncoder" />
     </bean>
+
+|
+
+既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\のコンストラクタに以下の処理を追加する。
+
+パスワードにソルトが付与されていない（文字列の先頭が\ ``{``\でない）場合、ソルトをパスワードに先頭に付与する。
+
+* UserDetailsの実装クラスへの処理の追加例
+
+.. code-block:: java
+
+    public class AccountUserDetails implements UserDetails {
+
+        private final Account account;
+        private final Collection<GrantedAuthority> authorities;
+
+        public AccountUserDetails(
+            Account account, Collection<GrantedAuthority> authorities) {
+            this.account = account;
+            // 追加箇所 開始
+            if(!account.getPassword.startsWith("{")){
+                account.setPassword("{" + account.getUsername + "}" + account.getPassword);
+            }
+            // 追加箇所 終了
+            this.authorities = authorities;
+        }
+
+        // ommited
+
+    }
 
 |
 
