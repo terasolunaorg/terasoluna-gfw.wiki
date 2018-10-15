@@ -155,9 +155,9 @@ Hibernate ORMを5.2.17へ更新
       - EclipseWTP Project
     * - .
       - PasswordEncoderの定義の変更
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Framework]**
 
