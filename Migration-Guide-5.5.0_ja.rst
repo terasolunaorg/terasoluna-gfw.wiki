@@ -338,9 +338,15 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [Step X] PasswordEncoderの定義の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+TERASOLUNA Server Framework for Javaでは5.5.0.RELEASEから、OWASP(Open Web Application Security Project)で推奨されるPBKDF2アルゴリズムの使用を推奨しています。
+
+ブランクプロジェクトの5.5.0版からは、\ ``PasswordEncoder``\をPBKDF2アルゴリズムを使用する形に変更しました。
+
+現在利用している\ ``PasswordEncoder``\から、\ ``Pbkdf2PasswordEncoder``\に移行することを推奨します。
+
 **[手順が必要なケース]**
 
-ブランクプロジェクトで定義されている\ ``BCryptPasswordEncoder``\を利用している場合。
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
 
 **[修正方法]**
 
