@@ -350,7 +350,7 @@ TERASOLUNA Server Framework for Javaでは5.5.0.RELEASEから、OWASP(Open Web A
 
 **[修正方法]**
 
-\ ``applicationContext.xml``\に定義された\ ``BCryptPasswordEncoder``\を以下のように書き換える。
+\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する場合、以下のように書き換える。
 
 【修正前】
 
