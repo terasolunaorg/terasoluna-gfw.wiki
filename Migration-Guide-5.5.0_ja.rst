@@ -393,7 +393,7 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``Passw
 
 5.4.1版開発ガイドラインの\ `ShaPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#shapasswordencoder>`_\の実装から移行する場合、以下のように書き換える。
 
-\ ``MessageDigestPasswordEncoder``\に処理を委譲する\ ``DelegatingPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義する。
+\ ``MessageDigestPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義する。
 
 【修正前】
 
@@ -410,19 +410,11 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``Passw
 
 .. code-block:: xml
 
-    <bean id="passwordEncoder" class="org.springframework.security.crypto.password.DelegatingPasswordEncoder">
-        <constructor-arg name="idForEncode" value="MD" />
-        <constructor-arg name="idToPasswordEncoder">
-            <map>
-                <entry key="MD">
-                    <bean class="org.springframework.security.crypto.password.MessageDigestPasswordEncoder">
-                        <constructor-arg name="algorithm" value="SHA-512" />
-                        <property name="iterations" value="1000" />
-                    <bean>
-                </entry>
-            </map>
-        </constructor-arg>
-    </bean>
+    <bean id="passwordEncoder"
+        class="org.springframework.security.crypto.password.MessageDigestPasswordEncoder">
+        <constructor-arg name="algorithm" value="SHA-512" />
+        <property name="iterations" value="1000" />
+    <bean>
 
 |
 
