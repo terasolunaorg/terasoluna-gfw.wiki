@@ -415,7 +415,7 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``Passw
         <constructor-arg name="idToPasswordEncoder">
             <map>
                 <entry key="MD">
-                    <bean class="org.springframework.security.crypto.password.MessageDigestPasswordEncoder" />
+                    <bean class="org.springframework.security.crypto.password.MessageDigestPasswordEncoder">
                         <constructor-arg name="algorithm" value="SHA-512" />
                         <property name="iterations" value="1000" />
                     <bean>
