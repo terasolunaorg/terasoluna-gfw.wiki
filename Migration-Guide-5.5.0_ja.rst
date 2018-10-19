@@ -376,6 +376,8 @@ TERASOLUNA Server Framework for Javaでは5.5.0から、OWASP(Open Web Applicati
         </property>
     </bean>
 
+\ ``PasswordEncoder``\の変更によってハッシュ値が移行前より長くなるため、データベースでは適宜カラムサイズを変更する必要がある。
+
 詳細については、開発ガイドラインの\ `DelegatingPasswordEncoder <http://terasolunaorg.github.io/guideline/5.5.0.RELEASE/ja/Security/Authentication.html#delegatingpasswordencoder>`_\を参照してください。
 
 
@@ -481,6 +483,10 @@ spring-security.xmlの定義を以下のように修正する。
 
 |
 
+\ ``MessageDigestPasswordEncoder``\はハッシュ化したパスワードにソルトを付与するため、ハッシュ値が移行前より長くなる。
+データベースでは適宜カラムサイズを変更する必要がある。
+
+詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.5.0.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
 
 5.5.0用のAppendix
 --------------------------------------------------------------------------------
