@@ -492,7 +492,14 @@ spring-security.xmlの定義を以下のように修正する。
 [Step X] Spring Framework 5よりJasperReportsがサポートされなくなったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Framework 5よりJasperReportsがサポートされなくなりました。（Spring FrameworkとJasperReportsの連携クラスが削除されました。）
+Spring Framework 5よりJasperReportsがサポートされなくなりました。
+
+以下のパッケージのクラス（Spring FrameworkとJasperReportsの連携クラス）が削除されたため、これらを利用しているプロジェクトがコンパイルエラーとなります。
+
+* `org.springframework.ui.jasperreports`
+* `org.springframework.web.servlet.view.jasperreports`
+
+JasperReportsを継続して使用するためには、上記に相当するクラスを独自に実装する必要があります。
 
 **[手順が必要なケース]**
 
