@@ -516,7 +516,7 @@ JasperReportsが提供するAPIを直接使用して、Viewを出力するよう
 * `org.springframework.ui.jasperreports`
 * `org.springframework.web.servlet.view.jasperreports`
 
-2点目を選択する場合は、プロジェクトの責任の下、十分な回帰試験を実施するようお願いいたします。
+2点目を選択する場合は、プロジェクトチームの責任の下、十分な回帰試験を実施するようお願いいたします。
 
 
 5.5.0用のAppendix
