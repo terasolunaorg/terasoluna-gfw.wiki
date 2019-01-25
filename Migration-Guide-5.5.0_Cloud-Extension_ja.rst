@@ -7,12 +7,12 @@
     :depth: 2
     :local:
 
-.. __migration_overview_1.6.0_cloud_extension:
+.. __migration_overview_1.1.0_cloud_extension:
 
-クラウド拡張版1.0.1から1.6.0への変更
+オンライン版クラウド拡張1.0.1から1.1.0への変更
 --------------------------------------------------------------------------------
 
-5.5.0への変更に伴い、クラウド拡張版が1.0.1から1.6.0へと変更となりました。
+5.5.0への変更に伴い、オンライン版クラウド拡張が1.0.1から1.1.0へと変更となりました。
 
 主な変更点は以下の通りです。
 
@@ -20,17 +20,14 @@
 * spring-cloud-dependenciesをFinchley.SR1へ更新
 
 .. update_spring_cloud_dependencies:
-.. nnn:
 
-
-.. _update_spring_cloud_dependencies:
 
 spring-cloud-dependenciesをFinchley.SR1へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 spring-cloud-dependenciesをFinchley.SR1に更新しました。
 
 
-1.0.1から1.6.0への移行手順
+オンライン版クラウド拡張1.0.1から1.1.0への移行手順
 --------------------------------------------------------------------------------
 
 移行手順は、以下の通りです。
@@ -130,6 +127,9 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
       - Bean定義変更に伴う修正
       - **Required by case**
     * - 12.
+      - cacheNamesアノテーションの仕様変更に伴う修正
+      - **Required by case**
+    * - 13.
       - CrudRepositoryの仕様変更に伴う修正
       - **Required by case**
 
@@ -143,7 +143,7 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
     * - ステップ
       - 手順
       - Your Projects
-    * - 13.
+    * - 14.
       - Spring Bootと互換性のあるversionに修正
       - **Required by case**
 
@@ -157,7 +157,7 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
     * - ステップ
       - 手順
       - Your Projects
-    * - 14.
+    * - 15.
       - Amazon SQSがサポートするJMSのversionに合わせた修正
       - **Required by case**
 
@@ -187,7 +187,7 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
 [Step 2] ライブラリパスの修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Bootのエントリポイントである ``Bootstrap`` について ``WebMvcAutoConfiguration`` と ``SpringBootServletInitializer`` のライブラリパスが変更となっているため以下のように修正してください。
+``terasoluna-gfw-parent`` の更新に伴い、 ``WebMvcAutoConfiguration`` と ``SpringBootServletInitializer`` のライブラリパスが変更となっているため以下のように修正してください。
 
 .. code-block:: java
 
@@ -221,7 +221,7 @@ Spring Bootのエントリポイントである ``Bootstrap`` について ``Web
 [Step 3] SecurityAutoConfigurationクラスの除外対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Securityを利用する際、 ``SecurityAutoConfiguration`` が有効である場合にXMLで正しく定義していてもBean定義エラーとなります。
+``terasoluna-gfw-parent`` の更新に伴い、Spring Securityを利用する際、 ``SecurityAutoConfiguration`` が有効である場合にXMLで正しく定義していてもBean定義エラーとなります。
 本事象を回避するために以下のように ``SecurityAutoConfiguration`` をexcludeしてください。
 
 .. code-block:: java
@@ -259,7 +259,7 @@ Spring Securityを利用する際、 ``SecurityAutoConfiguration`` が有効で�
 [Step 4] WebMvcMetricsAutoConfigurationクラスの除外対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ヘルスチェックを利用している（ ``Spring Boot Actuator`` が有効である）場合、 ``CharacterEncodingFilter`` よりも先に ``WebMvcMetricsFilter`` が適用されてしまい正しくエンコードできない不具合が発生します。
+``terasoluna-gfw-parent`` の更新に伴い、ヘルスチェックを利用している（ ``Spring Boot Actuator`` が有効である）場合、 ``CharacterEncodingFilter`` よりも先に ``WebMvcMetricsFilter`` が適用されてしまい正しくエンコードできない不具合が発生します。
 本事象を回避するために以下のように ``WebMvcMetricsAutoConfiguration`` をexcludeしてください。
 
 .. code-block:: java
@@ -298,8 +298,7 @@ Spring Securityを利用する際、 ``SecurityAutoConfiguration`` が有効で�
 [Step 5] ActuatorのProduction-ready化に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ActuatorのProduction-ready化に伴いプロパティ定義が変更となっています。
-
+``terasoluna-gfw-parent`` の更新に伴い、Actuatorのプロパティ定義が変更となりました。
 base-pathを変更する際は ``management.endpoints.web.base-path`` に設定してください。
 
 .. code-block:: properties
@@ -334,7 +333,7 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
 [Step 6] ResourcePatternResolverの定義方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-S3内のAntパターンによるオブジェクト検索を行う際の ``ResourcePatternResolver`` の定義方法が変更となりました。
+``spring-cloud-dependencies`` の更新に伴い、S3内のAntパターンによるオブジェクト検索を行う際の ``ResourcePatternResolver`` の定義方法が変更となりました。
 以下のように ``resourcePatternResolver`` に対し ``PathMatchingSimpleStorageResourcePatternResolver`` でラップするよう修正してください。
 
 .. code-block:: java
@@ -355,8 +354,8 @@ S3内のAntパターンによるオブジェクト検索を行う際の ``Resour
 [Step 7] CloudWatchMetricPropertiesの仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-カスタムメトリクスの実装例で利用していた ``CloudWatchMetricProperties`` について、バージョンアップに伴いライブラリパスやクラス名、取得できるプロパティの変更が発生しており、
-アプリケーションのプロパティを取得することでも同様処理が可能なことから ``CloudWatchMetricProperties`` の利用を廃止しました。
+``spring-cloud-dependencies`` の更新に伴い、カスタムメトリクスの実装例で利用していた ``CloudWatchMetricProperties`` について、ライブラリパスやクラス名、取得できるプロパティの変更が発生しています。
+アプリケーションのプロパティを取得することでも同様処理が可能なことからオンライン版クラウド拡張では ``CloudWatchMetricProperties`` の利用を廃止しました。
 これに伴い、カスタムメトリクスの実装例を以下のようにアプリケーションのプロパティから取得するよう修正しています。
 
 .. code-block:: java
@@ -399,7 +398,7 @@ S3内のAntパターンによるオブジェクト検索を行う際の ``Resour
 
 [Step 8] アーティファクト変更に伴うdependency定義の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-``spring-session`` について、バージョンアップに伴いアーティファクトの変更が発生しました。
+``terasoluna-gfw-parent`` の更新に伴い、 ``spring-session`` のアーティファクトが変更となりました。
 具体的には以下のように修正してください。
 
 .. code-block:: xml
@@ -417,7 +416,7 @@ S3内のAntパターンによるオブジェクト検索を行う際の ``Resour
 [Step 9] Spring Securityとの併用で発生するタイムアウト検知不具合に対する修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``spring-session-core`` の ``2.0.5.RELEASE`` には、Spring Securityと併用した場合に セッションタイムアウトを検知できないバグが存在しています。
+``terasoluna-gfw-parent`` の更新に伴い、 ``spring-session-core`` の ``version`` が ``2.0.5.RELEASE`` へ更新されましたが、Spring Securityと併用した場合に セッションタイムアウトを検知できない不具合が発生します。
 本事象を回避するため以下のように ``version`` を ``2.1.1.RELEASE`` に指定してください。
 
 .. code-block:: xml
@@ -436,8 +435,7 @@ S3内のAntパターンによるオブジェクト検索を行う際の ``Resour
 [Step 10] spring-boot-starter-data-redisの依存ライブラリ変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``spring-boot-starter-data-redis`` の仕様変更に伴い利用を廃止しました。
-そのためRedisを利用する際の依存ライブラリ定義が変更となります。
+``terasoluna-gfw-parent`` の更新に伴い、 セッション外部管理およびキャッシュの抽象化で定義する依存ライブラリが以下のように変更となります。
 
 セッション外部管理を利用する場合は以下のように修正してください。
 
@@ -479,7 +477,7 @@ S3内のAntパターンによるオブジェクト検索を行う際の ``Resour
 [Step 11] Bean定義変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Redisを使用したキャッシュマネージャのBean定義が、バージョンアップに伴い変更となりました。
+``terasoluna-gfw-parent`` の更新に伴い、 Redisを使用したキャッシュマネージャのBean定義が変更となりました。
 キャッシュマネージャを利用する際は以下のようにBean定義を修正してください。
 
 .. code-block:: xml
@@ -507,11 +505,31 @@ Redisを使用したキャッシュマネージャのBean定義が、バージ�
     <!-- omitted -->
 
 
-[Step 12] CrudRepositoryの仕様変更に伴う修正
+[Step 12] キャッシュアノテーションのcacheNames属性の仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``CrudRepository`` の ``findOne`` メソッドが ``findById`` に変更となりました。
-この変更に伴い ``CrudRepository`` を継承しているクラスは以下のように修正が必要です。
+``terasoluna-gfw-parent`` の更新に伴い、 ``@CacheConfig`` の ``cacheNames`` 属性を利用した際のキャッシュデータにキープレフィックスが付与されるようになりました。
+例えば、以下のように ``@CacheConfig`` と ``@Cacheable`` を設定している場合、 キャッシュキーは ``members::member/【#customerNo】`` となります。
+
+.. code-block:: java
+
+    // omitted...
+    @CacheConfig(cacheNames = "members")
+    public class MemberUpdateServiceImpl implements MemberUpdateService {
+      @Transactional(readOnly = true)
+      @Cacheable(key = "'member/' + #customerNo")
+      public Member findMember(String customerNo) throws IOException {
+        // omitted...
+      }
+      // omitted...
+    }
+
+
+[Step 13] CrudRepositoryの仕様変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``terasoluna-gfw-parent`` の更新に伴い、 ``CrudRepository`` の ``findOne`` メソッドが ``findById`` に変更となりました。
+この変更に伴い ``CrudRepository`` を継承しているクラスは以下のように修正する必要があります。
 
 .. code-block:: java
 
@@ -530,7 +548,7 @@ Redisを使用したキャッシュマネージャのBean定義が、バージ�
     }
 
 
-エンティティクラス ``ShardingAccount`` では ``user_id`` を以下のように修正が必要です。
+``AccountShardKeyRepository`` の変更に伴い、エンティティクラス ``ShardingAccount`` を以下のように修正する必要があります。
 
 .. code-block:: java
 
@@ -545,7 +563,7 @@ Redisを使用したキャッシュマネージャのBean定義が、バージ�
       // omitted...
 
 
-``findById`` メソッドの変更に伴い、インターフェース実装クラス ``AccountShardKeyRepository`` では以下のように修正が必要です。
+``findById`` メソッドの変更に伴い、インターフェース実装クラス ``AccountShardKeyRepository`` を以下のように修正する必要があります。
 
 .. code-block:: java
 
@@ -561,7 +579,7 @@ Redisを使用したキャッシュマネージャのBean定義が、バージ�
     }
 
 
-``AccountShardKeyRepository`` のメソッドと戻り値が変更になったため、シャーディングインタセプタークラス ``AccountShardInterceptor`` を以下のように修正する必要があります。
+``AccountShardKeyRepository`` の変更に伴い、シャーディングインタセプタークラス ``AccountShardInterceptor`` を以下のように修正する必要があります。
 
 .. code-block:: java
  
@@ -584,7 +602,7 @@ Redisを使用したキャッシュマネージャのBean定義が、バージ�
         // omitted...
 
 
-``ShardingAccount`` の変更に伴い、サービスクラス ``MemberRegisterServiceImpl`` では以下のように修正が必要です。
+``ShardingAccount`` の変更に伴い、サービスクラス ``MemberRegisterServiceImpl`` を以下のように修正する必要があります。
 
 .. code-block:: java
  
@@ -608,10 +626,10 @@ Redisを使用したキャッシュマネージャのBean定義が、バージ�
     }
 
 
-[Step 13] Spring Bootと互換性のあるversionに修正
+[Step 14] Spring Bootと互換性のあるversionに修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-DynamoDBへアクセスするシャードキーリポジトリの設定について、Spring Bootのバージョンアップに伴い ``spring-data-dynamodb`` の ``version`` を ``5.0.3`` に変更する必要があります。
+``terasoluna-gfw-parent`` の更新に伴い、 ``spring-data-dynamodb`` の ``version`` を ``5.0.3`` に変更する必要があります。
 
 .. code-block:: xml
 
@@ -625,12 +643,12 @@ DynamoDBへアクセスするシャードキーリポジトリの設定につい
 
 
 
-[Step 14] Amazon SQSがサポートするJMSのversionに合わせた修正
+[Step 15] Amazon SQSがサポートするJMSのversionに合わせた修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``terasoluna-gfw-parent`` のバージョンアップに伴い ``spring-jms`` のバージョンが ``5.0.8.RELEASE`` に上がります。
-しかし、クラウド拡張版で紹介しているAmazon SQSではJMS1.1までしかサポートしておらず、今回のバージョンを適用することでサポート範囲外となってしまいます。
-これを避けるため、クラウド拡張版では明示的に ``spring-jms`` の ``version`` を ``4.3.14.RELEASE`` に指定する必要があります。
+``terasoluna-gfw-parent`` の更新に伴い、 ``spring-jms`` の ``version`` が ``5.0.8.RELEASE`` に更新されます。
+しかし、オンライン版クラウド拡張で紹介しているAmazon SQSではJMS1.1までしかサポートしていないため、
+``spring-jms`` の ``version`` を ``4.3.14.RELEASE`` に指定する必要があります。
 
 .. code-block:: xml
 
