@@ -507,7 +507,7 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 
 **[修正方法]**
 
-JasperReportsが提供するAPIを直接使用して、Viewを出力するように修正します。
+JasperReportsを継続して使用するためには、上記に相当するクラスを独自に実装する必要があります。
 
 なお、Spring Frameworkとして動作の保障はされていない為、推奨はしていませんが、
 \ `Spring Framework 4.3.19.RELEASE <https://github.com/spring-projects/spring-framework/tree/v4.3.19.RELEASE>`_\で提供される
