@@ -510,7 +510,7 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 JasperReportsを継続して使用するためには、上記に相当するクラスを独自に実装する必要があります。
 
 なお、Spring Frameworkとして動作の保障はされていない為、推奨はしていませんが、
-\ `Spring Framework 4.3.19.RELEASE <https://github.com/spring-projects/spring-framework/tree/v4.3.19.RELEASE>`_\で提供される
+\ `Spring Framework 4.3.14.RELEASE <https://github.com/spring-projects/spring-framework/tree/v4.3.14.RELEASE>`_\で提供される
 以下のパッケージのファイル（Spring FrameworkとJasperReportsの連携クラス）をコピーしてプロジェクト上に配置することで、動作する場合があることを確認しています。
 
 * `org.springframework.ui.jasperreports`
