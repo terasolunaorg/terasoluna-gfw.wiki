@@ -64,7 +64,7 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
       - 手順
       - Your Projects
     * - 2.
-      - ライブラリパスの修正
+      - クラスパスの修正
       - **Required**
     * - 3.
       - SecurityAutoConfigurationクラスの除外対応
@@ -104,10 +104,10 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
       - 手順
       - Your Projects
     * - 8.
-      - アーティファクト変更に伴うdependency定義の修正
+      - アーティファクトID変更に伴うdependency定義の修正
       - **Required by case**
     * - 9.
-      - Spring Securityとの併用で発生するタイムアウト検知不具合に対する修正
+      - Spring Securityとの併用で発生するタイムアウト検知のバグ修正
       - **Required by case**
 
 **[Spring Data]**
@@ -165,9 +165,13 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
 [Step 1] 依存ライブラリを更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-親プロジェクトのpomファイルについて ``spring-cloud-dependencies`` の ``version`` を ``Finchley.SR1`` に修正してください。
+**[手順が必要なケース]**
 
-* (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
+この手順の適用は必須です。
+
+**[修正方法]**
+
+親プロジェクトのpomファイルについて ``spring-cloud-dependencies`` の ``version`` を ``Finchley.SR1`` に修正してください。
 
 .. code-block:: xml
 
@@ -184,10 +188,17 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
     <!-- omitted -->
 
 
-[Step 2] ライブラリパスの修正
+[Step 2] クラスパスの修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``terasoluna-gfw-parent`` の更新に伴い、 ``WebMvcAutoConfiguration`` と ``SpringBootServletInitializer`` のライブラリパスが変更となっているため以下のように修正してください。
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+``terasoluna-gfw-parent`` の更新に伴い、 ``WebMvcAutoConfiguration`` と ``SpringBootServletInitializer`` のクラスパスが変更となりました。
+具体的には以下のように修正してください。
 
 .. code-block:: java
 
@@ -218,10 +229,18 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
     }
     <!-- omitted -->
 
+
 [Step 3] SecurityAutoConfigurationクラスの除外対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``terasoluna-gfw-parent`` の更新に伴い、Spring Securityを利用する際、 ``SecurityAutoConfiguration`` が有効である場合にXMLで正しく定義していてもBean定義エラーとなります。
+**[手順が必要なケース]**
+
+Spring Securityを利用する場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+``terasoluna-gfw-parent`` の更新に伴い、 Spring SecurityのBean定義をXMLで正しく定義していても ``SecurityAutoConfiguration`` が有効となりBean定義エラーとなるバグが発生します。
+
 本事象を回避するために以下のように ``SecurityAutoConfiguration`` をexcludeしてください。
 
 .. code-block:: java
@@ -259,7 +278,13 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
 [Step 4] WebMvcMetricsAutoConfigurationクラスの除外対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``terasoluna-gfw-parent`` の更新に伴い、ヘルスチェックを利用している（ ``Spring Boot Actuator`` が有効である）場合、 ``CharacterEncodingFilter`` よりも先に ``WebMvcMetricsFilter`` が適用されてしまい正しくエンコードできない不具合が発生します。
+**[手順が必要なケース]**
+
+ヘルスチェックを利用する場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+``terasoluna-gfw-parent`` の更新に伴い、ヘルスチェックを利用している（ ``Spring Boot Actuator`` が有効である）場合、 ``CharacterEncodingFilter`` よりも先に ``WebMvcMetricsFilter`` が適用されてしまい正しくエンコードできないバグが発生します。
 本事象を回避するために以下のように ``WebMvcMetricsAutoConfiguration`` をexcludeしてください。
 
 .. code-block:: java
@@ -298,6 +323,12 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
 [Step 5] ActuatorのProduction-ready化に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+**[手順が必要なケース]**
+
+ヘルスチェックを利用する場合、この手順の適用は必須です。
+
+**[修正方法]**
+
 ``terasoluna-gfw-parent`` の更新に伴い、Actuatorのプロパティ定義が変更となりました。
 base-pathを変更する際は ``management.endpoints.web.base-path`` に設定してください。
 
@@ -330,8 +361,15 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
           show-details: ALWAYS                    <!-- ### 修正箇所 ### -->
     <!-- omitted -->
 
+
 [Step 6] ResourcePatternResolverの定義方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+Spring Cloud AWSを使用したS3内のAntパターンによるオブジェクト検索を利用する場合、この手順の適用は必須です。
+
+**[修正方法]**
 
 ``spring-cloud-dependencies`` の更新に伴い、S3内のAntパターンによるオブジェクト検索を行う際の ``ResourcePatternResolver`` の定義方法が変更となりました。
 以下のように ``resourcePatternResolver`` に対し ``PathMatchingSimpleStorageResourcePatternResolver`` でラップするよう修正してください。
@@ -354,7 +392,13 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
 [Step 7] CloudWatchMetricPropertiesの仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``spring-cloud-dependencies`` の更新に伴い、カスタムメトリクスの実装例で利用していた ``CloudWatchMetricProperties`` について、ライブラリパスやクラス名、取得できるプロパティの変更が発生しています。
+**[手順が必要なケース]**
+
+カスタムメトリクスの ``CloudWatchMetricProperties`` を利用する場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+``spring-cloud-dependencies`` の更新に伴い、カスタムメトリクスの実装例で利用していた ``CloudWatchMetricProperties`` について、クラスパスやクラス名、取得できるプロパティの変更が発生しています。
 アプリケーションのプロパティを取得することでも同様処理が可能なことからオンライン版クラウド拡張では ``CloudWatchMetricProperties`` の利用を廃止しました。
 これに伴い、カスタムメトリクスの実装例を以下のようにアプリケーションのプロパティから取得するよう修正しています。
 
@@ -395,10 +439,16 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
             <!-- omitted -->
 
 
-
-[Step 8] アーティファクト変更に伴うdependency定義の修正
+[Step 8] アーティファクトID変更に伴うdependency定義の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-``terasoluna-gfw-parent`` の更新に伴い、 ``spring-session`` のアーティファクトが変更となりました。
+
+**[手順が必要なケース]**
+
+Spring Sessionを利用する場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+``terasoluna-gfw-parent`` の更新に伴い、 ``spring-session`` のアーティファクトIDが変更となりました。
 具体的には以下のように修正してください。
 
 .. code-block:: xml
@@ -413,10 +463,16 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
     <!-- omitted -->
 
 
-[Step 9] Spring Securityとの併用で発生するタイムアウト検知不具合に対する修正
+[Step 9] Spring Securityとの併用で発生するタイムアウト検知のバグ修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``terasoluna-gfw-parent`` の更新に伴い、 ``spring-session-core`` の ``version`` が ``2.0.5.RELEASE`` へ更新されましたが、Spring Securityと併用した場合に セッションタイムアウトを検知できない不具合が発生します。
+**[手順が必要なケース]**
+
+Spring SessionとSpring Securityを併用する場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+``terasoluna-gfw-parent`` の更新に伴い、 ``spring-session-core`` の ``version`` が ``2.0.5.RELEASE`` へ更新されましたが、Spring Securityと併用した場合に セッションタイムアウトを検知できないバグが発生します。
 本事象を回避するため以下のように ``version`` を ``2.1.1.RELEASE`` に指定してください。
 
 .. code-block:: xml
@@ -434,6 +490,12 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
 
 [Step 10] spring-boot-starter-data-redisの依存ライブラリ変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+ ``spring-boot-starter-data-redis`` を利用している場合、この手順の適用は必須です。
+
+**[修正方法]**
 
 ``terasoluna-gfw-parent`` の更新に伴い、 セッション外部管理およびキャッシュの抽象化で定義する依存ライブラリが以下のように変更となります。
 
@@ -473,9 +535,14 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
     <!-- omitted -->
 
 
-
 [Step 11] Bean定義変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+キャッシュの抽象化を利用する場合、この手順の適用は必須です。
+
+**[修正方法]**
 
 ``terasoluna-gfw-parent`` の更新に伴い、 Redisを使用したキャッシュマネージャのBean定義が変更となりました。
 キャッシュマネージャを利用する際は以下のようにBean定義を修正してください。
@@ -508,6 +575,12 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
 [Step 12] キャッシュアノテーションのcacheNames属性の仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+**[手順が必要なケース]**
+
+キャッシュの抽象化を利用する場合、この手順の適用は必須です。
+
+**[修正方法]**
+
 ``terasoluna-gfw-parent`` の更新に伴い、 ``@CacheConfig`` の ``cacheNames`` 属性を利用した際のキャッシュデータにキープレフィックスが付与されるようになりました。
 例えば、以下のように ``@CacheConfig`` と ``@Cacheable`` を設定している場合、 キャッシュキーは ``members::member/【#customerNo】`` となります。
 
@@ -527,6 +600,12 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
 
 [Step 13] CrudRepositoryの仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+リポジトリクラスを ``CrudRepository`` のサブインタフェースとして実装する場合、この手順の適用は必須です。
+
+**[修正方法]**
 
 ``terasoluna-gfw-parent`` の更新に伴い、 ``CrudRepository`` の ``findOne`` メソッドが ``findById`` に変更となりました。
 この変更に伴い ``CrudRepository`` を継承しているクラスは以下のように修正する必要があります。
@@ -579,7 +658,7 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
     }
 
 
-``AccountShardKeyRepository`` の変更に伴い、シャーディングインタセプタークラス ``AccountShardInterceptor`` を以下のように修正する必要があります。
+``AccountShardKeyRepository`` の変更に伴い、シャーディングインターセプタクラス ``AccountShardInterceptor`` を以下のように修正する必要があります。
 
 .. code-block:: java
  
@@ -629,6 +708,12 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
 [Step 14] Spring Bootと互換性のあるversionに修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+**[手順が必要なケース]**
+
+DynamoDBを利用する場合、この手順の適用は必須です。
+
+**[修正方法]**
+
 ``terasoluna-gfw-parent`` の更新に伴い、 ``spring-data-dynamodb`` の ``version`` を ``5.0.3`` に変更する必要があります。
 
 .. code-block:: xml
@@ -645,6 +730,12 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
 
 [Step 15] Amazon SQSがサポートするJMSのversionに合わせた修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+Amazon SQSとSpring JMSを併用する場合、この手順の適用は必須です。
+
+**[修正方法]**
 
 ``terasoluna-gfw-parent`` の更新に伴い、 ``spring-jms`` の ``version`` が ``5.0.8.RELEASE`` に更新されます。
 しかし、オンライン版クラウド拡張で紹介しているAmazon SQSではJMS1.1までしかサポートしていないため、
