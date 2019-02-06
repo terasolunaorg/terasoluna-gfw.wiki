@@ -173,6 +173,8 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
 
 親プロジェクトのpomファイルについて ``spring-cloud-dependencies`` の ``version`` を ``Finchley.SR1`` に修正してください。
 
+*  (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
+
 .. code-block:: xml
 
     <!-- omitted -->
@@ -197,13 +199,12 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、 ``WebMvcAutoConfiguration`` と ``SpringBootServletInitializer`` のクラスパスが変更となりました。
+``TERASOLUNA Server Framework`` の更新に伴い、 ``WebMvcAutoConfiguration`` と ``SpringBootServletInitializer`` のクラスパスが変更となりました。
 具体的には以下のように修正してください。
 
 .. code-block:: java
 
     <!-- omitted -->
-    package com.example.xxx.app;
 
     import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
     import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
@@ -239,14 +240,13 @@ Spring Securityを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、 Spring SecurityのBean定義をXMLで正しく定義していても ``SecurityAutoConfiguration`` が有効となりBean定義エラーとなるバグが発生します。
+``TERASOLUNA Server Framework`` の更新に伴い、 Spring SecurityのBean定義をXMLで正しく定義していても ``SecurityAutoConfiguration`` が有効となりBean定義エラーとなるバグが発生します。
 
 本事象を回避するために以下のように ``SecurityAutoConfiguration`` をexcludeしてください。
 
 .. code-block:: java
 
     <!-- omitted -->
-    package com.example.xxx.app;
 
     import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
     import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
@@ -284,13 +284,12 @@ Spring Securityを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、ヘルスチェックを利用している（ ``Spring Boot Actuator`` が有効である）場合、 ``CharacterEncodingFilter`` よりも先に ``WebMvcMetricsFilter`` が適用されてしまい正しくエンコードできないバグが発生します。
+``TERASOLUNA Server Framework`` の更新に伴い、ヘルスチェックを利用している（ ``Spring Boot Actuator`` が有効である）場合、 ``CharacterEncodingFilter`` よりも先に ``WebMvcMetricsFilter`` が適用されてしまい正しくエンコードできないバグが発生します。
 本事象を回避するために以下のように ``WebMvcMetricsAutoConfiguration`` をexcludeしてください。
 
 .. code-block:: java
 
     <!-- omitted -->
-    package com.example.xxx.app;
 
     import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
     import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
@@ -329,8 +328,10 @@ Spring Securityを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、Actuatorのプロパティ定義が変更となりました。
+``TERASOLUNA Server Framework`` の更新に伴い、Actuatorのプロパティ定義が変更となりました。
 base-pathを変更する際は ``management.endpoints.web.base-path`` に設定してください。
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.xml``\)
 
 .. code-block:: properties
 
@@ -345,6 +346,8 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
     <!-- omitted -->
 
 「Spring Boot Actuatorの処理結果ステータス」で詳細情報を取得するために ``management.endpoint.health.show-details`` に ``ALWAYS`` を設定してください。
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.xml``\)
 
 .. code-block:: properties
 
@@ -448,8 +451,10 @@ Spring Sessionを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、 ``spring-session`` のアーティファクトIDが変更となりました。
+``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-session`` のアーティファクトIDが変更となりました。
 具体的には以下のように修正してください。
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
 
 .. code-block:: xml
 
@@ -472,8 +477,10 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、 ``spring-session-core`` の ``version`` が ``2.0.5.RELEASE`` へ更新されましたが、Spring Securityと併用した場合に セッションタイムアウトを検知できないバグが発生します。
+``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-session-core`` の ``version`` が ``2.0.5.RELEASE`` へ更新されましたが、Spring Securityと併用した場合に セッションタイムアウトを検知できないバグが発生します。
 本事象を回避するため以下のように ``version`` を ``2.1.1.RELEASE`` に指定してください。
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
 
 .. code-block:: xml
 
@@ -497,9 +504,11 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、 セッション外部管理およびキャッシュの抽象化で定義する依存ライブラリが以下のように変更となります。
+``TERASOLUNA Server Framework`` の更新に伴い、 セッション外部管理およびキャッシュの抽象化で定義する依存ライブラリが以下のように変更となります。
 
 セッション外部管理を利用する場合は以下のように修正してください。
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
 
 .. code-block:: xml
 
@@ -518,6 +527,8 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
 
 
 キャッシュの抽象化を利用する場合は以下のように修正してください。（または上記と同様でも動作します。）
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
 
 .. code-block:: xml
 
@@ -544,8 +555,10 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、 Redisを使用したキャッシュマネージャのBean定義が変更となりました。
+``TERASOLUNA Server Framework`` の更新に伴い、 Redisを使用したキャッシュマネージャのBean定義が変更となりました。
 キャッシュマネージャを利用する際は以下のようにBean定義を修正してください。
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/functionaltest-env.xml``\)
 
 .. code-block:: xml
 
@@ -561,6 +574,8 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
     <!-- omitted -->
 
 また、上記修正に伴いプロパティ(yml)に以下を追加してください。
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.xml``\)
 
 .. code-block:: properties
 
@@ -581,7 +596,7 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、 ``@CacheConfig`` の ``cacheNames`` 属性を利用した際のキャッシュデータにキープレフィックスが付与されるようになりました。
+``TERASOLUNA Server Framework`` の更新に伴い、 ``@CacheConfig`` の ``cacheNames`` 属性を利用した際のキャッシュデータにキープレフィックスが付与されるようになりました。
 例えば、以下のように ``@CacheConfig`` と ``@Cacheable`` を設定している場合、 キャッシュキーは ``members::member/【#customerNo】`` となります。
 
 .. code-block:: java
@@ -607,12 +622,10 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、 ``CrudRepository`` の ``findOne`` メソッドが ``findById`` に変更となりました。
+``TERASOLUNA Server Framework`` の更新に伴い、 ``CrudRepository`` の ``findOne`` メソッドが ``findById`` に変更となりました。
 この変更に伴い ``CrudRepository`` を継承しているクラスは以下のように修正する必要があります。
 
 .. code-block:: java
-
-    package com.example.xxx.domain.common.shard.repository;
 
     import org.socialsignin.spring.data.dynamodb.repository.EnableScan;
     import org.springframework.data.repository.CrudRepository;
@@ -714,7 +727,9 @@ DynamoDBを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、 ``spring-data-dynamodb`` の ``version`` を ``5.0.3`` に変更する必要があります。
+``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-data-dynamodb`` の ``version`` を ``5.0.3`` に変更する必要があります。
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
 
 .. code-block:: xml
 
@@ -737,9 +752,11 @@ Amazon SQSとSpring JMSを併用する場合、この手順の適用は必須で
 
 **[修正方法]**
 
-``terasoluna-gfw-parent`` の更新に伴い、 ``spring-jms`` の ``version`` が ``5.0.8.RELEASE`` に更新されます。
+``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-jms`` の ``version`` が ``5.0.8.RELEASE`` に更新されます。
 しかし、オンライン版クラウド拡張で紹介しているAmazon SQSではJMS1.1までしかサポートしていないため、
 ``spring-jms`` の ``version`` を ``4.3.14.RELEASE`` に指定する必要があります。
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
 
 .. code-block:: xml
 
