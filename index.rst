@@ -11,6 +11,7 @@ Contents:
     Migration-Guide-5.4.1_ja
     Migration-Guide-5.4.1_en
     Migration-Guide-5.3.2_ja
+    Migration-Guide-5.3.2_en
     Migration-Guide-5.3.1_ja
     Migration-Guide-5.3.1_en
     Migration-Guide-5.3.0_ja
