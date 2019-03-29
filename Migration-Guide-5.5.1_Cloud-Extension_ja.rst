@@ -1,4 +1,4 @@
-5.4.1から5.5.0への移行ガイド
+5.4.1から5.5.1への移行ガイド
 =====================================
 
 .. only:: html
@@ -7,27 +7,27 @@
     :depth: 2
     :local:
 
-.. __migration_overview_1.1.0_cloud_extension:
+.. __migration_overview_1.1.1_cloud_extension:
 
-オンライン版クラウド拡張1.0.1から1.1.0への変更
+オンライン版クラウド拡張1.0.1から1.1.1への変更
 --------------------------------------------------------------------------------
 
-5.5.0への変更に伴い、オンライン版クラウド拡張が1.0.1から1.1.0へと変更となりました。
+5.5.1への変更に伴い、オンライン版クラウド拡張が1.0.1から1.1.1へと変更となりました。
 
 主な変更点は以下の通りです。
 
 
-* spring-cloud-dependenciesをFinchley.SR1へ更新
+* spring-cloud-dependenciesをGreenwich.RELEASEへ更新
 
 .. update_spring_cloud_dependencies:
 
 
-spring-cloud-dependenciesをFinchley.SR1へ更新
+spring-cloud-dependenciesをGreenwich.RELEASEへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-spring-cloud-dependenciesをFinchley.SR1に更新しました。
+spring-cloud-dependenciesをGreenwich.RELEASEに更新しました。
 
 
-オンライン版クラウド拡張1.0.1から1.1.0への移行手順
+オンライン版クラウド拡張1.0.1から1.1.1への移行手順
 --------------------------------------------------------------------------------
 
 移行手順は、以下の通りです。
@@ -73,7 +73,16 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
       - WebMvcMetricsAutoConfigurationクラスの除外対応
       - **Required by case**
     * - 5.
+      - ManagementWebSecurityAutoConfigurationクラスの除外対応
+      - **Required by case**
+    * - 6.
       - ActuatorのProduction-ready化に伴う修正
+      - **Required by case**
+    * - 7.
+      - XMLによるBean定義の上書きを許容する対応
+      - **Required**
+    * - 8.
+      - 使用が非推奨となったHibernate Validatorのアノテーションに対する修正
       - **Required by case**
 
 **[Spring Cloud AWS]**
@@ -86,28 +95,14 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
     * - ステップ
       - 手順
       - Your Projects
-    * - 6.
+    * - 9.
       - ResourcePatternResolverの定義方法変更に伴う修正
       - **Required by case**
-    * - 7.
+    * - 10.
       - CloudWatchMetricPropertiesの仕様変更に伴う修正
       - **Required by case**
-
-**[Spring Session]**
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.75\linewidth}|p{0.15\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 10 75 15
-
-    * - ステップ
-      - 手順
-      - Your Projects
-    * - 8.
-      - アーティファクトID変更に伴うdependency定義の修正
-      - **Required by case**
-    * - 9.
-      - Spring Securityとの併用で発生するタイムアウト検知のバグ修正
+    * - 11.
+      - ContextStackAutoConfigurationの仕様変更に伴う修正
       - **Required by case**
 
 **[Spring Data]**
@@ -120,16 +115,16 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
     * - ステップ
       - 手順
       - Your Projects
-    * - 10.
+    * - 12.
       - spring-boot-starter-data-redisの依存ライブラリ変更に伴う修正
       - **Required by case**
-    * - 11.
+    * - 13.
       - Bean定義変更に伴う修正
       - **Required by case**
-    * - 12.
+    * - 14.
       - cacheNamesアノテーションの仕様変更に伴う修正
       - **Required by case**
-    * - 13.
+    * - 15.
       - CrudRepositoryの仕様変更に伴う修正
       - **Required by case**
 
@@ -143,7 +138,7 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
     * - ステップ
       - 手順
       - Your Projects
-    * - 14.
+    * - 16.
       - Spring Bootと互換性のあるversionに修正
       - **Required by case**
 
@@ -157,7 +152,7 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
     * - ステップ
       - 手順
       - Your Projects
-    * - 15.
+    * - 17.
       - Amazon SQSがサポートするJMSのversionに合わせた修正
       - **Required by case**
 
@@ -171,7 +166,7 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
 
 **[修正方法]**
 
-親プロジェクトのpomファイルについて ``spring-cloud-dependencies`` の ``version`` を ``Finchley.SR1`` に修正してください。
+親プロジェクトのpomファイルについて ``spring-cloud-dependencies`` の ``version`` を ``Greenwich.RELEASE`` に修正してください。
 
 *  (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
 
@@ -182,7 +177,7 @@ spring-cloud-dependenciesをFinchley.SR1に更新しました。
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-dependencies</artifactId>
-            <version>Finchley.SR1</version>                    <!-- ### 修正箇所 ### -->
+            <version>Greenwich.RELEASE</version>                    <!-- ### 修正箇所 ### -->
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -306,7 +301,7 @@ Spring Securityを利用する場合、この手順の適用は必須です。
 
     @EnableAutoConfiguration(exclude = { DataSourceAutoConfiguration.class,
                                           JmxAutoConfiguration.class, WebMvcAutoConfiguration.class,
-                                          SecurityAutoConfiguration.class, WebMvcMetricsAutoConfiguration })                    <!-- ### 修正箇所 ### -->
+                                          SecurityAutoConfiguration.class, WebMvcMetricsAutoConfiguration.class })                    <!-- ### 修正箇所 ### -->
 
     public class Bootstrap extends SpringBootServletInitializer {
 
@@ -319,7 +314,53 @@ Spring Securityを利用する場合、この手順の適用は必須です。
     <!-- omitted -->
 
 
-[Step 5] ActuatorのProduction-ready化に伴う修正
+[Step 5] ManagementWebSecurityAutoConfigurationクラスの除外対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+Spring Securityを利用する場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+``TERASOLUNA Server Framework`` の更新に伴い、 Spring SecurityのBean定義をXMLで正しく定義していても ``ManagementWebSecurityAutoConfiguration`` が有効となりBean定義エラーとなるバグが発生します。
+本事象を回避するために以下のように ``ManagementWebSecurityAutoConfiguration`` をexcludeしてください。
+
+.. code-block:: java
+
+    <!-- omitted -->
+
+    import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+    import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
+    import org.springframework.boot.autoconfigure.jmx.JmxAutoConfiguration;
+    import org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration;
+    import org.springframework.boot.builder.SpringApplicationBuilder;
+    import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
+    import org.springframework.context.annotation.ImportResource;
+    import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
+    import org.springframework.boot.actuate.autoconfigure.metrics.web.servlet.WebMvcMetricsAutoConfiguration;
+    import org.springframework.boot.actuate.autoconfigure.security.servlet.ManagementWebSecurityAutoConfiguration;                    <!-- ### 修正箇所 ### -->
+
+    @ImportResource({ "classpath*:META-INF/spring/applicationContext.xml", "classpath*:META-INF/spring/spring-security.xml",
+                      "classpath*:/META-INF/spring/spring-mvc.xml"})
+
+    @EnableAutoConfiguration(exclude = { DataSourceAutoConfiguration.class,
+                                          JmxAutoConfiguration.class, WebMvcAutoConfiguration.class,
+                                          SecurityAutoConfiguration.class, WebMvcMetricsAutoConfiguration.class,
+                                          ManagementWebSecurityAutoConfiguration.class })                    <!-- ### 修正箇所 ### -->
+
+    public class Bootstrap extends SpringBootServletInitializer {
+
+        @Override
+        protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
+            setRegisterErrorPageFilter(false);
+            return application.sources(Bootstrap.class);
+        }
+    }
+    <!-- omitted -->
+
+
+[Step 6] ActuatorのProduction-ready化に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -331,7 +372,7 @@ Spring Securityを利用する場合、この手順の適用は必須です。
 ``TERASOLUNA Server Framework`` の更新に伴い、Actuatorのプロパティ定義が変更となりました。
 base-pathを変更する際は ``management.endpoints.web.base-path`` に設定してください。
 
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.xml``\)
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.yml``\)
 
 .. code-block:: properties
 
@@ -347,7 +388,7 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
 
 「Spring Boot Actuatorの処理結果ステータス」で詳細情報を取得するために ``management.endpoint.health.show-details`` に ``ALWAYS`` を設定してください。
 
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.xml``\)
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.yml``\)
 
 .. code-block:: properties
 
@@ -365,7 +406,51 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
     <!-- omitted -->
 
 
-[Step 6] ResourcePatternResolverの定義方法変更に伴う修正
+[Step 7] XMLによるBean定義の上書きを許容する対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+``TERASOLUNA Server Framework`` の更新に伴い、AutoConfigurationで自動生成されるBeanに対しXML等で定義したBeanで上書きを許容する設定が必要となりました。
+これに伴い、 ``spring.main.allow-bean-definition-overriding=true`` の設定を追加してください。
+
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.yml``\)
+
+.. code-block:: properties
+
+    <!-- omitted -->
+    spring:
+      main:
+        allow-bean-definition-overriding: true                    <!-- ### 修正箇所 ### -->
+    <!-- omitted -->
+
+
+[Step 8] 使用が非推奨となったHibernate Validatorのアノテーションに対する修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+``org.hibernate.validator.constraints`` のアノテーション ``@Email`` 、 ``@NotBlank`` 、 ``@NotEmpty`` を利用している場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+``TERASOLUNA Server Framework`` の更新に伴い、``org.hibernate.validator.constraints`` のアノテーション ``@Email`` 、 ``@NotBlank`` 、 ``@NotEmpty`` の使用が非推奨となりました。
+これらを使用する場合は ``javax.validation.constraints`` のアノテーションを使用するよう修正してください。
+
+.. code-block:: java
+
+    <!-- omitted -->
+    import javax.validation.constraints.Email;                    <!-- ### 追加箇所ここから ### -->
+    import javax.validation.constraints.NotBlank;                    <!-- ### 追加箇所ここから ### -->
+    import javax.validation.constraints.NotEmpty;                    <!-- ### 追加箇所ここから ### -->
+    <!-- omitted -->
+
+
+[Step 9] ResourcePatternResolverの定義方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -392,7 +477,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
     <!-- omitted -->
 
 
-[Step 7] CloudWatchMetricPropertiesの仕様変更に伴う修正
+[Step 10] CloudWatchMetricPropertiesの仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -442,60 +527,31 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
             <!-- omitted -->
 
 
-[Step 8] アーティファクトID変更に伴うdependency定義の修正
+[Step 11] ContextStackAutoConfigurationの仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
 
-Spring Sessionを利用する場合、この手順の適用は必須です。
+``ContextStackAutoConfiguration`` を利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-session`` のアーティファクトIDが変更となりました。
-具体的には以下のように修正してください。
+``spring-cloud-dependencies`` の更新に伴い、 ``ContextStackAutoConfiguration`` に定義されているAWS CloudFormationのスタック名自動検出を無効化するための設定条件が変更となりました。
+これに伴い、動作環境に関わらず ``cloud.aws.stack.auto=false`` の設定を追加してください。
 
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.yml``\)
 
-.. code-block:: xml
+.. code-block:: properties
 
     <!-- omitted -->
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework.session</groupId>
-            <artifactId>spring-session-core</artifactId>                    <!-- ### 修正箇所 ### -->
-        </dependency>
-    </dependencies>
+    cloud:
+      aws:
+        stack:
+          auto: false                    <!-- ### 修正箇所 ### -->
     <!-- omitted -->
 
 
-[Step 9] Spring Securityとの併用で発生するタイムアウト検知のバグ修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-**[手順が必要なケース]**
-
-Spring SessionとSpring Securityを併用する場合、この手順の適用は必須です。
-
-**[修正方法]**
-
-``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-session-core`` の ``version`` が ``2.0.5.RELEASE`` へ更新されましたが、Spring Securityと併用した場合に セッションタイムアウトを検知できないバグが発生します。
-本事象を回避するため以下のように ``version`` を ``2.1.1.RELEASE`` に指定してください。
-
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
-
-.. code-block:: xml
-
-    <!-- omitted -->
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework.session</groupId>
-            <artifactId>spring-session-core</artifactId>
-            <version>2.1.1.RELEASE</version>                    <!-- ### 修正箇所 ### -->
-        </dependency>
-    </dependencies>
-    <!-- omitted -->
-
-
-[Step 10] spring-boot-starter-data-redisの依存ライブラリ変更に伴う修正
+[Step 12] spring-boot-starter-data-redisの依存ライブラリ変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -546,7 +602,7 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
     <!-- omitted -->
 
 
-[Step 11] Bean定義変更に伴う修正
+[Step 13] Bean定義変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -575,7 +631,7 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
 
 また、上記修正に伴いプロパティ(yml)に以下を追加してください。
 
-* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.xml``\)
+* (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.yml``\)
 
 .. code-block:: properties
 
@@ -587,7 +643,7 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
     <!-- omitted -->
 
 
-[Step 12] キャッシュアノテーションのcacheNames属性の仕様変更に伴う修正
+[Step 14] キャッシュアノテーションのcacheNames属性の仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -613,7 +669,7 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
     }
 
 
-[Step 13] CrudRepositoryの仕様変更に伴う修正
+[Step 15] CrudRepositoryの仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -674,7 +730,7 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
 ``AccountShardKeyRepository`` の変更に伴い、シャーディングインターセプタクラス ``AccountShardInterceptor`` を以下のように修正する必要があります。
 
 .. code-block:: java
- 
+
     // omitted...
     public class AccountShardInterceptor implements MethodInterceptor, InitializingBean {
 
@@ -697,13 +753,13 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
 ``ShardingAccount`` の変更に伴い、サービスクラス ``MemberRegisterServiceImpl`` を以下のように修正する必要があります。
 
 .. code-block:: java
- 
+
     @Service
     public class MemberRegisterServiceImpl implements MemberRegisterService {
       // omitted...
       @Inject
       private ShardKeyResolver shardKeyResolver;
- 
+
       @Override
       @Transactional
       public Member register(Member member) {
@@ -718,7 +774,7 @@ Spring SessionとSpring Securityを併用する場合、この手順の適用は
     }
 
 
-[Step 14] Spring Bootと互換性のあるversionに修正
+[Step 16] Spring Bootと互換性のあるversionに修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -727,7 +783,7 @@ DynamoDBを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-data-dynamodb`` の ``version`` を ``5.0.3`` に変更する必要があります。
+``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-data-dynamodb`` の ``version`` を ``5.0.4`` に変更する必要があります。
 
 * (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
 
@@ -737,13 +793,13 @@ DynamoDBを利用する場合、この手順の適用は必須です。
     <dependency>
         <groupId>com.github.derjust</groupId>
         <artifactId>spring-data-dynamodb</artifactId>
-        <version>5.0.3</version>                    <!-- ### 修正箇所 ### -->
+        <version>5.0.4</version>                    <!-- ### 修正箇所 ### -->
     </dependency>
     <!-- omitted -->
 
 
 
-[Step 15] Amazon SQSがサポートするJMSのversionに合わせた修正
+[Step 17] Amazon SQSがサポートするJMSのversionに合わせた修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -752,9 +808,10 @@ Amazon SQSとSpring JMSを併用する場合、この手順の適用は必須で
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-jms`` の ``version`` が ``5.0.8.RELEASE`` に更新されます。
+``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-jms`` の ``version`` が ``5.1.3.RELEASE`` に更新されます。
 しかし、オンライン版クラウド拡張で紹介しているAmazon SQSではJMS1.1までしかサポートしていないため、
-``spring-jms`` の ``version`` を ``4.3.14.RELEASE`` に指定する必要があります。
+``spring-jms`` の ``version`` を ``4.3.21.RELEASE`` に、
+``amazon-sqs-java-messaging-lib`` の ``version`` を ``1.0.4`` に指定する必要があります。
 
 * (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
 
@@ -765,13 +822,12 @@ Amazon SQSとSpring JMSを併用する場合、この手順の適用は必須で
          <dependency>
              <groupId>org.springframework</groupId>
              <artifactId>spring-jms</artifactId>
-             <version>4.3.14.RELEASE</version>                    <!-- ### 修正箇所 ### -->
+             <version>4.3.21.RELEASE</version>                    <!-- ### 修正箇所 ### -->
          </dependency>
          <dependency>
              <groupId>com.amazonaws</groupId>
              <artifactId>amazon-sqs-java-messaging-lib</artifactId>
-             <version>1.0.1</version>
+             <version>1.0.4</version>                    <!-- ### 修正箇所 ### -->
          </dependency>
      </dependencies>
     <!-- omitted -->
-
