@@ -509,19 +509,12 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 
 JasperReportsを継続して使用するためには、上記に相当するクラスを独自に実装する必要があります。
 
-なお、\ `Spring Framework 4.3.14.RELEASE <https://github.com/spring-projects/spring-framework/tree/v4.3.14.RELEASE>`_\で提供される
-以下のパッケージのファイル（Spring FrameworkとJasperReportsの連携クラス）をコピーしてプロジェクト上に配置することで、CSVファイルの出力が可能であることを確認しています。
+なお推奨はいたしませんが、\ `Spring Framework 4.3.14.RELEASE <https://github.com/spring-projects/spring-framework/tree/v4.3.14.RELEASE>`_\で提供される
+上記のパッケージのソースコードをコピーしてプロジェクト上に配置することで、今まで通りJasperReportsを利用できることを確認しています。
+（検証ではCSVファイルのダウンロードができることを確認しています。）
 
-* `org.springframework.ui.jasperreports`
-* `org.springframework.web.servlet.view.jasperreports`
-
-ただし、2点目の方法は、Spring Frameworkとして動作の保障はされていない為、推奨はしていません。
-
-2点目を選択する場合は、プロジェクトチームの責任の下、十分な回帰試験を実施するようお願いいたします。
-
-また、Spring Frameworkで提供されるクラスのライセンスは、Apache License 2.0となっています。
-
-コピーして使用する場合は、ライセンス規約を遵守した使用を行うようにお願いいたします。
+移行に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施するようお願いいたします。
+また、Spring Frameworkのソースコードを流用される場合は、ソフトウェアライセンスに基づき適切な対応を行ってください。
 
 
 5.5.0用のAppendix
