@@ -172,7 +172,7 @@ Hibernate ORMを5.2.17へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - .
-      - 
+      - Spring Framework 5よりJasperReportsがサポートされなくなったことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -487,6 +487,35 @@ spring-security.xmlの定義を以下のように修正する。
 データベースでは適宜カラムサイズを変更する必要がある。
 
 詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.5.0.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
+
+
+[Step X] Spring Framework 5よりJasperReportsがサポートされなくなったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 5よりJasperReportsがサポートされなくなりました。
+
+以下のパッケージのクラス（Spring FrameworkとJasperReportsの連携クラス）が削除されたため、これらを利用しているプロジェクトがコンパイルエラーとなります。
+
+* `org.springframework.ui.jasperreports`
+* `org.springframework.web.servlet.view.jasperreports`
+
+JasperReportsを継続して使用するためには、上記に相当するクラスを独自に実装する必要があります。
+
+**[手順が必要なケース]**
+
+\ ``JasperReportsCsvView``\等のSpring FrameworkとJasperReportsとの連携クラスを使用している場合。
+
+**[修正方法]**
+
+JasperReportsを継続して使用するためには、上記に相当するクラスを独自に実装する必要があります。
+
+なお推奨はいたしませんが、\ `Spring Framework 4.3.14.RELEASE <https://github.com/spring-projects/spring-framework/tree/v4.3.14.RELEASE>`_\で提供される
+上記のパッケージのソースコードをコピーしてプロジェクト上に配置することで、今まで通りJasperReportsを利用できることを確認しています。
+（検証ではCSVファイルのダウンロードができることを確認しています。）
+
+移行に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施するようお願いいたします。
+また、Spring Frameworkのソースコードを流用される場合は、ソフトウェアライセンスに基づき適切な対応を行ってください。
+
 
 5.5.0用のAppendix
 --------------------------------------------------------------------------------
