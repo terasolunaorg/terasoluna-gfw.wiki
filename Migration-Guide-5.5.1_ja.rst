@@ -14,6 +14,7 @@
 
 
 * 依存関係の管理をSpring Bootが提供するspring-boot-dependenciesで行うよう変更
+* Java SE 7がサポート対象外となり、新規にJava SE 11のサポートを開始
 * Spring Frameworkを5.1.4へ更新
 * Spring Securityを5.1.3へ更新
 * MyBatisを3.5.0へ更新
@@ -22,6 +23,7 @@
 * ブランクプロジェクトの変更
 
 .. migration_overview_5.5.1_spring_io:
+.. migration_overview_5.5.1_java_support
 .. migration_overview_5.5.1_spring_fw:
 .. migration_overview_5.5.1_spring_security:
 .. migration_overview_5.5.1_mybatis:
@@ -37,6 +39,14 @@
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 依存関係の管理をSpring IO Platformから、Spring Bootが提供するspring-boot-dependenciesで行うよう変更しました。
 spring-boot-dependenciesは2.1.2.RELEASEを利用します。
+
+
+.. _migration_overview_5.5.1_java_support:
+
+Java SE 7がサポート対象外となり、新規にJava SE 11のサポートを開始
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Java SE 7がサポート対象外となり、互換性が考慮されなくなりました。
+また、新規にJava SE 11のサポートを開始しました。
 
 
 .. _migration_overview_5.5.1_spring_fw:
