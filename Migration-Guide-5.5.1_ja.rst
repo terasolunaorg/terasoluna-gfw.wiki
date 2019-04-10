@@ -210,6 +210,7 @@ Hibernate ORMを5.3.7へ更新
 [Step 1] 依存ライブラリを更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。
+以下に、この手順により更新される代表的な依存ライブラリを示します。
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
