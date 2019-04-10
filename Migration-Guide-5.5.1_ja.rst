@@ -218,7 +218,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - 4.3.14.RELEASE
       - **5.1.4.RELEASE**
       -
-    * - Spring Data Commons
+    * - Spring Data
       - 1.13.7.RELEASE
       - **2.1.4.RELEASE**
       -
@@ -234,51 +234,50 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - 3.4.5
       - **3.5.0**
       -
+    * - MyBatis Spring
+      - 1.3.1
+      - **2.0.0**
+      -
     * - Hibernate ORM
       - 5.0.12.Final
       - **5.3.7.Final**
       -
-    * - Spring Data JPA
-      - 1.11.7.RELEASE
-      - **2.1.4.RELEASE**
-      -
-    * - AspectJ
-      - 1.8.10
-      - **1.9.2**
-      -
-    * - Logback
-      - 1.1.11
-      - **1.2.3**
+    * - Hibernate Validator
+      - 5.3.5.Final
+      - **6.0.14.Final**
       -
     * - Jackson
       - 2.8.10
       - **2.9.8**
       -
-    * - Hibernate Validator
-      - 5.3.5.Final
-      - **6.0.13.Final**
-      -
-    * - Apache Commons Lang
-      - 3.5
-      - **3.8.1**
-      -
     * - Dozer
       - 5.5.1
       - **6.4.1**
       -
-    * - Jadira Usertype
-      - 5.0.0.GA
-      - **6.0.1.GA**
+    * - Joda Time
+      - 2.9.9
+      - **2.10.1**
       -
-    * - Tiles
-      - 3.0.7
-      - *3.0.8**
+    * - OpenPDF
+      - \-
+      - **1.0.5**
+      - Added
+    * - Apache POI
+      - 3.15
+      - **3.17**
+      -
+    * - Apache HttpClient
+      - 4.5.3
+      - **4.5.6**
       -
     * - Guava
       - 20
       - **27.0.1-jre**
       -
-
+    * - Lombok
+      - 1.16.18
+      - **1.18.4**
+      -
 
 **[手順が必要なケース]**
 
