@@ -13,7 +13,7 @@
 5.5.1での主な変更点は以下の通りです。
 
 
-* Spring IO Platformからspring-boot-dependenciesへ依存関係を変更
+* 依存関係の管理をSpring Bootが提供するspring-boot-dependenciesで行うよう変更
 * Spring Frameworkを5.1.4へ更新
 * Spring Securityを5.1.3へ更新
 * MyBatisを3.5.0へ更新
@@ -33,9 +33,9 @@
 
 .. _migration_overview_5.5.1_spring_io:
 
-Spring IO Platformからspring-boot-dependenciesへ依存関係を変更
+依存関係の管理をSpring Bootが提供するspring-boot-dependenciesで行うよう変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.5.1から、Spring IO Platformからspring-boot-dependenciesへ依存関係を変更しました。
+依存関係の管理をSpring IO Platformから、Spring Bootが提供するspring-boot-dependenciesで行うよう変更しました。
 spring-boot-dependenciesは2.1.2.RELEASEを利用します。
 
 
