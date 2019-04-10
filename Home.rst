@@ -4,7 +4,7 @@ Migrating Guide
 5.x
 --------------------------------------------------------------------------------
 
-* 5.4.1 to 5.5.0 (English (Coming Soon) / `Japanese <Migration-Guide-5.5.0_ja>`__)
+* 5.4.1 to 5.5.1 (English (Coming Soon) / `Japanese <Migration-Guide-5.5.1_ja>`__)
 * 5.3.1 to 5.4.1 (`English <Migration-Guide-5.4.1_en>`__ / `Japanese <Migration-Guide-5.4.1_ja>`__)
 * 5.3.1 to 5.3.2 (`English <Migration-Guide-5.3.2_en>`__ / `Japanese <Migration-Guide-5.3.2_ja>`__)
 * 5.3.0 to 5.3.1 (`English <Migration-Guide-5.3.1_en>`__ / `Japanese <Migration-Guide-5.3.1_ja>`__)
