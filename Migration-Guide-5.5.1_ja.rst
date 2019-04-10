@@ -187,6 +187,11 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - X.
+      - アップロードファイルのサイズ超過時に発生する例外が変更されたことに伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Security]**
 
@@ -539,6 +544,63 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 
 移行に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施するようお願いいたします。
 また、Spring Frameworkのソースコードを流用される場合は、ソフトウェアライセンスに基づき適切な対応を行ってください。
+
+
+[Step X] アップロードファイルのサイズ超過時に発生する例外が変更されたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Spring 5.0より一部のアプリケーションサーバ(TomcatやWebLogic等)で、アップロードされたファイルやマルチパートのリクエストが指定サイズを超過した場合に\ ``MultipartException``\のサブクラスの\ ``MaxUploadSizeExceededException``\がスローされるようになりました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースと一致する場合は、次の実装を行ってください。
+
+* \ ``MaxUploadSizeExceededException``\が発生するアプリケーションサーバを使用しており、サイズ超過とその他の例外を区別する必要がある。
+
+**[実装方法]**
+
+\ ``MaxUploadSizeExceededException``\の例外ハンドリングを既存の\ ``MultipartException``\の例外ハンドリングの前に追加してください。
+
+* \ ``MiltipartFilter``\使用時の実装例
+
+.. code-block:: xml
+
+    <!-- ### 追加箇所 開始 ### -->
+    <error-page>
+        <exception-type>org.springframework.web.multipart.MaxUploadSizeExceededException</exception-type>
+        <location>/WEB-INF/views/common/error/fileUploadSizeOverError.jsp</location>
+    </error-page>
+    <!-- ### 追加箇所 終了 ### -->
+
+    <error-page>
+        <exception-type>org.springframework.web.multipart.MultipartException</exception-type>
+        <location>/WEB-INF/views/common/error/fileUploadError.jsp</location>
+    </error-page>
+
+
+* \ ``MiltipartFilter``\を使用しない場合の実装例
+
+.. code-block:: xml
+
+    <bean class="org.terasoluna.gfw.web.exception.SystemExceptionResolver">
+        <!-- omitted -->
+        <property name="exceptionMappings">
+            <map>
+                <!-- omitted -->
+                <entry key="MaxUploadSizeExceededException"
+                       value="common/error/fileUploadSizeOverError" />  <!-- ### 追加箇所 ### -->
+                <entry key="MultipartException"
+                       value="common/error/fileUploadError" />
+            </map>
+        </property>
+        <property name="statusCodes">
+            <map>
+                <!-- omitted -->
+                <entry key="common/error/fileUploadSizeOverError" value="400" />  <!-- ### 追加箇所 ### -->
+                <entry key="common/error/fileUploadError" value="400" />
+            </map>
+        </property>
+        <!-- omitted -->
+    </bean>
 
 
 [Step X] Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
