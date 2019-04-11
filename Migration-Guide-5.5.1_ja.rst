@@ -289,10 +289,6 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - 1.16.18
       - **1.18.4**
       -
-    * - Selenium
-      - 2.53.1
-      - **3.14.0**
-      -
 
 **[手順が必要なケース]**
 
