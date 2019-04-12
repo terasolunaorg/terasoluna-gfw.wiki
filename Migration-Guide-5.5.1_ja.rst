@@ -1015,3 +1015,159 @@ Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\�
     }
 
 
+[Step X] Dozerバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+TERASOLUNA Server Framework for Javaでは5.5.1から、サポートするDozerのバージョンを5.5.1から6.4.1にバージョンアップしました。
+
+上記に伴い、本ガイドラインで解説しているコードをマイグレーションするに当たって必要な手順は以下になります。
+
+なお、より理解を深めるためには、\ `DozerのGitHubで公開されているマイグレーションページ <https://github.com/DozerMapper/dozer/tree/6.4.1/docs/asciidoc/migration>`_\を合わせて参照してください。
+
+パッケージ構成変更に伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Dozer 5.5.1からDozer 6.4.1の間で、以下のようにパッケージ構成が変更されました。
+
+Dozer 6.1.0より、dozer-springのパッケージ構成が変更されました。
+
+\ ``org.dozer.spring``\　⇒　\ ``com.github.dozermapper.spring``\
+
+Dozer 6.3.0より、dozer-coreのパッケージ構成が変更されました。
+
+\ ``org.dozer``\　⇒　\ ``com.github.dozermapper.core``\
+
+変更前のパッケージに格納されていたクラスを利用している場合、変更後のクラスを利用するように修正する必要があります。
+
+DozerBeanMapperの非推奨化に伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Dozer 6.1.0より、\ ``DozerBeanMapper``\は非推奨となりました。
+
+\ ``DozerBeanMapper``\を利用して\ ``Mapper``\インスタンスを作成している場合、\ ``DozerBeanMapperBuilder``\を利用するように変更してください。
+
+【修正前】
+
+.. code-block:: java
+
+    import org.dozer.DozerBeanMapper;
+    import org.dozer.Mapper;
+    
+    Mapper mapper = new DozerBeanMapper();
+
+【修正後】
+
+.. code-block:: java
+
+    import com.github.dozermapper.core.DozerBeanMapperBuilder;
+    import com.github.dozermapper.core.Mapper;
+    
+    Mapper mapper = DozerBeanMapperBuilder.buildDefault();
+
+XSDの定義方法の変更に伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Dozer 6.1.0より、XSDの定義方法が変更されました。
+
+マッピング定義XMLファイル(``src/main/resources/META-INF/dozer/(任意の値)-mapping.xml``)を作成している場合、修正が必要です。
+
+【修正前】
+
+.. code-block:: xml
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <mappings xmlns="http://dozer.sourceforge.net"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://dozer.sourceforge.net http://dozer.sourceforge.net/schema/beanmapping.xsd"> <!-- ### 修正箇所 ### -->
+    <!-- omitted -->
+
+【修正後】
+
+.. code-block:: xml
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <mappings xmlns="http://dozermapper.github.io/schema/bean-mapping"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://dozermapper.github.io/schema/bean-mapping https://dozermapper.github.io/schema/bean-mapping.xsd"> <!-- ### 修正箇所 ### -->
+    <!-- omitted -->
+
+マッピング定義ファイルの解析にJAXBが使われるようになったことに伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Dozer 6.3.0から、マッピング定義ファイルの解析にデフォルトでJAXBが使われるようになりました。
+
+これにより、Dozer 6.2.0以前では無視されていたマッピング定義XMLファイルのコンテンツ部の両端に存在する改行コードは、Dozer 6.3.0以降では値として読み取られるようになりました。
+
+マッピング定義XMLファイルのコンテンツ部の両端に改行コードが存在する場合、指定されたフィールド名が正しく認識されない等の不具合が生じる可能性があります。
+
+JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Dozer 6.4.0より、JSR-310 Date and Time APIが提供する以下のクラスのマッピングがサポートされました。
+
+* \ ``java.time.LocalDate``\
+* \ ``java.time.LocalTime``\
+* \ ``java.time.LocalDateTime``\
+* \ ``java.time.OffsetTime``\
+* \ ``java.time.OffsetDateTime``\
+* \ ``java.time.ZonedDateTime``\
+
+上記のクラスをマッピングするためにカスタムコンバーターを作成している場合、不要になります。
+
+単方向マッピングのバグが修正されたことに伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Dozer 6.1.0以前では、同名フィールドは\ ``<mapping>``\タグの\ ``type``\属性に\ ``one-way``\を付与しても正常に単方向マッピングとならず、逆方向でもマッピングされるバグが存在します。
+TERASOLUNA Server Framework for Java 5.4.X以前はDozer 6.1.0以前のバージョンを使用しているため、バグの影響を受けていました。
+
+具体的には、\ ``<mapping>``\タグの\ ``type``\属性に\ ``one-way``\を付与した場合、フィールドが別名であれば正常に単方向マッピングとなりますが、それ以外の項目は双方向マッピングされていました。
+
+具体例を以下に記載します。
+
+変換元のBean定義
+
+.. code-block:: java
+
+    public class Source {
+        private int id;
+        private String sameNameField1;
+        private String sameNameField2;
+        // omitted setter/getter
+    }
+
+変換先のBean定義
+
+.. code-block:: java
+
+    public class Destination {
+        private int destinationId;
+        private String sameNameField1;
+        private String sameNameField2;
+        // omitted setter/getter
+    }
+
+マッピング定義
+
+.. code-block:: xml
+
+    <mapping type="one-way">
+        <class-a>xxx.Source</class-a>
+        <class-b>xxx.Destination</class-b>
+        <!-- fieldタグを利用してマッピング定義した異名フィールドは、正常に単方向マッピングとなる。 -->
+        <field>
+            <a>id</a>
+            <b>destinationId</b>
+        </field>
+        <!-- fieldタグを利用してマッピング定義した同名フィールドは、双方向マッピングとなってしまう。 -->
+        <field>
+            <a>sameNameField1</a>
+            <b>sameNameField1</b>
+        </field>
+        <!-- 自動でマッピングされた同名フィールド（sameNameField2）も、双方向マッピングとなってしまう。 -->
+    </mapping>
+
+上記のようにマッピング定義した場合、sameNameField1、sameNameField2は逆方向にもマッピングされてしまっていました。
+
+Dozer 6.1.0以前と同様の動作を実現する（異名フィールドのみ単方向マッピングさせる）ためには、\ ``<field>``\タグの\ ``type``\属性に\ ``one-way``\を付与してください。
+
+
