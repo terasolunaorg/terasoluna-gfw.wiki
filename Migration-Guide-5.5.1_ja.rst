@@ -548,7 +548,11 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 
 [Step X] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Spring 5.0より一部のアプリケーションサーバ(TomcatやWebLogic等)で、アップロードされたファイルやマルチパートのリクエストが指定サイズを超過した場合に\ ``MultipartException``\のサブクラスの\ ``MaxUploadSizeExceededException``\がスローされるようになりました。
+Spring 5.0より、アップロードされたファイルやマルチパートのリクエストが指定サイズを超過した場合に、\ ``MultipartException``\のサブクラスの\ ``MaxUploadSizeExceededException``\をスローするように改善されました。
+
+ただし、本改善ではAPサーバがスローしたサイズ超過等の例外のメッセージに応じて\ ``MultipartException``\とするか\ ``MaxUploadSizeExceededException``\を決定しており、APサーバの実装によっては超過であっても
+従来通り\ ``MultipartException``\をスローします。
+Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededException``\となることを確認しています。
 
 **[手順が必要なケース]**
 
