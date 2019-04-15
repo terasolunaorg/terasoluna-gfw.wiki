@@ -563,6 +563,10 @@ Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededE
 
 なお、利用するAPサーバで\ ``MaxUploadSizeExceededException``\に解釈されるかどうかは、動作検証していただくか各ベンダーにお問い合わせください。
 
+**[備考]**
+
+サイズ超過とその他の例外を区別する必要がない場合でも、発生する例外が\ ``MultipartException``\から\ ``MaxUploadSizeExceededException``\になることによる影響がないか確認をおこなってください。
+
 **[実装方法]**
 
 \ ``MaxUploadSizeExceededException``\の例外ハンドリングを既存の\ ``MultipartException``\の例外ハンドリングの前に追加してください。
