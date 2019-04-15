@@ -569,9 +569,11 @@ Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededE
 
 **[実装方法]**
 
-\ ``MaxUploadSizeExceededException``\の例外ハンドリングを既存の\ ``MultipartException``\の例外ハンドリングの前に追加してください。
+\ ``MaxUploadSizeExceededException``\の例外ハンドリングを既存の\ ``MultipartException``\の例外ハンドリングと同様に追加してください。
 
 * \ ``MiltipartFilter``\使用時の実装例
+
+\ ``error-page``\要素は上から順に評価されるため、\ ``MaxUploadSizeExceededException``\は\ ``MultipartException``\の前に追加してください。
 
 .. code-block:: xml
 
@@ -589,6 +591,9 @@ Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededE
 
 
 * \ ``MiltipartFilter``\を使用しない場合の実装例
+
+Bean定義の\ ``exceptionMappings``\（\ ``map``\）要素は\ ``LinkedHashMap``\で具現化され、\ ``SimpleMappingExceptionResolver``\によって登録順（上から順）に評価されます。
+そのため、\ ``MaxUploadSizeExceededException``\は\ ``MultipartException``\の前に追加してください。
 
 .. code-block:: xml
 
