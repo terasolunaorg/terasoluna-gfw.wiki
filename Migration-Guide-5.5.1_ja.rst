@@ -206,6 +206,24 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
 
+**[Hibernate ORM]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
 
 [Step 1] 依存ライブラリを更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -526,12 +544,21 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 [Step X] Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Hibernate 5.2.12より関連Entityのロードタイミングが改善され、関連Entityのキー項目以外にアクセスしたときのみ関連Entityがロードされるよう改善されました。
-
+Hibernate 5.2.12より関連Entityのロードタイミングが改善され、関連Entityのキー項目（\ ``@Id``\）以外にアクセスしたときのみ関連Entityがロードされるよう改善されました。
 このため、EntityManagerの生存期間内で関連Entityのキー項目にアクセスし、EntityManagerの生存期間外まで引き継ぐような実装を行っている場合、
 意図せぬところでLazy Fetchが実行されてしまい、\ ``org.hibernate.LazyInitializationException``\が発生する可能性があります。
 
-上記のような実装を行っている場合、あらかじめEntityManagerの生存期間内でFetchを行い、取得したデータを別オブジェクトに入れ替えて引き継ぐように実装することを推奨いたします。
+**[手順が必要なケース]**
 
+JPAを利用し、かつ、関連エンティティのLazy Loadを利用している場合。
+
+**[修正方法]**
+
+Service等で関連エンティティのFetchのためにキー項目にアクセスするよう実装している場合、キー項目以外の項目にアクセスするよう修正します。
+
+**[別の方法(参考)]**
+
+なお、ガイドラインでは本質的な設計方針として、EntityManagerの生存期間内でFetchを行い、取得したデータを別オブジェクトに入れ替えて引き継ぐように実装することを推奨しています。
+詳細は、ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ の「意図せぬLazyInitializationExceptionの発生を防止するために」のWarningを参照してください。
 
 
