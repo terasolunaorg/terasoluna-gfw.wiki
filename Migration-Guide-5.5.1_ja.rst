@@ -360,7 +360,7 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
 
 **[修正方法]**
 
-\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する場合、以下のように書き換える。
+ブランクプロジェクトの\ ``applicationContext.xml``\に定義されている\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する場合、以下のように書き換える。
 
 【修正前】
 
@@ -395,7 +395,7 @@ Spring Security 5.0 より\ ``org.springframework.security.crypto.password.Deleg
 
 **[修正方法]**
 
-\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する際に、\ ``DelegatingPasswordEncoder``\を利用する場合は以下のように書き換える。
+ブランクプロジェクトの\ ``applicationContext.xml``\に定義されている\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する際に、\ ``DelegatingPasswordEncoder``\を利用する場合は以下のように書き換える。
 
 【修正前】
 
