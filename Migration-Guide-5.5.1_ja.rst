@@ -165,7 +165,7 @@ Hibernate ORMを5.3.7へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - .
-      - 使用するPasswordEncoderの変更
+      - 推奨するPasswordEncoder（ハッシュ関数）の変更
       - **Optional**
       - **Optional**
       - **Optional**
@@ -345,7 +345,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [Step 2] 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-[Step X] 使用するPasswordEncoderの変更
+[Step X] 推奨するPasswordEncoder（ハッシュ関数）の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Application Security Project)で推奨されるPBKDF2アルゴリズムの使用を推奨しています。
