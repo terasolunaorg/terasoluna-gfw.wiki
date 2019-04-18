@@ -378,6 +378,12 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
 
 セキュリティ向上のためパスワードのハッシュ化に\ ``Pbkdf2PasswordEncoder``\を利用したいが、既存の\ ``PasswordEncoder``\でハッシュ化したパスワードも利用し続ける必要がある場合は、次節で説明を行う\ ``DelegatingPasswordEncoder``\の適用を検討ください。
 
+**[備考]**
+
+デフォルト設定の\ ``Pbkdf2PasswordEncoder``\は\ ``BCryptPasswordEncoder``\に比べ、イテレーション回数が多くパフォーマンスが低下します。
+
+詳細は\ `Pbkdf2PasswordEncoderのカスタマイズ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#pbkdf2passwordencoder>`_\を参照してください。
+
 
 [Step X] ハッシュ値の照合に複数のPasswordEncoderを利用するための変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
