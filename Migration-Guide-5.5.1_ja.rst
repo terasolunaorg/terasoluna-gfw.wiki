@@ -374,9 +374,9 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
 
     <bean id="passwordEncoder" class="org.springframework.security.crypto.password.Pbkdf2PasswordEncoder" />
 
-\ ``PasswordEncoder``\の変更によりハッシュ化のアルゴリズムが変わるため、既存のハッシュ値を使用した照合を行うにはアプリケーションの変更が必要になります。
+既存の\ ``PasswordEncoder``\でハッシュ化したパスワードは、変更後の\ ``Pbkdf2PasswordEncoder``\では照合することができません。また、ハッシュ化は暗号化と異なりハッシュ化されたパスワードを複合することもできません。
 
-アプリケーションの変更を行えない場合は、\ ``DelegatingPasswordEncoder``\を利用することで既存のハッシュ値の照合が可能になります。
+セキュリティ向上のためパスワードのハッシュ化に\ ``Pbkdf2PasswordEncoder``\を利用したいが、既存の\ ``PasswordEncoder``\でハッシュ化したパスワードも利用し続ける必要がある場合は、次節で説明を行う\ ``DelegatingPasswordEncoder``\の適用を検討ください。
 
 
 [Step X] ハッシュ値の照合に複数のPasswordEncoderを利用するための変更
