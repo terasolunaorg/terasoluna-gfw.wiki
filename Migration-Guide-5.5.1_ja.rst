@@ -390,8 +390,9 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
 
 Spring Security 5.0 より\ ``org.springframework.security.crypto.password.DelegatingPasswordEncoder``\が追加されました。
 \ ``DelegatingPasswordEncoder``\はハッシュ値の照合の際に、対応する\ ``PasswordEncoder``\に処理を委譲します。
-ハッシュ値の照合に複数の\ ``PasswordEncoder``\を使用できるようになるので、\ ``PasswordEncoder``\の移行後のデータベースにハッシュ化アルゴリズムが異なるハッシュ値が登録された状態に対応することができます。
-\ ``PasswordEncoder``\を移行する際は\ ``DelegatingPasswordEncoder``\を利用することを推奨します。
+ハッシュ値の照合に複数の\ ``PasswordEncoder``\を使用できるようになるので、別々の\ ``PasswordEncoder``\でハッシュ化されたパスワードを管理することが容易になります。
+\ ``PasswordEncoder``\の移行を行う際には、移行前後の\ ``PasswordEncoder``\での照合に対応するためのアプリケーションの実装や、移行後の\ ``PasswordEncoder``\でハッシュ化しなおすための既存パスワードの初期化が不要となるため、
+\ ``DelegatingPasswordEncoder``\を利用することを推奨します。
 
 **[手順が必要なケース]**
 
