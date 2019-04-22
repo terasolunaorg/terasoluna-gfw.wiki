@@ -151,6 +151,12 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
 
 **[Blank project]**
 
@@ -363,6 +369,77 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 [Step 2] 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Step X] TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+\ `TraceLoggingInterceptorでwarnHandlingNanosを設定する <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Logging.html#tracelogginginterceptor>`_\ 実装例が修正されました。
+
+以前の実装例ではint型で計算を行っていたため、オーバーフローによって期待通りの挙動となっていませんでした。
+
+**[手順が必要なケース]**
+
+以下のケースと一致する場合は、次の修正を行ってください。
+
+* \ ``TraceLoggingInterceptor``\で\ ``warnHandlingNanos``\を設定しており、閾値の設定にint型の数値を使用した計算を用いている。
+
+**[修正方法]**
+
+\ ``warnHandlingNanos``\の設定を以下のいずれかのように変更してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <mvc:interceptors>
+        <!-- omitted -->
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            <mvc:exclude-mapping path="/resources/**" />
+            <bean
+                class="org.terasoluna.gfw.web.logging.TraceLoggingInterceptor">
+                <property name="warnHandlingNanos" value="#{10 * 1000 * 1000 * 1000}" />
+            </bean>
+        </mvc:interceptor>
+        <!-- omitted -->
+    </mvc:interceptors>
+
+【修正後】
+
+* long型で計算を行う
+
+.. code-block:: xml
+
+    <mvc:interceptors>
+        <!-- omitted -->
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            <mvc:exclude-mapping path="/resources/**" />
+            <bean
+                class="org.terasoluna.gfw.web.logging.TraceLoggingInterceptor">
+                <property name="warnHandlingNanos" value="#{10L * 1000L * 1000L * 1000L}" />
+            </bean>
+        </mvc:interceptor>
+        <!-- omitted -->
+    </mvc:interceptors>
+
+* 直値で指定する
+
+.. code-block:: xml
+
+    <mvc:interceptors>
+        <!-- omitted -->
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            <mvc:exclude-mapping path="/resources/**" />
+            <bean
+                class="org.terasoluna.gfw.web.logging.TraceLoggingInterceptor">
+                <property name="warnHandlingNanos" value="#{10000000000}" />
+            </bean>
+        </mvc:interceptor>
+        <!-- omitted -->
+    </mvc:interceptors>
+
 
 [Step X] PasswordEncoderの定義の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
