@@ -544,7 +544,8 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 [Step X] Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Hibernate 5.2.12より関連Entityのロードタイミングが改善され、関連Entityのキー項目（\ ``@Id``\）以外にアクセスしたときのみ関連Entityがロードされるよう改善されました。
+Hibernate 5.2.12より関連Entityのロードタイミングが改善され、関連Entityのキー項目（\ ``@Id``\）以外にアクセスしたときのみ関連Entityがロードされるようになりました。
+
 このため、EntityManagerの生存期間内で関連Entityのキー項目にアクセスし、EntityManagerの生存期間外まで引き継ぐような実装を行っている場合、
 意図せぬところでLazy Fetchが実行されてしまい、\ ``org.hibernate.LazyInitializationException``\が発生する可能性があります。
 
