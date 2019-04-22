@@ -428,7 +428,8 @@ Spring Security 5.0 より\ ``org.springframework.security.crypto.password.Deleg
         </property>
     </bean>
 
-\ ``PasswordEncoder``\の変更によってハッシュ値が移行前より長くなるため、データベースでは適宜カラムサイズを変更する必要がある。
+\ ``DelegatingPasswordEncoder``\を利用すると、ハッシュ化に利用した\ ``PasswordEncoder``\の識別子が付与されるためハッシュ値が長くなる。
+また、\ ``PasswordEncoder``\の変更によってもハッシュ値が移行前より長くなる場合があるため、データベースでは適宜カラムサイズを変更する必要がある。
 
 詳細については、開発ガイドラインの\ `DelegatingPasswordEncoder <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#delegatingpasswordencoder>`_\を参照してください。
 
