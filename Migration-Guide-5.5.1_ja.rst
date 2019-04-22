@@ -203,6 +203,12 @@ Hibernate ORMを5.3.7へ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - .
+      - Spring Data 2.0 でのCrudRepositoryのメソッドシグネチャ変更に伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
 
 **[Spring Security]**
 
@@ -910,4 +916,36 @@ Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\�
 
     }
 
+[Step X] Spring Data 2.0 でのCrudRepositoryのメソッドシグネチャ変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変更されました。
+
+**[手順が必要なケース]**
+
+\ ``CrudRepository``\を継承したクラスを利用している場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+以下のように、シグネチャ変更前のメソッドをSpring Data 2.0で対応するメソッドに変更してください。
+
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.30\linewidth}
+.. list-table::
+    :header-rows: 1
+    :widths: 30 30
+
+    * - 変更前メソッド
+      - 変更後
+    * - delete(ID id)
+      - deleteById(ID id)
+    * - delete(Iterable<? extends T> entities)
+      - deleteAll(Iterable<? extends T> entities)
+    * - exists(ID id)
+      - existsById(ID id)
+    * - findAll(Iterable<ID> ids)
+      - findAllById(Iterable<ID> ids)
+    * - findOne(ID id)
+      - findById(ID id)
+    * - save(Iterable<S> entities)
+      - saveAll(Iterable<S> entiti
 
