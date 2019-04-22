@@ -608,9 +608,8 @@ Service
 
 Service等で関連エンティティのFetchのためにキー項目にアクセスするよう実装している場合、キー項目以外の項目にアクセスするよう修正します。
 
-**[別の方法(参考)]**
+**[備考]**
 
-なお、ガイドラインでは本質的な設計方針として、EntityManagerの生存期間内でFetchを行い、取得したデータを別オブジェクトに入れ替えて引き継ぐように実装することを推奨しています。
-詳細は、ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ の「意図せぬLazyInitializationExceptionの発生を防止するために」のWarningを参照してください。
+なお、Lazy Loadを行う関連Entityの引き継ぎについては、開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ のWarning「意図せぬLazyInitializationExceptionの発生を防止するために」も併せてご参照ください。
 
 
