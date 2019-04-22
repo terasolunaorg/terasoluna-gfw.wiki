@@ -216,6 +216,11 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - Spring SecurityのBase64クラスが非推奨になったことに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Hibernate ORM]**
 
@@ -769,5 +774,60 @@ Service
 **[備考]**
 
 なお、Lazy Loadを行う関連Entityの引き継ぎについては、開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ のWarning「意図せぬLazyInitializationExceptionの発生を防止するために」も併せてご参照ください。
+
+
+[Step X] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\が非推奨となりました。
+そのため、Java標準の\ ``java.util.Base64``\ を使用することを推奨します。
+
+**[手順が必要なケース]**
+
+\ ``org.springframework.security.crypto.codec.Base64``\を使用している。
+
+**[修正方法]**
+
+以下の例を参考にimport文、メソッドを修正してください。
+
+【修正前】
+
+.. code-block:: java
+
+    import org.springframework.security.crypto.codec.Base64;
+
+    // ommited
+
+    public byte[] encode(byte[] src){
+
+        return new Base64.encode(src);
+
+    }
+
+    public byte[] decode(byte[] src){
+
+        return new Base64.decode(src);
+
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    import java.util.Base64;
+
+    // ommited
+
+    public byte[] encode(byte[] src){
+
+        return Base64.getEncoder().encode(src);
+
+    }
+
+    public byte[] decode(byte[] src){
+
+        return Base64.getDecoder().decode(src);
+
+    }
 
 
