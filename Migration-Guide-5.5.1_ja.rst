@@ -508,7 +508,7 @@ spring-security.xmlの定義を以下のように修正する。
 
 |
 
-既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\のコンストラクタに以下の処理を追加する。
+既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\に以下の処理を追加する。
 
 パスワードにソルトが付与されていない（文字列の先頭が\ ``{``\でない）場合、ソルトをパスワードの先頭に付与する。
 
@@ -524,12 +524,16 @@ spring-security.xmlの定義を以下のように修正する。
         public AccountUserDetails(
             Account account, Collection<GrantedAuthority> authorities) {
             this.account = account;
+            this.authorities = authorities;
+        }
+
+        public String getPassword() {
             // 追加箇所 開始
             if(!account.getPassword.startsWith("{")){
-                account.setPassword("{" + account.getUsername + "}" + account.getPassword);
+                return "{" + account.getUsername + "}" + account.getPassword);
             }
             // 追加箇所 終了
-            this.authorities = authorities;
+            return account.getPassword();
         }
 
         // ommited
