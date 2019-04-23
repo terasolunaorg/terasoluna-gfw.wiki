@@ -206,6 +206,24 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
 
+**[Hibernate ORM]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
 
 [Step 1] 依存ライブラリを更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -521,4 +539,78 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 
 移行に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施するようお願いいたします。
 また、Spring Frameworkのソースコードを流用される場合は、ソフトウェアライセンスに基づき適切な対応を行ってください。
+
+
+[Step X] Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Hibernate 5.2.12より関連EntityのLazy Loadにおけるロードタイミングが改善されました。
+この変更により、キー項目（\ ``@Id``\項目）にアクセスしたときは関連Entityがロードされず、キー項目以外にアクセスしたときのみロードされるようになりました。
+
+キー項目にアクセスすることで関連Entityのロードを行っている場合に、この変更の影響を受ける可能性があります。
+キー項目にアクセスしてもロードが行われないため、意図しないポイントで関連Entityのロードが行われることになります。
+EntityManagerの生存期間外で関連Entityのロードが行われた場合、\ ``org.hibernate.LazyInitializationException``\が発生しますので、ご注意ください。
+
+**[手順が必要なケース]**
+
+以下の条件をすべて満たす場合
+
+* データベースアクセスにJPAを利用している
+* 関連EntityのLazy Loadを利用している
+* キー項目（\ ``@Id``\項目）にアクセスすることで関連Entityのロードを行っている
+
+なお、関連エンティティのLazy Loadを利用しているかどうかの判断は開発ガイドラインの `IDを指定してEntityを1件取得 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#identity1>`_ のNote「関連Entityのロードタイミングについて」をご参照ください。
+
+また、キー項目（\ ``@Id``\項目）にアクセスすることで関連Entityのロードを行っている実装例を以下に記載します。
+
+以下の例では、Serviceクラスから主Entity（\ ``Reserve``\）を通して、関連Entity（\ ``Customer``\）の\ ``customerCode``\にアクセスしています。
+
+主Entity
+
+.. code-block:: java
+
+    @Entity
+    @Table(name = "reserve")
+    public class Reserve implements Serializable {
+        
+        // omitted getter and setter
+        @JoinColumn(name = "customer_code", referencedColumnName = "customer_code")
+        @ManyToOne(optional = false, fetch = FetchType.LAZY)
+        private Customer customer;
+    }
+
+関連Entity
+
+.. code-block:: java
+
+    @Entity
+    @Table(name = "customer")
+    public class Customer implements Serializable {
+        
+        // omitted getter and setter
+        @Id
+        @Column(name = "customer_code")
+        private String customerCode;
+        
+        @Column(name = "customer_name")
+        private String customerName;
+    }
+
+Service
+
+.. code-block:: java
+
+    // キー項目にアクセスしている例
+    reserve.getCustomer().getCustomerCode();
+
+
+**[修正方法]**
+
+関連Entityのロードを行っている箇所では、キー項目以外にアクセスするように修正します。
+例えば上記例では、\ ``customerCode``\ではなく\ ``customerName``\にアクセスするよう修正します。
+
+**[備考]**
+
+なお、Lazy Loadを行う関連Entityの引き継ぎについては、開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ のWarning「意図せぬLazyInitializationExceptionの発生を防止するために」も併せてご参照ください。
+
 
