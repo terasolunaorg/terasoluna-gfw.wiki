@@ -395,7 +395,7 @@ Spring Security 5.0 より\ ``org.springframework.security.crypto.password.Deleg
 \ ``PasswordEncoder``\の移行を行う際には、移行前後の\ ``PasswordEncoder``\での照合に対応するためのアプリケーションの実装や、移行後の\ ``PasswordEncoder``\でハッシュ化しなおすための既存パスワードの初期化が不要となるため、
 \ ``DelegatingPasswordEncoder``\を利用することを推奨します。
 
-また、将来的な\ ``PasswordEncoder``\移行を考慮する必要がある場合については直近での\ ``PasswordEncoder``\の移行がなくても\ ``DelegatingPasswordEncoder``\を利用することを推奨します。
+また、将来的に使用する\ ``PasswordEncoder``\（アルゴリズム）の変更を考慮して、直近で\ ``PasswordEncoder``\の移行を行わない場合でも\ ``DelegatingPasswordEncoder``\を利用することを推奨します。
 
 **[手順が必要なケース]**
 
