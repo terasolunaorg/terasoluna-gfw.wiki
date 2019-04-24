@@ -360,7 +360,7 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
 
 **[修正方法]**
 
-ブランクプロジェクトの\ ``applicationContext.xml``\に定義されている\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する場合、以下のように書き換える。
+ブランクプロジェクトの\ ``applicationContext.xml``\に定義されている\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する場合、以下のように書き換えてください。
 
 【修正前】
 
@@ -376,7 +376,7 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
 
 既存の\ ``PasswordEncoder``\でハッシュ化したパスワードは、変更後の\ ``Pbkdf2PasswordEncoder``\では照合することができません。また、ハッシュ化は暗号化と異なりハッシュ化されたパスワードを複合することもできません。
 
-セキュリティ向上のためパスワードのハッシュ化に\ ``Pbkdf2PasswordEncoder``\を利用したいが、既存の\ ``PasswordEncoder``\でハッシュ化したパスワードも利用し続ける必要がある場合は、次節で説明を行う\ ``DelegatingPasswordEncoder``\の適用を検討ください。
+セキュリティ向上のためパスワードのハッシュ化に\ ``Pbkdf2PasswordEncoder``\を利用したいが、既存の\ ``PasswordEncoder``\でハッシュ化したパスワードも利用し続ける必要がある場合は、次節で説明を行う\ ``DelegatingPasswordEncoder``\の適用を検討してください。
 
 **[備考]**
 
@@ -405,7 +405,7 @@ Spring Security 5.0 より\ ``org.springframework.security.crypto.password.Deleg
 
 **[修正方法]**
 
-ブランクプロジェクトの\ ``applicationContext.xml``\に定義されている\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する際に、\ ``DelegatingPasswordEncoder``\を利用する場合は以下のように書き換える。
+ブランクプロジェクトの\ ``applicationContext.xml``\に定義されている\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する際に、\ ``DelegatingPasswordEncoder``\を利用する場合は以下のように書き換えてください。
 
 【修正前】
 
@@ -431,8 +431,8 @@ Spring Security 5.0 より\ ``org.springframework.security.crypto.password.Deleg
         </property>
     </bean>
 
-\ ``DelegatingPasswordEncoder``\を利用すると、ハッシュ化に利用した\ ``PasswordEncoder``\の識別子が付与されるためハッシュ値が長くなる。
-また、\ ``PasswordEncoder``\の変更によってもハッシュ値が移行前より長くなる場合があるため、データベースでは適宜カラムサイズを変更する必要がある。
+\ ``DelegatingPasswordEncoder``\を利用すると、ハッシュ化に利用した\ ``PasswordEncoder``\の識別子が付与されるためハッシュ値が長くなります。
+また、\ ``PasswordEncoder``\の変更によってもハッシュ値が移行前より長くなる場合があるため、データベースでは適宜カラムサイズを変更する必要があります。
 
 詳細については、開発ガイドラインの\ `DelegatingPasswordEncoder <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#delegatingpasswordencoder>`_\を参照してください。
 
@@ -453,12 +453,12 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``org.s
 
 **[修正方法]**
 
-廃止になった非推奨アルゴリズムの\ ``PasswordEncoder``\の代替として、\ ``MessageDigestPasswordEncoder``\（\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラス）を使用する。
-\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラスはソルトがランダムに決まる仕様であるため、ソルトを指定することはできない。
+廃止になった非推奨アルゴリズムの\ ``PasswordEncoder``\の代替として、\ ``MessageDigestPasswordEncoder``\（\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラス）を使用します。
+\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラスはソルトがランダムに決まる仕様であるため、ソルトを指定することはできません。
 
-5.4.1版開発ガイドラインの\ `ShaPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#shapasswordencoder>`_\の実装から移行する場合、以下のように書き換える。
+5.4.1版開発ガイドラインの\ `ShaPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#shapasswordencoder>`_\の実装から移行する場合は、以下のように書き換えます。
 
-\ ``MessageDigestPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義する。
+\ ``MessageDigestPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義してください。
 
 【修正前】
 
@@ -483,7 +483,7 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``org.s
 
 |
 
-spring-security.xmlの定義を以下のように修正する。
+spring-security.xmlの定義を以下のように修正します。
 
 【修正前】
 
@@ -516,9 +516,9 @@ spring-security.xmlの定義を以下のように修正する。
 
 |
 
-既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\に以下の処理を追加する。
+既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\に以下の処理を追加します。
 
-パスワードにソルトが付与されていない（文字列の先頭が\ ``{``\でない）場合、ソルトをパスワードの先頭に付与する。
+パスワードにソルトが付与されていない（文字列の先頭が\ ``{``\でない）場合は、ソルトをパスワードの先頭に付与します。
 
 * UserDetailsの実装クラスへの処理の追加例
 
@@ -550,8 +550,8 @@ spring-security.xmlの定義を以下のように修正する。
 
 |
 
-\ ``MessageDigestPasswordEncoder``\はハッシュ化したパスワードにソルトを付与するため、ハッシュ値が移行前より長くなる。
-データベースでは適宜カラムサイズを変更する必要がある。
+\ ``MessageDigestPasswordEncoder``\はハッシュ化したパスワードにソルトを付与するため、ハッシュ値が移行前より長くなります。
+データベースでは適宜カラムサイズを変更する必要があります。
 
 詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
 
