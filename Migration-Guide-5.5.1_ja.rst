@@ -19,6 +19,7 @@
 * Spring Securityを5.1.3へ更新
 * MyBatisを3.5.0へ更新
 * Hibernate ORMを5.3.7へ更新
+* Dozerを6.4.1へ更新
 * 共通ライブラリの仕様を一部変更
 * ブランクプロジェクトの変更
 
@@ -28,6 +29,7 @@
 .. migration_overview_5.5.1_spring_security:
 .. migration_overview_5.5.1_mybatis:
 .. migration_overview_5.5.1_hibernate:
+.. migration_overview_5.5.1_dozer:
 .. migration_overview_5.5.1_gfw_function:
 .. migration_overview_5.5.1_blank:
 
@@ -75,6 +77,13 @@ MyBatisを3.5.0へ更新
 Hibernate ORMを5.3.7へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.5.1から、Hibernate ORM 5.3.7.Finalへ更新しました。
+
+
+.. _migration_overview_5.5.1_dozer:
+
+Dozerを6.4.1へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.5.1から、Dozer 6.4.1へ更新しました。
 
 
 .. _migration_overview_5.5.1_gfw_function:
@@ -259,6 +268,78 @@ Hibernate ORMを5.3.7へ更新
       - EclipseWTP Project
     * - .
       - Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
+**[Dozer]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - Dozerバージョンアップに伴う対応
+      - **Required**
+      - **Required**
+      - **Required**
+
+**[Dozer]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - マッピング定義ファイルの解析にJAXBが使われるようになったことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
+**[Dozer]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+
+**[Dozer]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - 単方向マッピングのバグが修正されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -1018,9 +1099,9 @@ Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\�
 [Step X] Dozerバージョンアップに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TERASOLUNA Server Framework for Javaでは5.5.1から、サポートするDozerのバージョンを5.5.1から6.4.1にバージョンアップしました。
+サポートするDozerのバージョンが5.5.1から6.4.1にバージョンアップしました。
 
-上記に伴い、本ガイドラインで解説しているコードをマイグレーションするに当たって必要な手順は以下になります。
+上記に伴い、ブランクプロジェクト、及び、本ガイドラインで解説しているコードをマイグレーションするに当たって必要な手順は以下になります。
 
 なお、より理解を深めるためには、\ `DozerのGitHubで公開されているマイグレーションページ <https://github.com/DozerMapper/dozer/tree/6.4.1/docs/asciidoc/migration>`_\を合わせて参照してください。
 
@@ -1029,47 +1110,75 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、サポートするDozer�
 
 Dozer 5.5.1からDozer 6.4.1の間で、以下のようにパッケージ構成が変更されました。
 
-Dozer 6.1.0より、dozer-springのパッケージ構成が変更されました。
-
-\ ``org.dozer.spring``\　⇒　\ ``com.github.dozermapper.spring``\
-
 Dozer 6.3.0より、dozer-coreのパッケージ構成が変更されました。
 
 \ ``org.dozer``\　⇒　\ ``com.github.dozermapper.core``\
 
-変更前のパッケージに格納されていたクラスを利用している場合、変更後のクラスを利用するように修正する必要があります。
+Dozer 6.1.0より、dozer-springのパッケージ構成が変更されました。
 
-DozerBeanMapperの非推奨化に伴う対応
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+\ ``org.dozer.spring``\　⇒　\ ``com.github.dozermapper.spring``\
 
-Dozer 6.1.0より、\ ``DozerBeanMapper``\は非推奨となりました。
+**[手順が必要なケース]**
 
-\ ``DozerBeanMapper``\を利用して\ ``Mapper``\インスタンスを作成している場合、\ ``DozerBeanMapperBuilder``\を利用するように変更してください。
+この手順の適用は必須です。
+
+**[修正方法]**
+
+\ ``applicationContext.xml``\を以下のように修正してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="beanMapper" class="org.dozer.spring.DozerBeanMapperFactoryBean"> <!-- ### 修正箇所 ### -->
+        <property name="mappingFiles"
+            value="classpath*:/META-INF/dozer/**/*-mapping.xml" />
+    </bean>
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="beanMapper" class="com.github.dozermapper.spring.DozerBeanMapperFactoryBean"> <!-- ### 修正箇所 ### -->
+        <property name="mappingFiles"
+            value="classpath*:/META-INF/dozer/**/*-mapping.xml" />
+    </bean>
+
+**[手順が必要なケース]**
+
+変更前のパッケージに格納されていたクラスを利用している場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+変更後のクラスを利用するように修正してください。
+
+例
 
 【修正前】
 
 .. code-block:: java
 
-    import org.dozer.DozerBeanMapper;
     import org.dozer.Mapper;
-    
-    Mapper mapper = new DozerBeanMapper();
 
 【修正後】
 
 .. code-block:: java
 
-    import com.github.dozermapper.core.DozerBeanMapperBuilder;
     import com.github.dozermapper.core.Mapper;
-    
-    Mapper mapper = DozerBeanMapperBuilder.buildDefault();
+
 
 XSDの定義方法の変更に伴う対応
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 Dozer 6.1.0より、XSDの定義方法が変更されました。
 
-マッピング定義XMLファイル(``src/main/resources/META-INF/dozer/(任意の値)-mapping.xml``)を作成している場合、修正が必要です。
+**[手順が必要なケース]**
+
+マッピング定義XMLファイル(``src/main/resources/META-INF/dozer/(任意の値)-mapping.xml``)を作成している場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+以下のように修正してください。
 
 【修正前】
 
@@ -1091,17 +1200,40 @@ Dozer 6.1.0より、XSDの定義方法が変更されました。
           xsi:schemaLocation="http://dozermapper.github.io/schema/bean-mapping https://dozermapper.github.io/schema/bean-mapping.xsd"> <!-- ### 修正箇所 ### -->
     <!-- omitted -->
 
-マッピング定義ファイルの解析にJAXBが使われるようになったことに伴う対応
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+[Step X] マッピング定義ファイルの解析にJAXBが使われるようになったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Dozer 6.3.0から、マッピング定義ファイルの解析にデフォルトでJAXBが使われるようになりました。
 
 これにより、Dozer 6.2.0以前では無視されていたマッピング定義XMLファイルのコンテンツ部の両端に存在する改行コードは、Dozer 6.3.0以降では値として読み取られるようになりました。
 
-マッピング定義XMLファイルのコンテンツ部の両端に改行コードが存在する場合、指定されたフィールド名が正しく認識されない等の不具合が生じる可能性があります。
+**[手順が必要なケース]**
 
-JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+マッピング定義XMLファイルのコンテンツ部の両端に改行コードが存在する場合、指定されたフィールド名が正しく認識されない等の不具合が生じる可能性があるため、
+次の修正を適用することを推奨します。
+
+**[修正方法]**
+
+以下のように修正してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <copy-by-reference>
+        org.terasoluna.tourreservation.domain.model.*
+    </copy-by-reference>
+
+【修正後】
+
+.. code-block:: xml
+
+    <copy-by-reference>org.terasoluna.tourreservation.domain.model.*</copy-by-reference>
+
+
+[Step X] JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Dozer 6.4.0より、JSR-310 Date and Time APIが提供する以下のクラスのマッピングがサポートされました。
 
@@ -1112,17 +1244,32 @@ Dozer 6.4.0より、JSR-310 Date and Time APIが提供する以下のクラス�
 * \ ``java.time.OffsetDateTime``\
 * \ ``java.time.ZonedDateTime``\
 
-上記のクラスをマッピングするためにカスタムコンバーターを作成している場合、不要になります。
+**[手順が必要なケース]**
 
-単方向マッピングのバグが修正されたことに伴う対応
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+上記のクラスをマッピングするために独自にカスタムコンバーターを作成していた場合、次の修正を適用することを推奨します。（この手順の適用は任意です。）
+
+**[修正方法]**
+
+開発ガイドラインの `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ で作成した
+カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
+
+
+[Step X] 単方向マッピングのバグが修正されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Dozer 6.1.0以前では、同名フィールドは\ ``<mapping>``\タグの\ ``type``\属性に\ ``one-way``\を付与しても正常に単方向マッピングとならず、逆方向でもマッピングされるバグが存在します。
 TERASOLUNA Server Framework for Java 5.4.X以前はDozer 6.1.0以前のバージョンを使用しているため、バグの影響を受けていました。
 
 具体的には、\ ``<mapping>``\タグの\ ``type``\属性に\ ``one-way``\を付与した場合、フィールドが別名であれば正常に単方向マッピングとなりますが、それ以外の項目は双方向マッピングされていました。
 
-具体例を以下に記載します。
+**[手順が必要なケース]**
+
+以下の条件をすべて満たす場合、本バグ修正の影響がないことを確認してください。
+
+* 単方向マッピングを利用している
+* 同名フィールドをマッピングしている
+
+Dozer 6.1.0以前の具体的な動作を以下に記載します。
 
 変換元のBean定義
 
@@ -1168,6 +1315,9 @@ TERASOLUNA Server Framework for Java 5.4.X以前はDozer 6.1.0以前のバージ
 
 上記のようにマッピング定義した場合、sameNameField1、sameNameField2は逆方向にもマッピングされてしまっていました。
 
+**[修正方法]**
+
 Dozer 6.1.0以前と同様の動作を実現する（異名フィールドのみ単方向マッピングさせる）ためには、\ ``<field>``\タグの\ ``type``\属性に\ ``one-way``\を付与してください。
 
+本バグの動作を前提として、同名フィールドを双方向マッピングさせている場合、意図せぬところで不具合が発生する可能性がありますので、十分ご注意ください。
 
