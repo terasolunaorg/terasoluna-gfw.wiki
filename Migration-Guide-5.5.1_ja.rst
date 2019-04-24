@@ -444,8 +444,8 @@ Spring Security 5.0 から\ ``org.springframework.security.authentication.encodi
 廃止された\ ``PasswordEncoder``\は固定のソルトを使用しますが、Spring Security 5 では固定のソルトを使用する\ ``PasswordEncoder``\は提供されなくなりました。
 固定のソルトを使用し続けることはセキュリティ上のリスクが伴うことから、ランダムなソルトを使用する\ ``org.springframework.security.crypto.password.PasswordEncoder``\に移行することを推奨します。
 
-移行の際に、使用するハッシュ化アルゴリズムに制約が存在しない場合は前節で紹介した\ ``DelegatingPasswordEncoder``\を使用した移行を行うことを推奨します。
-ハッシュ化アルゴリズムの制約が存在し、\ ``SHA-1``\や\ ``SHA-256``\、\ ``MD5``\等を使用しなくてはいけない場合は\ ``MessageDigestPasswordEncoder``\を使用することを推奨します。
+使用するハッシュ化アルゴリズムに制約が存在しない場合は前々節で紹介した\ ``Pbkdf2PasswordEncoder``\に移行することを推奨します。
+ハッシュ化アルゴリズムの制約が存在し、\ ``SHA-1``\や\ ``SHA-256``\、\ ``MD5``\等を使用しなくてはいけない場合は\ ``MessageDigestPasswordEncoder``\を使用してください。
 
 **[手順が必要なケース]**
 
