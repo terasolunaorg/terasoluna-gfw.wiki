@@ -206,6 +206,42 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
 
+**[Spring Security]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応①
+      - **Optional**
+      - **Optional**
+      - **Optional**
+
+**[Spring Security]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応②
+      - **Optional**
+      - **Optional**
+      - **Optional**
+
 **[Hibernate ORM]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -612,5 +648,105 @@ Service
 **[備考]**
 
 なお、Lazy Loadを行う関連Entityの引き継ぎについては、開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ のWarning「意図せぬLazyInitializationExceptionの発生を防止するために」も併せてご参照ください。
+
+
+[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応①
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+TERASOLUNA Server Framework for Java 5.4.1の依存ライブラリであるSpring Security 4.2.4では、Spring Securityによって先にセキュリティヘッダが付与されることによりController等で任意に付与したヘッダが有効にならないことがありました。
+例えば、Controllerで個別にキャッシュ制御のヘッダを付与した場合でもSpring Securityが先に付与した\ ``Pragma: no-cache``\ ヘッダが残ることにより意図したキャッシュ制御ができないといった問題がありました。
+
+この問題は、Spring Security 4.2.5および5.0.2で、\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、改善されました。
+
+ただし、上記変更により、\ ``DispatcherServlet``\内の処理で付与したセキュリティヘッダがSpring Securityの\ ``HeaderWriter``\ により上書き（追加）される問題(\ `spring-projects/spring-security/issues/#5193 <https://github.com/spring-projects/spring-security/issues/5193>`_\ )が発生するようになりました。
+
+Spring Securityでデフォルトのセキュリティヘッダを付与するが、一部のユースケースのみController等で個別にセキュリティヘッダを付与したい場合は、この問題の影響を受けます。
+ただし、\ `CacheControlHeaderWriter <https://github.com/spring-projects/spring-security/blob/5.1.3.RELEASE/web/src/main/java/org/springframework/security/web/header/writers/CacheControlHeadersWriter.java#L62-L63>`_\ は既に付与されているヘッダを優先する実装となっているため、キャッシュ制御に関するヘッダ（Cache-Control, Pragma, Expires）ではこの問題は発生しません。
+
+**[手順が必要なケース]**
+
+Spring Security 4.2.4と同様の動作を実現する場合、以下の対応が必要になります。
+
+なお、本手順の適用に当たっては、最新のSpring Securityに追随出来なくなるため、積極的な推奨はしていません。
+
+**[修正方法]**
+
+HeaderWriterFilterをSpring Security 4.2.4のものに差し替えます。
+
+1. Spring Securityの \ `HeaderWriterFilter  <https://github.com/spring-projects/spring-security/blob/4.2.4.RELEASE/web/src/main/java/org/springframework/security/web/header/HeaderWriterFilter.java>`_ \ をコピーして適当な場所に配置します。
+ただし、\ ``defaults-disabled="true"``\ と同じ動作をさせるにはフィルタ内で出力制御を実装する必要があります。
+
+この例では、\ ``com.example.security.filter.HeaderWriterFilterEx``\ としています。
+
+2. spring-security.xmlの定義を変更します。
+
+* spring-security.xmlの定義例
+
+.. code-block:: xml
+
+    <!-- (1) -->
+    <bean id="secureCacheControlHeadersWriter"
+          class="org.springframework.security.web.header.writers.DelegatingRequestMatcherHeaderWriter">
+        <constructor-arg>
+            <bean class="org.springframework.security.web.util.matcher.AntPathRequestMatcher">
+                <constructor-arg value="/secure/**"/> <!-- (2) -->
+            </bean>
+        </constructor-arg>
+        <constructor-arg>
+            <bean class="org.springframework.security.web.header.writers.CacheControlHeadersWriter"/>
+        </constructor-arg>
+    </bean>
+
+    <sec:http pattern="/secure/**"> <!-- (2) -->
+        <!-- omitted -->
+        <sec:headers disabled="true" /> <!-- (3) -->
+        <sec:custom-filter position="HEADERS_FILTER" ref="customizedHeaderWriterFilter"/> <!-- (4) -->
+        <!-- omitted -->
+    </sec:http>
+
+    <!-- (5) -->
+    <bean id="customizedHeaderWriterFilter" class= "com.example.security.filter.HeaderWriterFilterEx" >
+        <constructor-arg ref="secureCacheControlHeadersWriter" />
+    </bean>
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.90\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 90
+
+    * - 項番
+      - 説明
+    * - | (1)
+      - | \ ``RequestMatcher``\ と\ ``HeadersWriter``\ インタフェースの実装クラスを指定して\ ``DelegatingRequestMatcherHeaderWriter``\ クラスのbeanを定義します。
+    * - | (2)
+      - | \ ``AntPathRequestMatcher``\ で設定したパスと\ ``<sec:http>`` の\ ``pattern``\ 属性で設定したパスと一致させます。
+    * - | (3)
+      - | \ ``<sec:headers>``\ 要素の子要素として\ ``<sec:header>`` を追加し、\ ``disabled``\ 属性を\ ``true``\ に設定します。
+    * - | (4)
+      - | \ ``<sec:headers>``\ 要素の子要素として\ ``<sec:custom-filter>``\ を追加し、\ ``position``\ 属性に\ ``HEADERS_FILTER``\ を指定し、
+        | \ ``ref``\ 属性に\ (5)で定義した\ ``HeaderWriterFilterEx``\ のbeanを指定します。
+    * - | (5)
+      - | (1)で定義した\ ``HeaderWriter``\ のbean指定して\ ``HeaderWriterFilterEx``\ クラスのbeanを定義します。
+
+**[備考]**
+
+なお、\ ``<sec:http>``\と\ ``DelegatingRequestMatcherHeaderWriter``\がパスマッチングを行うタイミングの違いにより、指定したパスが意図した通りに認識されない場合があることが確認されています。
+詳細は、開発ガイドラインの `リクエストパターン毎のセキュリティヘッダの出力 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id12>`_ のWarning「指定したパスが意図した通りに認識されない問題」をご参照ください。
+
+
+[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応②
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Security 4.2.5および5.0.2で、\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されました。
+これにより、\ ``SystemExceptionResolver``\のキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にした場合、\ ``SystemExceptionResolver``\のキャッシュ制御が優先されるようになりました。
+このため、正常時はSpring Securityでは\ ``no-store``\以外も付与されますが、例外時は\ ``no-store``\のみ付与されるようになりました。
+
+**[手順が必要なケース]**
+
+\ ``SystemExceptionResolver``\のキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にしている場合、必要に応じて修正を行ってください。
+
+**[備考]**
+
+詳細は、開発ガイドラインの `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#http>`_ のWarning「SpringSecurityのCache-Controlヘッダを利用する場合の注意点」をご参照ください。
 
 
