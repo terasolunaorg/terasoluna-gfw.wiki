@@ -165,12 +165,12 @@ Hibernate ORMを5.3.7へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - .
-      - 推奨するPasswordEncoder（ハッシュ関数）の変更
+      - 推奨するPasswordEncoder（アルゴリズム）の変更
       - **Optional**
       - **Optional**
       - **Optional**
     * - .
-      - ハッシュ値の照合に複数のPasswordEncoderを利用するための変更
+      - パスワードの照合に複数のPasswordEncoderを利用するための変更
       - **Optional**
       - **Optional**
       - **Optional**
@@ -345,7 +345,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [Step 2] 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-[Step X] 推奨するPasswordEncoder（ハッシュ関数）の変更
+[Step X] 推奨するPasswordEncoder（アルゴリズム）の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Application Security Project)で推奨されるPBKDF2アルゴリズムの使用を推奨しています。
@@ -385,7 +385,7 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
 詳細は\ `Pbkdf2PasswordEncoderのカスタマイズ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#pbkdf2passwordencoder>`_\を参照してください。
 
 
-[Step X] ハッシュ値の照合に複数のPasswordEncoderを利用するための変更
+[Step X] パスワードの照合に複数のPasswordEncoderを利用するための変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security 5.0 より\ ``org.springframework.security.crypto.password.DelegatingPasswordEncoder``\が追加されました。
