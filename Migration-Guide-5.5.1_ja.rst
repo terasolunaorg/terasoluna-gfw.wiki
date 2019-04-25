@@ -924,7 +924,16 @@ Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変�
 
 **[手順が必要なケース]**
 
-\ ``CrudRepository``\を継承したクラスを利用している場合、この手順の適用は必須です。
+以下のケースと全て一致する場合は、次の変更を行ってください。
+
+* データべースアクセスにJPAを利用している。
+* \ ``CrudRepository``\を利用している。
+
+\ ``CrudRepository``\を継承するクラスを利用する場合についても修正が必要になります。
+一覧についてはガイドラインの\ `Spring Data提供のインタフェースを継承する <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#spring-data>`_\を参照してください。
+
+また、\ ``@NoRepositoryBean``\か\ ``@RepositoryDefinition``\を付与したリポジトリーインターフェースでは、\ ``CrudRepository``\の任意のメソッドを暗黙的に実装することができます。
+これらのクラスを利用している場合は影響の有無を確認し、必要に応じて修正を行ってください。
 
 **[修正方法]**
 
