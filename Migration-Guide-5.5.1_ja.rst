@@ -529,19 +529,23 @@ spring-security.xmlの定義を以下のように修正します。
         private final Account account;
         private final Collection<GrantedAuthority> authorities;
 
-        public AccountUserDetails(
-            Account account, Collection<GrantedAuthority> authorities) {
+        public AccountUserDetails(Account account,
+                Collection<GrantedAuthority> authorities) {
             this.account = account;
             this.authorities = authorities;
         }
 
         public String getPassword() {
             // 追加箇所 開始
-            if(!account.getPassword.startsWith("{")){
-                return "{" + account.getUsername + "}" + account.getPassword);
+            if(!account.getPassword().startsWith("{")){
+                return "{" + getUsername() + "}" + account.getPassword();
             }
             // 追加箇所 終了
             return account.getPassword();
+        }
+
+        public String getUsername() {
+            return account.getUsername();
         }
 
         // ommited
