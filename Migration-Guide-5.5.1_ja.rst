@@ -959,3 +959,7 @@ Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変�
     * - <S extends T> Iterable<S> save(Iterable<S> entities)
       - <S extends T> Iterable<S> saveAll(Iterable<S> entities)
 
+**[備考]**
+
+\ ``CrudRepository``\が `Optional` に対応したため、呼び出しを行うServiceクラスでも `Optional` に対応する必要があります。
+影響の有無を確認し、適宜修正を行ってください。
