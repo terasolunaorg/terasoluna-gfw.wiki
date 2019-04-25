@@ -920,6 +920,7 @@ Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\�
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変更されました。
+また、この変更に合わせてJava 8で導入された `Optional` への対応と、メソッド命名規則の変更も行われています。
 
 **[手順が必要なケース]**
 
