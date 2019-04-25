@@ -942,20 +942,20 @@ Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変�
 .. tabularcolumns:: |p{0.30\linewidth}|p{0.30\linewidth}
 .. list-table::
     :header-rows: 1
-    :widths: 30 30
+    :widths: 50 50
 
     * - 変更前メソッド
       - 変更後
-    * - delete(ID id)
-      - deleteById(ID id)
-    * - delete(Iterable<? extends T> entities)
-      - deleteAll(Iterable<? extends T> entities)
-    * - exists(ID id)
-      - existsById(ID id)
-    * - findAll(Iterable<ID> ids)
-      - findAllById(Iterable<ID> ids)
-    * - findOne(ID id)
-      - findById(ID id)
-    * - save(Iterable<S> entities)
-      - saveAll(Iterable<S> entiti
+    * - void delete(ID id)
+      - void deleteById(ID id)
+    * - void delete(Iterable<? extends T> entities)
+      - void deleteAll(Iterable<? extends T> entities)
+    * - boolean exists(ID id)
+      - boolean existsById(ID id)
+    * - Iterable<T> findAll(Iterable<ID> ids)
+      - Iterable<T>	 findAllById(Iterable<ID> ids)
+    * - T findOne(ID id)
+      - Optional<T> findById(ID id)
+    * - <S extends T> Iterable<S> save(Iterable<S> entities)
+      - <S extends T> Iterable<S> saveAll(Iterable<S> entities)
 
