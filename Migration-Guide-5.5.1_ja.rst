@@ -171,7 +171,7 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
     * - .
-      - `I18nCodeList` のロケール解決方法を改善
+      - `SimpleI18nCodeList` のロケール解決方法を改善
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -490,10 +490,11 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 [Step 2] 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[Step X] `I18nCodeList` のロケール解決方法を改善
+
+[Step X] `SimpleI18nCodeList` のロケール解決方法を改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-`I18nCodeList` でのロケールの解決方法が改善されました。
+`SimpleI18nCodeList` でのロケールの解決方法が改善されました。
 
 この改善により、国と言語を組み合わせたロケール（例：ja_JP）で、対応する言語のみのロケール（例：ja）を解決できるようになりました。
 また、デフォルトのロケールを設定できるようになりました。
@@ -501,7 +502,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 デフォルトのロケールの設定は、`fallbackTo` プロパティに任意のロケールを指定する方法と、JVMインスタンスのデフォルトロケールを使用する方法があります。
 どちらの設定方法でも、デフォルトとして設定されたロケールのコードリストが定義されている必要があり、コードリストに定義が行われていなかった場合、実行時エラーとなりアプリケーションの起動に失敗します。
 
-`I18nCodeList` のロケールの解決方法詳細については、開発ガイドラインの\ `I18nCodeListにおけるロケール解決 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#14>`_\を参照してください。
+`SimpleI18nCodeList` のロケールの解決方法詳細については、開発ガイドラインの\ `I18nCodeListにおけるロケール解決 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#14>`_\を参照してください。
+なお、このロケールの解決方法は `SimpleI18nCodeList` に限らず `I18nCodeList` の実装クラスすべてで実装されています。
 
 **[手順が必要なケース]**
 
