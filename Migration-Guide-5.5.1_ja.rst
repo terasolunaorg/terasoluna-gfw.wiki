@@ -90,23 +90,25 @@ Dozerを6.4.1へ更新
 
 共通ライブラリの仕様を一部変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.5.1から、共通ライブラリの一部仕様を変更しました。
+5.5.1から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
-* [\ `#11 <https://github.com/terasolunaorg/terasoluna-gfw/issues/11>`_\] SimpleI18nCodeList is not reloadble
+* [\ `#858 <https://github.com/terasolunaorg/terasoluna-gfw/issues/858>`_\ ] Apply Spring Boot Dependencies 2.1
 
 * [\ `#363 <https://github.com/terasolunaorg/terasoluna-gfw/issues/363>`_\] Support fallback language at SimpleI18nCodeList
 
 * [\ `#803 <https://github.com/terasolunaorg/terasoluna-gfw/issues/803>`_\] Resolve a locale using LocaleContextHolder on AbstractI18nCodeList.asMap
 
-* [\ `#809 <https://github.com/terasolunaorg/terasoluna-gfw/issues/809>`_\ ] JdbcCodeList improperly updates the code list map already registered in request
-
-* [\ `#858 <https://github.com/terasolunaorg/terasoluna-gfw/issues/858>`_\ ] Apply Spring Boot Dependencies 2.1
+* [\ `#11 <https://github.com/terasolunaorg/terasoluna-gfw/issues/11>`_\] SimpleI18nCodeList is not reloadble
 
 * [\ `#877 <https://github.com/terasolunaorg/terasoluna-gfw/issues/877>`_\ ] @ExistInCodeList support Number for NumberRangeCodeList
 
 * [\ `#757 <https://github.com/terasolunaorg/terasoluna-gfw/issues/757>`_\ ] f:query and f:u not work correctly on Spring Framework 5
 
-*
+5.5.1から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
+
+* [\ `#796 <https://github.com/terasolunaorg/terasoluna-gfw/issues/796>`_\] Can't validate SimpleI18nCodelist by @ExsitInCodeList
+
+* [\ `#809 <https://github.com/terasolunaorg/terasoluna-gfw/issues/809>`_\ ] JdbcCodeList improperly updates the code list map already registered in request
 
 .. _migration_overview_5.5.1_blank:
 
