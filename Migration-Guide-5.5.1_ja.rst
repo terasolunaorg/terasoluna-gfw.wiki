@@ -183,6 +183,24 @@ Hibernate ORMを5.3.7へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - .
+      - iTextのサポート終了に伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
+**[Spring Framework]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
       - Spring Framework 5よりJasperReportsがサポートされなくなったことに伴う対応
       - **Required by case**
       - **Required by case**
@@ -511,6 +529,81 @@ spring-security.xmlの定義を以下のように修正する。
 データベースでは適宜カラムサイズを変更する必要がある。
 
 詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
+
+
+[Step X] iTextのサポート終了に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1以前ではiText 2.1.7をサポートしていましたが、後継のiText 5.0.0よりAGPLライセンスに変更されたため、
+5.5.1以降ではiTextからフォークされた\ `OpenPDF <https://github.com/LibrePDF/OpenPDF>`_\ をサポートしています。
+
+OpenPDFでは、iText 2.1.7からいくつかのバグや脆弱性が修正されています。
+
+**[手順が必要なケース]**
+
+iTextを利用している場合。
+
+**[修正方法]**
+
+以下のようにpom.xmlの依存関係を変更してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <dependencies>
+        <!-- omitted -->
+        <dependency>
+            <groupId>com.lowagie</groupId>
+            <artifactId>itext</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>xml-apis</artifactId>
+                    <groupId>xml-apis</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>bctsp-jdk14</artifactId>
+                    <groupId>org.bouncycastle</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>jfreechart</artifactId>
+                    <groupId>jfree</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>dom4j</artifactId>
+                    <groupId>dom4j</groupId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.swinglabs</groupId>
+                    <artifactId>pdf-renderer</artifactId>
+                </exclusion>
+                <exclusion>
+                      <groupId>org.bouncycastle</groupId>
+                      <artifactId>bcprov-jdk14</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk14</artifactId>
+            <version>1.38</version>
+        </dependency>
+    </dependencies>
+
+【修正後】
+
+.. code-block:: xml
+
+    <dependencies>
+        <!-- omitted -->
+        <dependency>
+            <groupId>com.github.librepdf</groupId>
+            <artifactId>openpdf</artifactId>
+        </dependency>
+    </dependencies>
+
+なお、iText 2.1.7を利用する場合、日本語の出力を行うためにはiTextAsianを依存ライブラリに追加する必要がありましたが、
+OpenPDFはデフォルトで日本語に対応しているため、追加は不要になります。
 
 
 [Step X] Spring Framework 5よりJasperReportsがサポートされなくなったことに伴う対応
