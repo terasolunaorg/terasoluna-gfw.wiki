@@ -494,16 +494,32 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [Step X] `SimpleI18nCodeList` のロケール解決方法を改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-`SimpleI18nCodeList` でのロケールの解決方法が改善されました。
+`SimpleI18nCodeList` でのロケールの解決方法が改善され、以下の仕様変更が行われました。
+なお、これらの変更は `SimpleI18nCodeList` に限らず `I18nCodeList` の実装クラスすべてで実装されています。
 
-この改善により、国と言語を組み合わせたロケール（例：ja_JP）で、対応する言語のみのロケール（例：ja）を解決できるようになりました。
-また、デフォルトのロケールを設定できるようになりました。
+[ロケール解決方法の変更]
 
-デフォルトのロケールの設定は、`fallbackTo` プロパティに任意のロケールを指定する方法と、JVMインスタンスのデフォルトロケールを使用する方法があります。
-どちらの設定方法でも、デフォルトとして設定されたロケールのコードリストが定義されている必要があり、コードリストに定義が行われていなかった場合、実行時エラーとなりアプリケーションの起動に失敗します。
+従来の `SimpleI18nCodeList` では指定したロケールと完全一致したコードリストが使用されるため、英語のコードリストを定義する場合は enの他に、en_USやen_GBなどのロケールを設定する必要がありました。
+改善により、国と言語を組み合わせたロケール（例：ja_JP）のコードリストが定義されていない場合は、対応する言語のみのロケール（例：ja）のコードリストが使用されるようになりました。
 
-`SimpleI18nCodeList` のロケールの解決方法詳細については、開発ガイドラインの\ `I18nCodeListにおけるロケール解決 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#14>`_\を参照してください。
-なお、このロケールの解決方法は `SimpleI18nCodeList` に限らず `I18nCodeList` の実装クラスすべてで実装されています。
+詳細については、開発ガイドラインの\ `I18nCodeListにおけるロケール解決 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#14>`_\を参照してください。
+
+[デフォルトロケールの設定方法の変更]
+
+`SimpleI18nCodeList` のBean定義時に `fallbackTo` プロパティにロケールを指定することでデフォルトのロケールを設定出来るようになりました。 `fallbackTo` プロパティを指定しなかった場合はJVMインスタンスのデフォルトロケールが自動的に設定されます。
+また、この変更に合わせて `org.terasoluna.gfw.web.codelist.CodeListInterceptor` から `fallbackTo` プロパティが削除されました。
+
+\ `国際化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Internationalization.html>`_\で利用する\ `LocaleResolver`\はデフォルトロケールが `SimpleI18nCodeList` と異なる場合がありますが、
+`fallbackTo` プロパティを使用することで\ `LocaleResolver`\と同一のロケールをコードリストで使用することが出来るようになります。
+
+デフォルトとして設定されたロケールはコードリストが定義されている必要があり、コードリストに定義が行われていなかった場合、実行時エラーとなりアプリケーションの起動に失敗します。
+
+[コードリストの取得方法の変更]
+
+`asMap()` メソッドを使用した際に取得するコードリストのロケールが変更されました。従来の実装ではJVMインスタンスのデフォルトロケールを取得していましたが、`org.springframework.context.i18n.LocaleContextHolder` を利用して適切なロケールのコードリストを取得するようになりました。
+この変更により、 `@ExistInCodeList` で `SimpleI18nCodeList` のデフォルトロケール以外のチェックができない問題が解決されます。
+
+詳細については、開発ガイドラインの\ `Javaクラスでのコードリスト使用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelist-i18ncodelst-java-implement>`_\を参照してください。
 
 **[手順が必要なケース]**
 
