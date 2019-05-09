@@ -223,21 +223,13 @@ Hibernate ORMを5.3.7へ更新
       - **Optional**
       - **Optional**
       - **Optional**
-
-**[Spring Security]**
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 10 45 15 15 15
-
-    * - ステップ
-      - 手順
-      - MavenMultiple Projects
-      - MavenSingle Project
-      - EclipseWTP Project
     * - .
       - HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応②
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - .
+      - HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応③
       - **Optional**
       - **Optional**
       - **Optional**
@@ -660,81 +652,58 @@ TERASOLUNA Server Framework for Java 5.4.1の依存ライブラリであるSprin
 
 ただし、上記変更により、\ ``DispatcherServlet``\内の処理で付与したセキュリティヘッダがSpring Securityの\ ``HeaderWriter``\ により上書き（追加）される問題(\ `spring-projects/spring-security/issues/#5193 <https://github.com/spring-projects/spring-security/issues/5193>`_\ )が発生するようになりました。
 
+**[手順が必要なケース]**
+
 Spring Securityでデフォルトのセキュリティヘッダを付与するが、一部のユースケースのみController等で個別にセキュリティヘッダを付与したい場合は、この問題の影響を受けます。
 ただし、\ `CacheControlHeaderWriter <https://github.com/spring-projects/spring-security/blob/5.1.3.RELEASE/web/src/main/java/org/springframework/security/web/header/writers/CacheControlHeadersWriter.java#L62-L63>`_\ は既に付与されているヘッダを優先する実装となっているため、キャッシュ制御に関するヘッダ（Cache-Control, Pragma, Expires）ではこの問題は発生しません。
 
+**[修正方法]**
+
+例として、以下の方法で回避が可能であることを確認しています。
+なお、修正に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施し、意図せぬ不具合が発生していないことの確認をするようお願いいたします。
+
+* Spring Securityで提供されるデフォルトの\ ``HeaderWriter``\を無効化し、既にヘッダが付与されていた場合そちらを優先するように拡張した\ ``HeaderWriter``\を利用します。
+Spring Securityで提供される全ての\ ``HeaderWriter``\を無効にする方法は、開発ガイドラインの `セキュリティヘッダ出力機能の適用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id6>`_ を、
+特定の\ ``HeaderWriter``\のみ無効にする方法は、開発ガイドラインの `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id7>`_ をご参照ください。
+拡張した\ ``HeaderWriter``\を利用するためには、\ ``<sec:header>``\の\ ``ref``\属性に拡張した\ ``HeaderWriter``\のBeanを指定します。
+* 個別のパスに対して、Spring Securityによるヘッダの書き込みを行わないようにします。
+\ ``<sec:http>``\の\ ``<pattern>``\属性に、ヘッダの書き込みを行わないパスを指定し、上記の方法と同様に\ ``HeaderWriter``\の書き込みを無効にしてください。
+* 移行前のバージョンの\ ``HeaderWriterFilter``\を利用します。
+実装方法は、5.3.2の開発ガイドラインの `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.3.2.RELEASE/ja/Security/LinkageWithBrowser.html#id5>`_ のWarning「アプリケーションサーバによってはCache-Controlヘッダが正しく設定されない問題」をご参照ください。
+
+なお、移行前のバージョンの\ ``HeaderWriterFilter``\の利用に関しては、最新のSpring Securityに追随出来なくなるため、積極的な推奨はしていません。
+
+[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応②
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Security 4.2.5および5.0.2で、\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されました。
+これにより、\ ``<sec:http>``\と\ ``DelegatingRequestMatcherHeaderWriter``\がパスマッチングを行うタイミングが変わってしまい、指定したパスが意図した通りに認識されなくなる場合があることが確認されています。
+
+なお、Spring Security 5.0.10および5.1.2でインクルード時にセキュリティヘッダの書き込みが行われるよう変更されたため、
+特にTilesを利用している場合は、Tilesの処理によりテンプレートJSPにフォワードされるため、\ ``DelegatingRequestMatcherHeaderWriter``\との併用が出来ないことが確認されています。
+
+詳細は、開発ガイドラインの `リクエストパターン毎のセキュリティヘッダの出力 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id12>`_ のWarning「指定したパスが意図した通りに認識されない問題」をご参照ください。
+
 **[手順が必要なケース]**
 
-Spring Security 4.2.4と同様の動作を実現する場合、以下の対応が必要になります。
+以下に当てはまる場合は対応が必要です。
 
-なお、本手順の適用に当たっては、最新のSpring Securityに追随出来なくなるため、積極的な推奨はしていません。
+* \ ``DelegatingRequestMatcherHeaderWriter``\を利用して、リクエストのパターン毎にセキュリティヘッダの出力を制御している場合。
 
 **[修正方法]**
 
-HeaderWriterFilterをSpring Security 4.2.4のものに差し替えます。
+例として、以下の方法で回避が可能であることを確認しています。
+なお、修正に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施し、意図せぬ不具合が発生していないことの確認をするようお願いいたします。
 
-1. Spring Securityの \ `HeaderWriterFilter  <https://github.com/spring-projects/spring-security/blob/4.2.4.RELEASE/web/src/main/java/org/springframework/security/web/header/HeaderWriterFilter.java>`_ \ をコピーして適当な場所に配置します。
-ただし、\ ``defaults-disabled="true"``\ と同じ動作をさせるにはフィルタ内で出力制御を実装する必要があります。
+* \ ``HeaderWriterFilter``\を拡張し、\ ``HeaderWriterFilter#doFilterInternal``\でパスマッチングを行うようにします。
+実装方法は、\ `spring-projects/spring-security/issues/#6338 <https://github.com/spring-projects/spring-security/issues/6338>`_\ をご参照ください。
+* 移行前のバージョンの\ ``HeaderWriterFilter``\を利用します。
+実装方法は、上記「[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応①」をご参照ください。
 
-この例では、\ ``com.example.security.filter.HeaderWriterFilterEx``\ としています。
-
-2. spring-security.xmlの定義を変更します。
-
-* spring-security.xmlの定義例
-
-.. code-block:: xml
-
-    <!-- (1) -->
-    <bean id="secureCacheControlHeadersWriter"
-          class="org.springframework.security.web.header.writers.DelegatingRequestMatcherHeaderWriter">
-        <constructor-arg>
-            <bean class="org.springframework.security.web.util.matcher.AntPathRequestMatcher">
-                <constructor-arg value="/secure/**"/> <!-- (2) -->
-            </bean>
-        </constructor-arg>
-        <constructor-arg>
-            <bean class="org.springframework.security.web.header.writers.CacheControlHeadersWriter"/>
-        </constructor-arg>
-    </bean>
-
-    <sec:http pattern="/secure/**"> <!-- (2) -->
-        <!-- omitted -->
-        <sec:headers disabled="true" /> <!-- (3) -->
-        <sec:custom-filter position="HEADERS_FILTER" ref="customizedHeaderWriterFilter"/> <!-- (4) -->
-        <!-- omitted -->
-    </sec:http>
-
-    <!-- (5) -->
-    <bean id="customizedHeaderWriterFilter" class= "com.example.security.filter.HeaderWriterFilterEx" >
-        <constructor-arg ref="secureCacheControlHeadersWriter" />
-    </bean>
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.90\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 10 90
-
-    * - 項番
-      - 説明
-    * - | (1)
-      - | \ ``RequestMatcher``\ と\ ``HeadersWriter``\ インタフェースの実装クラスを指定して\ ``DelegatingRequestMatcherHeaderWriter``\ クラスのbeanを定義します。
-    * - | (2)
-      - | \ ``AntPathRequestMatcher``\ で設定したパスと\ ``<sec:http>`` の\ ``pattern``\ 属性で設定したパスと一致させます。
-    * - | (3)
-      - | \ ``<sec:headers>``\ 要素の子要素として\ ``<sec:header>`` を追加し、\ ``disabled``\ 属性を\ ``true``\ に設定します。
-    * - | (4)
-      - | \ ``<sec:headers>``\ 要素の子要素として\ ``<sec:custom-filter>``\ を追加し、\ ``position``\ 属性に\ ``HEADERS_FILTER``\ を指定し、
-        | \ ``ref``\ 属性に\ (5)で定義した\ ``HeaderWriterFilterEx``\ のbeanを指定します。
-    * - | (5)
-      - | (1)で定義した\ ``HeaderWriter``\ のbean指定して\ ``HeaderWriterFilterEx``\ クラスのbeanを定義します。
-
-**[備考]**
-
-なお、\ ``<sec:http>``\と\ ``DelegatingRequestMatcherHeaderWriter``\がパスマッチングを行うタイミングの違いにより、指定したパスが意図した通りに認識されない場合があることが確認されています。
-詳細は、開発ガイドラインの `リクエストパターン毎のセキュリティヘッダの出力 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id12>`_ のWarning「指定したパスが意図した通りに認識されない問題」をご参照ください。
+なお、移行前のバージョンの\ ``HeaderWriterFilter``\の利用に関しては、最新のSpring Securityに追随出来なくなるため、積極的な推奨はしていません。
 
 
-[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応②
+[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応③
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security 4.2.5および5.0.2で、\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されました。
