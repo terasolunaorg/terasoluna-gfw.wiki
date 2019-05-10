@@ -381,7 +381,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 以下のケースと一致する場合は、次の修正を行ってください。
 
-* \ ``TraceLoggingInterceptor``\で\ ``warnHandlingNanos``\を設定しており、閾値の設定にint型の数値を使用した計算を用いている。
+* \ ``TraceLoggingInterceptor``\の\ ``warnHandlingNanos``\プロパティに、int型の数値の計算式かint型の数値の計算式を値として持つプロパティを指定している場合。
 
 **[修正方法]**
 
