@@ -554,6 +554,8 @@ Spring 5.0より、アップロードされたファイルやマルチパート�
 従来通り\ ``MultipartException``\をスローします。
 Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededException``\となることを確認しています。
 
+\ ``MultipartException``\については、開発ガイドラインの\ `ファイルアップロードの例外ハンドリング設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#id5>`_\を参照してください。
+
 **[手順が必要なケース]**
 
 この手順の適用は任意です。以下のすべてと一致する場合は、次の実装を行ってください。
