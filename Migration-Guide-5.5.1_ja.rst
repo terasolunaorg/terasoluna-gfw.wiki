@@ -382,7 +382,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 以下のケースと一致する場合は、次の修正を行ってください。
 
-* \ ``TraceLoggingInterceptor``\の\ ``warnHandlingNanos``\プロパティに、int型の数値の計算式かint型の数値の計算式を値として持つプロパティを指定している場合。
+* \ ``TraceLoggingInterceptor``\の\ ``warnHandlingNanos``\プロパティに、int型の数式かint型の数式を値として持つプロパティを指定している場合。
 
 **[修正方法]**
 
@@ -407,7 +407,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 【修正後】
 
-* long型の計算式を指定する
+* long型の数式を指定する
 
 .. code-block:: xml
 
