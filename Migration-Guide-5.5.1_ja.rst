@@ -569,7 +569,7 @@ Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededE
 
 **[実装方法]**
 
-\ ``MaxUploadSizeExceededException``\の例外ハンドリングを既存の\ ``MultipartException``\の例外ハンドリングと同様に追加してください。
+\ ``MultipartException``\の例外ハンドリングを行っている箇所で、同様に\ ``MaxUploadSizeExceededException``\をハンドリングするよう変更してください。
 
 * \ ``MiltipartFilter``\使用時の実装例
 
