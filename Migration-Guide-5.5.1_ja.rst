@@ -407,7 +407,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 【修正後】
 
-* long型で計算を行う
+* long型の計算式を指定する
 
 .. code-block:: xml
 
@@ -424,7 +424,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         <!-- omitted -->
     </mvc:interceptors>
 
-* 直値で指定する
+* 固定値で指定する
 
 .. code-block:: xml
 
@@ -435,7 +435,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
             <mvc:exclude-mapping path="/resources/**" />
             <bean
                 class="org.terasoluna.gfw.web.logging.TraceLoggingInterceptor">
-                <property name="warnHandlingNanos" value="#{10000000000}" />
+                <property name="warnHandlingNanos" value="10000000000" />
             </bean>
         </mvc:interceptor>
         <!-- omitted -->
