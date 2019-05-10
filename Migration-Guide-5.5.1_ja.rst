@@ -295,15 +295,15 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
     * - .
-      - JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - .
       - 単方向マッピングのバグが修正されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 [Step 1] 依存ライブラリを更新
@@ -1190,32 +1190,6 @@ Dozer 6.3.0以降では値として読み取られるようになった事象を
 Java 11を利用する場合、開発ガイドラインの `JAXBの削除 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Appendix/Java11Changes.html#jaxb>`_ を合わせて参照してください。
 
 
-[Step X] JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Dozer 6.4.0より、JSR-310 Date and Time APIが提供する以下のクラスのマッピングがサポートされました。
-
-* ``java.time.LocalDate``
-* ``java.time.LocalTime``
-* ``java.time.LocalDateTime``
-* ``java.time.OffsetTime``
-* ``java.time.OffsetDateTime``
-* ``java.time.ZonedDateTime``
-
-**[手順が必要なケース]**
-
-上記のクラスをマッピングするために独自にカスタムコンバーターを作成していた場合、次の修正を適用することを推奨します。（この手順の適用は任意です。）
-
-**[修正方法]**
-
-開発ガイドラインの `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ で作成した
-カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
-
-削除後は、デグレードが発生していないことを確認してください。
-
-なお、上記6クラス以外のJSR-310 Date and Time APIが提供するクラスをマッピングする場合、カスタムコンバーターの作成は必要です。
-
-
 [Step X] 単方向マッピングのバグが修正されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1243,4 +1217,31 @@ Note「Dozer 6.1.0以前のバージョンに存在する単方向マッピン�
 
 前者の場合、修正は不要です。
 後者の場合、\ ``<field>``\タグの\ ``type``\属性に\ ``one-way``\を付与してください。
+
+
+[Step X] JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dozer 6.4.0より、JSR-310 Date and Time APIが提供する以下のクラスのマッピングがサポートされました。
+
+* ``java.time.LocalDate``
+* ``java.time.LocalTime``
+* ``java.time.LocalDateTime``
+* ``java.time.OffsetTime``
+* ``java.time.OffsetDateTime``
+* ``java.time.ZonedDateTime``
+
+**[手順が必要なケース]**
+
+上記のクラスをマッピングするために独自にカスタムコンバーターを作成していた場合、次の修正を適用することを推奨します。（この手順の適用は任意です。）
+
+**[修正方法]**
+
+開発ガイドラインの `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ で作成した
+カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
+
+削除後は、デグレードが発生していないことを確認してください。
+
+なお、上記6クラス以外のJSR-310 Date and Time APIが提供するクラスをマッピングする場合、カスタムコンバーターの作成は必要です。
+
 
