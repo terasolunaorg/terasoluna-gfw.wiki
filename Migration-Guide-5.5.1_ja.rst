@@ -592,8 +592,7 @@ Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededE
 
 * \ ``MiltipartFilter``\を使用しない場合の実装例
 
-Bean定義の\ ``exceptionMappings``\（\ ``map``\）要素は\ ``LinkedHashMap``\で具現化され、\ ``SimpleMappingExceptionResolver``\によって登録順（上から順）に評価されます。
-そのため、\ ``MaxUploadSizeExceededException``\は\ ``MultipartException``\の前に追加してください。
+\ ``SimpleMappingExceptionResolver``\の\ ``exceptionMappings``\プロパティに指定した例外は上から順に評価されるため、\ ``MaxUploadSizeExceededException``\は\ ``MultipartException``\の前に追加してください。
 
 .. code-block:: xml
 
