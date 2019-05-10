@@ -523,12 +523,69 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 **[手順が必要なケース]**
 
-この手順の適用は任意ですが、次のケースとすべて一致する場合は修正を行うことを推奨します。
+`SimpleI18nCodeList` を利用している場合、以下のケースに当てはまるか確認を行ってください。
 
-* `SimpleI18nCodeList` を利用している。
-* JVMインスタンスのデフォルトロケールが、デフォルトとして設定したいロケールと一致しない。
+次のケースと一致する場合、この手順の適用は必須です。
+
+* `CodeListInterceptor` を定義しており、`fallbackTo` プロパティを設定している場合。
+* `SimpleI18nCodeList` の `asMap()` メソッドを用いてJVMインスタンスのデフォルトロケールを取得している場合。
+
+以下のいずれかのケースと一致する場合、この手順の適用は任意ですが修正を行うことを推奨します。
+
+* JVMインスタンスのデフォルトロケールが、デフォルトとして設定したい言語のロケールと一致しない場合。
+* JVMインスタンスのデフォルトロケールと、`LocaleResolver` のデフォルトロケールと一致しない場合。
+* `SimpleI18nCodeList` のデフォルトのロケールの設定処理を独自に実装している場合。
+* `SimpleI18nCodeList` の入力チェックを独自に実装している場合。
+
 
 **[修正方法]**
+
+[ `CodeListInterceptor` を定義しており、`fallbackTo` プロパティを設定している場合]
+
+`spring-mvc.xml` に設定している `CodeListInterceptor` から `fallbackTo` プロパティを削除してください。
+
+* `spring-mvc.xml` の定義例
+
+.. code-block:: xml
+
+  <mvc:interceptors>
+      <mvc:interceptor>
+          <mvc:mapping path="/**" />
+          <bean class="org.terasoluna.gfw.web.codelist.CodeListInterceptor">
+              <property name="codeListIdPattern" value="CL_.+" />
+              <property name="fallbackTo" value="ja" /> <!-- ### 削除箇所 ### -->
+          </bean>
+      </mvc:interceptor>
+
+  <!-- omitted -->
+
+  </mvc:interceptors>
+
+
+`CodeListInterceptor` の対象になっていた `SimpleI18nCodeList` に対して、`fallbackTo` プロパティを設定してください。
+設定するロケールは `CodeListInterceptor` に設定されていたものと同じになります。
+
+* コードリストのbean定義例
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="ja" value-ref="(ja用CodeListのID)" />
+                <entry key="en" value-ref="(en用CodeListのID)" />
+            </util:map>
+        </property>
+        <property name="fallbackTo" value="ja" /> <!-- ### 追加箇所 ### -->
+    </bean>
+
+[ `SimpleI18nCodeList` の `asMap()` メソッドを用いてJVMインスタンスのデフォルトロケールを取得している場合]
+
+`asMap()` メソッドを呼び出した際のコードリストのロケールがJVMインスタンスのデフォルトロケールから変更されました。
+この仕様変更による影響がある場合は、適宜 `asMap(Locale)` メソッドに置き換えを行ってください。
+
+[JVMインスタンスのデフォルトロケールが、デフォルトとして設定したい言語のロケールと一致しない場合]
 
 `SimpleI18nCodeList` のBean定義に `fallbackTo` プロパティを指定し、デフォルトのロケールの設定を行ってください。
 
@@ -538,13 +595,32 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         class="org.terasoluna.gfw.common.codelist.i18n.SimpleI18nCodeList">
         <property name="rowsByCodeList">
             <util:map>
-                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
-                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
+                <entry key="en" value-ref="(en用CodeListのID)" />
+                <entry key="ja" value-ref="(ja用CodeListのID)" />
             </util:map>
         </property>
         <property name="fallbackTo" value="en" /> <!-- ### 追加箇所 ### -->
     </bean>
 
+[JVMインスタンスのデフォルトロケールと、`LocaleResolver` のデフォルトロケールと一致しない場合]
+
+`SimpleI18nCodeList` のBean定義に `fallbackTo` プロパティを指定し、`LocaleResolver` のデフォルトロケールと同一のロケールを設定してください。
+
+Bean定義については上記の「JVMインスタンスのデフォルトロケールが、デフォルトとして設定したい言語のロケールと一致しない場合」を参照してください。
+
+`LocaleResolver` のデフォルトロケールについては、開発ガイドラインの\ `国際化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Internationalization.html>`_\を参照してください。
+
+[ `SimpleI18nCodeList` のデフォルトのロケールの設定処理を独自に実装している場合]
+
+独自に実装したデフォルトのロケールの設定処理を削除し、`SimpleI18nCodeList` のBean定義に `fallbackTo` プロパティを指定してください。
+
+定義については上記の「JVMインスタンスのデフォルトロケールが、デフォルトとして設定したい言語のロケールと一致しない場合」を参照してください。
+
+[ `SimpleI18nCodeList` の入力チェックを独自に実装している場合]
+
+独自に実装した入力チェックの処理を削除し、 `@ExistInCodeList` を利用してください。
+
+`@ExistInCodeList` の実装方法については\ `コードリストを用いたコード値の入力チェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelist-i18ncodelst-java-implement>`_\を参照してください。
 
 [Step X] `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
