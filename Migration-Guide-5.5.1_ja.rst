@@ -501,7 +501,6 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``org.s
         <property name="iterations" value="1000" />
     <bean>
 
-|
 
 spring-security.xmlの定義を以下のように修正します。
 
@@ -534,7 +533,6 @@ spring-security.xmlの定義を以下のように修正します。
         <property name="passwordEncoder" ref="passwordEncoder" />
     </bean>
 
-|
 
 既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\に以下の処理を追加します。
 
@@ -572,7 +570,6 @@ spring-security.xmlの定義を以下のように修正します。
 
     }
 
-|
 
 \ ``MessageDigestPasswordEncoder``\はハッシュ化したパスワードにソルトを付与するため、ハッシュ値が移行前より長くなります。
 データベースでは適宜カラムサイズを変更する必要があります。
