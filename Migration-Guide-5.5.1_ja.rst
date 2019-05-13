@@ -187,6 +187,11 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - X.
+      - アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Security]**
 
@@ -539,6 +544,80 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 
 移行に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施するようお願いいたします。
 また、Spring Frameworkのソースコードを流用される場合は、ソフトウェアライセンスに基づき適切な対応を行ってください。
+
+
+[Step X] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Spring 5.0より、アップロードされたファイルやマルチパートのリクエストが指定サイズを超過した場合に、\ ``MultipartException``\のサブクラスの\ ``MaxUploadSizeExceededException``\をスローするように改善されました。
+
+ただし、本改善ではAPサーバがスローしたサイズ超過等の例外のメッセージに応じて\ ``MultipartException``\とするか\ ``MaxUploadSizeExceededException``\を決定しており、APサーバの実装によっては超過であっても
+従来通り\ ``MultipartException``\をスローします。
+Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededException``\となることを確認しています。
+
+\ ``MultipartException``\については、開発ガイドラインの\ `ファイルアップロードの例外ハンドリング設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#id5>`_\を参照してください。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のすべてと一致する場合は、次の実装を行ってください。
+
+* 使用するAPサーバで、アップロードされたファイルやマルチパートのリクエストが指定サイズを超過した例外が\ ``MaxUploadSizeExceededException``\に解釈される。
+* 業務仕様上、アップロードされたファイルやマルチパートのリクエストのサイズ超過とその他の例外を区別する必要がある。
+
+なお、利用するAPサーバで\ ``MaxUploadSizeExceededException``\に解釈されるかどうかは、動作検証していただくか各ベンダーにお問い合わせください。
+
+**[備考]**
+
+サイズ超過とその他の例外を区別する必要がない場合でも、発生する例外が\ ``MultipartException``\から\ ``MaxUploadSizeExceededException``\になることによる影響がないか確認をおこなってください。
+
+**[実装方法]**
+
+\ ``MultipartException``\の例外ハンドリングを行っている箇所で、同様に\ ``MaxUploadSizeExceededException``\をハンドリングするよう変更してください。
+
+* \ ``MiltipartFilter``\使用時の実装例
+
+\ ``error-page``\要素は上から順に評価されるため、\ ``MaxUploadSizeExceededException``\は\ ``MultipartException``\の前に追加してください。
+
+.. code-block:: xml
+
+    <!-- ### 追加箇所 開始 ### -->
+    <error-page>
+        <exception-type>org.springframework.web.multipart.MaxUploadSizeExceededException</exception-type>
+        <location>/WEB-INF/views/common/error/fileUploadSizeOverError.jsp</location>
+    </error-page>
+    <!-- ### 追加箇所 終了 ### -->
+
+    <error-page>
+        <exception-type>org.springframework.web.multipart.MultipartException</exception-type>
+        <location>/WEB-INF/views/common/error/fileUploadError.jsp</location>
+    </error-page>
+
+
+* \ ``MiltipartFilter``\を使用しない場合の実装例
+
+\ ``SimpleMappingExceptionResolver``\の\ ``exceptionMappings``\プロパティに指定した例外は上から順に評価されるため、\ ``MaxUploadSizeExceededException``\は\ ``MultipartException``\の前に追加してください。
+
+.. code-block:: xml
+
+    <bean class="org.terasoluna.gfw.web.exception.SystemExceptionResolver">
+        <!-- omitted -->
+        <property name="exceptionMappings">
+            <map>
+                <!-- omitted -->
+                <entry key="MaxUploadSizeExceededException"
+                       value="common/error/fileUploadSizeOverError" />  <!-- ### 追加箇所 ### -->
+                <entry key="MultipartException"
+                       value="common/error/fileUploadError" />
+            </map>
+        </property>
+        <property name="statusCodes">
+            <map>
+                <!-- omitted -->
+                <entry key="common/error/fileUploadSizeOverError" value="400" />  <!-- ### 追加箇所 ### -->
+                <entry key="common/error/fileUploadError" value="400" />
+            </map>
+        </property>
+        <!-- omitted -->
+    </bean>
 
 
 [Step X] Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
