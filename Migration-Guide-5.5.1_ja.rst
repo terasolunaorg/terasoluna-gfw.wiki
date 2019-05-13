@@ -1076,16 +1076,19 @@ Dozerを利用するソースコードに関わる変更に対する対応を行
 
 なお、より理解を深めるためには、\ `DozerのGitHubで公開されているマイグレーションページ <https://github.com/DozerMapper/dozer/tree/6.4.1/docs/asciidoc/migration>`_\を合わせて参照してください。
 
-パッケージ構成変更に伴う対応
+DozerおよびDozer Springのパッケージ名の変更に伴う対応
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-Dozer 5.5.1からDozer 6.4.1の間で、以下のようにパッケージ構成が変更されました。
+Dozer 5.5.1からDozer 6.4.1の間で、Dozer及びDozer Springのベースパッケージ名が
+\ ``com.github.dozermapper``\に変更され、Dozerのパッケージ名にはコアライブラリであることを明示する\ ``core``\が付与されました。
 
-Dozer 6.3.0より、dozer-coreのパッケージ構成が変更されました。
+結果、以下のように整理されました。
+
+* Dozer
 
 \ ``org.dozer``\　⇒　\ ``com.github.dozermapper.core``\ 
 
-Dozer 6.1.0より、dozer-springのパッケージ構成が変更されました。
+* Dozer Spring
 
 \ ``org.dozer.spring``\　⇒　\ ``com.github.dozermapper.spring``\ 
 
@@ -1095,7 +1098,10 @@ Dozer 6.1.0より、dozer-springのパッケージ構成が変更されました
 
 **[修正方法]**
 
-\ ``applicationContext.xml``\を以下のように修正してください。
+**Bean定義ファイル**
+
+\ ``DozerBeanMapperFactoryBean``\のパッケージ名を変更します。
+ブランクプロジェクトであれば、\ ``applicationContext.xml``\を以下のように修正します。
 
 【修正前】
 
@@ -1115,7 +1121,10 @@ Dozer 6.1.0より、dozer-springのパッケージ構成が変更されました
             value="classpath*:/META-INF/dozer/**/*-mapping.xml" />
     </bean>
 
-Javaのソースコードで使用している場合は、以下のように変更後のクラスを利用するように修正してください。
+**Javaファイル（Controllerなど）**
+
+以下のように、変更後のパッケージ名のクラスを利用するように修正してください。
+例として、\ ``Mapper``\を利用している場合を記載します。
 
 【修正前】
 
@@ -1128,6 +1137,10 @@ Javaのソースコードで使用している場合は、以下のように変�
 .. code-block:: java
 
     import com.github.dozermapper.core.Mapper;
+
+上記は\ ``Mapper``\を利用している場合の例になりますが、
+例えば\ ``DozerConverter``\を拡張したカスタムコンバーターを作成している場合、\ ``Mapper``\を利用している箇所以外も
+同様にパッケージ名を修正する対応が必要になります。
 
 
 XSDの定義方法の変更に伴う対応
