@@ -780,7 +780,7 @@ Service
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\が非推奨となりました。
-そのため、Java標準の\ ``java.util.Base64``\ を使用することを推奨します。
+そのため、Java 8 から導入された\ ``java.util.Base64``\ を使用することを推奨します。
 
 **[手順が必要なケース]**
 
