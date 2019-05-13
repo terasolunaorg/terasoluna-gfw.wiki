@@ -482,7 +482,6 @@ Spring Framework 4までクエリ文字として使用できていた"\ ``+``\"�
 
 なお、\ ``UriComponentsBuilder``\ では、クエリパラメータに含まれる\ ``unreserved``\文字以外をエンコーディングする機能を提供しています。
 この機能を用いる事でクエリパラメータに含まれる "\ ``+``\" のエンコーディングは可能です。
-\ ``UriComponentsBuilder``\ を利用してURIをエンコーディングする方法については、`Springの公式リファレンス <https://docs.spring.io/spring/docs/5.1.4.RELEASE/spring-framework-reference/web.html#web-uri-encoding>`_\ を参照してください。
 
 [Step X] 推奨するPasswordEncoder（アルゴリズム）の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
