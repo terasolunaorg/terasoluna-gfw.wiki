@@ -1069,7 +1069,7 @@ Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\�
     - DozerおよびDozer SpringのグループIDの変更
 * Dozerを利用するソースコードに関わる変更
     - DozerおよびDozer Springのベースパッケージ名の変更
-    - マッピング定義ファイルのXMLスキーマを取得するURLの変更
+    - マッピング定義XMLファイルのXMLスキーマを取得するURLの変更
 
 上記のうち、ライブラリ名称に関わる変更は共通ライブラリで対応されており、利用する側での対応は不要です。
 Dozerを利用するソースコードに関わる変更に対する対応を行っていただく必要があります。
@@ -1143,10 +1143,10 @@ Dozer 5.5.1からDozer 6.4.1の間で、Dozer及びDozer Springのベースパ�
 同様にパッケージ名を修正する対応が必要になります。
 
 
-XSDの定義方法の変更に伴う対応
+マッピング定義XMLファイルのXMLスキーマURLに伴う対応
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-Dozer 6.1.0より、XSDの定義方法が変更されました。
+Dozer 6.1.0より、マッピング定義XMLファイルのXMLスキーマURLが変更されました。
 
 **[手順が必要なケース]**
 
@@ -1154,16 +1154,18 @@ Dozer 6.1.0より、XSDの定義方法が変更されました。
 
 **[修正方法]**
 
-以下のように修正してください。
+DozerのXMLスキーマURLを以下のように修正してください。
 
 【修正前】
 
 .. code-block:: xml
 
     <?xml version="1.0" encoding="UTF-8"?>
+    <!-- ### 修正箇所 ここから ### -->
     <mappings xmlns="http://dozer.sourceforge.net"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://dozer.sourceforge.net http://dozer.sourceforge.net/schema/beanmapping.xsd"> <!-- ### 修正箇所 ### -->
+          xsi:schemaLocation="http://dozer.sourceforge.net http://dozer.sourceforge.net/schema/beanmapping.xsd">
+    <!-- ### 修正箇所 ここまで ### -->
     <!-- omitted -->
 
 【修正後】
@@ -1171,9 +1173,11 @@ Dozer 6.1.0より、XSDの定義方法が変更されました。
 .. code-block:: xml
 
     <?xml version="1.0" encoding="UTF-8"?>
+    <!-- ### 修正箇所 ここから ### -->
     <mappings xmlns="http://dozermapper.github.io/schema/bean-mapping"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://dozermapper.github.io/schema/bean-mapping https://dozermapper.github.io/schema/bean-mapping.xsd"> <!-- ### 修正箇所 ### -->
+          xsi:schemaLocation="http://dozermapper.github.io/schema/bean-mapping https://dozermapper.github.io/schema/bean-mapping.xsd">
+    <!-- ### 修正箇所 ここまで ### -->
     <!-- omitted -->
 
 
