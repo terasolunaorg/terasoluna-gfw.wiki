@@ -937,7 +937,8 @@ Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変�
 
 **[修正方法]**
 
-以下のように、シグネチャ変更前のメソッドをSpring Data 2.0で対応するメソッドに変更してください。
+対象のRepositoryインタフェースのメソッドを以下の表に従い修正してください。
+対象のRepositoryを利用するService等も同様に修正する必要があります。
 
 .. tabularcolumns:: |p{0.30\linewidth}|p{0.30\linewidth}
 .. list-table::
@@ -959,7 +960,6 @@ Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変�
     * - <S extends T> Iterable<S> save(Iterable<S> entities)
       - <S extends T> Iterable<S> saveAll(Iterable<S> entities)
 
-**[備考]**
 
-\ ``CrudRepository``\が `Optional` に対応したため、呼び出しを行うServiceクラスでも `Optional` に対応する必要があります。
-影響の有無を確認し、適宜修正を行ってください。
+なお、findByIdメソッドは戻り値型が\ ``Optional``\となるため、Service等のロジックで\ ``Optional``\を適切にハンドリングする必要があります。
+\ `Optional <https://docs.oracle.com/javase/jp/8/docs/api/java/util/Optional.html>`_\のJavadoc等を参考に対応してください。
