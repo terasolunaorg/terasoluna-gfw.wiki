@@ -804,6 +804,12 @@ Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\�
 
     }
 
+    public String encodeToString(byte[] src){
+
+        return new String(Base64.encode(src));
+
+    }
+
     public byte[] decode(byte[] src){
 
         return new Base64.decode(src);
@@ -821,6 +827,12 @@ Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\�
     public byte[] encode(byte[] src){
 
         return Base64.getEncoder().encode(src);
+
+    }
+
+    public String encodeToString(byte[] src){
+
+        return Base64.getEncoder().encodeToString(src);
 
     }
 
