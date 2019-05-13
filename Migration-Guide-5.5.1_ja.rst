@@ -939,7 +939,8 @@ Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededE
 
 開発ガイドラインの\ `実装例 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousefindpageusingsort>`_\を確認し、実装を修正してください。
 
-なお、`Pageable` オブジェクトを利用した検索結果のソートを行う場合は、SQL Injectionを考慮し適切に対策を行ってください。
+MyBatis3で `Pageable` オブジェクトを利用した検索結果のソートを行う場合、ソート条件は置換変数を使用して埋め込む必要があるため、SQL Injectionが発生する可能性があります。
+独自の実装を行っている場合は特に、SQL Injectionを考慮し適切に対策が行われているかの確認を行ってください。
 
 詳細は\ `SQL Injection対策 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesqlinjectioncountermeasure>`_\を参照してください。
 
