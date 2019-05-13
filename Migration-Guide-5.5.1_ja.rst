@@ -924,7 +924,7 @@ Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededE
 [Step X] ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-開発ガイドラインのMybatis3を使用したEntityの検索処理に、Entityのページネーション検索の結果をソートする
+開発ガイドラインのMybatis3を使用したEntityの検索処理に、ページネーション検索の結果をソートする
 \ `実装例 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousefindpageusingsort>`_\が追加されました。
 
 この実装例では `Pageable` オブジェクトの `sort` プロパティを利用して、SQLで検索結果のソートを行います。
@@ -933,7 +933,7 @@ Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededE
 
 この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
 
-* Mybatis3を使用したEntityのページネーション検索で、SQLでのソートを独自に実装している。
+* Mybatis3を使用したページネーション検索で、SQLでのソートを独自に実装している。
 
 **[修正方法]**
 
