@@ -1274,4 +1274,11 @@ Dozer 6.4.0から、JSR-310 Date and Time APIが提供する以下のクラス�
 
 なお、上記6クラス以外のJSR-310 Date and Time APIが提供するクラスをマッピングする場合、カスタムコンバーターの作成は必要です。
 
+**[備考]**
+
+JSR-310の日付・時刻オブジェクトから文字列への変換において、マッピング定義XMLファイルの\ ``<date-format>``\で指定したフォーマットの妥当性チェックに、本来は\ ``java.time.format.DateTimeFormatter``\が使用されるはずが
+\ ``java.text.SimpleDateFormat``\が使用されているため、 `JSR-310で使用できるはずのパターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_ が確認されています。
+
+詳細は、開発ガイドラインの `文字列から日付・時刻オブジェクトへのマッピング <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#beanconverter-string-and-datetime>`_ のWarningを参照してください。
+
 
