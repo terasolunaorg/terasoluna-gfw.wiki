@@ -506,7 +506,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 [デフォルトロケールの設定方法の変更]
 
-`SimpleI18nCodeList` のBean定義時に `fallbackTo` プロパティにロケールを指定することでデフォルトのロケールを設定出来るようになりました。 `fallbackTo` プロパティを指定しなかった場合はJVMインスタンスのデフォルトロケールが自動的に設定されます。
+`SimpleI18nCodeList` の `fallbackTo` プロパティにロケールを指定することでデフォルトのロケールを設定出来るようになりました。 `fallbackTo` プロパティを指定しなかった場合はJVMインスタンスのデフォルトロケールが自動的に設定されます。
 また、この変更に合わせて `org.terasoluna.gfw.web.codelist.CodeListInterceptor` から `fallbackTo` プロパティが削除されました。
 
 \ `国際化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Internationalization.html>`_\で利用する\ `LocaleResolver`\はデフォルトロケールが `SimpleI18nCodeList` と異なる場合がありますが、
@@ -587,7 +587,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 [JVMインスタンスのデフォルトロケールが、デフォルトとして設定したい言語のロケールと一致しない場合]
 
-`SimpleI18nCodeList` のBean定義に `fallbackTo` プロパティを指定し、デフォルトのロケールの設定を行ってください。
+`SimpleI18nCodeList` に `fallbackTo` プロパティを指定し、デフォルトのロケールの設定を行ってください。
 
 .. code-block:: xml
 
@@ -604,7 +604,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 [JVMインスタンスのデフォルトロケールと、`LocaleResolver` のデフォルトロケールと一致しない場合]
 
-`SimpleI18nCodeList` のBean定義に `fallbackTo` プロパティを指定し、`LocaleResolver` のデフォルトロケールと同一のロケールを設定してください。
+`SimpleI18nCodeList` に `fallbackTo` プロパティを指定し、`LocaleResolver` のデフォルトロケールと同一のロケールを設定してください。
 
 Bean定義については上記の「JVMインスタンスのデフォルトロケールが、デフォルトとして設定したい言語のロケールと一致しない場合」を参照してください。
 
@@ -612,7 +612,7 @@ Bean定義については上記の「JVMインスタンスのデフォルトロ�
 
 [ `SimpleI18nCodeList` のデフォルトのロケールの設定処理を独自に実装している場合]
 
-独自に実装したデフォルトのロケールの設定処理を削除し、`SimpleI18nCodeList` のBean定義に `fallbackTo` プロパティを指定してください。
+独自に実装したデフォルトのロケールの設定処理を削除し、`SimpleI18nCodeList` に `fallbackTo` プロパティを指定してください。
 
 定義については上記の「JVMインスタンスのデフォルトロケールが、デフォルトとして設定したい言語のロケールと一致しない場合」を参照してください。
 
