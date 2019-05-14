@@ -1213,7 +1213,7 @@ Dozer 6.3.0以降では値として読み取られるようになった事象を
 
 **[備考]**
 
-Java 11を利用する場合、開発ガイドラインの `JAXBの削除 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Appendix/Java11Changes.html#jaxb>`_ を合わせて参照してください。
+Java 11を利用する場合、JAXBを利用するための設定が必要となります。開発ガイドラインの `JAXBの削除 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Appendix/Java11Changes.html#jaxb>`_ を合わせて参照してください。
 
 
 [Step X] 単方向マッピングのバグが修正されたことに伴う対応
