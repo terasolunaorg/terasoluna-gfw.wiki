@@ -502,6 +502,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 従来の `SimpleI18nCodeList` では指定したロケールと完全一致したコードリストが使用されるため、英語のコードリストを定義する場合は enの他に、en_USやen_GBなどのロケールを設定する必要がありました。
 改善により、国と言語を組み合わせたロケール（例：ja_JP）のコードリストが定義されていない場合は、対応する言語のみのロケール（例：ja）のコードリストが使用されるようになりました。
 
+また、ロケール解決の実装箇所についても `org.terasoluna.gfw.web.codelist.CodeListInterceptor` から `SimpleI18nCodeList` に変更されました。
+
 詳細については、開発ガイドラインの\ `I18nCodeListにおけるロケール解決 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#14>`_\を参照してください。
 
 [デフォルトロケールの設定方法の変更]
