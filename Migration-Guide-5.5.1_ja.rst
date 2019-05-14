@@ -509,7 +509,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [デフォルトロケールの設定方法の変更]
 
 `SimpleI18nCodeList` の `fallbackTo` プロパティにロケールを指定することでデフォルトのロケールを設定出来るようになりました。 `fallbackTo` プロパティを指定しなかった場合はJVMインスタンスのデフォルトロケールが自動的に設定されます。
-また、この変更に合わせて `org.terasoluna.gfw.web.codelist.CodeListInterceptor` から `fallbackTo` プロパティが削除されました。
+また、この変更に合わせて `CodeListInterceptor` から `fallbackTo` プロパティが削除されました。
 
 \ `国際化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Internationalization.html>`_\で利用する\ `LocaleResolver`\はデフォルトロケールが `SimpleI18nCodeList` と異なる場合がありますが、
 `fallbackTo` プロパティを使用することで\ `LocaleResolver`\と同一のロケールをコードリストで使用することが出来るようになります。
