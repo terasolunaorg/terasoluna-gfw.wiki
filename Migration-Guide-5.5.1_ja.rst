@@ -535,7 +535,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 以下のいずれかのケースと一致する場合、この手順の適用は任意ですが修正を行うことを推奨します。
 
 * JVMインスタンスのデフォルトロケールが、デフォルトとして設定したい言語のロケールに解決できない場合。
-* JVMインスタンスのデフォルトロケールと、`LocaleResolver` のデフォルトロケールと一致しない場合。
+* JVMインスタンスのデフォルトロケールが、`LocaleResolver` のデフォルトロケールと一致しない場合。
 * `SimpleI18nCodeList` のデフォルトのロケールの設定処理を独自に実装している場合。
 * `SimpleI18nCodeList` の入力チェックを独自に実装している場合。
 
@@ -604,7 +604,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         <property name="fallbackTo" value="en" /> <!-- ### 追加箇所 ### -->
     </bean>
 
-[JVMインスタンスのデフォルトロケールと、`LocaleResolver` のデフォルトロケールと一致しない場合]
+[JVMインスタンスのデフォルトロケールが、`LocaleResolver` のデフォルトロケールと一致しない場合]
 
 `SimpleI18nCodeList` に `fallbackTo` プロパティを指定し、`LocaleResolver` のデフォルトロケールと同一のロケールを設定してください。
 
