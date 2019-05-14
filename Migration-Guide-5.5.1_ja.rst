@@ -375,8 +375,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 \ `TraceLoggingInterceptorでwarnHandlingNanosを設定する <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Logging.html#tracelogginginterceptor>`_\ 実装例が修正されました。
 
-以前の実装例では\ ``TraceLoggingInterceptor``\の\ ``warnHandlingNanos``\プロパティに\ ``#{10 * 1000 * 1000 * 1000}``\と指定し、Controllerの処理時間が10000000000ns（10秒）を超えるとWARNログが出力することを期待していました。
-実際には10000000000はintの最大値2147483647を超えるためオーバーフローによって1410065412が指定され、Controllerの処理時間が1410065412ns（約1.4秒）を超えるとWARNログが出力されてしまう形となります。
+以前の実装例では\ ``TraceLoggingInterceptor``\の\ ``warnHandlingNanos``\プロパティに\ ``#{10 * 1000 * 1000 * 1000}``\と指定し、Controllerの処理時間が10000000000ナノ秒（10秒）を超えるとWARNログが出力することを期待していました。
+実際には10000000000はintの最大値2147483647を超えるためオーバーフローによって1410065412が指定され、Controllerの処理時間が1410065412ナノ秒（約1.4秒）を超えるとWARNログが出力されてしまう形となります。
 
 **[手順が必要なケース]**
 
