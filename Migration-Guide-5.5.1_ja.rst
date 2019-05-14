@@ -535,7 +535,7 @@ spring-security.xmlの定義を以下のように修正する。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5.0.2以前ではiText 2.1.7をサポートしていましたが、後継のiText 5.0.0よりAGPLライセンスに変更されたため、
-Spring Framework 5.0.3以降ではiTextからフォークされた\ `OpenPDF <https://github.com/LibrePDF/OpenPDF>`_\ をサポートしています。
+Spring Framework 5.0.3以降ではiTextからフォークされた\ `OpenPDF <https://github.com/LibrePDF/OpenPDF>`_\ （LGPL 3.0とMPL 2.0のデュアルライセンス）をサポートしています。
 
 TERASOLUNAも上記変更に準拠し、5.5.1以降ではOpenPDFをサポートしています。
 
