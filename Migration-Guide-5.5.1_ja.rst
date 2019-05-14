@@ -478,7 +478,7 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``org.s
 \ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラスはソルトがランダムに決まる仕様であるため、ソルトを指定することはできません。
 生成されたソルトは以下のフォーマットでハッシュ値の前に付与されます。
 
-    {\ ``salt``\}\ ``hashValue``\
+    {\ ``salt``\}\ ``hashValue``
 
 5.4.1版開発ガイドラインの\ `ShaPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#shapasswordencoder>`_\の実装から移行する場合は、以下のように書き換えます。
 
