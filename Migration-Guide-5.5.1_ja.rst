@@ -219,17 +219,7 @@ Hibernate ORMを5.3.7へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - .
-      - HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応①
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - .
-      - HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応②
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - .
-      - HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応③
+      - HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -642,7 +632,7 @@ Service
 なお、Lazy Loadを行う関連Entityの引き継ぎについては、開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ のWarning「意図せぬLazyInitializationExceptionの発生を防止するために」も併せてご参照ください。
 
 
-[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応①
+[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 TERASOLUNA Server Framework for Java 5.4.1の依存ライブラリであるSpring Security 4.2.4では、Spring Securityによって先にセキュリティヘッダが付与されることによりController等で任意に付与したヘッダが有効にならないことがありました。
@@ -650,7 +640,19 @@ TERASOLUNA Server Framework for Java 5.4.1の依存ライブラリであるSprin
 
 この問題は、Spring Security 4.2.5および5.0.2で、\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、改善されました。
 
-ただし、上記変更により、\ ``DispatcherServlet``\内の処理で付与したセキュリティヘッダがSpring Securityの\ ``HeaderWriter``\ により上書き（追加）される問題(\ `spring-projects/spring-security/issues/#5193 <https://github.com/spring-projects/spring-security/issues/5193>`_\ )が発生するようになりました。
+ただし、上記変更により、大きく３種類の異なる影響が生じるようになりました。
+
+* \ ``DispatcherServlet``\内の処理で付与したセキュリティヘッダがSpring Securityの\ ``HeaderWriter``\ により上書き（追加）されるようになったことによる影響
+* \ ``<sec:http>``\と\ ``DelegatingRequestMatcherHeaderWriter``\がパスマッチングを行うタイミングが変わってしまい、指定したパスが意図した通りに認識されなくなる場合があることによる影響
+* \ ``SystemExceptionResolver``\のキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にした場合、\ ``SystemExceptionResolver``\のキャッシュ制御が優先されるようになったことによる影響
+
+以下に、それぞれの影響の詳細、及び対応を記載します。
+
+DispatcherServlet内の処理で付与したセキュリティヘッダがSpring SecurityのHeaderWriterにより上書き（追加）されるようになったことに伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、
+\ ``DispatcherServlet``\内の処理で付与したセキュリティヘッダがSpring Securityの\ ``HeaderWriter``\ により上書き（追加）される問題(\ `spring-projects/spring-security/issues/#5193 <https://github.com/spring-projects/spring-security/issues/5193>`_\ )が発生するようになりました。
 
 **[手順が必要なケース]**
 
@@ -663,21 +665,18 @@ Spring Securityでデフォルトのセキュリティヘッダを付与する�
 なお、修正に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施し、意図せぬ不具合が発生していないことの確認をするようお願いいたします。
 
 * Spring Securityで提供されるデフォルトの\ ``HeaderWriter``\を無効化し、既にヘッダが付与されていた場合そちらを優先するように拡張した\ ``HeaderWriter``\を利用します。
-Spring Securityで提供される全ての\ ``HeaderWriter``\を無効にする方法は、開発ガイドラインの `セキュリティヘッダ出力機能の適用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id6>`_ を、
-特定の\ ``HeaderWriter``\のみ無効にする方法は、開発ガイドラインの `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id7>`_ をご参照ください。
-拡張した\ ``HeaderWriter``\を利用するためには、\ ``<sec:header>``\の\ ``ref``\属性に拡張した\ ``HeaderWriter``\のBeanを指定します。
+  Spring Securityで提供される全ての\ ``HeaderWriter``\を無効にする方法は、開発ガイドラインの `セキュリティヘッダ出力機能の適用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id6>`_ を、
+  特定の\ ``HeaderWriter``\のみ無効にする方法は、開発ガイドラインの `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id7>`_ をご参照ください。
+  拡張した\ ``HeaderWriter``\を利用するためには、\ ``<sec:header>``\の\ ``ref``\属性に拡張した\ ``HeaderWriter``\のBeanを指定します。
 * 個別のパスに対して、Spring Securityによるヘッダの書き込みを行わないようにします。
-\ ``<sec:http>``\の\ ``<pattern>``\属性に、ヘッダの書き込みを行わないパスを指定し、上記の方法と同様に\ ``HeaderWriter``\の書き込みを無効にしてください。
-* 移行前のバージョンの\ ``HeaderWriterFilter``\を利用します。
-実装方法は、5.3.2の開発ガイドラインの `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.3.2.RELEASE/ja/Security/LinkageWithBrowser.html#id5>`_ のWarning「アプリケーションサーバによってはCache-Controlヘッダが正しく設定されない問題」をご参照ください。
+  \ ``<sec:http>``\の\ ``<pattern>``\属性に、ヘッダの書き込みを行わないパスを指定し、上記の方法と同様に\ ``HeaderWriter``\の書き込みを無効にしてください。
 
-なお、移行前のバージョンの\ ``HeaderWriterFilter``\の利用に関しては、最新のSpring Securityに追随出来なくなるため、積極的な推奨はしていません。
 
-[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応②
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<sec:http>とDelegatingRequestMatcherHeaderWriterがパスマッチングを行うタイミングが変わってしまい、指定したパスが意図した通りに認識されなくなる場合があることに伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-Spring Security 4.2.5および5.0.2で、\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されました。
-これにより、\ ``<sec:http>``\と\ ``DelegatingRequestMatcherHeaderWriter``\がパスマッチングを行うタイミングが変わってしまい、指定したパスが意図した通りに認識されなくなる場合があることが確認されています。
+\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、
+\ ``<sec:http>``\と\ ``DelegatingRequestMatcherHeaderWriter``\がパスマッチングを行うタイミングが変わってしまい、指定したパスが意図した通りに認識されなくなる場合があることが確認されています。
 
 なお、Spring Security 5.0.10および5.1.2でインクルード時にセキュリティヘッダの書き込みが行われるよう変更されたため、
 特にTilesを利用している場合は、Tilesの処理によりテンプレートJSPにフォワードされるため、\ ``DelegatingRequestMatcherHeaderWriter``\との併用が出来ないことが確認されています。
@@ -696,26 +695,38 @@ Spring Security 4.2.5および5.0.2で、\ ``HeaderWriterFilter``\がセキュ�
 なお、修正に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施し、意図せぬ不具合が発生していないことの確認をするようお願いいたします。
 
 * \ ``HeaderWriterFilter``\を拡張し、\ ``HeaderWriterFilter#doFilterInternal``\でパスマッチングを行うようにします。
-実装方法は、\ `spring-projects/spring-security/issues/#6338 <https://github.com/spring-projects/spring-security/issues/6338>`_\ をご参照ください。
-* 移行前のバージョンの\ ``HeaderWriterFilter``\を利用します。
-実装方法は、上記「[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応①」をご参照ください。
-
-なお、移行前のバージョンの\ ``HeaderWriterFilter``\の利用に関しては、最新のSpring Securityに追随出来なくなるため、積極的な推奨はしていません。
+  実装方法は、\ `spring-projects/spring-security/issues/#6338 <https://github.com/spring-projects/spring-security/issues/6338>`_\ をご参照ください。
 
 
-[Step X] HeaderWriterFilterがセキュリティヘッダを書き込むタイミングが変更されたことに伴う対応③
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SystemExceptionResolverのキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にした場合、SystemExceptionResolverのキャッシュ制御が優先されるようになったことに伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-Spring Security 4.2.5および5.0.2で、\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されました。
-これにより、\ ``SystemExceptionResolver``\のキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にした場合、\ ``SystemExceptionResolver``\のキャッシュ制御が優先されるようになりました。
-このため、正常時はSpring Securityでは\ ``no-store``\以外も付与されますが、例外時は\ ``no-store``\のみ付与されるようになりました。
+\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、
+\ ``SystemExceptionResolver``\のキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にした場合、\ ``SystemExceptionResolver``\のキャッシュ制御が優先されるようになりました。
+これにより、正常時はSpring Securityでは\ ``no-store``\以外も付与されますが、例外時は\ ``no-store``\のみ付与されるようになりました。
+
+詳細は、開発ガイドラインの `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#http>`_ のWarning「SpringSecurityのCache-Controlヘッダを利用する場合の注意点」をご参照ください。
 
 **[手順が必要なケース]**
 
-\ ``SystemExceptionResolver``\のキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にしている場合、必要に応じて修正を行ってください。
+以下に全て当てはまる場合は対応が必要です。
 
-**[備考]**
+* \ ``SystemExceptionResolver``\のキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にしている場合。
+* 例外時に、Spring SecurityのCache-Controlヘッダを付与したい場合。
 
-詳細は、開発ガイドラインの `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#http>`_ のWarning「SpringSecurityのCache-Controlヘッダを利用する場合の注意点」をご参照ください。
+**[修正方法]**
+
+* \ ``SystemExceptionResolver``\のキャッシュ制御を無効にします。
+  方法は、開発ガイドラインの `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#http>`_ をご参照ください。
+
+
+全ての影響に対する共通の対応方法
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+前述しました３種類の異なる影響は全て、移行前のバージョンの\ ``HeaderWriterFilter``\を利用することで、移行前の動作に戻すことが可能です。
+
+実装方法は、5.3.2の開発ガイドラインの `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.3.2.RELEASE/ja/Security/LinkageWithBrowser.html#id5>`_ のWarning「アプリケーションサーバによってはCache-Controlヘッダが正しく設定されない問題」をご参照ください。
+
+ただし、移行前のバージョンの\ ``HeaderWriterFilter``\の利用に関しては、最新のSpring Securityに追随出来なくなるため、積極的な推奨はしていません。
 
 
