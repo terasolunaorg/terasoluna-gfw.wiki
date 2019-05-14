@@ -512,7 +512,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 \ `国際化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Internationalization.html>`_\で利用する\ `LocaleResolver`\はデフォルトロケールが `SimpleI18nCodeList` と異なる場合がありますが、
 `fallbackTo` プロパティを使用することで\ `LocaleResolver`\と同一のロケールをコードリストで使用することが出来るようになります。
 
-デフォルトとして設定されたロケールはコードリストが定義されている必要があり、コードリストに定義が行われていなかった場合、実行時エラーとなりアプリケーションの起動に失敗します。
+デフォルトとして設定されたロケールは、そのロケールか、対応する言語のみのロケールがコードリストに定義されている必要があります。定義が行われていなかった場合、実行時エラーとなりアプリケーションの起動に失敗します。
 
 [コードリストの取得方法の変更]
 
