@@ -613,7 +613,8 @@ Bean定義については上記の「JVMインスタンスのデフォルトロ�
 
 [ `SimpleI18nCodeList` の入力チェックを独自に実装している場合]
 
-独自に実装した入力チェックの処理を削除し、 `@ExistInCodeList` を利用してください。
+`@ExixtInCodeList` による存在チェックでは `asMap()` メソッドを使用してコードリストを取得するため、今回の変更により正常にリクエストに対応するロケールのコードリストを取得するようになりました。
+今までの不具合により別の手段で存在チェックを行っていた場合は、`@ExixtInCodeList` によるチェックに置き換えることで `SimpleI18nCodeList` の仕様変更に対応したチェックを行うことが可能です。
 
 `@ExistInCodeList` の実装方法については\ `コードリストを用いたコード値の入力チェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelist-i18ncodelst-java-implement>`_\を参照してください。
 
