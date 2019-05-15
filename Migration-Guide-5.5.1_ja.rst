@@ -193,6 +193,11 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - Spring Framework 5よりSpEL評価時におけるnull-safety機能が追加されたことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - X.
       - アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
       - **Optional**
@@ -622,6 +627,27 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 
 移行に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施するようお願いいたします。
 また、Spring Frameworkのソースコードを流用される場合は、ソフトウェアライセンスに基づき適切な対応を行ってください。
+
+
+[Step X] Spring Framework 5よりSpEL評価時におけるnull-safety機能が追加されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 5より、SpringのコアAPIに\ `null-safety <https://docs.spring.io/spring/docs/5.1.4.RELEASE/spring-framework-reference/core.html#null-safety>`_\ の機能が取り入れられ、
+SpELが解釈される際の\ ``null``\に対する動作も変更(\ `SPR-15540 <https://jira.spring.io/browse/SPR-15540>`_\ )されました。
+
+これにより、SpELに\ ``null``\ を渡した場合、従来とは異なる動きをする場合があります。
+
+例えば、\ ``Map``\ から値を取得するSpELでキー値に\ ``null``\ となる値を入力すると、
+Spring Framework 4以前ではそのまま\ ``Map``\ に\ ``null``\ が渡され該当する値がないため\ ``null``\ が返却されていましたが、
+Spring Framework 5以降ではキーとなるSpELを評価した結果に対する\ ``null``\ チェックが追加されており、\ ``null``\ の場合は\ ``IllegalStateException``\ が発生するようになりました。
+
+**[手順が必要なケース]**
+
+SpELを利用している場合
+
+**[修正方法]**
+
+\ ``Map``\ を利用するSpELではキーとする値に対して事前に\ ``null``\ チェックを行うなど、\ ``null``\ を考慮した実装になるように修正を行ってください。
 
 
 [Step X] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
