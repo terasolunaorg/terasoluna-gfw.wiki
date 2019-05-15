@@ -201,6 +201,11 @@ Dozerを6.4.1へ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - .
+      - JMSに関連するBean定義の記載ファイル変更に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Framework]**
 
@@ -785,6 +790,49 @@ spring-security.xmlの定義を以下のように修正します。
 データベースでは適宜カラムサイズを変更する必要があります。
 
 詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
+
+
+[Step X] JMSに関連するBean定義の記載ファイル変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `JMSの実装例 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/MessagingDetail/JMS.html#how-to-use>`_\にて、Bean定義を記載するファイルの整理が行われました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* JMSについて、開発ガイドラインに準拠した実装を行っている。
+
+**[修正方法]**
+
+各定義を記載するBean定義ファイルが以下のように変更されました。
+
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.30\linewidth}
+.. list-table::
+    :header-rows: 1
+    :widths: 50 25 25
+
+    * - 定義クラス
+      - 変更前
+      - 変更後
+    * - javax.jms.ConnectionFactory
+      - [projectName]-infra.xml
+      - [projectName]-env.xml
+    * - org.springframework.jms.support.destination.JndiDestinationResolver
+      - [projectName]-infra.xml
+      - [projectName]-env.xml
+    * - org.springframework.jms.connection.CachingConnectionFactory
+      - [projectName]-infra.xml
+      - [projectName]-env.xml
+    * - org.springframework.jms.connection.JmsTransactionManager
+      - [projectName]-domain.xml
+      - [projectName]-infra.xml
+    * - org.springframework.data.transaction.ChainedTransactionManager
+      - [projectName]-env.xml
+      - [projectName]-infra.xml
+
+
+また、 `ConnectionFactory` をアプリケーションサーバで定義を行う場合についても、定義箇所は上記表のとおり `[projectName]-infra.xml` から `[projectName]-env.xml` に変更が行われました。
 
 
 [Step X] iTextのサポート終了に伴う対応
