@@ -242,6 +242,11 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - 非推奨アルゴリズムのAbstractExcelViewが廃止されたことに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - X.
       - アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
       - **Optional**
@@ -951,6 +956,21 @@ Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変�
 
 なお、findByIdメソッドは戻り値型が\ ``Optional``\となるため、Service等のロジックで\ ``Optional``\を適切にハンドリングする必要があります。
 \ `Optional <https://docs.oracle.com/javase/jp/8/docs/api/java/util/Optional.html>`_\のJavadoc等を参考に対応してください。
+
+
+[Step X] 非推奨アルゴリズムのAbstractExcelViewが廃止されたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 4.2から非推奨となっていた\ ``org.springframework.web.servlet.view.document.AbstractExcelView``\が、Spring Framework 5.0で廃止となりました。
+\ ``AbstractExcelView``\を利用している場合、コンパイルエラーとなります。
+
+**[手順が必要なケース]**
+
+\ ``AbstractExcelView``\を利用している場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+\ ``AbstractExcelView``\の代わりに \ ``org.springframework.web.servlet.view.document.AbstractXlsxView``\等を利用するように変更してください。
 
 
 [Step X] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
