@@ -294,6 +294,11 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - PostgreSQLを使用する際にnowait句が付加されない不具合がHibernate 5.2.1より解消されたことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Dozer]**
 
@@ -1120,6 +1125,22 @@ Service
 **[備考]**
 
 なお、Lazy Loadを行う関連Entityの引き継ぎについては、開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ のWarning「意図せぬLazyInitializationExceptionの発生を防止するために」も併せてご参照ください。
+
+
+[Step X] PostgreSQLを使用する際にnowait句が付加されない不具合がHibernate 5.2.1より解消されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Hibernate 5.0では、PostgreSQLで\ ``nowait``\を使用するよう設定しても、発行するSQLに\ ``nowait``\句が付加されない場合がありました(`HHH-10797 <https://hibernate.atlassian.net/browse/HHH-10797>`_)。
+
+この不具合がHibernate 5.2.1で修正され発生しなくなりました。
+
+**[手順が必要なケース]**
+
+Hibernate 5.2.0以前とPostgreSQLを合わせて使用し、 `nowait` 句が付加されない不具合の対応を行っていた場合、必要に応じて修正を行ってください。
+
+**[修正内容]**
+
+不具合の対応を削除してください。
 
 
 [Step X] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
