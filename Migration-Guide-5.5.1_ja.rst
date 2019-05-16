@@ -171,7 +171,12 @@ Hibernate ORMを5.3.7へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - .
-      - PasswordEncoderの定義の変更
+      - 推奨するPasswordEncoder（アルゴリズム）の変更
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - .
+      - パスワードの照合に複数のPasswordEncoderを利用するための変更
       - **Optional**
       - **Optional**
       - **Optional**
@@ -447,7 +452,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     </mvc:interceptors>
 
 
-[Step X] PasswordEncoderの定義の変更
+[Step X] 推奨するPasswordEncoder（アルゴリズム）の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Application Security Project)で推奨されるPBKDF2アルゴリズムの使用を推奨しています。
@@ -462,7 +467,53 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
 
 **[修正方法]**
 
-\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する場合、以下のように書き換える。
+ブランクプロジェクトの\ ``applicationContext.xml``\に定義されている\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する場合、以下のように書き換えてください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="passwordEncoder" class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder" /> 
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="passwordEncoder" class="org.springframework.security.crypto.password.Pbkdf2PasswordEncoder" />
+
+既存の\ ``PasswordEncoder``\でハッシュ化したパスワードは、変更後の\ ``Pbkdf2PasswordEncoder``\では照合することができません。また、ハッシュ化は暗号化と異なりハッシュ化されたパスワードを複合することもできません。
+
+セキュリティ向上のためパスワードのハッシュ化に\ ``Pbkdf2PasswordEncoder``\を利用したいが、既存の\ ``PasswordEncoder``\でハッシュ化したパスワードも利用し続ける必要がある場合は、次節で説明を行う\ ``DelegatingPasswordEncoder``\の適用を検討してください。
+
+**[備考]**
+
+デフォルト設定の\ ``Pbkdf2PasswordEncoder``\は\ ``BCryptPasswordEncoder``\に比べ、イテレーション回数が多くパフォーマンスが低下します。
+
+詳細は\ `Pbkdf2PasswordEncoderのカスタマイズ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#pbkdf2passwordencoder>`_\を参照してください。
+
+
+[Step X] パスワードの照合に複数のPasswordEncoderを利用するための変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Security 5.0 より\ ``org.springframework.security.crypto.password.DelegatingPasswordEncoder``\が追加されました。
+\ ``DelegatingPasswordEncoder``\はハッシュ値の照合の際に、対応する\ ``PasswordEncoder``\に処理を委譲します。
+ハッシュ値の照合に複数の\ ``PasswordEncoder``\を使用できるようになるため、別々の\ ``PasswordEncoder``\でハッシュ化されたパスワードを管理することが容易になります。
+
+\ ``PasswordEncoder``\の移行を行う際には、移行前後の\ ``PasswordEncoder``\での照合に対応するためのアプリケーションの実装や、移行後の\ ``PasswordEncoder``\でハッシュ化しなおすための既存パスワードの初期化が不要となるため、
+\ ``DelegatingPasswordEncoder``\を利用することを推奨します。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
+
+* 前述の「[Step X] 推奨するPasswordEncoder（アルゴリズム）の変更」により\ ``Pbkdf2PasswordEncoder``\への移行を行う場合。
+* 後述の「[Step X] 非推奨アルゴリズムのPasswordEncoderが廃止されたことに伴う修正」により\ ``MessageDigestPasswordEncoder``\への移行を行う場合。
+
+また、上記ケースに当てはまらない場合についても将来的に使用する\ ``PasswordEncoder``\（アルゴリズム）の変更を考慮して、直近で\ ``PasswordEncoder``\の移行を行わない場合でも\ ``DelegatingPasswordEncoder``\を利用することを推奨します。
+
+**[修正方法]**
+
+ブランクプロジェクトの\ ``applicationContext.xml``\に定義されている\ ``BCryptPasswordEncoder``\を\ ``Pbkdf2PasswordEncoder``\に移行する際に、\ ``DelegatingPasswordEncoder``\を利用する場合は以下のように書き換えてください。
 
 【修正前】
 
@@ -488,7 +539,8 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
         </property>
     </bean>
 
-\ ``PasswordEncoder``\の変更によってハッシュ値が移行前より長くなるため、データベースでは適宜カラムサイズを変更する必要がある。
+\ ``DelegatingPasswordEncoder``\を利用すると、ハッシュ化に利用した\ ``PasswordEncoder``\の識別子が付与されるためハッシュ値が長くなります。
+また、\ ``PasswordEncoder``\の変更によってもハッシュ値が移行前より長くなる場合があるため、データベースでは適宜カラムサイズを変更する必要があります。
 
 詳細については、開発ガイドラインの\ `DelegatingPasswordEncoder <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#delegatingpasswordencoder>`_\を参照してください。
 
@@ -496,18 +548,29 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
 [Step X] 非推奨アルゴリズムのPasswordEncoderが廃止されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Spring Security 5.0 から\ ``org.springframework.security.authentication.encoding.PasswordEncoder``\が廃止されました。
+廃止された\ ``PasswordEncoder``\は固定のソルトを使用しますが、Spring Security 5 では固定のソルトを使用する\ ``PasswordEncoder``\は提供されなくなりました。
+固定のソルトを使用し続けることはセキュリティ上のリスクが伴うことから、ランダムなソルトを使用する\ ``org.springframework.security.crypto.password.PasswordEncoder``\に移行することを推奨します。
+
+使用するハッシュ化アルゴリズムに制約が存在しない場合は前々節で紹介した\ ``Pbkdf2PasswordEncoder``\に移行することを推奨します。
+ハッシュ化アルゴリズムの制約が存在し、\ ``SHA-1``\や\ ``SHA-256``\、\ ``MD5``\等を使用しなくてはいけない場合は\ ``MessageDigestPasswordEncoder``\を使用してください。
+
 **[手順が必要なケース]**
 
-Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``PasswordEncoder``\（\ ``ShaPasswordEncoder``\等）を利用している場合。
+Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``org.springframework.security.authentication.encoding.PasswordEncoder``\（\ ``ShaPasswordEncoder``\等）を利用している場合。
 
 **[修正方法]**
 
-廃止になった非推奨アルゴリズムの\ ``PasswordEncoder``\の代替として、\ ``MessageDigestPasswordEncoder``\を使用する。
-\ ``MessageDigestPasswordEncoder``\はソルトがランダムに決まる仕様であるため、ソルトを指定することはできない。
+廃止になった非推奨アルゴリズムの\ ``PasswordEncoder``\の代替として、\ ``MessageDigestPasswordEncoder``\（\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラス）を使用します。
 
-5.4.1版開発ガイドラインの\ `ShaPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#shapasswordencoder>`_\の実装から移行する場合、以下のように書き換える。
+\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラスはソルトがランダムに決まる仕様であるため、ソルトを指定することはできません。
+生成されたソルトは以下のフォーマットでハッシュ値の前に付与されます。
 
-\ ``MessageDigestPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義する。
+    {\ ``salt``\}\ ``hashValue``
+
+5.4.1版開発ガイドラインの\ `ShaPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#shapasswordencoder>`_\の実装から移行する場合は、以下のように書き換えます。
+
+\ ``MessageDigestPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義してください。
 
 【修正前】
 
@@ -530,9 +593,8 @@ Spring Security 5.0 で廃止になった非推奨アルゴリズムの\ ``Passw
         <property name="iterations" value="1000" />
     <bean>
 
-|
 
-spring-security.xmlの定義を以下のように修正する。
+spring-security.xmlの定義を以下のように修正します。
 
 【修正前】
 
@@ -563,11 +625,10 @@ spring-security.xmlの定義を以下のように修正する。
         <property name="passwordEncoder" ref="passwordEncoder" />
     </bean>
 
-|
 
-既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\のコンストラクタに以下の処理を追加する。
+既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\に以下の処理を追加します。
 
-パスワードにソルトが付与されていない（文字列の先頭が\ ``{``\でない）場合、ソルトをパスワードの先頭に付与する。
+パスワードにソルトが付与されていない（文字列の先頭が\ ``{``\でない）場合は、ソルトをパスワードの先頭に付与します。
 
 * UserDetailsの実装クラスへの処理の追加例
 
@@ -578,25 +639,32 @@ spring-security.xmlの定義を以下のように修正する。
         private final Account account;
         private final Collection<GrantedAuthority> authorities;
 
-        public AccountUserDetails(
-            Account account, Collection<GrantedAuthority> authorities) {
+        public AccountUserDetails(Account account,
+                Collection<GrantedAuthority> authorities) {
             this.account = account;
+            this.authorities = authorities;
+        }
+
+        public String getPassword() {
             // 追加箇所 開始
-            if(!account.getPassword.startsWith("{")){
-                account.setPassword("{" + account.getUsername + "}" + account.getPassword);
+            if(!account.getPassword().startsWith("{")){
+                return "{" + getUsername() + "}" + account.getPassword();
             }
             // 追加箇所 終了
-            this.authorities = authorities;
+            return account.getPassword();
+        }
+
+        public String getUsername() {
+            return account.getUsername();
         }
 
         // ommited
 
     }
 
-|
 
-\ ``MessageDigestPasswordEncoder``\はハッシュ化したパスワードにソルトを付与するため、ハッシュ値が移行前より長くなる。
-データベースでは適宜カラムサイズを変更する必要がある。
+\ ``MessageDigestPasswordEncoder``\はハッシュ化したパスワードにソルトを付与するため、ハッシュ値が移行前より長くなります。
+データベースでは適宜カラムサイズを変更する必要があります。
 
 詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
 
