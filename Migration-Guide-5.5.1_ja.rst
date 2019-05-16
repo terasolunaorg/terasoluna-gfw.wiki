@@ -1139,7 +1139,7 @@ Dozer 5.5.1からDozer 6.4.1の間で、Dozer及びDozer Springのベースパ�
     import com.github.dozermapper.core.Mapper;
 
 上記は\ ``Mapper``\を利用している場合の例になりますが、
-例えば\ ``DozerConverter``\を拡張したカスタムコンバーターを作成している場合、\ ``Mapper``\を利用している箇所以外も
+例えば\ ``DozerConverter``\を拡張したカスタムコンバーターを作成している場合などでは、\ ``Mapper``\を利用している箇所以外も
 同様にパッケージ名を修正する対応が必要になります。
 
 
