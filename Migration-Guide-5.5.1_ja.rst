@@ -1234,15 +1234,44 @@ Note「Dozer 6.1.0以前のバージョンに存在する単方向マッピン�
 * 単方向マッピングを利用している
 * 同名フィールドをマッピングしている
 
-**[修正方法]**
-
-まず、本来実現したい動作が以下のどちらに当てはまるかを確認してください。
+上記に当てはまる場合、本来実現したい動作が以下のどちらに当てはまるかを確認してください。
 
 * 全てのフィールドを単方向マッピングにしたい
 * 異名フィールドのみ単方向マッピングにしたい（Dozer 6.1.0以前と同様の動作を実現したい）
 
 前者の場合、修正は不要です。
-後者の場合、\ ``<field>``\タグの\ ``type``\属性に\ ``one-way``\を付与してください。
+後者の場合、以下のように修正してください。
+
+**[修正方法]**
+
+\ ``<mapping>``\タグの\ ``type``\属性から\ ``one-way``\を削除し、
+単方向マッピングにしたいフィールドの\ ``<field>``\タグの\ ``type``\属性に\ ``one-way``\を付与してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <mapping type="one-way">
+        <class-a>xxx.Source</class-a>
+        <class-b>xxx.Destination</class-b>
+        <field>
+            <a>SourceName</a>
+            <b>DestinationName</b>
+        </field>
+    </mapping>
+
+【修正後】
+
+.. code-block:: xml
+
+    <mapping>
+        <class-a>xxx.Source</class-a>
+        <class-b>xxx.Destination</class-b>
+        <field type="one-way">
+            <a>SourceName</a>
+            <b>DestinationName</b>
+        </field>
+    </mapping>
 
 
 [Step X] JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
