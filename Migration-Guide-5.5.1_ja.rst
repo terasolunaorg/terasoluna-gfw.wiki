@@ -198,16 +198,16 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - X.
-      - アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
-      - **Optional**
-      - **Optional**
-      - **Optional**
     * - .
       - Spring Data 2.0 でのCrudRepositoryのメソッドシグネチャ変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - X.
+      - アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Spring Security]**
@@ -703,6 +703,57 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 また、Spring Frameworkのソースコードを流用される場合は、ソフトウェアライセンスに基づき適切な対応を行ってください。
 
 
+[Step X] Spring Data 2.0 でのCrudRepositoryのメソッドシグネチャ変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変更されました。
+この変更では、Java 8で導入された `Optional` への対応と、メソッド命名規則の変更が行われました。
+
+開発ガイドラインでは、メソッド名はSpring Data 1.0の命名規則に準拠したものを記載し、JPAに関わる実装のみSpring Data 2.0に対応しています。
+
+**[手順が必要なケース]**
+
+以下のケースと全て一致する場合は、次の変更を行ってください。
+
+* データべースアクセスにJPAを利用している。
+* \ ``CrudRepository``\を利用している。
+
+\ ``CrudRepository``\を継承するクラスを利用する場合についても修正が必要になります。
+一覧についてはガイドラインの\ `Spring Data提供のインタフェースを継承する <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#spring-data>`_\を参照してください。
+
+また、\ ``@NoRepositoryBean``\か\ ``@RepositoryDefinition``\を付与したRepositoryインタフェースでは、\ ``CrudRepository``\の任意のメソッドを暗黙的に実装することができます。
+これらのクラスを利用している場合は影響の有無を確認し、必要に応じて修正を行ってください。
+
+**[修正方法]**
+
+対象のRepositoryインタフェースのメソッドを以下の表に従い修正してください。
+対象のRepositoryを利用するService等も同様に修正する必要があります。
+
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.30\linewidth}
+.. list-table::
+    :header-rows: 1
+    :widths: 50 50
+
+    * - 変更前メソッド
+      - 変更後
+    * - void delete(ID id)
+      - void deleteById(ID id)
+    * - void delete(Iterable<? extends T> entities)
+      - void deleteAll(Iterable<? extends T> entities)
+    * - boolean exists(ID id)
+      - boolean existsById(ID id)
+    * - Iterable<T> findAll(Iterable<ID> ids)
+      - Iterable<T>	 findAllById(Iterable<ID> ids)
+    * - T findOne(ID id)
+      - Optional<T> findById(ID id)
+    * - <S extends T> Iterable<S> save(Iterable<S> entities)
+      - <S extends T> Iterable<S> saveAll(Iterable<S> entities)
+
+
+なお、findByIdメソッドは戻り値型が\ ``Optional``\となるため、Service等のロジックで\ ``Optional``\を適切にハンドリングする必要があります。
+\ `Optional <https://docs.oracle.com/javase/jp/8/docs/api/java/util/Optional.html>`_\のJavadoc等を参考に対応してください。
+
+
 [Step X] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring 5.0より、アップロードされたファイルやマルチパートのリクエストが指定サイズを超過した場合に、\ ``MultipartException``\のサブクラスの\ ``MaxUploadSizeExceededException``\をスローするように改善されました。
@@ -916,52 +967,4 @@ Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\�
 
     }
 
-[Step X] Spring Data 2.0 でのCrudRepositoryのメソッドシグネチャ変更に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変更されました。
-この変更では、Java 8で導入された `Optional` への対応と、メソッド命名規則の変更が行われました。
-
-開発ガイドラインでは、メソッド名はSpring Data 1.0の命名規則に準拠したものを記載し、JPAに関わる実装のみSpring Data 2.0に対応しています。
-
-**[手順が必要なケース]**
-
-以下のケースと全て一致する場合は、次の変更を行ってください。
-
-* データべースアクセスにJPAを利用している。
-* \ ``CrudRepository``\を利用している。
-
-\ ``CrudRepository``\を継承するクラスを利用する場合についても修正が必要になります。
-一覧についてはガイドラインの\ `Spring Data提供のインタフェースを継承する <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#spring-data>`_\を参照してください。
-
-また、\ ``@NoRepositoryBean``\か\ ``@RepositoryDefinition``\を付与したRepositoryインタフェースでは、\ ``CrudRepository``\の任意のメソッドを暗黙的に実装することができます。
-これらのクラスを利用している場合は影響の有無を確認し、必要に応じて修正を行ってください。
-
-**[修正方法]**
-
-対象のRepositoryインタフェースのメソッドを以下の表に従い修正してください。
-対象のRepositoryを利用するService等も同様に修正する必要があります。
-
-.. tabularcolumns:: |p{0.30\linewidth}|p{0.30\linewidth}
-.. list-table::
-    :header-rows: 1
-    :widths: 50 50
-
-    * - 変更前メソッド
-      - 変更後
-    * - void delete(ID id)
-      - void deleteById(ID id)
-    * - void delete(Iterable<? extends T> entities)
-      - void deleteAll(Iterable<? extends T> entities)
-    * - boolean exists(ID id)
-      - boolean existsById(ID id)
-    * - Iterable<T> findAll(Iterable<ID> ids)
-      - Iterable<T>	 findAllById(Iterable<ID> ids)
-    * - T findOne(ID id)
-      - Optional<T> findById(ID id)
-    * - <S extends T> Iterable<S> save(Iterable<S> entities)
-      - <S extends T> Iterable<S> saveAll(Iterable<S> entities)
-
-
-なお、findByIdメソッドは戻り値型が\ ``Optional``\となるため、Service等のロジックで\ ``Optional``\を適切にハンドリングする必要があります。
-\ `Optional <https://docs.oracle.com/javase/jp/8/docs/api/java/util/Optional.html>`_\のJavadoc等を参考に対応してください。
