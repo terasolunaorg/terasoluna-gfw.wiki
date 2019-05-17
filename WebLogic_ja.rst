@@ -32,13 +32,35 @@ weblogic.xmlの追加
 .. code-block:: xml
 
     <container-descriptor>
-        <prefer-web-inf-classes>true</prefer-web-inf-classes>
+        <prefer-web-inf-classes>false</prefer-web-inf-classes>
+        <prefer-application-packages>
+            <package-name>org.hibernate.validator.*</package-name>
+            <package-name>javax.validation.*</package-name>
+            <package-name>com.fasterxml.jackson.*</package-name>
+            <package-name>org.joda.*</package-name>
+            <package-name>org.slf4j.*</package-name>
+        </prefer-application-packages>        
     </container-descriptor>
-
-WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
 
 .. note::
 
+    \ ``prefer-web-inf-classes``\を\ ``true``\に設定した場合、\ ``WEB-INF``\ ディレクトリ内のクラス（ライブラリ）を一括で優先して設定することが可能であるが、
+    Bean Validation 2.0を利用するアプリケーションでは、デプロイ時にWebLogicのクラスが優先されてしまい、デプロイに失敗する事象が発生することが確認されている。
+    \ ``prefer-application-packages``\で個別に設定した場合、\ ``WEB-INF``\ ディレクトリ内のクラス（ライブラリ）が優先して利用されるため、5.5.1を利用する場合、\ ``prefer-application-packages``\で設定する。
+    
+    5.4.x以前を利用する場合、以下のように\ ``prefer-web-inf-classes``\を\ ``true``\にし、一括で優先して設定することを推奨する。
+    
+    `projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
+
+     .. code-block:: xml
+
+        <container-descriptor>
+            <prefer-web-inf-classes>true</prefer-web-inf-classes>
+        </container-descriptor>
+
+.. note::
+
+   \ ``prefer-web-inf-classes``\を\ ``true``\に設定した場合、WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
    \ ``prefer-web-inf-classes``\を\ ``true``\にすると、Webアプリケーションの"antlr.jar"が優先され、Webアプリケーションのデプロイ時に\ ``java.lang.ClassCastException: antlr.CommonToken cannot be cast to antlr.Token``\ という例外がスローされる可能性がある。Webアプリケーションのデプロイには、WebLogicの"antlr.jar"が利用されなければならないためである。
 
 `<DOMAIN_HOME>/bin/setDomainEnv.sh`
