@@ -83,6 +83,8 @@ Hibernate ORMを5.3.7へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.5.1から、共通ライブラリの一部仕様を変更しました。
 
+* [\ `#757 <https://github.com/terasolunaorg/terasoluna-gfw/issues/757>`_\ ] f:query and f:u not work correctly on Spring Framework 5
+
 * [\ `#858 <https://github.com/terasolunaorg/terasoluna-gfw/issues/858>`_\ ] Apply Spring Boot Dependencies 2.1
 
 *
@@ -156,7 +158,11 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
+    * - .
+      - Spring Framework 5でのクエリ文字のエンコーディングの仕様変更に伴う `f:query()` と `f:u()` の変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Blank project]**
 
@@ -457,6 +463,23 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         <!-- omitted -->
     </mvc:interceptors>
 
+
+[Step X] Spring Framework 5でのクエリ文字のエンコーディングの仕様変更に伴う `f:query()` と `f:u()` の変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 4までクエリ文字として使用できていた"\ ``+``\"の文字が、Spring Framework 5 よりエンコーディング対象外となりました。
+クエリ文字列のエンコードを行う\ ``org.springframework.web.util.UriComponentsBuilder``\や\ ``org.springframework.web.util.UriUtils.encodeQueryParam``\メソッドは仕様変更され、"\ ``+``\"がエンコードされなくなりました。
+
+共通ライブラリの\ ``f:query()``\、\ ``f:u()``\は上記の仕様変更されたクラスを内部で利用していますが、独自に"\ ``+``\"をエンコーディングすることで仕様変更の影響を受けないようにしています。
+
+**[手順が必要なケース]**
+
+\ ``f:query()``\や\ ``f:u()``\のエンコーディングに合わせるために、\ ``UriComponentsBuilder``\等を利用している場合は仕様変更の影響がないか確認を行ってください。
+
+**[備考]**
+
+\ ``UriComponentsBuilder``\ では、クエリパラメータに含まれる\ ``unreserved``\文字以外をエンコーディングする機能を提供しています。
+この機能を用いる事でクエリパラメータに含まれる "\ ``+``\" のエンコーディングは可能です。
 
 [Step X] 推奨するPasswordEncoder（アルゴリズム）の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
