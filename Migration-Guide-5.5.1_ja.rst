@@ -1301,7 +1301,7 @@ Dozer 6.4.0から、JSR-310 Date and Time APIが提供する以下のクラス�
 開発ガイドラインの `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ で作成した
 カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
 
-削除後は、意図せぬ不具合が発生していないことを確認してください。
+削除後は、Dozer標準のマッピングで従来のカスタムコンバーターの仕様を代替できることを、テスト等実施してご確認ください。
 
 **[備考]**
 
