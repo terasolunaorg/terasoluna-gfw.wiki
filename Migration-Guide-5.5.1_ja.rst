@@ -163,6 +163,12 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - Apache POIバージョンアップに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
 
 **[Blank project]**
 
@@ -480,6 +486,24 @@ Spring Framework 4までクエリ文字として使用できていた"\ ``+``\"�
 
 \ ``UriComponentsBuilder``\ では、クエリパラメータに含まれる\ ``unreserved``\文字以外をエンコーディングする機能を提供しています。
 この機能を用いる事でクエリパラメータに含まれる "\ ``+``\" のエンコーディングは可能です。
+
+
+[Step X] Apache POIバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+サポートするApache POIのバージョンが3.15から3.17にバージョンアップしました。
+
+Apache POI 3.17では、削除予定であった複数の非推奨APIが削除されたため、これらを利用しているプロジェクトがコンパイルエラーとなります。
+
+**[手順が必要なケース]**
+
+Apache POIを利用し、かつ、3.17で削除されたAPIを利用している場合
+
+**[修正方法]**
+
+代替APIを利用するように修正してください。
+修正方法は、Apache POI 3.16-beta2の `Deprecated List (POI API Documentation) <https://jar-download.com/javaDoc/org.apache.poi/poi/3.16-beta2/deprecated-list.html>`_ をご参照ください。
+
 
 [Step X] 推奨するPasswordEncoder（アルゴリズム）の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
