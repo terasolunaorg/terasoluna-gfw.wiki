@@ -638,74 +638,63 @@ Service
 TERASOLUNA Server Framework for Java 5.4.1の依存ライブラリであるSpring Security 4.2.4では、Spring Securityによって先にセキュリティヘッダが付与されることによりController等で任意に付与したヘッダが有効にならないことがありました。
 例えば、Controllerで個別にキャッシュ制御のヘッダを付与した場合でもSpring Securityが先に付与した\ ``Pragma: no-cache``\ ヘッダが残ることにより意図したキャッシュ制御ができないといった問題がありました。
 
-この問題は、Spring Security 4.2.5および5.0.2で、\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、改善されました。
+このため、Spring Security 4.2.5及び5.0.2以降ではレスポンスコミットのタイミングでセキュリティヘッダを付与するように変更(\ `spring-projects/spring-security/issues/#5004 <https://github.com/spring-projects/spring-security/issues/5004>`_\ )されました。
 
-ただし、上記変更により、大きく３種類の異なる影響が生じるようになりました。
+変更前は、必ずSpring Securityが先にヘッダを付与していましたが、変更後は、Controller等で付与したセキュリティヘッダが優先される可能性が高まりました。
 
-* \ ``DispatcherServlet``\内の処理で付与したセキュリティヘッダがSpring Securityの\ ``HeaderWriter``\ により上書き（追加）されるようになったことによる影響
-* \ ``<sec:http>``\と\ ``DelegatingRequestMatcherHeaderWriter``\がパスマッチングを行うタイミングが変わってしまい、指定したパスが意図した通りに認識されなくなる場合があることによる影響
-* \ ``SystemExceptionResolver``\のキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にした場合、\ ``SystemExceptionResolver``\のキャッシュ制御が優先されるようになったことによる影響
+具体的には以下のように変更されました。
+
+* Cache-Controlヘッダについては、Controller等で付与した場合、Spring Securityでは付与しないようになりました。
+    - Controllerでキャシュ制御を行うことにより、Controllerごとに個別に異なるキャッシュ制御を行うことが出来るようになりました。
+      詳細は、開発ガイドラインの `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id7>`_ のNote「Spring Securityによるセキュリティヘッダ付与の仕様変更」をご参照ください。
+    - \ ``SystemExceptionResolver``\のキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にした場合、\ ``SystemExceptionResolver``\のキャッシュ制御が優先されるようになりました。
+      詳細は、開発ガイドラインの `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#http>`_ のWarning「SpringSecurityのCache-Controlヘッダを利用する場合の注意点」をご参照ください。
+* Cache-Controlヘッダ以外については、付与される順番のみ変更されました。（Controller等で付与している場合でも、Spring Securityでも付与されます）
+  順番が変更されたことにより、どれが採用されるかなどが変わってくるヘッダまたはブラウザでは、挙動が変更される場合があります。
+  詳細は、開発ガイドラインの `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id7>`_ のWarning「個別に付与したセキュリティヘッダがSpring Securityにより上書き（追加）される問題」をご参照ください。
+
+また、\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、以下の問題が発生するようになりました。
+
+* \ ``<sec:http>``\と\ ``DelegatingRequestMatcherHeaderWriter``\がパスマッチングを行うタイミングが変わってしまい、指定したパスが意図した通りに認識されなくなる場合がある問題。
+  詳細は、開発ガイドラインの `リクエストパターン毎のセキュリティヘッダの出力 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id12>`_ のWarning「指定したパスが意図した通りに認識されない問題」をご参照ください。
 
 以下に、それぞれの影響の詳細、及び対応を記載します。
 
-DispatcherServlet内の処理で付与したセキュリティヘッダがSpring SecurityのHeaderWriterにより上書き（追加）されるようになったことに伴う対応
+なお、修正に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施し、意図せぬ不具合が発生していないことの確認をするようお願いいたします。
+
+
+Controller等でCache-Controlヘッダを付与した場合、Spring Securityでは付与されないようになったことに伴う対応
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
+Cache-Controlヘッダに関しては、Controllerで個別に付与している場合と、\ ``SystemExceptionResolver``\によって付与している場合にこの影響を受けます。
+
+以下に、それぞれの対応を記載します。
+
+
+Controllerで付与している場合
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
 \ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、
-\ ``DispatcherServlet``\内の処理で付与したセキュリティヘッダがSpring Securityの\ ``HeaderWriter``\ により上書き（追加）される問題(\ `spring-projects/spring-security/issues/#5193 <https://github.com/spring-projects/spring-security/issues/5193>`_\ )が発生するようになりました。
+Controllerで個別にキャッシュ制御のヘッダを付与した場合、Spring Securityによるキャッシュ制御のヘッダは付与されないように変更されました。
 
 **[手順が必要なケース]**
 
-Spring Securityでデフォルトのセキュリティヘッダを付与するが、一部のユースケースのみController等で個別にセキュリティヘッダを付与したい場合は、この問題の影響を受けます。
-ただし、\ `CacheControlHeaderWriter <https://github.com/spring-projects/spring-security/blob/5.1.3.RELEASE/web/src/main/java/org/springframework/security/web/header/writers/CacheControlHeadersWriter.java#L62-L63>`_\ は既に付与されているヘッダを優先する実装となっているため、キャッシュ制御に関するヘッダ（Cache-Control, Pragma, Expires）ではこの問題は発生しません。
+以下に全て当てはまる場合は対応が必要です。
+
+* Controllerで個別にキャッシュ制御のヘッダを付与している場合。
+* Spring SecurityのCache-Controlヘッダを付与したい場合。
 
 **[修正方法]**
 
-例として、以下の方法で回避が可能であることを確認しています。
-なお、修正に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施し、意図せぬ不具合が発生していないことの確認をするようお願いいたします。
-
-* Spring Securityで提供されるデフォルトの\ ``HeaderWriter``\を無効化し、既にヘッダが付与されていた場合そちらを優先するように拡張した\ ``HeaderWriter``\を利用します。
-  Spring Securityで提供される全ての\ ``HeaderWriter``\を無効にする方法は、開発ガイドラインの `セキュリティヘッダ出力機能の適用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id6>`_ を、
-  特定の\ ``HeaderWriter``\のみ無効にする方法は、開発ガイドラインの `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id7>`_ をご参照ください。
-  拡張した\ ``HeaderWriter``\を利用するためには、\ ``<sec:header>``\の\ ``ref``\属性に拡張した\ ``HeaderWriter``\のBeanを指定します。
-* 個別のパスに対して、Spring Securityによるヘッダの書き込みを行わないようにします。
-  \ ``<sec:http>``\の\ ``<pattern>``\属性に、ヘッダの書き込みを行わないパスを指定し、上記の方法と同様に\ ``HeaderWriter``\の書き込みを無効にしてください。
+* Controllerで個別に行っているキャッシュ制御のヘッダ付与処理を削除します。
 
 
-<sec:http>とDelegatingRequestMatcherHeaderWriterがパスマッチングを行うタイミングが変わってしまい、指定したパスが意図した通りに認識されなくなる場合があることに伴う対応
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、
-\ ``<sec:http>``\と\ ``DelegatingRequestMatcherHeaderWriter``\がパスマッチングを行うタイミングが変わってしまい、指定したパスが意図した通りに認識されなくなる場合があることが確認されています。
-
-なお、Spring Security 5.0.10および5.1.2でインクルード時にセキュリティヘッダの書き込みが行われるよう変更されたため、
-特にTilesを利用している場合は、Tilesの処理によりテンプレートJSPにフォワードされるため、\ ``DelegatingRequestMatcherHeaderWriter``\との併用が出来ないことが確認されています。
-
-詳細は、開発ガイドラインの `リクエストパターン毎のセキュリティヘッダの出力 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id12>`_ のWarning「指定したパスが意図した通りに認識されない問題」をご参照ください。
-
-**[手順が必要なケース]**
-
-以下に当てはまる場合は対応が必要です。
-
-* \ ``DelegatingRequestMatcherHeaderWriter``\を利用して、リクエストのパターン毎にセキュリティヘッダの出力を制御している場合。
-
-**[修正方法]**
-
-例として、以下の方法で回避が可能であることを確認しています。
-なお、修正に際しては、プロジェクトチームの責任の下、十分な回帰試験を実施し、意図せぬ不具合が発生していないことの確認をするようお願いいたします。
-
-* \ ``HeaderWriterFilter``\を拡張し、\ ``HeaderWriterFilter#doFilterInternal``\でパスマッチングを行うようにします。
-  実装方法は、\ `spring-projects/spring-security/issues/#6338 <https://github.com/spring-projects/spring-security/issues/6338>`_\ をご参照ください。
-
-
-SystemExceptionResolverのキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にした場合、SystemExceptionResolverのキャッシュ制御が優先されるようになったことに伴う対応
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+SystemExceptionResolverで付与している場合
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 \ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、
 \ ``SystemExceptionResolver``\のキャッシュ制御とSpring SecurityのCache-Controlヘッダを有効にした場合、\ ``SystemExceptionResolver``\のキャッシュ制御が優先されるようになりました。
 これにより、正常時はSpring Securityでは\ ``no-store``\以外も付与されますが、例外時は\ ``no-store``\のみ付与されるようになりました。
-
-詳細は、開発ガイドラインの `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#http>`_ のWarning「SpringSecurityのCache-Controlヘッダを利用する場合の注意点」をご参照ください。
 
 **[手順が必要なケース]**
 
@@ -718,6 +707,52 @@ SystemExceptionResolverのキャッシュ制御とSpring SecurityのCache-Contro
 
 * \ ``SystemExceptionResolver``\のキャッシュ制御を無効にします。
   方法は、開発ガイドラインの `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#http>`_ をご参照ください。
+
+
+Controller等でCache-Control以外のヘッダを付与した場合、付与される順番が変更されたことに伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングが変更されたことにより、
+ControllerでCache-Control以外のヘッダを付与した場合、リクエスト処理途中のFlush等によりControllerのヘッダが無視されることは無くなりましたが、Controller⇒Spring Securityの順序で付与されるようになりました。
+
+Spring Securityが付与するヘッダが必ず先に付与されることを前提としているアプリケーションは、上記影響を受けます。
+
+**[手順が必要なケース]**
+
+以下に全て当てはまる場合は対応が必要です。
+
+* Controllerで個別にキャッシュ制御以外のヘッダを付与している場合。
+* 使用しているブラウザが、ヘッダの値を前から順に優先する場合。（ヘッダの値に優先順位がある場合、アップデートによる影響は受けません）
+
+**[修正方法]**
+
+* Controllerで個別に行っているヘッダ付与処理を削除します。
+
+
+<sec:http>とDelegatingRequestMatcherHeaderWriterがパスマッチングを行うタイミングが変わってしまい、指定したパスが意図した通りに認識されなくなる場合がある問題への対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+\ ``DelegatingRequestMatcherHeaderWriter``\を含む\ ``HeaderWriter``\は\ ``HeaderWriterFilter``\がセキュリティヘッダを書き込むタイミングでリクエストパスの判定を行いますが、
+セキュリティヘッダを書き込むタイミングがリクエスト受付時からコミットまたはインクルード時に変更されたため、コミットまたはインクルード前にリクエストがフォワードされる等して
+リクエストパスが変更されてしまった場合、意図した通りにヘッダが書き込まれないようになってしまいました。
+
+特にTilesを利用している場合は、Tilesの処理によりテンプレートJSPにフォワードされるため、フォワード前にフラッシュされたりレスポンス量が規定値に達してフラッシュされない限り、
+\ ``DelegatingRequestMatcherHeaderWriter``\との併用が出来ないことが確認されています。
+
+詳細は、開発ガイドラインの `リクエストパターン毎のセキュリティヘッダの出力 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id12>`_ のWarning「指定したパスが意図した通りに認識されない問題」をご参照ください。
+
+**[手順が必要なケース]**
+
+以下に当てはまる場合は対応が必要です。
+
+* \ ``DelegatingRequestMatcherHeaderWriter``\を利用して、リクエストのパターン毎にセキュリティヘッダの出力を制御している場合、本修正の影響を受けます。
+  ただし、シングルプロジェクト構成のブランクプロジェクトを利用している場合や、フォワードを行っていない場合は本修正の影響を受けません。
+
+**[修正方法]**
+
+例として、以下のspring-securityのISSUEで紹介されている方法で回避が可能であることを確認しています。
+
+* \ `spring-projects/spring-security/issues/#6338 <https://github.com/spring-projects/spring-security/issues/6338>`_\ 
 
 
 全ての影響に対する共通の対応方法
