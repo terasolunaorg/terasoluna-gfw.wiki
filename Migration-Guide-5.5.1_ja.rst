@@ -1967,11 +1967,23 @@ TERASOLUNA Server Framework for Java 5.5.1.RELEASEよりBean Validation 2.0に�
 
 この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
 
-5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ や `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ で紹介している独自アノテーションやラッパークラスを利用して、コレクション内の値に対する入力チェックを行っている場合
+* 5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ に基づく入力チェックを行っている場合
+* 5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ に基づく入力チェックを行っている場合
 
 **[修正方法]**
 
-ガイドラインで紹介している実装を削除し、直接Bean Validationの標準アノテーションや共通ライブラリで提供される入力チェック用の各アノテーションを付与します。
+以下のように修正します。
+
+* Java SE 8とHibernate Validator 5.2+による実装に基づく入力チェックを行っている場合
+
+5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ で紹介しているラップしたアノテーションを削除し、Bean Validation標準のアノテーションを利用します。
+Bean Validation標準のアノテーションの利用方法は、5.5.1の開発ガイドラインの `コレクション内の値のチェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#id8>`_ をご参照ください。
+なお、Bean Validation標準のアノテーションや共通ライブラリで提供されるアノテーション以外のライブラリが提供するアノテーションを利用している場合、Bean Validation 2.0に準拠しているか、実装を確認してください。
+
+* Java Beanを使ったStringのラッパークラスによる実装に基づく入力チェックを行っている場合
+
+5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ で紹介しているネストしたBean及びFormatterを削除し、
+上記と同様に5.5.1の開発ガイドラインの `コレクション内の値のチェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#id8>`_ のように実装してください。
 
 
 [Step X] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
