@@ -498,7 +498,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 新規に追加された `SimpleIReloadable18nCodeList` も同様の実装となります
 
 * `CodeListInterceptor` におけるロケール解決を廃止し、 `SimpleI18nCodeList` にロケール解決の仕組みを導入しました。
-* `SimpleI18nCodeList#asMap` メソッドに `LocaleResolver` （国際化対応）に準拠したロケール解決の仕組みを導入しました。
+* `SimpleI18nCodeList#asMap()` メソッドに `LocaleResolver` （国際化対応）に準拠したロケール解決の仕組みを導入しました。
 * 指定されたロケールのコードリストが存在しない場合に適切なロケールにフォールバックする仕組みを導入しました。
 
 **CodeListInterceptorにおけるロケール解決を廃止し、SimpleI18nCodeList にロケール解決の仕組みを導入**
@@ -511,16 +511,16 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 この変更により、どの場合でも同じルールに基づき適切なロケールのコードリストを取得することが可能になりました。
 ただし、今まで `CodeListInterceptor` の `fallbackTo` プロパティでフォールバックロケールを指定していた場合は、 `SimpleI18nCodeList` ごとに指定する必要があります。
 
-**SimpleI18nCodeList#asMapメソッドにLocaleResolver（国際化対応）に準拠したロケール解決の仕組みを導入**
+**SimpleI18nCodeList#asMap()メソッドにLocaleResolver（国際化対応）に準拠したロケール解決の仕組みを導入**
 
 `SimpleI18nCodeList#asMap()` メソッドでSpringで提供される `LocaleContextHolder` を利用することで、
 \ `LocaleResolver <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Internationalization.html#locale>`_\に準拠したロケールのコードリストを取得できるようになりました。
 
-従来の\ ``asMap()``\メソッドでは\ ``Locale#getDefault``\によりJVMのデフォルトロケールのコードリストを取得していましたが、
+従来の `asMap()` メソッドでは `Locale#getDefault` によりJVMのデフォルトロケールのコードリストを取得していましたが、
 これは `LocaleResolver` で提供されるリクエストのロケールと乖離することがありました。
-これにより、例えば\ ``asMap()``\メソッドを利用する `@ExistInCodeList` では、入力値が `SimpleI18nCodeList` に存在するかどうかチェックすることができませんでした。
+これにより、例えば `asMap()` メソッドを利用する `@ExistInCodeList` では、入力値が `SimpleI18nCodeList` に存在するかどうかチェックすることができませんでした。
 
-この変更により、独自にロケール解決を行っていた箇所は、\ ``asMap()``\メソッドを利用することで代替することが可能となります。
+この変更により、独自にロケール解決を行っていた箇所は、 `asMap()` メソッドを利用することで代替することが可能となります。
 また、@ExistInCodeListでSimpleI18nCodeListの存在チェックが可能になりました。
 
 **指定されたロケールのコードリストが存在しない場合に適切なロケールにフォールバックする仕組みを導入**
@@ -534,7 +534,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 * 国と言語のロケールに該当しない場合、言語のみのロケールにフォールバックする
 * 言語のみのロケールに該当しない場合、デフォルトロケールにフォールバックする
 
-デフォルトロケールは\ ``fallbackTo``\プロパティで指定することができ、指定がない場合はJVMのデフォルトロケールが採用されます。
+デフォルトロケールは `fallbackTo` プロパティで指定することができ、指定がない場合はJVMのデフォルトロケールが採用されます。
 デフォルトロケールか、これに対応する言語のみのロケールのコードリストが定義されていない場合、アプリケーション起動時にエラーとなります。
 
 この変更により、ロケールに対応するコードリストの設定が簡潔となり、設定不足によりコードリストが取得できないことが無くなりました。
