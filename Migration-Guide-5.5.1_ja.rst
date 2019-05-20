@@ -417,12 +417,12 @@ Dozerを6.4.1へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - .
-      - 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0よりデフォルトで提供されるようになったことへの対応
+      - 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
       - **Optional**
       - **Optional**
       - **Optional**
     * - .
-      - Bean Validation 2.0よりデフォルトでコレクション内の値の入力チェックが可能になったことへの対応
+      - Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -1859,10 +1859,10 @@ Hibernate 5.2.0以前とPostgreSQLを合わせて使用し、 `nowait` 句が付
 \ `不具合の対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.3.0_ja#step-13-jpahibernate-orm%E3%81%8B%E3%82%89postgresql%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E9%9A%9B%E3%81%ABnowait%E5%8F%A5%E3%81%8C%E4%BB%98%E5%8A%A0%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E4%B8%8D%E5%85%B7%E5%90%88%E3%81%AE%E5%AF%BE%E5%BF%9C>`_\を削除してください。
 
 
-[Step X] 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0よりデフォルトで提供されるようになったことへの対応
+[Step X] 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-従来、Hibernate Validatorの独自アノテーションであった\ ``@Email``\、\ ``@NotBlank``\、\ ``@NotEmpty``\は、Bean Validation 2.0よりデフォルトで提供されるようになりました。
+従来、Hibernate Validatorの独自アノテーションであった\ ``@Email``\、\ ``@NotBlank``\、\ ``@NotEmpty``\は、Bean Validation 2.0より標準で提供されるようになりました。
 これに伴い、Hibernate Validator 6.0より、Hibernate Validatorが提供する\ ``@Email``\、\ ``@NotBlank``\、\ ``@NotEmpty``\は非推奨となりました。
 引き続き使用することは出来ますが、Bean Validationで提供されるアノテーションを使用することを推奨します。
 
@@ -1883,7 +1883,7 @@ Bean Validationで提供される標準のアノテーションに変更しま�
 * `javax.validation.constraints.NotEmpty`
 
 
-[Step X] Bean Validation 2.0よりデフォルトでコレクション内の値の入力チェックが可能になったことへの対応
+[Step X] Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.4.1以前でサポートしていたBean Validation 1.1(Hibernate Validator 5.x)では、コレクション内の値に対して入力チェックを行うためには、
@@ -1894,7 +1894,7 @@ Bean Validationで提供される標準のアノテーションに変更しま�
 
 上記に伴い、共通ライブラリで提供される\ ``@ExistInCodeList``\、\ ``@ConsistOf``\、\ ``@ByteMin``\、\ ``@ByteMax``\、\ ``@ByteSize``\、の各アノテーションは、
 TERASOLUNA Server Framework for Java 5.5.1.RELEASEよりBean Validation 2.0に準拠し、\ ``List<@ExistInCodeList String>``\のように、
-デフォルトでコレクション内の各値に対して付与し、チェック出来るように変更しています。
+標準でコレクション内の各値に対して付与し、チェック出来るように変更しています。
 
 **[手順が必要なケース]**
 
