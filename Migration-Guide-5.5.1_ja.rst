@@ -495,7 +495,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 `SimpleI18nCodeList` のロケール解決における仕様を以下の通り変更しました。
-新規に追加された `SimpleIReloadable18nCodeList` も同様の実装となります
+新規に追加された `SimpleIReloadable18nCodeList` も同様の実装となります。
 
 * `CodeListInterceptor` におけるロケール解決を廃止し、 `SimpleI18nCodeList` にロケール解決の仕組みを導入しました。
 * `SimpleI18nCodeList#asMap()` メソッドに `LocaleResolver` （国際化対応）に準拠したロケール解決の仕組みを導入しました。
