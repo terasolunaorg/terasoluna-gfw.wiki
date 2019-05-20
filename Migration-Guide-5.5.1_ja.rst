@@ -426,6 +426,11 @@ Dozerを6.4.1へ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - .
+      - Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 [Step 1] 依存ライブラリを更新
@@ -1984,6 +1989,29 @@ Bean Validation標準のアノテーションの利用方法は、5.5.1の開発
 
 5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ で紹介しているネストしたBean及びFormatterを削除し、
 上記と同様に5.5.1の開発ガイドラインの `コレクション内の値のチェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#id8>`_ のように実装してください。
+
+
+[Step X] Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1以前でサポートしていたBean Validation 1.1(Hibernate Validator 5.x)では、一つのフィールドに同じアノテーションを複数するためには、
+5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ のコード例のように、\ ``List``\で囲う必要がありました。
+
+5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List``\で囲うことなく複数指定できるようになりました。
+
+上記に伴い、共通ライブラリで提供される\ ``@ExistInCodeList``\、\ ``@ConsistOf``\、\ ``@ByteMin``\、\ ``@ByteMax``\、\ ``@ByteSize``\、の各アノテーションは、
+TERASOLUNA Server Framework for Java 5.5.1.RELEASEよりBean Validation 2.0に準拠し、\ ``List``\で囲うことなく複数指定できるように変更しています。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* 5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ のコード例のように、一つのフィールドに同じアノテーションを複数するために\ ``List``\で囲んでいる場合
+
+**[修正方法]**
+
+5.5.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ のコード例のように、\ ``List``\を使わないように修正します。
+なお、Bean Validation標準のアノテーションや共通ライブラリで提供されるアノテーション以外のライブラリが提供するアノテーションを利用している場合、Bean Validation 2.0に準拠しているか、実装を確認してください。
 
 
 [Step X] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
