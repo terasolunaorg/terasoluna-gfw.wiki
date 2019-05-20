@@ -584,6 +584,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 `CodeListInterceptor` の対象になっていた `SimpleI18nCodeList` に対して、`fallbackTo` プロパティを設定してください。
 設定するロケールは `CodeListInterceptor` に設定されていたものと同じになります。
+**また、 fallbackToプロパティに設定したロケールのコードリストを必ず設定するようにしてください。**
 
 * コードリストのbean定義例
 
