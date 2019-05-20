@@ -1878,9 +1878,76 @@ Hibernate Validatorが提供する以下のいずれかのアノテーション�
 
 Bean Validationで提供される標準のアノテーションに変更します。
 
-* `javax.validation.constraints.Email`
-* `javax.validation.constraints.NotBlank`
-* `javax.validation.constraints.NotEmpty`
+具体的には、Formクラスのimport文、及びメッセージ定義ファイルを修正します。
+
+Formクラス
+
+【修正前】
+
+.. code-block:: java
+
+    import org.hibernate.validator.constraints.Email;
+    import org.hibernate.validator.constraints.NotBlank;
+    import org.hibernate.validator.constraints.NotEmpty;
+
+    @Email
+    private String userMailAddress;
+
+    @NotBlank
+    private String userName;
+
+    @NotEmpty
+    private String userAddrese;
+
+    // ommited getter and setter
+
+【修正後】
+
+.. code-block:: java
+
+    import javax.validation.constraints.Email;
+    import javax.validation.constraints.NotBlank;
+    import javax.validation.constraints.NotEmpty;
+
+    @Email
+    private String userMailAddress;
+
+    @NotBlank
+    private String userName;
+
+    @NotEmpty
+    private String userAddrese;
+
+    // ommited getter and setter
+
+メッセージ定義ファイル
+
+ValidationMessages.propertiesを利用している場合、アノテーションのFQCNを修正してください。
+また、Hibernate Validator 6.xでは、いくつかのアノテーションのデフォルトメッセージも変更されています。
+必要に応じてメッセージも修正してください。
+
+【修正前】
+
+.. code-block:: properties
+
+    ## omitted
+    org.hibernate.validator.constraints.Email.message       = not a well-formed email address
+    org.hibernate.validator.constraints.NotBlank.message    = may not be empty
+    org.hibernate.validator.constraints.NotEmpty.message    = may not be empty
+
+
+【修正後】
+
+.. code-block:: properties
+
+    ## omitted
+    javax.validation.constraints.Email.message              = must be a well-formed email address
+    javax.validation.constraints.NotBlank.message           = must not be blank
+    javax.validation.constraints.NotEmpty.message           = must not be empty
+
+.. note::
+
+    Hibernate Validator 6.xで用意されるデフォルトメッセージは、開発ガイドラインの `Hibernate Validatorが用意するデフォルトメッセージ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-default-message-in-hibernate-validator>`_ をご参照ください。
 
 
 [Step X] Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
