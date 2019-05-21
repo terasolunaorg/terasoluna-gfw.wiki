@@ -1972,7 +1972,7 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 5.4.1の開発ガイドラインの `コレクション内の値をBean Validationのアノテーションを使用してチェックする方法 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-for-parameter-object-in-collection-corresponding-annotation>`_ のように、
 独自アノテーションやラッパークラスを作成する必要がありました。
 
-5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List<@NotNull String>``\のように、コレクション内の各値に対してBean Validationの標準アノテーションを付与し、チェックすることが可能になりました。
+5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List<@NotNull String>``\のように、コレクション内の各値に対してBean ValidationやHibernate Validatorのアノテーションを付与し、チェックすることが可能になりました。
 
 上記に伴い、共通ライブラリで提供される\ ``@ExistInCodeList``\、\ ``@ConsistOf``\、\ ``@ByteMin``\、\ ``@ByteMax``\、\ ``@ByteSize``\、の各アノテーションは、
 TERASOLUNA Server Framework for Java 5.5.1.RELEASEよりBean Validation 2.0に準拠し、\ ``List<@ExistInCodeList String>``\のように、
