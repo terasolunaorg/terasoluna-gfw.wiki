@@ -2040,6 +2040,7 @@ ValidationMessages.propertiesを利用している場合、アノテーション
        | Bean Validation 2.0では不要になります。
 
 なお、Bean Validation標準のアノテーションや共通ライブラリで提供されるアノテーション以外のライブラリが提供するアノテーションを利用している場合、Bean Validation 2.0に準拠しているか、実装を確認してください。
+具体的には、\ ``@Target``\アノテーションに\ ``TYPE_USE``\が指定されていることを確認してください。
 
 * Java Beanを使ったStringのラッパークラスによる実装に基づく入力チェックを行っている場合
 
