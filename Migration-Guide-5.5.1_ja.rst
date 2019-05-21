@@ -1888,7 +1888,7 @@ Bean Validationで提供される標準のアノテーションに変更しま�
 以下にそれぞれの修正例を記載します。
 （Javaクラスの例では、Formクラスで利用している場合の例を記載しますが、その他のクラスで利用している場合も同様になります。）
 
-Formクラス
+* Formクラス
 
 【修正前】
 
@@ -1934,7 +1934,7 @@ Formクラス
         // ommited getter and setter
     }
 
-メッセージ定義ファイル
+* メッセージ定義ファイル
 
 ValidationMessages.propertiesを利用している場合、アノテーションのFQCNを修正してください。
 また、Hibernate Validator 6.xでは、いくつかのアノテーションのデフォルトメッセージも変更されています。
