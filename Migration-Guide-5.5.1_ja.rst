@@ -2066,8 +2066,46 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 
 **[修正方法]**
 
-5.5.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ のコード例のように、\ ``List``\を使わないように修正します。
+5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ で紹介している\ ``UserForm``\クラスの修正例を記載します。
+
+【修正前】
+
+.. code-block:: java
+
+    public class UserForm implements Serializable {
+
+        @NotNull
+        @Min.List({
+                @Min(value = 18, groups = Chinese.class),
+                @Min(value = 20, groups = Japanese.class),
+                @Min(value = 21, groups = Singaporean.class)
+                })
+        @Max(200)
+        private Integer age;
+
+        // ommited
+
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    public class UserForm implements Serializable {
+
+        @NotNull
+        @Min(value = 18, groups = Chinese.class)
+        @Min(value = 20, groups = Japanese.class)
+        @Min(value = 21, groups = Singaporean.class)
+        @Max(200)
+        private Integer age;
+
+        // ommited
+
+    }
+
 なお、Bean Validation標準のアノテーションや共通ライブラリで提供されるアノテーション以外のライブラリが提供するアノテーションを利用している場合、Bean Validation 2.0に準拠しているか、実装を確認してください。
+具体的には、\ ``@Repeatable``\アノテーションが付与されていることを確認してください。
 
 
 [Step X] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
