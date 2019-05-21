@@ -418,19 +418,19 @@ Dozerを6.4.1へ更新
       - EclipseWTP Project
     * - .
       - 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
-      - **Optional**
-      - **Optional**
-      - **Optional**
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - .
       - Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
-      - **Optional**
-      - **Optional**
-      - **Optional**
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - .
       - Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
-      - **Optional**
-      - **Optional**
-      - **Optional**
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 [Step 1] 依存ライブラリを更新
