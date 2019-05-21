@@ -1937,8 +1937,6 @@ Bean Validationで提供される標準のアノテーションに変更しま�
 * メッセージ定義ファイル
 
 ValidationMessages.propertiesを利用している場合、アノテーションのFQCNを修正してください。
-また、Hibernate Validator 6.xでは、いくつかのアノテーションのデフォルトメッセージも変更されています。
-必要に応じてメッセージも修正してください。
 
 【修正前】
 
@@ -1955,12 +1953,15 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 .. code-block:: properties
 
     ## omitted
-    javax.validation.constraints.Email.message              = must be a well-formed email address
-    javax.validation.constraints.NotBlank.message           = must not be blank
-    javax.validation.constraints.NotEmpty.message           = must not be empty
+    javax.validation.constraints.Email.message              = not a well-formed email address
+    javax.validation.constraints.NotBlank.message           = may not be empty
+    javax.validation.constraints.NotEmpty.message           = may not be empty
 
 .. note::
 
+    Hibernate Validator 6.xでは、いくつかのアノテーションのデフォルトメッセージも変更されています。
+    ValidationMessages.propertiesを利用していない場合（デフォルトメッセージを利用している場合）、出力されるメッセージが変更されます。
+    テストコードでメッセージをアサートしている場合などは、必要に応じて修正を行ってください。
     Hibernate Validator 6.xで用意されるデフォルトメッセージは、開発ガイドラインの `Hibernate Validatorが用意するデフォルトメッセージ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-default-message-in-hibernate-validator>`_ をご参照ください。
 
 
