@@ -1898,16 +1898,19 @@ Formクラス
     import org.hibernate.validator.constraints.NotBlank;
     import org.hibernate.validator.constraints.NotEmpty;
 
-    @Email
-    private String userMailAddress;
+    public class UserForm implements Serializable {
 
-    @NotBlank
-    private String userName;
+        @Email
+        private String userMailAddress;
 
-    @NotEmpty
-    private String userAddrese;
+        @NotBlank
+        private String userName;
 
-    // ommited getter and setter
+        @NotEmpty
+        private String userAddrese;
+
+        // ommited getter and setter
+    }
 
 【修正後】
 
@@ -1917,16 +1920,19 @@ Formクラス
     import javax.validation.constraints.NotBlank;
     import javax.validation.constraints.NotEmpty;
 
-    @Email
-    private String userMailAddress;
+    public class UserForm implements Serializable {
 
-    @NotBlank
-    private String userName;
+        @Email
+        private String userMailAddress;
 
-    @NotEmpty
-    private String userAddrese;
+        @NotBlank
+        private String userName;
 
-    // ommited getter and setter
+        @NotEmpty
+        private String userAddrese;
+
+        // ommited getter and setter
+    }
 
 メッセージ定義ファイル
 
