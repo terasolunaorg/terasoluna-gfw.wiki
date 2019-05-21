@@ -1974,9 +1974,7 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 
 5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List<@NotNull String>``\のように、コレクション内の各値に対してBean ValidationやHibernate Validatorのアノテーションを付与し、チェックすることが可能になりました。
 
-上記に伴い、共通ライブラリで提供される\ ``@ExistInCodeList``\、\ ``@ConsistOf``\、\ ``@ByteMin``\、\ ``@ByteMax``\、\ ``@ByteSize``\、の各アノテーションは、
-TERASOLUNA Server Framework for Java 5.5.1.RELEASEよりBean Validation 2.0に準拠し、\ ``List<@ExistInCodeList String>``\のように、
-標準でコレクション内の各値に対して付与し、チェック出来るように変更しています。
+共通ライブラリで提供されるで提供されるアノテーションも、同様にコレクション内の各値に付与してチェックすることが可能になりました。
 
 **[手順が必要なケース]**
 
@@ -2009,8 +2007,7 @@ Bean Validation標準のアノテーションの利用方法は、5.5.1の開発
 
 5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List``\で囲うことなく複数指定できるようになりました。
 
-上記に伴い、共通ライブラリで提供される\ ``@ExistInCodeList``\、\ ``@ConsistOf``\、\ ``@ByteMin``\、\ ``@ByteMax``\、\ ``@ByteSize``\、の各アノテーションは、
-TERASOLUNA Server Framework for Java 5.5.1.RELEASEよりBean Validation 2.0に準拠し、\ ``List``\で囲うことなく複数指定できるように変更しています。
+共通ライブラリで提供されるで提供されるアノテーションも、同様に\ ``List``\で囲うことなく複数指定することが可能になりました。
 
 **[手順が必要なケース]**
 
