@@ -37,6 +37,10 @@ Spring IO PlatformをBrussels-SR17へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.2から、Spring IO PlatformをBrussels-SR17へ更新しました。
 
+ .. note::
+
+    Spring IO Platform Brussels-SR17では、Tomcatに関連するライブラリはバージョン8.5.39が使用されますが、共通ライブラリではTomcat8.5.39で発生したバグを回避するため独自にバージョン管理を行いバージョン8.5.40を使用します。
+
 
 .. _migration_overview_5.4.2_spring_fw:
 
