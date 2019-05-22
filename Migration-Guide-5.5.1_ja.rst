@@ -1140,7 +1140,7 @@ Hibernate 5.2.0以前とPostgreSQLを合わせて使用し、 `nowait` 句が付
 
 **[修正内容]**
 
-不具合の対応を削除してください。
+\ `不具合の対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.3.0_ja#step-13-jpahibernate-orm%E3%81%8B%E3%82%89postgresql%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E9%9A%9B%E3%81%ABnowait%E5%8F%A5%E3%81%8C%E4%BB%98%E5%8A%A0%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E4%B8%8D%E5%85%B7%E5%90%88%E3%81%AE%E5%AF%BE%E5%BF%9C>`_\を削除してください。
 
 
 [Step X] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
