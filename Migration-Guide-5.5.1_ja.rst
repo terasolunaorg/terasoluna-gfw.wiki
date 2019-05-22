@@ -239,6 +239,11 @@ Dozerを6.4.1へ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - .
+      - htmlファイルにインターセプターが適用されないことへの対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Framework]**
 
@@ -1311,6 +1316,41 @@ spring-security.xmlの定義を以下のように修正します。
 
 開発環境と本番環境で異なるMQ製品を使用し、Bean定義の設定が環境ごとに異なる場合は、ガイドライン通りに定義を行えない場合があります。
 \ ``jms:listener-container``\等の一部のBean定義は、プロパティプレースホルダで設定を置き換えすることができないため、 `[projectName]-env.xml` に定義を行いMavenのプロファイルを用いて設定を切り替える必要があります。
+
+
+[Step X] htmlファイルにインターセプターが適用されないことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ブランクプロジェクトの\ ``<mvc:interceptor>``\の定義から、htmlファイルを対象外とする設定が削除されました。
+
+これにより、htmlファイルに対してインターセプターが適用されます。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+**[修正方法]**
+
+\ ``spring-mvc.xml``\に定義されている全ての\ ``<mvc:interceptor>``\から、\ ``<mvc:exclude-mapping path="/**/*.html" />``\を削除してください。
+
+* \ ``spring-mvc.xml``\の定義例
+
+.. code-block:: xml
+
+    <mvc:interceptors>
+
+        <!-- omitted -->
+
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            <mvc:exclude-mapping path="/resources/**" />
+            <mvc:exclude-mapping path="/**/*.html" /> <!-- ### 削除箇所 ### -->
+            <!-- omitted -->
+        </mvc:interceptor>
+
+        <!-- omitted -->
+
+    </mvc:interceptors>
 
 
 [Step X] iTextのサポート終了に伴う対応
