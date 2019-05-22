@@ -112,3 +112,30 @@ SOAPクライアントのタイムアウトの設定について
 - WebLogicでSOAPクライアントのタイムアウトを設定するには\ ``JaxWsPortProxyFactoryBean``\のカスタムプロパティに対して\ ``value-type``\属性で\ ``Integer``\型を指定する必要がある。プロパティに\ ``value-type``\属性を指定しなかった場合、WebLogicのJAX-WS実装ライブラリが\ ``String``\型から\ ``Integer``\型へのキャストを試みて失敗し、\ ``org.springframework.remoting.RemoteAccessException``\が発生する。
 
 実装方法については開発ガイドラインの `タイムアウトの設定 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/SOAP.html#id14>`_ を参照されたい。
+
+
+Java 8標準のJAXB APIとDozerの依存ライブラリのJAXB APIがクラスローディング時に競合する事象への対応
+================================================================================
+
+Java 11よりJAXBが削除されるため、Dozer 6.3より、JAXB APIがDozerの依存ライブラリに追加された。
+これにより、WebLogic + Java 8環境下でDozerを依存関係に持つアプリケーションをデプロイしようとすると、
+クラスローディング時にJava 8標準のJAXB APIとDozerの依存ライブラリのJAXB APIが競合し、デプロイに失敗する事象が確認されている。
+
+5.5.1以降のterasoluna-gfw-recommended-dependenciesに依存しているアプリケーションでは、
+以下のように、Dozerが依存するJAXB APIを依存関係から削除することで回避できる。
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>org.terasoluna.gfw</groupId>
+       <artifactId>terasoluna-gfw-recommended-dependencies</artifactId>
+       <type>pom</type>
+       <exclusions>
+           <exclusion>
+               <groupId>javax.xml.bind</groupId>
+               <artifactId>jaxb-api</artifactId>
+           </exclusion>
+       </exclusions>
+   </dependency>
+
+
