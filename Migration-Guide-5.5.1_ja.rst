@@ -649,6 +649,15 @@ SpELを利用し、かつ、\ ``null``\ を考慮した実装を行っていな�
 
 \ ``Map``\ を利用するSpELではキーとする値に対して事前に\ ``null``\ チェックを行うなど、\ ``null``\ を考慮した実装になるように修正を行ってください。
 
+例えば以下のような実装を行っていた場合、\ ``departmentCode``\ が\ ``null``\ にならないように事前にチェックするようにしてください。
+
+.. code-block:: java
+
+    @PreAuthorize("#employee.department[#account.departmentCode] == '人事部'")
+    public User getUserInformation(Employee employee, Account account) {
+        // omitted
+    }
+
 
 [Step X] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
