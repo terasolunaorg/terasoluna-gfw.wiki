@@ -178,7 +178,7 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
     * - .
-      - 独自カスタマイズした`CodeList` の定義方法の修正
+      - 独自カスタマイズした `CodeList` の定義方法の修正
       - **Optional**
       - **Optional**
       - **Optional**
@@ -575,7 +575,7 @@ Apache POIを利用し、かつ、3.17で削除されたAPIを利用している
 修正方法は、Apache POI 3.16-beta2の `Deprecated List (POI API Documentation) <https://jar-download.com/javaDoc/org.apache.poi/poi/3.16-beta2/deprecated-list.html>`_ をご参照ください。
 
 
-[Step X] 独自カスタマイズした`CodeList` の定義方法の修正
+[Step X] 独自カスタマイズした `CodeList` の定義方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `コードリストを独自カスタマイズする方法 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#originalcustomizecodelist>`_\ の実装例が修正されました。
