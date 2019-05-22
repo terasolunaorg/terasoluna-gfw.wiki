@@ -239,6 +239,11 @@ Dozerを6.4.1へ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - .
+      - Maven CentralのSNAPSHOTリポジトリの定義の削除
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Framework]**
 
@@ -1311,6 +1316,36 @@ spring-security.xmlの定義を以下のように修正します。
 
 開発環境と本番環境で異なるMQ製品を使用し、Bean定義の設定が環境ごとに異なる場合は、ガイドライン通りに定義を行えない場合があります。
 \ ``jms:listener-container``\等の一部のBean定義は、プロパティプレースホルダで設定を置き換えすることができないため、 `[projectName]-env.xml` に定義を行いMavenのプロファイルを用いて設定を切り替える必要があります。
+
+
+[Step X] Maven CentralのSNAPSHOTリポジトリの定義の削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発において、SNAPSHOTバージョンのライブラリを使用することを推奨しないため、ブランクプロジェクトに記載されているSNAPSHOTリポジトリの定義を削除しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+**[修正方法]**
+
+プロジェクトの\ ``pom.xml``\より、以下の定義を削除してください。
+
+.. code-block:: xml
+
+    <repositories>
+        <repository>
+            <id>sonatype-nexus-snapshots</id>
+            <name>Sonatype Nexus Snapshots</name>
+            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
 
 
 [Step X] iTextのサポート終了に伴う対応
