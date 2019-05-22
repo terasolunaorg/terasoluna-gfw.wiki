@@ -635,7 +635,7 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 Spring Framework 5より、SpringのコアAPIに\ `null-safety <https://docs.spring.io/spring/docs/5.1.4.RELEASE/spring-framework-reference/core.html#null-safety>`_\ の機能が取り入れられ、
 SpELが解釈される際の\ ``null``\に対する動作も変更(\ `SPR-15540 <https://jira.spring.io/browse/SPR-15540>`_\ )されました。
 
-これにより、SpELに\ ``null``\ を渡した場合、従来とは異なる動きをする場合があります。
+これにより、SpELが解釈した値が\ ``null``\ となった場合、従来とは異なる動きをする場合があります。
 
 例えば、\ ``Map``\ から値を取得するSpELでキー値に\ ``null``\ となる値を入力すると、
 Spring Framework 4以前ではそのまま\ ``Map``\ に\ ``null``\ が渡され該当する値がないため\ ``null``\ が返却されていましたが、
