@@ -194,7 +194,7 @@ Hibernate ORMを5.3.7へ更新
       - **Required by case**
       - **Required by case**
     * - .
-      - Spring Framework 5よりSpEL評価時におけるnull-safety機能が追加されたことに伴う対応
+      - Spring Framework 5よりSpELにnull-safetyの機能が追加されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -629,7 +629,7 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 また、Spring Frameworkのソースコードを流用される場合は、ソフトウェアライセンスに基づき適切な対応を行ってください。
 
 
-[Step X] Spring Framework 5よりSpEL評価時におけるnull-safety機能が追加されたことに伴う対応
+[Step X] Spring Framework 5よりSpELにnull-safetyの機能が追加されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5より、SpringのコアAPIに\ `null-safety <https://docs.spring.io/spring/docs/5.1.4.RELEASE/spring-framework-reference/core.html#null-safety>`_\ の機能が取り入れられ、
