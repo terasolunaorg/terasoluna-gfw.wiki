@@ -32,7 +32,6 @@ weblogic.xmlの追加
 .. code-block:: xml
 
     <container-descriptor>
-        <prefer-web-inf-classes>false</prefer-web-inf-classes>
         <prefer-application-packages>
             <package-name>org.hibernate.validator.*</package-name>
             <package-name>javax.validation.*</package-name>
