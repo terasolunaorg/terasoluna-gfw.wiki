@@ -970,8 +970,10 @@ Spring Framework 4.2から非推奨となっていた\ ``org.springframework.web
 
 **[修正方法]**
 
-\ ``AbstractExcelView``\の代わりに \ ``org.springframework.web.servlet.view.document.AbstractXlsxView``\等を利用するように変更してください。
+\ ``AbstractExcelView``\の代わりに \ ``org.springframework.web.servlet.view.document.AbstractXlsView``\等を利用するように変更してください。
 
+\ ``AbstractXlsView``\は\ ``AbstractExcelView``\と同じくXLS形式のExcelファイルに対応するクラスになります。
+使用するExcelファイルをXLSX形式に変更できる場合は、\ ``AbstractXlsxView``\に移行することを推奨します。
 
 [Step X] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
