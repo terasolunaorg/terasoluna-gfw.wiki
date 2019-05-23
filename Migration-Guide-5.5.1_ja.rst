@@ -241,9 +241,9 @@ Dozerを6.4.1へ更新
       - **Optional**
     * - .
       - htmlファイルにインターセプターが適用されないことへの対応
-      - **Optional**
-      - **Optional**
-      - **Optional**
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Spring Framework]**
 
@@ -1329,7 +1329,7 @@ spring-security.xmlの定義を以下のように修正します。
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+\ ``.html``\を付与したリクエストパスにインターセプターを適用させる場合、次の変更を行ってください。
 
 **[修正方法]**
 
