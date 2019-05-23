@@ -428,9 +428,9 @@ Dozerを6.4.1へ更新
       - **Required by case**
     * - .
       - Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 [Step 1] 依存ライブラリを更新
