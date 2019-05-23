@@ -2575,14 +2575,13 @@ JSR-310の日付・時刻オブジェクトから文字列への変換におい�
 
 この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
 
-* Collection<T>をマッピングするために独自にカスタムコンバーターを作成していた場合
+* \ ``Collection<T>``\をマッピングするためにBeanのgetter/setterを呼び出してマッピングしていた場合
 
 **[修正方法]**
 
-開発ガイドラインの `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ で作成した
-カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
+Dozerを利用してマッピングを行うように修正します。
 
-削除後は、Dozer標準のマッピングで従来のカスタムコンバーターの仕様を代替できることを、テスト等実施してご確認ください。
+修正後は、Dozer標準のマッピングで\ ``Collection<T>``\のマッピングができることを、テスト等実施してご確認ください。
 
 
 [Step X] Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されたことへの対応
