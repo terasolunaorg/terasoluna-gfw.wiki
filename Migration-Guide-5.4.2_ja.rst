@@ -179,6 +179,25 @@ MyBatisを3.4.6へ更新
       - **Required by case**
 
 
+**[Lombok]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - X.
+      - @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
+
 [Step 1] 依存ライブラリを更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。
@@ -288,9 +307,73 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project使用時のライブラリ更新>`_ を参照してください。
 
 
-[Step X] 
+[Step X] @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Lombok 1.16.22では、\ ``@Data``\と\ ``@NoArgsConstructor``\の付与順序によってはコンパイルエラーが発生する事象が確認されています。
+具体的には、\ ``@Data``\により生成されたデフォルトコンストラクタを\ ``@NoArgsConstructor``\が再度生成することによりコンパイルエラーになる事象で、Lombok 1.18.0で修正されています。
+
+この事象は、\ ``@NoArgsConstructor``\を\ ``@Data``\より上に付与すること、またはLombokのバージョンを1.18.0以上に上げることで回避が可能です。
+
+詳細は、 `Lombok-1.16.22-constructor already defined in class <https://github.com/rzwitserloot/lombok/issues/1703>`_ を参照してください。
+
+**[手順が必要なケース]**
+
+\ ``@Data``\を\ ``@NoArgsConstructor``\より上に付与している場合
+
+**[修正方法]**
+
+以下のいずれかの方法で修正してください。
+
+* \ ``@NoArgsConstructor``\を\ ``@Data``\より上に付与する
+
+【修正前】
+
+.. code-block:: java
+
+    @Data
+    @NoArgsConstructor
+    public class User {
+        // ommited
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @NoArgsConstructor
+    @Data
+    public class User {
+        // ommited
+    }
+
+* Lombokのバージョンを独自に1.18.0以上に上げる
+
+修正例）Maven Multiple Projectsを利用している場合
+
+ブランクプロジェクトのルートpomの\ ``dependencyManagement``\ 要素内に
+\ ``lombok``\ を追加し、1.18.0以上のバージョンを指定します。
+
+.. code-block:: xml
+
+    <dependencyManagement>
+
+        <!-- omit -->
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+        </dependency>
+    </dependencyManagement>
+
+    <properties>
+
+        <!-- omit -->
+
+        <!-- ### 1.18.0以上の任意のバージョンを指定 ### -->
+        <lombok.version>1.18.0</lombok.version>
+    </properties>
 
 
 [Step X] 
