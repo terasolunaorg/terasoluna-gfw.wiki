@@ -90,17 +90,25 @@ Dozerを6.4.1へ更新
 
 共通ライブラリの仕様を一部変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.5.1から、共通ライブラリの一部仕様を変更しました。
-
-* [\ `#757 <https://github.com/terasolunaorg/terasoluna-gfw/issues/757>`_\ ] f:query and f:u not work correctly on Spring Framework 5
+5.5.1から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
 * [\ `#858 <https://github.com/terasolunaorg/terasoluna-gfw/issues/858>`_\ ] Apply Spring Boot Dependencies 2.1
 
-*
+* [\ `#363 <https://github.com/terasolunaorg/terasoluna-gfw/issues/363>`_\] Support fallback language at SimpleI18nCodeList
 
-*
+* [\ `#803 <https://github.com/terasolunaorg/terasoluna-gfw/issues/803>`_\] Resolve a locale using LocaleContextHolder on AbstractI18nCodeList.asMap
 
-*
+* [\ `#11 <https://github.com/terasolunaorg/terasoluna-gfw/issues/11>`_\] SimpleI18nCodeList is not reloadble
+
+* [\ `#877 <https://github.com/terasolunaorg/terasoluna-gfw/issues/877>`_\ ] @ExistInCodeList support Number for NumberRangeCodeList
+
+* [\ `#757 <https://github.com/terasolunaorg/terasoluna-gfw/issues/757>`_\ ] f:query and f:u not work correctly on Spring Framework 5
+
+5.5.1から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
+
+* [\ `#796 <https://github.com/terasolunaorg/terasoluna-gfw/issues/796>`_\] Can't validate SimpleI18nCodelist by @ExsitInCodeList
+
+* [\ `#809 <https://github.com/terasolunaorg/terasoluna-gfw/issues/809>`_\ ] JdbcCodeList improperly updates the code list map already registered in request
 
 .. _migration_overview_5.5.1_blank:
 
@@ -159,6 +167,26 @@ Dozerを6.4.1へ更新
       - EclipseWTP Project
     * - 2.
       - 
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
+      - `SimpleI18nCodeList` のロケール解決方法を改善
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
+      - Spring Framework 5でのクエリ文字のエンコーディングの仕様変更に伴う `f:query()` と `f:u()` の変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
+      - `@ExistInCodeList` で `Number` 型をサポートするよう改善
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
+      - `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -462,6 +490,375 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 [Step 2] 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Step X] `SimpleI18nCodeList` のロケール解決方法を改善
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`SimpleI18nCodeList` のロケール解決における仕様を以下の通り変更しました。
+新規に追加された `SimpleIReloadable18nCodeList` も同様の実装となります。
+
+* `CodeListInterceptor` におけるロケール解決を廃止し、 `SimpleI18nCodeList` にロケール解決の仕組みを導入しました。
+* `SimpleI18nCodeList#asMap()` メソッドに `LocaleResolver` （国際化対応）に準拠したロケール解決の仕組みを導入しました。
+* 指定されたロケールのコードリストが存在しない場合に適切なロケールにフォールバックする仕組みを導入しました。
+
+**CodeListInterceptorにおけるロケール解決を廃止し、SimpleI18nCodeList にロケール解決の仕組みを導入**
+
+`CodeListInterceptor` におけるロケール解決を廃止し、 `SimpleI18nCodeList` にロケール解決の仕組みを導入しました。
+
+従来はJSPでリクエストスコープから `SimpleI18nCodeList` を取得する場合は適切にロケール解決が行われましたが、
+`Controller` 等で取得する場合やJSPでBeanとして取得する場合には独自にロケール解決を行う必要がありました。
+
+この変更により、どの場合でも同じルールに基づき適切なロケールのコードリストを取得することが可能になりました。
+ただし、今まで `CodeListInterceptor` の `fallbackTo` プロパティでフォールバックロケールを指定していた場合は、 `SimpleI18nCodeList` ごとに指定する必要があります。
+
+**SimpleI18nCodeList#asMap()メソッドにLocaleResolver（国際化対応）に準拠したロケール解決の仕組みを導入**
+
+`SimpleI18nCodeList#asMap()` メソッドでSpringで提供される `LocaleContextHolder` を利用することで、
+\ `LocaleResolver <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Internationalization.html#locale>`_\に準拠したロケールのコードリストを取得できるようになりました。
+
+従来の `asMap()` メソッドでは `Locale#getDefault` によりJVMのデフォルトロケールのコードリストを取得していましたが、
+これは `LocaleResolver` で提供されるリクエストのロケールと乖離することがありました。
+これにより、例えば `asMap()` メソッドを利用する `@ExistInCodeList` では、入力値が `SimpleI18nCodeList` に存在するかどうかチェックすることができませんでした。
+
+この変更により、独自にロケール解決を行っていた箇所は、 `asMap()` メソッドを利用することで代替することが可能となります。
+また、@ExistInCodeListでSimpleI18nCodeListの存在チェックが可能になりました。
+
+**指定されたロケールのコードリストが存在しない場合に適切なロケールにフォールバックする仕組みを導入**
+
+従来の `SimpleI18nCodeList` では、言語のみのロケールと国と言語のロケールが別々に認識されていたため、
+例えば英語圏で使用する場合は言語のみのenと国と言語のen_US、en_BRなど使用される可能性のあるロケールを列挙する必要があり、設定が煩雑でした。
+また、列挙から漏れたロケールはコードリストが取得できず、本番環境や開発の後工程で設定不足が露見しやすい仕様でした。
+
+これを解決するため、指定されたロケールに対応するコードリストがない場合は適切なロケールにフォールバックする仕組みを導入しました。
+
+* 国と言語のロケールに該当しない場合、言語のみのロケールにフォールバックする
+* 言語のみのロケールに該当しない場合、デフォルトロケールにフォールバックする
+
+デフォルトロケールは `fallbackTo` プロパティで指定することができ、指定がない場合はJVMのデフォルトロケールが採用されます。
+デフォルトロケールか、これに対応する言語のみのロケールのコードリストが定義されていない場合、アプリケーション起動時にエラーとなります。
+
+この変更により、ロケールに対応するコードリストの設定が簡潔となり、設定不足によりコードリストが取得できないことが無くなりました。
+ただし、設定されていないロケールが指定された場合に意図的にコードリストを取得していなかったアプリケーションでは、コードリストが取得できるよう変更されますので、ご注意ください。
+
+**[手順が必要なケース]**
+
+`SimpleI18nCodeList` を利用している場合、以下のケースに当てはまるか確認を行ってください。
+
+次のケースと一致する場合、この手順の適用は必須です。
+
+*  `CodeListInterceptor` の `fallbackTo` プロパティでフォールバックロケールを指定している場合。
+* `SimpleI18nCodeList` の `asMap()` メソッドを用いてJVMのデフォルトロケールを取得している場合。
+* アプリケーション起動時にエラーとなり、ログにエラーメッセージ \ ``"No codelist found for fallback locale 'ロケール', it must be defined."``\ が表示される。
+
+以下のいずれかのケースと一致する場合、この手順の適用は任意ですが修正を行うことを推奨します。
+
+* `SimpleI18nCodeList` の入力チェックを独自に実装している場合。
+* 特定の言語に対応するために、言語のみのロケールと国と言語のロケールのコードリストを定義している場合。
+* 指定されたロケールのコードリストが存在しないとき、JVMのデフォルトロケール以外にフォールバックしたい場合。
+* JVMのデフォルトロケールが、`LocaleResolver` のデフォルトロケールと一致しない場合。
+
+
+**[修正方法]**
+
+[ `CodeListInterceptor` の `fallbackTo` プロパティでフォールバックロケールを指定している場合]
+
+`spring-mvc.xml` に設定している `CodeListInterceptor` から `fallbackTo` プロパティを削除してください。
+
+* `spring-mvc.xml` の定義例
+
+.. code-block:: xml
+
+  <mvc:interceptors>
+      <mvc:interceptor>
+          <mvc:mapping path="/**" />
+          <bean class="org.terasoluna.gfw.web.codelist.CodeListInterceptor">
+              <property name="codeListIdPattern" value="CL_.+" />
+              <property name="fallbackTo" value="ja" /> <!-- ### 削除箇所 ### -->
+          </bean>
+      </mvc:interceptor>
+
+  <!-- omitted -->
+
+  </mvc:interceptors>
+
+
+`CodeListInterceptor` の対象になっていた `SimpleI18nCodeList` に対して、`fallbackTo` プロパティを設定してください。
+設定するロケールは `CodeListInterceptor` に設定されていたものと同じになります。
+**また、 fallbackToプロパティに設定したロケールのコードリストを必ず設定するようにしてください。**
+
+* コードリストのbean定義例
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="ja" value-ref="(ja用CodeListのID)" />
+                <entry key="en" value-ref="(en用CodeListのID)" />
+            </util:map>
+        </property>
+        <property name="fallbackTo" value="ja" /> <!-- ### 追加箇所 ### -->
+    </bean>
+
+[ `SimpleI18nCodeList` の `asMap()` メソッドを用いてJVMのデフォルトロケールを取得している場合]
+
+`asMap()` メソッドを呼び出した際のコードリストのロケールがJVMのデフォルトロケールから変更されました。
+この仕様変更による影響がある場合は、適宜 `asMap(Locale)` メソッドに置き換えを行ってください。
+
+[アプリケーション起動時にエラーとなり、ログにエラーメッセージ \ ``"No codelist found for fallback locale 'ロケール', it must be defined."``\ が表示される]
+
+このエラーはデフォルトのロケールに対応するコードリストが設定されていない場合に発生します。
+`SimpleI18nCodeList` にエラーメッセージに表示されたロケールでコードリストを設定してください。
+
+[ `SimpleI18nCodeList` の入力チェックを独自に実装している場合]
+
+`@ExixtInCodeList` による存在チェックでは `asMap()` メソッドを使用してコードリストを取得するため、今回の変更により正常にリクエストに対応するロケールのコードリストを取得するようになりました。
+今までの不具合により別の手段で存在チェックを行っていた場合は、`@ExixtInCodeList` によるチェックに置き換えることで `SimpleI18nCodeList` の仕様変更に対応したチェックを行うことが可能です。
+
+`@ExistInCodeList` の実装方法については\ `コードリストを用いたコード値の入力チェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelist-i18ncodelst-java-implement>`_\を参照してください。
+
+[特定の言語に対応するために、言語のみのロケールと国と言語のロケールのコードリストを定義している場合]
+
+言語とコードリストが一対一で対応しており、言語のみのロケールと国と言語のロケールの設定が同じであれば、言語のみのロケールに統一して国と言語のロケールの設定を削除してください。
+**国ごとの方言を意識して複数のコードリストを用意している場合は、間違って削除しないよう注意してください。**
+
+* コードリストのbean定義例
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="ja" value-ref="(ja用CodeListのID)" />
+                <entry key="ja_JP" value-ref="(ja用CodeListのID)" /> <!-- ### 削除箇所 ### -->
+                <entry key="en" value-ref="(en用CodeListのID)" />
+                <entry key="en_US" value-ref="(en用CodeListのID)" /> <!-- ### 削除箇所 ### -->
+                <entry key="en_BR" value-ref="(en用CodeListのID)" /> <!-- ### 削除箇所 ### -->
+            </util:map>
+        </property>
+    </bean>
+
+[指定されたロケールのコードリストが存在しないとき、JVMのデフォルトロケール以外にフォールバックしたい場合]
+
+`SimpleI18nCodeList` に `fallbackTo` プロパティを指定し、デフォルトのロケールの設定を行ってください。
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="en" value-ref="(en用CodeListのID)" />
+                <entry key="ja" value-ref="(ja用CodeListのID)" />
+            </util:map>
+        </property>
+        <property name="fallbackTo" value="en" /> <!-- ### 追加箇所 ### -->
+    </bean>
+
+[JVMのデフォルトロケールが、`LocaleResolver` のデフォルトロケールと一致しない場合]
+
+`SimpleI18nCodeList` に `fallbackTo` プロパティを指定し、`LocaleResolver` のデフォルトロケールと同一のロケールを設定してください。
+
+Bean定義については上記の「JVMインスタンスのデフォルトロケールが、デフォルトとして設定したい言語のロケールと一致しない場合」を参照してください。
+
+`LocaleResolver` のデフォルトロケールについては、開発ガイドラインの\ `国際化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Internationalization.html>`_\を参照してください。
+
+
+[Step X] `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加いたしました。
+
+`SimpleReloadableI18nCodeList` は国際化に対応した `SimpleI18nCodeList` をリロード可能としたものになります。
+`JdbcCodeList` を内包する `SimpleI18nCodeList` を利用している場合は `SimpleReloadableI18nCodeList` に変更することで、
+アプリケーションを再起動することなくコードリストのリロードが可能となります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。`JdbcCodeList` を内包する `SimpleI18nCodeList` を利用している場合は、必要に応じて次の修正を行ってください。
+
+**[修正方法]**
+
+Bean定義ファイルのクラス名 `SimpleI18nCodeList` を `SimpleReloadableI18nCodeList` に変更します。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
+                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
+            </util:map>
+        </property>
+    </bean>
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleReloadableI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
+                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
+            </util:map>
+        </property>
+    </bean>
+
+コードリストの更新方法については、開発ガイドラインの\ `コードリストをリロードする場合 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelisttaskscheduler>`_\を参照してください。
+
+[Step X] `@ExistInCodeList` で `Number` 型をサポートするよう改善
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+入力された値がコードリストに定義されていることを検証する `@ExistInCodeList` で、`Number` 型（ `Integer` 型や `Long` 型など）のフィールドを検証できるよう改善されました。
+
+従来の `@ExistInCodeList` では検証可能な型が `Character` 型および `CharSequence` 型のみであったため、
+数値の入力を受け付けるFormオブジェクトのフィールドであっても `String` 型とせざるを得ない場合がありましたが、
+今回の改善により適切な型のフィールドを定義することが可能となります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 従来の `@ExistInCodeList` で検証するために、数値の入力を受け付けるFormオブジェクトのフィールドを `String` 型等にしている場合。
+
+**[修正方法]**
+
+Formオブジェクトの `String` 型フィールドを適切な型に変更し、必要に応じて `String` 型から適切な型への変換ロジックを削除します。
+
+【修正前】
+
+* Formオブジェクト
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ExistInCodeList(codeListId = "CL_MONTH")
+        private String month;
+
+        // ommited getter and setter
+    }
+
+* Controller
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(@Valid SampleForm form, BindingResult result) {
+
+        Integer month = Integer.valueOf(form.getMonth());
+
+        // ommited logics
+    }
+
+【修正後】
+
+* Formオブジェクト
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ExistInCodeList(codeListId = "CL_MONTH")
+        private Integer month;
+
+        // ommited getter and setter
+    }
+
+* Controller
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(@Valid SampleForm form, BindingResult result) {
+
+        Integer month = form.getMonth();
+
+        // ommited logics
+    }
+
+
+[Step X] `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`ReloadableCodeList` （ `JdbcCodeList` 等）の `asMap` メソッドにより `Map` として取得されるコードリストがイミュータブルに変更されました。
+
+従来の `ReloadableCodeList` では、コードリストを取得した後に `refresh` メソッドでコードリストがリロードされると、
+既に `asMap` メソッドで取得された `Map` の中身も更新される（イミュータブルでない）という問題がありました。
+このため例えば、Controllerで `Map` キーの存在チェックを行った後、実際にキーを指定して値を取得しようとすると `null` が得られるようなケースが発生し得ました。
+
+この変更に伴い、 `CodeListInterceptor` がリクエストスコープにコードリストを登録するタイミングが、Controllerの処理実行前（ `preHandle` メソッド）から処理実行後（ `postHandle` メソッド）に変更されました。
+なお、 `postHandle` メソッドはControllerの処理で例外がスローされた場合は実行されない点にご注意ください。（Controllerの処理でTry-Catchされた場合は除きます。）
+
+**今回の改善により、従来の実装では期待通りにコードリストを取得できなくなる場合があります。**
+
+**[手順が必要なケース１]**
+
+`CodeListInterceptor` がリクエストスコープに登録したコードリストをControllerで取得している場合。
+
+**[修正方法]**
+
+Controllerの処理実行時はリクエストスコープからコードリストを取得することができなくなります。
+ControllerにコードリストBeanをインジェクションし、 `asMap` メソッドによりコードリストを取得してください。
+
+【修正前】※コード例は一例です。
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(HttpServletRequest request) {
+
+        Map<String, String> codeListMap = request.getAttribute("CL_SAMPLE");
+
+        // ommited logics
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @Inject
+    @Named("CL_SAMPLE")
+    CodeList codeList;
+
+    @RequestMapping
+    public String handle() {
+
+        Map<String, String> codeListMap = codeList.asMap();
+
+        // ommited logics
+    }
+
+
+**[手順が必要なケース２]**
+
+Controllerの処理で例外がスローされた場合に遷移する画面でコードリストを利用している場合。（Controllerの処理でTry-Catchされた場合は除きます。）
+
+**[修正方法]**
+
+Controllerの処理で例外がスローされた場合はリクエストスコープからコードリストを取得することができなくなります。
+JSPでコードリストBeanを参照し、 `asMap` メソッドによりコードリストを取得してください。
+
+【修正前】
+
+.. code-block:: jsp
+
+    <form:select items="${statuses}" path="orderStatus" />
+
+【修正後】
+
+.. code-block:: jsp
+
+    <spring:eval var="statuses" expression="@CL_ORDERSTATUS.asMap()"/>
+    <form:select items="${statuses}" path="orderStatus" />
+
 
 [Step X] TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
