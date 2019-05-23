@@ -2427,7 +2427,7 @@ Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしま�
 Hibernate 5.2.10以前においては、Query(JPQL)に余分な閉じ括弧があった場合、それ以降が無視された不完全なQuery(JPQL)が実行されてしまうバグが存在しましたが、
 Hibernate 5.2.11で修正され、Query(JPQL)解釈時に例外がスローされるように改善されました。
 
-例として、
+ガイドラインで紹介している方法では、
 
 * Queryメソッドで\ ``@Query``\アノテーションのvalue属性に指定したJPQL
 * カスタムメソッドで\ ``EntityManager#createQuery``\に指定したJPQL
