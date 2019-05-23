@@ -205,6 +205,11 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - 独自カスタマイズした `CodeList` の定義方法の修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Blank project]**
@@ -975,6 +980,67 @@ Apache POIを利用し、かつ、3.17で削除されたAPIを利用している
 
 代替APIを利用するように修正してください。
 修正方法は、Apache POI 3.16-beta2の `Deprecated List (POI API Documentation) <https://jar-download.com/javaDoc/org.apache.poi/poi/3.16-beta2/deprecated-list.html>`_ をご参照ください。
+
+
+[Step X] 独自カスタマイズした `CodeList` の定義方法の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `コードリストを独自カスタマイズする方法 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#originalcustomizecodelist>`_\ の実装例が修正されました。
+
+以前の実装例では `@Component` を用いてコードリストをコンポーネント登録していましたが、コードリストのBean定義を `xxx-codelist.xml` に集約するため、定義方法が修正されました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。独自カスタマイズしたコードリストを実装している場合は、必要に応じて次の修正を行ってください。
+
+**[修正方法]**
+
+独自カスタマイズしたコードリストから `@Component` を削除し、`xxx-codelist.xml` でBean定義を行うように変更してください。
+また、 `@Inject` を利用してインジェクションを行っている場合は、フィールドの `Setter` を定義し、Bean定義の `property` タグを利用するように変更してください。
+
+【修正前】
+
+* 独自カスタマイズしたコードリストの実装例
+
+.. code-block:: java
+
+    @Component("CL_YEAR")
+    public class DepYearCodeList extends AbstractCodeList {
+
+        @Inject
+        JodaTimeDateFactory dateFactory;
+
+        // omitted
+
+    }
+
+
+【修正後】
+
+* 独自カスタマイズしたコードリストの実装例
+
+.. code-block:: java
+
+    public class DepYearCodeList extends AbstractCodeList {
+
+        private JodaTimeDateFactory dateFactory;
+
+        public void setDateFactory(JodaTimeDateFactory dateFactory) {
+            this.dateFactory = dateFactory;
+        }
+
+        // omitted
+
+    }
+
+
+* `xxx-codelist.xml` の定義例
+
+.. code-block:: java
+
+    <bean id="CL_YEAR" class="com.example.sample.domain.codelist.DepYearCodeList">
+        <property name="dateFactory" ref="dateFactory" />
+    </bean>
 
 
 [Step X] 推奨するPasswordEncoder（アルゴリズム）の変更
