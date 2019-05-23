@@ -1960,7 +1960,7 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 .. note::
 
     Hibernate Validator 6.xでは、いくつかのアノテーションのデフォルトメッセージも変更されています。
-    ValidationMessages.propertiesを利用していない場合（デフォルトメッセージを利用している場合）、出力されるメッセージが変更されます。
+    アプリケーションのValidationMessages.propertiesにメッセージを定義していない場合（Hibernate Validatorが用意するデフォルトメッセージを利用している場合）、出力されるメッセージが変更されます。
     テストコードでメッセージをアサートしている場合などは、必要に応じて修正を行ってください。
     Hibernate Validator 6.xで用意されるデフォルトメッセージは、開発ガイドラインの `Hibernate Validatorが用意するデフォルトメッセージ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-default-message-in-hibernate-validator>`_ をご参照ください。
 
