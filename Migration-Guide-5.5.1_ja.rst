@@ -104,6 +104,8 @@ Dozerを6.4.1へ更新
 
 * [\ `#757 <https://github.com/terasolunaorg/terasoluna-gfw/issues/757>`_\ ] f:query and f:u not work correctly on Spring Framework 5
 
+* [\ `#761 <https://github.com/terasolunaorg/terasoluna-gfw/issues/761>`_\ ] Suggest to add constraint annotation that validate a byte size range
+
 5.5.1から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
 * [\ `#796 <https://github.com/terasolunaorg/terasoluna-gfw/issues/796>`_\] Can't validate SimpleI18nCodelist by @ExsitInCodeList
@@ -207,6 +209,11 @@ Dozerを6.4.1へ更新
       - **Required by case**
     * - .
       - 独自カスタマイズした `CodeList` の定義方法の修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - .
+      - `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加
       - **Optional**
       - **Optional**
       - **Optional**
@@ -1051,6 +1058,54 @@ Apache POIを利用し、かつ、3.17で削除されたAPIを利用している
     <bean id="CL_YEAR" class="com.example.sample.domain.codelist.DepYearCodeList">
         <property name="dateFactory" ref="dateFactory" />
     </bean>
+
+
+[Step X] `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加いたしました。
+
+`@ByteMin` と `@ByteMax` を併用してバイト長の範囲チェックを行っている場合は、`@ByteSize` を利用することでパフォーマンスの向上が期待できます。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
+
+* `@ByteMin` と `@ByteMax` を併用してバイト長の範囲チェックを行っている場合。
+
+**[修正方法]**
+
+`@ByteMin` と `@ByteMax` を `@ByteSize` に変更します。
+
+【修正前】
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ByteMin(10)
+        @ByteMax(20)
+        private String target;
+
+        // ommited getter and setter
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ByteSize(min = 10, max = 20)
+        private String target;
+
+        // ommited getter and setter
+    }
+
+なお、この変更に併せて、`@ByteMin` と `@ByteMax` で `value` 属性（最小/最大バイト数）に不正な値を設定した場合には
+実行時に `IllegalArgumentException` がスローされるよう変更されました。
+
+この場合、元々作りこまれていたプログラムバグが顕在化した形になりますので、必ず設定値の見直しを行ってください。
 
 
 [Step X] htmlファイルにインターセプターが適用されないことへの対応
