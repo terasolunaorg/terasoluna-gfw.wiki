@@ -1340,7 +1340,8 @@ SNAPSHOTバージョンは開発中のライブラリであり、プロジェク
     <!-- omitted -->
 
     </organization>
-    <repositories> <!-- ### 削除開始 ### -->
+    <!-- ### 削除開始 ### -->
+    <repositories>
         <repository>
             <id>sonatype-nexus-snapshots</id>
             <name>Sonatype Nexus Snapshots</name>
@@ -1352,7 +1353,8 @@ SNAPSHOTバージョンは開発中のライブラリであり、プロジェク
                 <enabled>true</enabled>
             </snapshots>
         </repository>
-    </repositories> <!-- ### 削除終了 ### -->
+    </repositories>
+    <!-- ### 削除終了 ### -->
     <build>
 
     <!-- omitted -->
