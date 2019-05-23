@@ -313,7 +313,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 Lombok 1.16.22では、\ ``@Data``\と\ ``@NoArgsConstructor``\の付与順序によってはコンパイルエラーが発生する事象が確認されています。
 具体的には、\ ``@Data``\により生成されたデフォルトコンストラクタを\ ``@NoArgsConstructor``\が再度生成することによりコンパイルエラーになる事象で、Lombok 1.18.0で修正されています。
 
-この事象は、\ ``@NoArgsConstructor``\を\ ``@Data``\より上に付与すること、またはLombokのバージョンを1.18.0以上に上げることで回避が可能です。
+この事象は、\ ``@NoArgsConstructor``\を\ ``@Data``\より上に付与することで回避が可能です。
 
 詳細は、 `Lombok-1.16.22-constructor already defined in class <https://github.com/rzwitserloot/lombok/issues/1703>`_ を参照してください。
 
@@ -323,9 +323,7 @@ Lombok 1.16.22では、\ ``@Data``\と\ ``@NoArgsConstructor``\の付与順序�
 
 **[修正方法]**
 
-以下のいずれかの方法で修正してください。
-
-* \ ``@NoArgsConstructor``\を\ ``@Data``\より上に付与する
+\ ``@NoArgsConstructor``\を\ ``@Data``\より上に付与します。
 
 【修正前】
 
@@ -346,34 +344,6 @@ Lombok 1.16.22では、\ ``@Data``\と\ ``@NoArgsConstructor``\の付与順序�
     public class User {
         // ommited
     }
-
-* Lombokのバージョンを独自に1.18.0以上に上げる
-
-修正例）Maven Multiple Projectsを利用している場合
-
-ブランクプロジェクトのルートpomの\ ``dependencyManagement``\ 要素内に
-\ ``lombok``\ を追加し、1.18.0以上のバージョンを指定します。
-
-.. code-block:: xml
-
-    <dependencyManagement>
-
-        <!-- omit -->
-
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <version>${lombok.version}</version>
-        </dependency>
-    </dependencyManagement>
-
-    <properties>
-
-        <!-- omit -->
-
-        <!-- ### 1.18.0以上の任意のバージョンを指定 ### -->
-        <lombok.version>1.18.0</lombok.version>
-    </properties>
 
 
 [Step X] 
