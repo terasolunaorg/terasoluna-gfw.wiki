@@ -649,11 +649,22 @@ SpELを利用し、かつ、\ ``null``\ を考慮した実装を行っていな�
 
 \ ``Map``\ を利用するSpELではキーとする値に対して事前に\ ``null``\ チェックを行うなど、\ ``null``\ を考慮した実装になるように修正を行ってください。
 
-例えば以下のような実装を行っていた場合、\ ``departmentCode``\ が\ ``null``\ にならないように事前にチェックするようにしてください。
+例えば以下のような実装を行っていた場合、\ ``departmentCode``\ が\ ``null``\ でないことをチェックするように修正してください。
+
+【修正前】
 
 .. code-block:: java
 
     @PreAuthorize("#employee.department[#account.departmentCode] == '人事部'")
+    public User getUserInformation(Employee employee, Account account) {
+        // omitted
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @PreAuthorize("#account.departmentCode != null && #employee.department[#account.departmentCode] == '人事部'")
     public User getUserInformation(Employee employee, Account account) {
         // omitted
     }
