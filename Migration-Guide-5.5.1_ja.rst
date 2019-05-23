@@ -1337,7 +1337,10 @@ SNAPSHOTバージョンは開発中のライブラリであり、プロジェク
 
 .. code-block:: xml
 
-    <repositories>
+    <!-- omitted -->
+
+    </organization>
+    <repositories> <!-- ### 削除開始 ### -->
         <repository>
             <id>sonatype-nexus-snapshots</id>
             <name>Sonatype Nexus Snapshots</name>
@@ -1349,7 +1352,10 @@ SNAPSHOTバージョンは開発中のライブラリであり、プロジェク
                 <enabled>true</enabled>
             </snapshots>
         </repository>
-    </repositories>
+    </repositories> <!-- ### 削除終了 ### -->
+    <build>
+
+    <!-- omitted -->
 
 
 [Step X] iTextのサポート終了に伴う対応
