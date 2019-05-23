@@ -1983,11 +1983,7 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 * 5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ に基づく入力チェックを行っている場合
 * 5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ に基づく入力チェックを行っている場合
 
-**[修正方法]**
-
-以下のように修正します。
-
-* Java SE 8とHibernate Validator 5.2+による実装に基づく入力チェックを行っている場合
+**[修正方法：Java SE 8とHibernate Validator 5.2+による実装に基づく入力チェックを行っている場合]**
 
 5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ で紹介しているような「\ ``TYPE_USE``\」を使用し、型指定部分に付加できるアノテーションを削除し、Bean Validation 2.0に準拠したアノテーションを利用します。
 以下では、5.4.1の開発ガイドラインで紹介している、共通ライブラリが提供している\ ``@ExistInCodeList``\をラップし、型指定部分に付加できる\ ``@ExistInCodeListForTypeArgument``\を実装している場合の修正例を記載します。
@@ -2032,7 +2028,7 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 
 本ガイドで紹介している以外のアノテーションであっても、\ ``@Target``\に\ ``TYPE_USE``\が指定されているアノテーションについては、本ガイドの修正後と同様に実装することが可能となります。
 
-* Java Beanを使ったStringのラッパークラスによる実装に基づく入力チェックを行っている場合
+**[修正方法：Java Beanを使ったStringのラッパークラスによる実装に基づく入力チェックを行っている場合]**
 
 5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ で紹介しているネストしたBean及びFormatterを削除し、
 5.5.1の開発ガイドラインの `コレクション内の値のチェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#id8>`_ のように実装し直してください。
