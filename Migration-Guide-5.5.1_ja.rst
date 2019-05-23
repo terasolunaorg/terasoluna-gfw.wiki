@@ -2012,11 +2012,12 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 
 【修正後】
 
-* \ ``@ExistInCodeListForTypeArgument``\は削除します。
-* \ ``List``\内の要素値に対する入力チェックを有効にするために付与していた、\ ``javax.validation.Valid``\アノテーションを削除します。
-* 型指定部分には、\ ``@ExistInCodeListForTypeArgument``\の代わりに\ ``@ExistInCodeList``\を付与します。
+* \ ``@ExistInCodeListForTypeArgument``\を削除します。
 
 利用箇所
+
+* \ ``List``\内の要素値に対する入力チェックを有効にするために付与していた、\ ``javax.validation.Valid``\アノテーションを削除します。
+* 型指定部分には、\ ``@ExistInCodeListForTypeArgument``\の代わりに\ ``@ExistInCodeList``\を付与します。
 
 .. code-block:: java
 
