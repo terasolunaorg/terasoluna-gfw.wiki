@@ -19,6 +19,7 @@
 * Spring Securityを5.1.3へ更新
 * MyBatisを3.5.0へ更新
 * Hibernate ORMを5.3.7へ更新
+* Hibernate Validatorを6.0.14へ更新(Bean Validationが1.1から2.0に更新)
 * Dozerを6.4.1へ更新
 * 共通ライブラリの仕様を一部変更
 * ブランクプロジェクトの変更
@@ -29,6 +30,7 @@
 .. migration_overview_5.5.1_spring_security:
 .. migration_overview_5.5.1_mybatis:
 .. migration_overview_5.5.1_hibernate:
+.. migration_overview_5.5.1_hibernate_validator:
 .. migration_overview_5.5.1_dozer:
 .. migration_overview_5.5.1_gfw_function:
 .. migration_overview_5.5.1_blank:
@@ -77,6 +79,13 @@ MyBatisを3.5.0へ更新
 Hibernate ORMを5.3.7へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.5.1から、Hibernate ORM 5.3.7.Finalへ更新しました。
+
+
+.. _migration_overview_5.5.1_hibernate_validator:
+
+Hibernate Validatorを6.0.14へ更新(Bean Validationが1.1から2.0に更新)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.5.1から、Hibernate Validator 6.0.14.Final(Bean Validation 2.0)へ更新しました。
 
 
 .. _migration_overview_5.5.1_dozer:
@@ -391,6 +400,34 @@ Dozerを6.4.1へ更新
       - **Required by case**
     * - .
       - JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+
+**[Hibernate Validator]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
+      - Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
+      - Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -1825,6 +1862,235 @@ Hibernate 5.2.0以前とPostgreSQLを合わせて使用し、 `nowait` 句が付
 **[修正内容]**
 
 \ `不具合の対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.3.0_ja#step-13-jpahibernate-orm%E3%81%8B%E3%82%89postgresql%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E9%9A%9B%E3%81%ABnowait%E5%8F%A5%E3%81%8C%E4%BB%98%E5%8A%A0%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E4%B8%8D%E5%85%B7%E5%90%88%E3%81%AE%E5%AF%BE%E5%BF%9C>`_\を削除してください。
+
+
+[Step X] 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+従来、Hibernate Validatorの独自アノテーションであった\ ``@Email``\、\ ``@NotBlank``\、\ ``@NotEmpty``\は、Bean Validation 2.0より標準で提供されるようになりました。
+これに伴い、Hibernate Validator 6.0より、Hibernate Validatorが提供する\ ``@Email``\、\ ``@NotBlank``\、\ ``@NotEmpty``\は非推奨となりました。
+引き続き使用することは出来ますが、Bean Validationで提供されるアノテーションを使用することを推奨します。
+
+**[手順が必要なケース]**
+
+Hibernate Validatorが提供する以下のいずれかのアノテーションを使用している場合は、次の修正を行うことを推奨します。
+
+* `org.hibernate.validator.constraints.Email`
+* `org.hibernate.validator.constraints.NotBlank`
+* `org.hibernate.validator.constraints.NotEmpty`
+
+**[修正方法]**
+
+Bean Validationで提供される標準のアノテーションに変更します。
+
+具体的には、アノテーションを利用しているJavaクラスのimport文（FormクラスやEntityクラス等）、及びメッセージ定義ファイルを修正します。
+
+以下にそれぞれの修正例を記載します。
+（Javaクラスの例では、Formクラスで利用している場合の例を記載しますが、その他のクラスで利用している場合も同様になります。）
+
+* Formクラス
+
+【修正前】
+
+.. code-block:: java
+
+    import org.hibernate.validator.constraints.Email;
+    import org.hibernate.validator.constraints.NotBlank;
+    import org.hibernate.validator.constraints.NotEmpty;
+
+    public class UserForm implements Serializable {
+
+        @Email
+        private String userMailAddress;
+
+        @NotBlank
+        private String userName;
+
+        @NotEmpty
+        private String userAddrese;
+
+        // ommited getter and setter
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    import javax.validation.constraints.Email;
+    import javax.validation.constraints.NotBlank;
+    import javax.validation.constraints.NotEmpty;
+
+    public class UserForm implements Serializable {
+
+        @Email
+        private String userMailAddress;
+
+        @NotBlank
+        private String userName;
+
+        @NotEmpty
+        private String userAddrese;
+
+        // ommited getter and setter
+    }
+
+* メッセージ定義ファイル
+
+ValidationMessages.propertiesを利用している場合、アノテーションのFQCNを修正してください。
+
+【修正前】
+
+.. code-block:: properties
+
+    ## omitted
+    org.hibernate.validator.constraints.Email.message       = not a well-formed email address
+    org.hibernate.validator.constraints.NotBlank.message    = may not be empty
+    org.hibernate.validator.constraints.NotEmpty.message    = may not be empty
+
+
+【修正後】
+
+.. code-block:: properties
+
+    ## omitted
+    javax.validation.constraints.Email.message              = not a well-formed email address
+    javax.validation.constraints.NotBlank.message           = may not be empty
+    javax.validation.constraints.NotEmpty.message           = may not be empty
+
+.. note::
+
+    Hibernate Validator 6.xでは、いくつかのアノテーションのデフォルトメッセージも変更されています。
+    アプリケーションのValidationMessages.propertiesにメッセージを定義していない場合（Hibernate Validatorが用意するデフォルトメッセージを利用している場合）、出力されるメッセージが変更されます。
+    テストコードでメッセージをアサートしている場合などは、必要に応じて修正を行ってください。
+    Hibernate Validator 6.xで用意されるデフォルトメッセージは、開発ガイドラインの `Hibernate Validatorが用意するデフォルトメッセージ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-default-message-in-hibernate-validator>`_ をご参照ください。
+
+
+[Step X] Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1以前でサポートしていたBean Validation 1.1(Hibernate Validator 5.x)では、コレクション内の値に対して入力チェックを行うためには、
+5.4.1の開発ガイドラインの `コレクション内の値をBean Validationのアノテーションを使用してチェックする方法 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-for-parameter-object-in-collection-corresponding-annotation>`_ のように、
+独自アノテーションやラッパークラスを作成する必要がありました。
+
+5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List<@NotNull String>``\のように、コレクション内の各値に対してBean ValidationやHibernate Validatorのアノテーションを付与し、チェックすることが可能になりました。
+
+共通ライブラリで提供されるアノテーションも、同様にコレクション内の各値に付与してチェックすることが可能になりました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* 5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ に基づく入力チェックを行っている場合
+* 5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ に基づく入力チェックを行っている場合
+
+**[修正方法：Java SE 8とHibernate Validator 5.2+による実装に基づく入力チェックを行っている場合]**
+
+5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ で紹介しているような「\ ``TYPE_USE``\」を使用し、型指定部分に付加できるアノテーションを削除し、Bean Validation 2.0に準拠したアノテーションを利用します。
+以下では、5.4.1の開発ガイドラインで紹介している、共通ライブラリが提供している\ ``@ExistInCodeList``\をラップし、型指定部分に付加できる\ ``@ExistInCodeListForTypeArgument``\を実装している場合の修正例を記載します。
+
+【修正前】
+
+利用箇所
+
+.. code-block:: java
+
+    import javax.validation.Valid;
+
+    import com.example.common.validation.ExistInCodeListForTypeArgument;
+
+    public class SampleForm {
+
+        @Valid
+        private List<@ExistInCodeListForTypeArgument(codeListId = "CL_ROLE") String> roles;
+        // ommited
+
+    }
+
+【修正後】
+
+* \ ``@ExistInCodeListForTypeArgument``\を削除します。
+
+利用箇所
+
+* \ ``List``\内の要素値に対する入力チェックを有効にするために付与していた、\ ``javax.validation.Valid``\アノテーションを削除します。
+* 型指定部分には、\ ``@ExistInCodeListForTypeArgument``\の代わりに\ ``@ExistInCodeList``\を付与します。
+
+.. code-block:: java
+
+    import org.terasoluna.gfw.common.codelist.ExistInCodeList;
+
+    public class SampleForm {
+
+        private List<@ExistInCodeList(codeListId = "CL_ROLE") String> roles;
+        // ommited
+
+    }
+
+本ガイドで紹介している以外のアノテーションであっても、\ ``@Target``\に\ ``TYPE_USE``\が指定されているアノテーションについては、本ガイドの修正後と同様に実装することが可能となります。
+
+**[修正方法：Java Beanを使ったStringのラッパークラスによる実装に基づく入力チェックを行っている場合]**
+
+5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ で紹介しているネストしたBean及びFormatterを削除し、
+5.5.1の開発ガイドラインの `コレクション内の値のチェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#id8>`_ のように実装し直してください。
+
+
+[Step X] Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1以前でサポートしていたBean Validation 1.1(Hibernate Validator 5.x)では、一つのフィールドに同じアノテーションを複数するためには、
+5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ のコード例のように、\ ``List``\で囲う必要がありました。
+
+5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List``\で囲うことなく複数指定できるようになりました。
+
+共通ライブラリで提供されるアノテーションも、同様に\ ``List``\で囲うことなく複数指定することが可能になりました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* 5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ のコード例のように、一つのフィールドに同じアノテーションを複数するために\ ``List``\で囲んでいる場合
+
+**[修正方法]**
+
+5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ で紹介している\ ``UserForm``\クラスの修正例を記載します。
+
+【修正前】
+
+.. code-block:: java
+
+    public class UserForm implements Serializable {
+
+        @NotNull
+        @Min.List({
+                @Min(value = 18, groups = Chinese.class),
+                @Min(value = 20, groups = Japanese.class),
+                @Min(value = 21, groups = Singaporean.class)
+                })
+        @Max(200)
+        private Integer age;
+
+        // ommited
+
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    public class UserForm implements Serializable {
+
+        @NotNull
+        @Min(value = 18, groups = Chinese.class)
+        @Min(value = 20, groups = Japanese.class)
+        @Min(value = 21, groups = Singaporean.class)
+        @Max(200)
+        private Integer age;
+
+        // ommited
+
+    }
+
+本ガイドで紹介している以外のアノテーションであっても、アノテーションに\ ``Repeatable``\が付与されたアノテーションについては、本ガイドの修正後と同様に実装することが可能となります。
 
 
 [Step X] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
