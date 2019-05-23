@@ -106,6 +106,8 @@ Dozerを6.4.1へ更新
 
 * [\ `#761 <https://github.com/terasolunaorg/terasoluna-gfw/issues/761>`_\ ] Suggest to add constraint annotation that validate a byte size range
 
+* [\ `#736 <https://github.com/terasolunaorg/terasoluna-gfw/issues/736>`_\ ] Fix inappropriate dependency on terasoluna-gfw-jodatime
+
 5.5.1から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
 * [\ `#796 <https://github.com/terasolunaorg/terasoluna-gfw/issues/796>`_\] Can't validate SimpleI18nCodelist by @ExsitInCodeList
