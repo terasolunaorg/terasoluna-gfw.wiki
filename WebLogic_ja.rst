@@ -124,7 +124,7 @@ Java 11よりJAXBが削除されるため、Dozer 6.3より、JAXB APIがDozer�
 本事象は、5.5.1の試験環境である、WebLogic 12.2.1.3とOracleJDK 8u172のバージョンの組み合わせで発生することを確認した。
 
 5.5.1以降のterasoluna-gfw-recommended-dependenciesに依存しているアプリケーションでは、
-以下のように、Dozerが依存するJAXB APIを依存関係から削除することで回避できる。
+以下のように、Dozerが依存するJAXB APIを依存関係から除外することで回避できる。
 
 .. code-block:: xml
 
