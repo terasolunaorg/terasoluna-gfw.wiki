@@ -210,11 +210,6 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
     * - .
-      - `terasoluna-gfw-jodatime` の依存関係を修正
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - .
       - 独自カスタマイズした `CodeList` の定義方法の修正
       - **Optional**
       - **Optional**
@@ -1009,51 +1004,6 @@ Apache POIを利用し、かつ、3.17で削除されたAPIを利用している
 
 代替APIを利用するように修正してください。
 修正方法は、Apache POI 3.16-beta2の `Deprecated List (POI API Documentation) <https://jar-download.com/javaDoc/org.apache.poi/poi/3.16-beta2/deprecated-list.html>`_ をご参照ください。
-
-
-[Step X] `terasoluna-gfw-jodatime` の依存関係を修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-`terasoluna-gfw-jodatime` ライブラリの依存関係定義から、実際には依存しない `jackson-datatype-joda` の定義を削除しました。
-
-`jackson-datatype-joda` は `terasoluna-gfw-jodatime-dependencies` で管理されるようになりました。
-
-**[手順が必要なケース]**
-
-以下のケースと全て一致する場合、次の修正を行ってください。
-
-* `jackson-datatype-joda` を利用している。
-* `jackson-datatype-joda` を依存関係に持つライブラリを、 `terasoluna-gfw-jodatime` 以外定義していない。
-
-**[修正方法]**
-
-\ ``pom.xml``\の `terasoluna-gfw-jodatime` の定義を、 `terasoluna-gfw-jodatime-dependencies` に変更してください。
-
-【修正前】
-
-* \ ``pom.xml``\の定義例
-
-.. code-block:: xml
-
-    <dependency>
-        <groupId>org.terasoluna.gfw</groupId>
-        <artifactId>terasoluna-gfw-jodatime</artifactId>
-        <version>5.5.1.RELEASE</version>
-    </dependency>
-
-
-【修正後】
-
-* \ ``pom.xml``\の定義例
-
-.. code-block:: xml
-
-    <dependency>
-        <groupId>org.terasoluna.gfw</groupId>
-        <artifactId>terasoluna-gfw-jodatime-dependencies</artifactId>
-        <version>5.5.1.RELEASE</version>
-        <type>pom</type>
-    </dependency>
 
 
 [Step X] 独自カスタマイズした `CodeList` の定義方法の修正
