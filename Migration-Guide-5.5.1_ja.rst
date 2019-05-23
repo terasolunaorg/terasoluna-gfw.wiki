@@ -370,6 +370,11 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されたことへの対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Dozer]**
 
@@ -2412,5 +2417,35 @@ JSR-310の日付・時刻オブジェクトから文字列への変換におい�
 \ ``java.text.SimpleDateFormat``\が使用されているため、 `JSR-310で使用できるはずのパターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_ が確認されています。
 
 詳細は、開発ガイドラインの `文字列から日付・時刻オブジェクトへのマッピング <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#beanconverter-string-and-datetime>`_ のWarningを参照してください。
+
+
+[Step X] Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されたことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されました。
+
+Hibernate 5.2.10以前においては、Query(JPQL)に余分な閉じ括弧があった場合、それ以降が無視された不完全なQuery(JPQL)が実行されてしまうバグが存在しましたが、
+Hibernate 5.2.11で修正され、Query(JPQL)解釈時に例外がスローされるように改善されました。
+
+ガイドラインで紹介している方法では、
+
+* Queryメソッドで\ ``@Query``\アノテーションのvalue属性に指定したJPQL
+* カスタムメソッドで\ ``EntityManager#createQuery``\に指定したJPQL
+
+で発生することを確認しています。
+
+詳細は、HibernateのJIRA( `HHH-11942 <https://hibernate.atlassian.net/browse/HHH-11942>`_ )をご参照ください。
+
+**[手順が必要なケース]**
+
+余分な閉じ括弧を含む不正なQuery(JPQL)を記載していた場合。
+
+上記に当てはまる場合、バージョンアップに伴ってQuery(JPQL)解釈時に\ ``IllegalArgumentException``\が発生します。
+
+**[修正方法]**
+
+Query(JPQL)から余分な閉じ括弧を削除してください。
+
+併せて、移行前のバージョンでは不完全なQuery(JPQL)が実行されてしまっていたため、アプリケーションの挙動に問題がなかったか、影響調査を実施してください。
 
 
