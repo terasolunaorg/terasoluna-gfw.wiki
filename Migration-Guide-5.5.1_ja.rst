@@ -1989,8 +1989,8 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 
 * Java SE 8とHibernate Validator 5.2+による実装に基づく入力チェックを行っている場合
 
-5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ で紹介しているような「\ ``TYPE_USE``\」を使用し、型使用箇所に付加できるように拡張したアノテーションを削除し、Bean Validation 2.0に準拠したアノテーションを利用します。
-以下では、5.4.1の開発ガイドラインで紹介している、共通ライブラリが提供している\ ``@ExistInCodeList``\をラップし、型使用箇所に付加できる\ ``@ExistInCodeListForTypeArgument``\を実装している場合の修正例を記載します。
+5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ で紹介しているような「\ ``TYPE_USE``\」を使用し、型指定部分に付加できるアノテーションを削除し、Bean Validation 2.0に準拠したアノテーションを利用します。
+以下では、5.4.1の開発ガイドラインで紹介している、共通ライブラリが提供している\ ``@ExistInCodeList``\をラップし、型指定部分に付加できる\ ``@ExistInCodeListForTypeArgument``\を実装している場合の修正例を記載します。
 
 【修正前】
 
@@ -2004,7 +2004,7 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 
     public class SampleForm {
 
-        @Valid // (1)
+        @Valid
         private List<@ExistInCodeListForTypeArgument(codeListId = "CL_ROLE") String> roles;
         // ommited
 
@@ -2012,7 +2012,9 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 
 【修正後】
 
-\ ``@ExistInCodeListForTypeArgument``\は削除します。
+* \ ``@ExistInCodeListForTypeArgument``\は削除します。
+* \ ``List``\内の要素値に対する入力チェックを有効にするために付与していた、\ ``javax.validation.Valid``\アノテーションを削除します。
+* 型指定部分には、\ ``@ExistInCodeListForTypeArgument``\の代わりに\ ``@ExistInCodeList``\を付与します。
 
 利用箇所
 
@@ -2026,18 +2028,6 @@ ValidationMessages.propertiesを利用している場合、アノテーション
         // ommited
 
     }
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.80\linewidth}|
-.. list-table::
-   :header-rows: 1
-   :widths: 10 80
-
-
-   * - 項番
-     - 説明
-   * - | (1)
-     - | Bean Validation 1.1では\ ``List``\内の要素値に対する入力チェックを有効にするために、\ ``javax.validation.Valid``\アノテーションを付与する必要がありましたが、
-       | Bean Validation 2.0では不要になります。
 
 なお、Bean Validation標準のアノテーションや共通ライブラリで提供されるアノテーション以外のライブラリが提供するアノテーションを利用している場合、Bean Validation 2.0に準拠しているか、実装を確認してください。
 具体的には、\ ``@Target``\アノテーションに\ ``TYPE_USE``\が指定されていることを確認してください。
