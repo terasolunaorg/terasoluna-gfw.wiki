@@ -165,6 +165,11 @@ Dozerを6.4.1へ更新
       - **Required**
       - **Required**
       - **Required**
+    * - 2.
+      - Java SE 8からJava SE 11への移行
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[共通ライブラリ]**
 
@@ -569,8 +574,13 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <!-- omitted -->
 
 
-[Step 2] 
+[Step 2] Java SE 8からJava SE 11への移行
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `Java SE 8からJava SE 11までの主要な変更点 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Appendix/Java11Changes.html>`_\では、
+開発ガイドラインに関連のあるJava SE 9以降の主要な変更点について解説をしています。
+
+Java SE 8からJava SE 11に移行を行う場合は参照してください。
 
 [Step X] `SimpleI18nCodeList` のロケール解決方法を改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
