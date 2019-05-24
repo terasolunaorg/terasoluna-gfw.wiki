@@ -313,7 +313,10 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 5.4.1の開発ガイドラインの `カスタムViewの実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#view>`_ には、
 iTextを利用するために、\ ``pom.xml``\に定義していた依存関係の設定例に、iTextが依存するいくつかのライブラリを除外する設定がありました。
 
-この設定は、本来不要な設定であったため、5.4.2で修正されました。
+この設定は、TERASOLUNA Global Frameworkが利用するitext 4.2.1では正しい設定でしたが、
+TERASOLUNA Server Framework for Java 5.4.xまでで利用するitext 2.1.7では誤った設定であったため、5.4.2で修正されました。
+
+5.4.1までの誤った設定では、不要なライブラリ\ ``org.bouncycastle:bcprov-jdk14:1.38``\がアプリケーションに含まれていました。
 
 **[手順が必要なケース]**
 
