@@ -2186,7 +2186,7 @@ Spring Security OAuth 2.2.2 より、リダイレクトURIのホワイトリス�
 
 リダイレクトURIのホワイトリストに、リダイレクトするすべてのパスを登録するように修正してください。
 
-ガイドラインに準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
+開発ガイドラインの `クライアントの認証 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverclientauthentication>`_ に準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
 
 
 [Step X] Dozerバージョンアップに伴う対応
