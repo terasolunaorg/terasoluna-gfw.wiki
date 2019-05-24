@@ -167,7 +167,11 @@ MyBatisを3.4.6へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
+    * - X.
+      - ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Security]**
 
@@ -461,6 +465,30 @@ SNAPSHOTバージョンは開発中のライブラリであり、プロジェク
     <build>
 
     <!-- omitted -->
+
+
+[Step X] ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインのMybatis3を使用したEntityの検索処理に、ページネーション検索の結果をソートする
+\ `実装例 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousefindpageusingsort>`_\が追加されました。
+
+この実装例では `Pageable` オブジェクトの `sort` プロパティを利用して、SQLで検索結果のソートを行います。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* Mybatis3を使用したページネーション検索で、SQLでのソートを独自に実装している。
+
+**[修正方法]**
+
+開発ガイドラインの\ `実装例 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousefindpageusingsort>`_\を確認し、実装を修正してください。
+
+MyBatis3で `Pageable` オブジェクトを利用した検索結果のソートを行う場合、ソート条件は置換変数を使用して埋め込む必要があるため、SQL Injectionが発生する可能性があります。
+独自の実装を行っている場合は特に、SQL Injectionを考慮し適切に対策が行われているかの確認を行ってください。
+
+詳細は\ `SQL Injection対策 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesqlinjectioncountermeasure>`_\を参照してください。
 
 
 [Step X] @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
