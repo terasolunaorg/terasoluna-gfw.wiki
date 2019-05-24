@@ -139,7 +139,11 @@ MyBatisを3.4.6へ更新
       - **Optional**
       - **Optional**
       - **Optional**
-
+    * - .
+      - Maven CentralのSNAPSHOTリポジトリの定義の削除
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Spring Framework]**
 
@@ -305,6 +309,48 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 からダウンロードしたEclipse WTPプロジェクト向けです。
 
 更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project使用時のライブラリ更新>`_ を参照してください。
+
+
+[Step X] Maven CentralのSNAPSHOTリポジトリの定義の削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ブランクプロジェクトのpom.xmlから、参照するリポジトリとしてSonatype Nexus Snapshotsの定義を削除しました。
+
+これにより、SNAPSHOTバージョンのライブラリを参照することができなくなります。
+
+SNAPSHOTバージョンは開発中のライブラリであり、プロジェクト内において開発中のものを除き、使用することは推奨いたしません。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+**[修正方法]**
+
+プロジェクトの\ ``pom.xml``\より、以下の定義を削除してください。
+
+.. code-block:: xml
+
+    <!-- omitted -->
+
+    </organization>
+    <!-- ### 削除開始 ### -->
+    <repositories>
+        <repository>
+            <id>sonatype-nexus-snapshots</id>
+            <name>Sonatype Nexus Snapshots</name>
+            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+    <!-- ### 削除終了 ### -->
+    <build>
+
+    <!-- omitted -->
 
 
 [Step X] @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
