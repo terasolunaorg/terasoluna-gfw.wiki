@@ -44,6 +44,15 @@
 依存関係の管理をSpring IO Platformから、Spring Bootが提供するspring-boot-dependenciesで行うよう変更しました。
 spring-boot-dependenciesは2.1.2.RELEASEを利用します。
 
+ .. note::
+
+    依存関係の管理をspring-boot-dependenciesに変更したことで一部のライブラリのバージョンが管理されなくなりました。
+    バージョンが管理されなくなったライブラリの内、TERASOLUNA Server Framework for Javaで使用しているものは、共通ライブラリで管理を行うように変更しました。
+
+    spring-boot-dependencies及び、共通ライブラリで管理されていないライブラリは、プロジェクトごとに独自に管理を行う必要があります。
+    \ `Spring Bootのリファレンス <https://docs.spring.io/spring-boot/docs/2.1.2.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_\と
+    \ `共通ライブラリで使用するOSSの一覧 <https://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Overview/FrameworkStack.html#oss>`_\を参照し、管理が必要なライブラリを確認してください。
+
 
 .. _migration_overview_5.5.1_java_support:
 
