@@ -139,11 +139,11 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
-      - 
-      - **Optional**
-      - **Optional**
-      - **Optional**
+    * - .
+      - htmlファイルにインターセプターが適用されないことへの対応
+      - **Required**
+      - **Required**
+      - **Required**
     * - .
       - Maven CentralのSNAPSHOTリポジトリの定義の削除
       - **Optional**
@@ -385,6 +385,39 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
             </bean>
         </mvc:interceptor>
         <!-- omitted -->
+    </mvc:interceptors>
+
+
+[Step X] htmlファイルにインターセプターが適用されないことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ブランクプロジェクトの\ ``<mvc:interceptor>``\の定義から、\ ``.html``\で終わるパスを対象外とする設定が削除されました。
+
+これはWebアプリ内の静的リソースであるHTMLファイルに対してインターセプターを適用しないための設定でしたが、静的リソースには機能していないことが判明したためです。
+
+この変更により、リクエストパスに.htmlを付与した場合も正常にインターセプターが適用されるようになりました。
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+\ ``spring-mvc.xml``\に定義されている全ての\ ``<mvc:interceptor>``\から、\ ``<mvc:exclude-mapping path="/**/*.html" />``\を削除してください。
+
+* \ ``spring-mvc.xml``\の定義例
+
+        <!-- omitted -->
+
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            <mvc:exclude-mapping path="/resources/**" />
+            <mvc:exclude-mapping path="/**/*.html" /> <!-- ### 削除箇所 ### -->
+            <!-- omitted -->
+        </mvc:interceptor>
+
+        <!-- omitted -->
+
     </mvc:interceptors>
 
 
