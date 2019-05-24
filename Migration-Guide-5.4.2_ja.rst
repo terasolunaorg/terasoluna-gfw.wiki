@@ -13,7 +13,7 @@
 5.4.2での主な変更点は以下の通りです。
 
 
-* Spring Frameworkをを4.3.23へ更新
+* Spring Frameworkを4.3.23へ更新
 * Spring Securityを4.2.12へ更新
 * Spring IO PlatformをBrussels-SR17へ更新
 * MyBatisを3.4.6へ更新
@@ -36,6 +36,10 @@
 Spring IO PlatformをBrussels-SR17へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.2から、Spring IO PlatformをBrussels-SR17へ更新しました。
+
+ .. note::
+
+    Spring IO Platform Brussels-SR17では、Tomcatに関連するライブラリはバージョン8.5.39が使用されますが、共通ライブラリでは\ `Tomcat8.5.39で発生したバグ <https://github.com/spring-projects/spring-boot/issues/16486>`_\を回避するため独自にバージョン管理を行いバージョン8.5.40を使用します。
 
 
 .. _migration_overview_5.4.2_spring_fw:
@@ -852,19 +856,19 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Tomcat
       - tomcat-el-api-8.5.20.jar
-      - tomcat-el-api-8.5.38.jar
+      - tomcat-el-api-8.5.40.jar
       - \*
       - \*
       - \*
     * - 
       - tomcat-jsp-api-8.5.20.jar
-      - tomcat-jsp-api-8.5.38.jar
+      - tomcat-jsp-api-8.5.40.jar
       - \*
       - \*
       - \*
     * - 
       - tomcat-servlet-api-8.5.20.jar
-      - tomcat-servlet-api-8.5.38.jar
+      - tomcat-servlet-api-8.5.40.jar
       - \*
       - \*
       - \*
@@ -893,7 +897,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Tomcat Embed El
       - tomcat-embed-el-8.5.20.jar
-      - tomcat-embed-el-8.5.38.jar
+      - tomcat-embed-el-8.5.40.jar
       - \*
       - \*
       - \*
@@ -1276,25 +1280,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Tomcat
       - tomcat-el-api-8.5.20-sources.jar
-      - tomcat-el-api-8.5.38-sources.jar
+      - tomcat-el-api-8.5.40-sources.jar
       - \*
       - \*
       - \*
     * - 
       - tomcat-jsp-api-8.5.20-sources.jar
-      - tomcat-jsp-api-8.5.38-sources.jar
+      - tomcat-jsp-api-8.5.40-sources.jar
       - \*
       - \*
       - \*
     * - 
       - tomcat-servlet-api-8.5.20-sources.jar
-      - tomcat-servlet-api-8.5.38-sources.jar
+      - tomcat-servlet-api-8.5.40-sources.jar
       - \*
       - \*
       - \*
     * - Tomcat Embed El
       - tomcat-embed-el-8.5.20-sources.jar
-      - tomcat-embed-el-8.5.38-sources.jar
+      - tomcat-embed-el-8.5.40-sources.jar
       - \*
       - \*
       - \*
@@ -1429,7 +1433,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Spring Framework
       - spring-aop-4.3.14.RELEASE
-      - spring-aop-4.3.14.RELEASE
+      - spring-aop-4.3.23.RELEASE
       - \*
       - \*
       - \*
@@ -1681,25 +1685,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Tomcat
       - tomcat-el-api-8.5.20
-      - tomcat-el-api-8.5.38
+      - tomcat-el-api-8.5.40
       - \*
       - \*
       - \*
     * - 
       - tomcat-jsp-api-8.5.20
-      - tomcat-jsp-api-8.5.38
+      - tomcat-jsp-api-8.5.40
       - \*
       - \*
       - \*
     * - 
       - tomcat-servlet-api-8.5.20
-      - tomcat-servlet-api-8.5.38
+      - tomcat-servlet-api-8.5.40
       - \*
       - \*
       - \*
     * - Tomcat Embed El
       - tomcat-embed-el-8.5.20
-      - tomcat-embed-el-8.5.38
+      - tomcat-embed-el-8.5.40
       - \*
       - \*
       - \*
