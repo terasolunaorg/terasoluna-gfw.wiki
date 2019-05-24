@@ -46,8 +46,8 @@ spring-boot-dependenciesは2.1.2.RELEASEを利用します。
 
  .. note::
 
-    依存関係の管理をspring-boot-dependenciesに変更したことで一部のライブラリがサポート対象外になりました。
-    サポート対象外となったライブラリの内、TERASOLUNA Server Framework for Javaで使用しているものは、共通ライブラリで管理を行うように変更しました。
+    依存関係の管理をspring-boot-dependenciesに変更したことで一部のライブラリのバージョンが管理されなくなりました。
+    バージョンが管理されなくなったライブラリの内、TERASOLUNA Server Framework for Javaで使用しているものは、共通ライブラリで管理を行うように変更しました。
 
     spring-boot-dependencies及び、共通ライブラリで管理されていないライブラリは、プロジェクトごとに独自に管理を行う必要があります。
     \ `Spring Bootのリファレンス <https://docs.spring.io/spring-boot/docs/2.1.2.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_\と
