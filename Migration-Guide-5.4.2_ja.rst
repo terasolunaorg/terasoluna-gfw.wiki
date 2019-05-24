@@ -121,6 +121,11 @@ MyBatisを3.4.6へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Blank project]**
 
@@ -309,6 +314,78 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 からダウンロードしたEclipse WTPプロジェクト向けです。
 
 更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project使用時のライブラリ更新>`_ を参照してください。
+
+
+[Step X] TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+\ `TraceLoggingInterceptorでwarnHandlingNanosを設定する <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Logging.html#tracelogginginterceptor>`_\ 実装例が修正されました。
+
+以前の実装例では\ ``TraceLoggingInterceptor``\の\ ``warnHandlingNanos``\プロパティに数式\ ``#{10 * 1000 * 1000 * 1000}``\を指定し、Controllerの処理時間が10000000000ナノ秒（10秒）を超えるとWARNログが出力することを期待していました。
+実際には10000000000はintの最大値2147483647を超えるためオーバーフローによって1410065412が指定され、Controllerの処理時間が1410065412ナノ秒（約1.4秒）を超えるとWARNログが出力されてしまう形となります。
+
+**[手順が必要なケース]**
+
+以下のケースと一致する場合は、次の修正を行ってください。
+
+* \ ``TraceLoggingInterceptor``\の\ ``warnHandlingNanos``\プロパティに、int型の数式かint型の数式を値として持つプロパティを指定している場合。
+
+**[修正方法]**
+
+\ ``warnHandlingNanos``\の設定を以下のいずれかのように変更してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <mvc:interceptors>
+        <!-- omitted -->
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            <mvc:exclude-mapping path="/resources/**" />
+            <bean
+                class="org.terasoluna.gfw.web.logging.TraceLoggingInterceptor">
+                <property name="warnHandlingNanos" value="#{10 * 1000 * 1000 * 1000}" />
+            </bean>
+        </mvc:interceptor>
+        <!-- omitted -->
+    </mvc:interceptors>
+
+【修正後】
+
+* long型の数式を指定する
+
+.. code-block:: xml
+
+    <mvc:interceptors>
+        <!-- omitted -->
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            <mvc:exclude-mapping path="/resources/**" />
+            <bean
+                class="org.terasoluna.gfw.web.logging.TraceLoggingInterceptor">
+                <property name="warnHandlingNanos" value="#{10L * 1000L * 1000L * 1000L}" />
+            </bean>
+        </mvc:interceptor>
+        <!-- omitted -->
+    </mvc:interceptors>
+
+* 固定値で指定する
+
+.. code-block:: xml
+
+    <mvc:interceptors>
+        <!-- omitted -->
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            <mvc:exclude-mapping path="/resources/**" />
+            <bean
+                class="org.terasoluna.gfw.web.logging.TraceLoggingInterceptor">
+                <property name="warnHandlingNanos" value="10000000000" />
+            </bean>
+        </mvc:interceptor>
+        <!-- omitted -->
+    </mvc:interceptors>
 
 
 [Step X] Maven CentralのSNAPSHOTリポジトリの定義の削除
