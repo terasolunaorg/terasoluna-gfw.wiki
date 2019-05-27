@@ -1086,7 +1086,7 @@ pom.xmlで\ ``guava.version``\プロパティを定義することで、任意�
 
 **[修正方法]**
 
-pom.xmlに\ ``guava.version``\プロパティを設定し、使用するバージョンを指定してください。
+pom.xmlに\ ``guava.version``\プロパティを追加し、使用するバージョンを指定してください。
 
 * pom.xmlの定義例
 
@@ -1094,7 +1094,7 @@ pom.xmlに\ ``guava.version``\プロパティを設定し、使用するバー�
 
     <properties>
         <!-- omitted -->
-        <guava.version>20.0</guava.version>
+        <guava.version>20.0</guava.version> <!-- ### 追加箇所 ### -->
         <!-- omitted -->
     </properties>
 
