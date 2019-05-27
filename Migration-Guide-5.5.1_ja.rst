@@ -324,7 +324,7 @@ Dozerを6.4.1へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - .
-      - Spring Framework 5よりJasperReportsがサポートされなくなったことに伴う対応
+      - Spring Framework 5よりJasperReportsがサポート対象外となったことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -1713,10 +1713,10 @@ iTextAsianはMaven Central Repositoryで公開されないライブラリであ�
 * Nexus等のリポジトリやファイルサーバーで公開している場合、公開は不要となります。
 
 
-[Step X] Spring Framework 5よりJasperReportsがサポートされなくなったことに伴う対応
+[Step X] Spring Framework 5よりJasperReportsがサポート対象外となったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Framework 5よりJasperReportsがサポートされなくなりました。
+Spring Framework 5よりJasperReportsがサポート対象外となりました。
 
 以下のパッケージのクラス（Spring FrameworkとJasperReportsの連携クラス）が削除されたため、これらを利用しているプロジェクトがコンパイルエラーとなります。
 
