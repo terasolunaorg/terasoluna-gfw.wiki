@@ -148,9 +148,8 @@ Dozerを6.4.1へ更新
 * [\ `single#370 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/370>`_\ ]
   [\ `multi#424 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/424>`_\ ] Change password encoder for bcrypt to pbkdf2
 
-*
-
-*
+* [\ `single#396 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/396>`_\ ]
+  [\ `multi#445 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/445>`_\ ] Update JDBC driver
 
 5.4.1から5.5.1への移行手順
 --------------------------------------------------------------------------------
@@ -275,6 +274,11 @@ Dozerを6.4.1へ更新
       - **Optional**
     * - .
       - パスワードの照合に複数のPasswordEncoderを利用するための変更
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - .
+      - JDBCドライバーのバージョンの変更
       - **Optional**
       - **Optional**
       - **Optional**
@@ -1466,6 +1470,65 @@ spring-security.xmlの定義を以下のように修正します。
 データベースでは適宜カラムサイズを変更する必要があります。
 
 詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
+
+
+[Step X] JDBCドライバーのバージョンの変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ブランクプロジェクトのpomファイルで、 `PostgreSQL JDBC Driver` と `Oracle JDBC` のバージョン定義を更新しました。
+
+これらのJDBCドライバーは上位互換性が保障されているため、最新バージョンを使用することを推奨します。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
+
+* PostgreSQL 8.2以降のバージョンを使用している。
+* Oracle Database 11.1以降のバージョンを使用している。
+
+**[修正方法]**
+
+【PostgreSQLを使用する場合】
+
+pom.xmlのプロパティを修正してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <properties>
+        <!-- omitted -->
+        <postgresql.version>42.2.5</postgresql.version> <!-- ### 修正箇所 ### -->
+        <!-- omitted -->
+    </properties>
+
+
+【Oracle Databaseを使用する場合】
+
+pom.xmlの\ ``ojdbc``\のdependency定義とプロパティを修正してください。
+設定はOracle Maven Repositoryに準拠しています。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencyManagement>
+        <dependencies>
+        <!-- omitted -->
+            <dependency>
+                <groupId>com.oracle.jdbc</groupId>
+                <artifactId>ojdbc8</artifactId>>  <!-- ### 修正箇所 ### -->
+                <version>${ojdbc.version}</version>
+            </dependency>
+        <!- omitted -->
+        </dependencies>
+    </dependencyManagement>
+
+    <properties>
+        <!-- omitted -->
+        <ojdbc.version>18.3</ojdbc.version> <!-- ### 修正箇所 ### -->
+        <!-- omitted -->
+    </properties>
 
 
 [Step X] JMSに関連するBean定義の記載ファイル変更に伴う修正
