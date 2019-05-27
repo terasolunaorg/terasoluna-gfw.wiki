@@ -69,6 +69,7 @@ MyBatisを3.4.6へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.2から、共通ライブラリの一部仕様を変更しました。
 
+* [\ `#736 <https://github.com/terasolunaorg/terasoluna-gfw/issues/736>`_\ ] Fix inappropriate dependency on terasoluna-gfw-jodatime
 
 .. _migration_overview_5.4.2_blank:
 
