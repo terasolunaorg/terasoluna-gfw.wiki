@@ -1742,7 +1742,7 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 
 **[備考]**
 
-Spring Framework 5より、同様に、Velocityもサポート対象外となりました。
+Spring Framework 5より、同様にVelocityもサポート対象外となりました。
 
 
 [Step X] Spring Data 2.0 でのCrudRepositoryのメソッドシグネチャ変更に伴う修正
