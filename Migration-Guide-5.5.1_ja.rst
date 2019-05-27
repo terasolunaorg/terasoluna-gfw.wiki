@@ -1138,7 +1138,7 @@ Spring Framework 4までクエリ文字として使用できていた"\ ``+``\"�
 
 以下の実装例を参考に、不要となった\ ``commons-logging``\の除外設定を削除してください。
 
-* \ ``po,.xml``\の定義例
+* \ ``pom.xml``\の定義例
 
 .. code-block:: xml
 
