@@ -180,7 +180,7 @@ MyBatisを3.4.6へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - 
+      - pom.xmlに設定しているiTextの定義例に不要な除外設定が存在したことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -626,6 +626,81 @@ Spring Security OAuth 2.0.17 より、リダイレクトURIのホワイトリス
 リダイレクトURIのホワイトリストに、リダイレクトするすべてのパスを登録するように修正してください。
 
 開発ガイドラインの `クライアントの認証 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverclientauthentication>`_ に準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
+
+
+[Step X] pom.xmlに設定しているiTextの定義例に不要な除外設定が存在したことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1の開発ガイドラインの `カスタムViewの実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#view>`_ には、
+iTextを利用するために、\ ``pom.xml``\に定義していた依存関係の設定例に、iTextが依存するいくつかのライブラリを除外する設定がありました。
+
+この設定は、TERASOLUNA Global Frameworkが利用するitext 4.2.1では正しい設定でしたが、
+TERASOLUNA Server Framework for Java 5.4.xまでで利用するitext 2.1.7では誤った設定であったため、5.4.2で修正されました。
+
+5.4.1までの誤った設定では、不要なライブラリ\ ``org.bouncycastle:bcprov-jdk14:1.38``\がアプリケーションに含まれていました。
+
+**[手順が必要なケース]**
+
+iTextを利用し、ガイドラインの記載例の通りに\ ``pom.xml``\に依存関係の設定を行っている場合
+
+**[修正方法]**
+
+\ ``pom.xml``\を以下のように修正してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <dependencies>
+        <!-- omitted -->
+        <dependency>
+            <groupId>com.lowagie</groupId>
+            <artifactId>itext</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>xml-apis</artifactId>
+                    <groupId>xml-apis</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>bctsp-jdk14</artifactId>
+                    <groupId>org.bouncycastle</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>jfreechart</artifactId>
+                    <groupId>jfree</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>dom4j</artifactId>
+                    <groupId>dom4j</groupId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.swinglabs</groupId>
+                    <artifactId>pdf-renderer</artifactId>
+                </exclusion>
+                <exclusion>
+                      <groupId>org.bouncycastle</groupId>
+                      <artifactId>bcprov-jdk14</artifactId>
+                  </exclusion>
+              </exclusions>
+          </dependency>
+          <dependency>
+              <groupId>org.bouncycastle</groupId>
+              <artifactId>bcprov-jdk14</artifactId>
+              <version>1.38</version>
+          </dependency>
+    </dependencies>
+
+【修正後】
+
+.. code-block:: xml
+
+    <dependencies>
+        <!-- omitted -->
+        <dependency>
+            <groupId>com.lowagie</groupId>
+            <artifactId>itext</artifactId>
+        </dependency>
+    </dependencies>
 
 
 [Step X] @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
