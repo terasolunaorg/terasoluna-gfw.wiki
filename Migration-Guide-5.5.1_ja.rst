@@ -378,6 +378,24 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
 
+**[Spring Security]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
 **[Hibernate ORM]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -2616,5 +2634,137 @@ Hibernate 5.2.11で修正され、Query(JPQL)解釈時に例外がスローさ�
 Query(JPQL)から余分な閉じ括弧を削除してください。
 
 併せて、移行前のバージョンでは不完全なQuery(JPQL)が実行されてしまっていたため、アプリケーションの挙動に問題がなかったか、影響調査を実施してください。
+
+
+[Step X] セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Securityのセキュリティヘッダを書き込む\ ``HeaderWriterFilter``\において、
+Spring Security 4.2.4では、フィルタ実行時（リクエスト受付時）にセキュリティヘッダの書き込みを行っていましたが、
+Spring Security 5.0.2以降ではレスポンスのコミットまたはインクルード時にセキュリティヘッダの書き込みを行うよう変更されました。
+これにより、Controller等の処理より後にセキュリティヘッダが書き込まれるようになりました。
+
+この変更により、「Spring Securityによって必ずCache-Controlヘッダが書き込まれることにより、Controller等で書き込んだ同ヘッダが有効にならない事象」が解決されました。
+
+ただし、この変更は不完全であり、Cache-Controlヘッダとそれ以外のセキュリティヘッダにより動作が異なります。
+
+* Cache-Controlヘッダ
+
+  | レスポンスのコミットまたはインクルード時にCache-Controlヘッダがない場合、Spring SecurityによってCache-Controlヘッダが書き込まれます。
+  | Controller等で同ヘッダが書き込まれた場合は、Spring Securityによる書き込みは行われません。
+
+* Cache-Controlヘッダ以外
+
+  | レスポンスのコミットまたはインクルード時にSpring Securityによって必ず該当のセキュリティヘッダが書き込まれます。
+  | Controller等で同ヘッダが書き込まれた場合は、従来と同様に重複するがその順序が異なります。
+ 
+詳細は、開発ガイドラインの \ `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id7>`_\ の
+Warning「個別に付与したセキュリティヘッダがSpring Securityにより上書き（追加）される問題」をご参照ください。
+
+また、**この変更はDelegatingRequestMatcherHeaderWriterの動作に大きく影響します。**
+
+具体的には、\ ``DelegatingRequestMatcherHeaderWriter``\が委譲する\ ``RequestMatcher``\によるリクエストパスの判定は、セキュリティヘッダの書き込み時に行われます。
+このタイミングが変更されたことにより、リクエストがフォワードされた場合、リクエストパスが変更され意図した通りにリクエストパスの判定が行われなくなりました。
+
+以下に、それぞれの詳細と修正方法を解説します。
+
+Cache-Controlヘッダの書き込みタイミング変更
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+以下の２点の影響があります。
+
+* ユースケースごとに異なるキャッシュ制御が可能になった
+
+  | Controller等でCache-Controlヘッダが書き込まれた場合は、Spring Securityによる書き込みが行われなくなりました。
+  | これにより、ユースケースごとに異なるキャッシュ制御が可能になりました。
+
+* \ ``SystemExceptionResolver``\の\ ``preventResponseCaching``\プロパティと併用した場合の挙動が変更された
+
+  | \ ``SystemExceptionResolver``\の\ ``preventResponseCaching``\プロパティとSpring SecurityのCache-Controlヘッダを併用した場合、\ ``SystemExceptionResolver``\が有効になるようになりました。
+  | これにより、例外時のみ異なるキャッシュ制御が行われるようになります。
+
+このうち、後者の\ ``SystemExceptionResolver``\については移行上の問題となるケースがあるので、対策することを推奨します。
+
+**[手順が必要なケース]**
+
+以下の全てに当てはまる場合は対応が必要です。
+
+* Spring SecurityのCache-Controlヘッダを有効にしている
+* \ ``SystemExceptionResolver``\の\ ``preventResponseCaching``\プロパティを有効（\ ``true``\）にしている
+
+**[修正方法]**
+
+* \ ``SystemExceptionResolver``\の\ ``preventResponseCaching``\プロパティを無効（\ ``false``\）にします。
+  開発ガイドラインの \ `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#http>`_\ をご参照ください。
+
+Cache-Controlヘッダ以外の書き込みタイミング変更
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Spring Securityが書き込むセキュリティヘッダと同ヘッダがControllerやViewで書き込まれた場合は、従来と同様に重複しますがその順序が異なります。
+これにより、ブラウザで異なる解釈をされ挙動が変更される可能性があります。
+
+また、このレスポンスを受け取るクライアントアプリケーションやテストコードでも、順序の変更に対応する必要がある場合があります。
+
+**[手順が必要なケース]**
+
+以下の全てに当てはまる場合は対応が必要です。
+
+* Spring Securityのセキュリティヘッダを有効にしている
+* 同ヘッダをControllerやViewで書き込んでいる
+
+**[修正方法]**
+
+クライアントアプリケーションやテストコードのうち、セキュリティヘッダを参照している箇所を見直します。
+
+**[備考]**
+
+通常、同一のヘッダを重複登録しないよう設計すべきですが、
+重複登録されるヘッダの順序変更による影響を許容できない場合は、後述の「Spring Security 4.2.4の実装に戻す方法」による対応もご検討ください。
+
+DelegatingRequestMatcherHeaderWriterで意図した通りにリクエストパスの判定が行われない問題
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+具体的には、\ ``DelegatingRequestMatcherHeaderWriter``\が委譲する\ ``RequestMatcher``\によるリクエストパスの判定は、セキュリティヘッダの書き込み時に行われます。
+このタイミングが変更されたことにより、リクエストがフォワードされた場合、リクエストパスが変更され意図した通りにリクエストパスの判定が行われなくなりました。
+
+特にTilesを使用するアプリケーションでは、Tilesによりリクエストがフォワードされるため、\ ``DelegatingRequestMatcherHeaderWriter``\が正常に動作しなくなる場合があります。  
+詳細は、開発ガイドラインの \ `リクエストパターン毎のセキュリティヘッダの出力 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/LinkageWithBrowser.html#id12>`_\ の
+Warning「指定したパスが意図した通りに認識されない問題」をご参照ください。
+
+**[手順が必要なケース]**
+
+\ ``DelegatingRequestMatcherHeaderWriter``\を利用してリクエストのパターン毎にセキュリティヘッダの出力を制御しており、以下のいずれかに当てはまる場合は対応が必要です。
+
+* Controllerでリクエストのフォワード（返却値にforward:を付与）を行っている
+* JSPでリクエストのフォワード（jsp:forwardタグ等を利用）を行っている
+* Tilesを使用し、Tilesによりリクエストがフォワードされている
+* 上記以外に任意のフォワードを行っている
+
+上記のうち、Tilesは扱うJSPの容量により、フォワードされる場合とされない場合があることを確認しています。
+
+**[修正方法]**
+
+以下のいずれかの修正を行います。
+
+* \ ``HeaderWriterFilter``\と\ ``DelegatingRequestMatcherHeaderWriter``\を独自に実装し、フィルタ実行時にリクエストパスを判定する。
+* \ ``DelegatingRequestMatcherHeaderWriter``\が委譲する\ ``RequestMatcher``\を拡張し、フォワード元のリクエストパスを判定する。
+
+詳細は、 \ `spring-security#6338 <https://github.com/spring-projects/spring-security/issues/6338>`_\ を参照ください。
+
+なお、上記の方法はTERASOLUNA Server Framework for Javaとして動作を保証するものではありません。
+開発プロジェクトにおいて十分な動作検証を行ってください。
+
+Spring Security 4.2.4の実装に戻す方法
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+推奨いたしませんが、上記の変更および対策が許容されない場合、
+移行前のバージョンに準拠した\ ``HeaderWriterFilter``\を独自に実装することで、移行前のバージョンの動作を再現することが可能です。
+
+実装方法は、 \ `5.3.2の開発ガイドラインのセキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.3.2.RELEASE/ja/Security/LinkageWithBrowser.html#id5>`_\ の
+Warning「アプリケーションサーバによってはCache-Controlヘッダが正しく設定されない問題」をご参照ください。
+
+Spring Security 4.2.4の\ ``HeaderWriterFilter``\については、 \ `HeaderWriterFilter.java <https://github.com/spring-projects/spring-security/blob/4.2.4.RELEASE/web/src/main/java/org/springframework/security/web/header/HeaderWriterFilter.java>`_\ を参照ください。
+
+期待する動作となるかどうか、開発プロジェクトにおいて十分な動作検証を行ってください。
 
 
