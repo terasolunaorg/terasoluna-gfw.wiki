@@ -1067,7 +1067,7 @@ Apache POIを利用し、かつ、3.17で削除されたAPIを利用している
 修正方法は、Apache POI 3.16-beta2の `Deprecated List (POI API Documentation) <https://jar-download.com/javaDoc/org.apache.poi/poi/3.16-beta2/deprecated-list.html>`_ をご参照ください。
 
 
-Guavaのバージョンアップに伴う対応
+[Step X] Guavaのバージョンアップに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 共通ライブラリが管理するGuavaのバージョンが20.0から27.0.1-jreになりました。
