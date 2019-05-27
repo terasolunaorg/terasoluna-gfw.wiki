@@ -220,9 +220,9 @@ Hibernate ORMを5.3.7へ更新
       - EclipseWTP Project
     * - .
       - セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
-      - **Optional**
-      - **Optional**
-      - **Optional**
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Hibernate ORM]**
 
