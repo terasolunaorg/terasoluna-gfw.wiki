@@ -248,6 +248,11 @@ Dozerを6.4.1へ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - .
+      - 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Blank project]**
@@ -1239,6 +1244,49 @@ Apache POIを利用し、かつ、3.17で削除されたAPIを利用している
 実行時に `IllegalArgumentException` がスローされるよう変更されました。
 
 この場合、元々作りこまれていたプログラムバグが顕在化した形になりますので、必ず設定値の見直しを行ってください。
+
+
+[Step X] 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1の共通ライブラリでは、バグにより不要な\ ``commons-logging``\への依存関係を持っていました。
+
+このバグは、Spring IO PlatformからSpring FrameworkおよびSpring Securityを独自にバージョンアップしていたことが原因で発生していましたが、
+5.5.1では、これらのライブラリはspring-boot-dependenciesに準拠するようになったため発生しなくなりました。
+
+**[手順が必要なケース]**
+
+この手順は任意ですが、以下のケースに一致する場合は、次の修正を適用することを推奨します。
+
+* \ ``commons-logging``\の除外設定を行っている。
+
+**[修正方法]**
+
+以下の実装例を参考に、不要となった\ ``commons-logging``\の除外設定を削除してください。
+
+* \ ``po,.xml``\の定義例
+
+.. code-block:: xml
+
+    <dependencyManagement>
+      <dependencies>
+        <!-- ### 削除箇所 開始 ### -->
+        <dependency>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-core</artifactId>
+          <exclusions>
+            <exclusion>
+              <groupId>commons-logging</groupId>
+              <artifactId>commons-logging</artifactId>
+            </exclusion>
+          </exclusions>
+        </dependency>
+        <!-- ### 削除箇所 終了 ### -->
+
+        <!-- omitted -->
+
+      </dependencies>
+    </dependencyManagement>
 
 
 [Step X] HTMLファイルにインターセプターが適用されないことへの対応
