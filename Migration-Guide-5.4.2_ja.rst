@@ -214,6 +214,25 @@ MyBatisを3.4.6へ更新
       - **Required by case**
 
 
+**[Hibernate ORM]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - .
+      - Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+
+
 **[Lombok]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -701,6 +720,58 @@ iTextを利用し、ガイドラインの記載例の通りに\ ``pom.xml``\に�
             <artifactId>itext</artifactId>
         </dependency>
     </dependencies>
+
+
+[Step X] Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ にて
+新たにWarning「意図せぬLazyInitializationExceptionの発生を防止するために」が追加されました。
+
+Lazy Loadを行う関連Entity（Entityの関連付けアノテーションのfetch属性に指定された値が \ ``javax.persistence.FetchType#LAZY``\ のもの）について、
+EntityをEntityManagerの生存期間外まで引き継いでしまうと、意図せぬところで \ ``org.hibernate.LazyInitializationException``\ が発生する恐れがあります。
+
+特に、セッションやフラッシュスコープ等、リクエストを跨いで保存する場合に注意する必要があります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下の全てに当てはまる場合は、次の修正を行うことを推奨します。
+
+* 関連EntityのLazy Loadを行なっている。
+* 当該Entityをセッションやフラッシュスコープに格納している。
+
+**[修正方法]**
+
+| セッションやフラッシュスコープに格納する際、関連EntityをディープコピーしてLazy Loadを発生させてください。
+| 以下の例ではDozerを利用してディープコピーしていますが、必ずしもDozerを利用する必要はありません。
+
+【修正前】
+
+.. code-block:: java
+
+    public String handle(RedirectAttributes attributes) {
+
+        Entity entity = service.findEntity();
+
+        // 主Entityから取り出した関連Entityをそのままフラッシュスコープに格納している
+        attributes.addFlashAttribute("relatedEntity", entity.getRelatedEntity());
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @Inject
+    Mapper beanMapper;
+
+    public String handle(RedirectAttributes attributes) {
+
+        Entity entity = service.findEntity();
+
+        // 主Entityから取り出した関連EntityをDozerでディープコピーしてフラッシュスコープに格納している
+        ReleatedEntity relatedEntity = beanMapper.map(entity.getRelatedEntity(), RelatedEntity.class);
+        attributes.addFlashAttribute("relatedEntity", relatedEntity);
+    }
 
 
 [Step X] @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応

@@ -1975,7 +1975,11 @@ Service
 
 **[備考]**
 
-なお、Lazy Loadを行う関連Entityの引き継ぎについては、開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ のWarning「意図せぬLazyInitializationExceptionの発生を防止するために」も併せてご参照ください。
+なお、併せてLazy Loadを行う関連Entityの引き継ぎについて、
+開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ にて
+新たにWarning「意図せぬLazyInitializationExceptionの発生を防止するために」が追加されました。
+
+\ `Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.4.2_ja.html#step-x-lazy-loadentity>`_\を参照して必要な対応を行ってください。
 
 
 [Step X] PostgreSQLを使用する際にnowait句が付加されない不具合がHibernate 5.2.1より解消されたことに伴う対応
