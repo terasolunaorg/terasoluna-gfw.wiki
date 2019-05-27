@@ -1082,7 +1082,21 @@ pom.xmlで\ ``guava.version``\プロパティを定義することで、任意�
 
 **[手順が必要なケース]**
 
-* Guava 20.0のAPIを直接利用している場合は、バージョン変更の影響がないか確認を行ってください。
+* 利用しているライブラリがGuava 27.0.1-jreでは正常に動作しない場合。
+
+**[修正方法]**
+
+pom.xmlに\ ``guava.version``\プロパティを設定し、使用するバージョンを指定してください。
+
+* pom.xmlの定義例
+
+.. code-block:: xml
+
+    <properties>
+        <!-- omitted -->
+        <guava.version>20.0</guava.version>
+        <!-- omitted -->
+    </properties>
 
 
 [Step X] 独自カスタマイズした `CodeList` の定義方法の修正
