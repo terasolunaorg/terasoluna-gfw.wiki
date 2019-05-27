@@ -67,7 +67,9 @@ MyBatisを3.4.6へ更新
 
 共通ライブラリの仕様を一部変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.4.2から、共通ライブラリの一部仕様を変更しました。
+5.4.2から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
+
+* [\ `#761 <https://github.com/terasolunaorg/terasoluna-gfw/issues/761>`_\ ] Suggest to add constraint annotation that validate a byte size range
 
 * [\ `#736 <https://github.com/terasolunaorg/terasoluna-gfw/issues/736>`_\ ] Fix inappropriate dependency on terasoluna-gfw-jodatime
 
@@ -131,6 +133,11 @@ MyBatisを3.4.6へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Blank project]**
 
@@ -405,6 +412,54 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         </mvc:interceptor>
         <!-- omitted -->
     </mvc:interceptors>
+
+
+[Step X] `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加いたしました。
+
+`@ByteMin` と `@ByteMax` を併用してバイト長の範囲チェックを行っている場合は、`@ByteSize` を利用することでパフォーマンスの向上が期待できます。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
+
+* `@ByteMin` と `@ByteMax` を併用してバイト長の範囲チェックを行っている場合。
+
+**[修正方法]**
+
+`@ByteMin` と `@ByteMax` を `@ByteSize` に変更します。
+
+【修正前】
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ByteMin(10)
+        @ByteMax(20)
+        private String target;
+
+        // ommited getter and setter
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ByteSize(min = 10, max = 20)
+        private String target;
+
+        // ommited getter and setter
+    }
+
+なお、この変更に併せて、`@ByteMin` と `@ByteMax` で `value` 属性（最小/最大バイト数）に不正な値を設定した場合には
+実行時に `IllegalArgumentException` がスローされるよう変更されました。
+
+この場合、元々作りこまれていたプログラムバグが顕在化した形になりますので、必ず設定値の見直しを行ってください。
 
 
 [Step X] HTMLファイルにインターセプターが適用されないことへの対応
