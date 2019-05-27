@@ -338,6 +338,11 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - Spring Framework 5よりSpELにnull-safetyの機能が追加されたことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - X.
       - アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
       - **Optional**
@@ -1830,6 +1835,47 @@ Spring Framework 4.2から非推奨となっていた\ ``org.springframework.web
 
 \ ``AbstractXlsView``\は\ ``AbstractExcelView``\と同じくXLS形式のExcelファイルに対応するクラスになります。
 使用するExcelファイルをXLSX形式に変更できる場合は、\ ``AbstractXlsxView``\に移行することを推奨します。
+
+[Step X] Spring Framework 5よりSpELにnull-safetyの機能が追加されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 5より、SpringのコアAPIに\ `null-safety <https://docs.spring.io/spring/docs/5.1.4.RELEASE/spring-framework-reference/core.html#null-safety>`_\ の機能が取り入れられ、
+SpELが解釈される際の\ ``null``\に対する動作も変更(\ `SPR-15540 <https://jira.spring.io/browse/SPR-15540>`_\ )されました。
+
+これにより、SpELが解釈した値が\ ``null``\ となった場合、従来とは異なる動きをする場合があります。
+
+例えば、\ ``Map``\ から値を取得するSpELでキー値に\ ``null``\ となる値を入力すると、
+Spring Framework 4以前ではそのまま\ ``Map``\ に\ ``null``\ が渡され該当する値がないため\ ``null``\ が返却されていましたが、
+Spring Framework 5以降ではキーとなるSpELを評価した結果に対する\ ``null``\ チェックが追加されており、\ ``null``\ の場合は\ ``IllegalStateException``\ が発生するようになりました。
+
+**[手順が必要なケース]**
+
+SpELを利用し、かつ、\ ``null``\ を考慮した実装を行っていない場合
+
+**[修正方法]**
+
+\ ``Map``\ を利用するSpELではキーとする値に対して事前に\ ``null``\ チェックを行うなど、\ ``null``\ を考慮した実装になるように修正を行ってください。
+
+例えば以下のような実装を行っていた場合、\ ``departmentCode``\ が\ ``null``\ でないことをチェックするように修正してください。
+
+【修正前】
+
+.. code-block:: java
+
+    @PreAuthorize("#employee.department[#account.departmentCode] == '人事部'")
+    public User getUserInformation(Employee employee, Account account) {
+        // omitted
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @PreAuthorize("#account.departmentCode != null && #employee.department[#account.departmentCode] == '人事部'")
+    public User getUserInformation(Employee employee, Account account) {
+        // omitted
+    }
+
 
 [Step X] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
