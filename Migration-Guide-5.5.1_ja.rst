@@ -228,6 +228,11 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
     * - .
+      - Guavaのバージョンアップに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
       - 独自カスタマイズした `CodeList` の定義方法の修正
       - **Optional**
       - **Optional**
@@ -1060,6 +1065,19 @@ Apache POIを利用し、かつ、3.17で削除されたAPIを利用している
 
 代替APIを利用するように修正してください。
 修正方法は、Apache POI 3.16-beta2の `Deprecated List (POI API Documentation) <https://jar-download.com/javaDoc/org.apache.poi/poi/3.16-beta2/deprecated-list.html>`_ をご参照ください。
+
+
+Guavaのバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+共通ライブラリが管理するGuavaのバージョンが20.0から27.0.1-jreになりました。
+
+Guava 20.0では、spring-boot-dependencies及び、共通ライブラリで管理するバージョンのライブラリが動作しない可能性があるため、Guava 27.0.1-jreを利用することを推奨します。
+例として、Selenium 3.14.0はGuava 20.0を利用している場合、エラーが発生することを確認しています。
+
+**[手順が必要なケース]**
+
+* Guava 20.0のAPIを直接利用している場合は、バージョン変更の影響がないか確認を行ってください。
 
 
 [Step X] 独自カスタマイズした `CodeList` の定義方法の修正
