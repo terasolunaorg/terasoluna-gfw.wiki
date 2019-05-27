@@ -199,6 +199,11 @@ MyBatisを3.4.6へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[Lombok]**
@@ -546,6 +551,25 @@ MyBatis3で `Pageable` オブジェクトを利用した検索結果のソート
 独自の実装を行っている場合は特に、SQL Injectionを考慮し適切に対策が行われているかの確認を行ってください。
 
 詳細は\ `SQL Injection対策 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesqlinjectioncountermeasure>`_\を参照してください。
+
+
+[Step X] リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Security OAuth 2.0.17 より、リダイレクトURIのホワイトリストチェックの仕様が変更されました。
+
+クライアントが認可リクエスト時に申告するリダイレクトURIについて、2.0.16以前では認可サーバに登録されたリダイレクトURIのパス配下であることを確認していましたが、2.0.17ではパスと完全一致することを確認するようになりました。
+そのため、認可サーバにはリダイレクトするすべてのパスを登録する必要があります。
+
+**[手順が必要なケース]**
+
+リダイレクトURIのホワイトリストに登録されているパスがリダイレクトするパスと完全一致していない場合。
+
+**[修正方法]**
+
+リダイレクトURIのホワイトリストに、リダイレクトするすべてのパスを登録するように修正してください。
+
+開発ガイドラインの `クライアントの認証 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverclientauthentication>`_ に準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
 
 
 [Step X] @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
