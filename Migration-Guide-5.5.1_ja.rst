@@ -61,6 +61,13 @@ Java SE 7をサポート対象外とし、新規にJava SE 11のサポートを�
 Java SE 7をサポート対象外とし、互換性を考慮しなくなりました。
 また、新規にJava SE 11のサポートを開始しました。
 
+.. note::
+
+    開発ガイドラインの\ `Java SE 8からJava SE 11までの主要な変更点 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Appendix/Java11Changes.html>`_\で、
+    開発ガイドラインに関連のあるJava SE 9以降の主要な変更点について解説をしています。
+
+    Java SE 8からJava SE 11に移行を行う場合は参照してください。
+
 
 .. _migration_overview_5.5.1_spring_fw:
 
@@ -174,6 +181,11 @@ Dozerを6.4.1へ更新
       - **Required**
       - **Required**
       - **Required**
+    * - 2.
+      - Java SE 7からJava SE 8への移行
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[共通ライブラリ]**
 
@@ -583,8 +595,39 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <!-- omitted -->
 
 
-[Step 2] 
+[Step 2] Java SE 7からJava SE 8への移行
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+TERASOLUNA Server Framework for Java 5.5.1からJava SE 7がサポート対象外となったため、Java SE 8への移行を行ってください。
+
+**[手順が必要なケース]**
+
+実行環境でJava 7を利用している場合、この手順は必須です。
+
+**[修正方法]**
+
+実行環境で利用するJavaをJava 8に変更してください。
+
+また、アプリケーションをJava SE 8へ移行するため、以下の手順を実施してください。
+
+pom.xmlのプロパティを修正し、利用するJavaのバージョンを変更してください。
+
+.. code-block:: xml
+
+    <properties>
+        <!-- omitted -->
+        <java-version>1.8</java-version> <!-- ### 修正箇所 ### -->
+    </properties>
+
+
+Java SE 7とJava SE 8には非互換が存在するため、影響の有無を確認し、適宜修正を行ってください。
+非互換性の詳細は\ `Java SE 8とJava SE 7の非互換性 <https://www.oracle.com/technetwork/jp/java/javase/overview/8-compatibility-guide-2156366-ja.html#A999198>`_\を参照してください。
+
+**[備考]**
+
+サポート対象外ですが、ソースコードをJava SE 7互換でコンパイルする必要がある場合は、\`` java-version``\を\ ``1.7``\のままにします。
+この場合、Java SE 8に依存する一部の機能が使用できなくなる他、Java SE 8との非互換性により意図しない動作をする可能性があります。
+必ず十分な動作検証を行い、問題がないことを確認してください。
 
 [Step X] `SimpleI18nCodeList` のロケール解決方法を改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
