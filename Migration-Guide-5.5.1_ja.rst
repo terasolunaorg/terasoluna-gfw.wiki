@@ -438,6 +438,11 @@ Dozerを6.4.1へ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - .
+      - Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Hibernate Validator]**
 
@@ -2556,6 +2561,27 @@ JSR-310の日付・時刻オブジェクトから文字列への変換におい�
 \ ``java.text.SimpleDateFormat``\が使用されているため、 `JSR-310で使用できるはずのパターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_ が確認されています。
 
 詳細は、開発ガイドラインの `文字列から日付・時刻オブジェクトへのマッピング <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#beanconverter-string-and-datetime>`_ のWarningを参照してください。
+
+
+[Step X] Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1以前の開発ガイドラインでは `Collectionマッピング <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#collection>`_ のTodoにおいて、
+\ ``Collection<T>``\を使用したマッピングは失敗する旨が記載されていました。
+
+実際には、Dozer 5.5.1で\ ``Collection<T>``\を使用したマッピングに対応されたため、TERASOLUNAの5.0.0以降を利用している場合、マッピングが可能です。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* \ ``Collection<T>``\をDozerを利用せず手動でコピーしている場合
+
+**[修正方法]**
+
+Dozerを利用してマッピングを行うように修正します。
+
+修正後は、Dozer標準のマッピングで\ ``Collection<T>``\のマッピングができることを、テスト等実施してご確認ください。
 
 
 [Step X] Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されたことへの対応
