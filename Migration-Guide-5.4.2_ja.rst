@@ -219,7 +219,7 @@ MyBatisを3.4.6へ更新
       - **Required by case**
       - **Required by case**
     * - .
-      - ランダムなソルトを使用する非推奨アルゴリズムのPasswordEncoderが実装されたことに伴う修正
+      - ランダムなソルトを使用する `MessageDigestPasswordEncoder` が追加されたことに伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
@@ -735,15 +735,15 @@ Spring Security OAuth 2.0.17 より、リダイレクトURIのホワイトリス
 開発ガイドラインの `クライアントの認証 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverclientauthentication>`_ に準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
 
 
-[Step X] ランダムなソルトを使用する非推奨アルゴリズムのPasswordEncoderが実装されたことに伴う修正
+[Step X] ランダムなソルトを使用する `MessageDigestPasswordEncoder` が追加されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Security 4.2.6 から\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装に、非推奨アルゴリズムに対応する\ ``MessageDigestPasswordEncoder``\が実装されました。
-非推奨アルゴリズムに対応する従来の\ ``org.springframework.security.authentication.encoding.PasswordEncoder``\は固定のソルトを使用しますが、
-\ ``org.springframework.security.crypto.password.PasswordEncoder``\はランダムなソルトを使用します。
-固定のソルトを使用し続けることはセキュリティ上のリスクが伴うことから、\ ``org.springframework.security.crypto.password.PasswordEncoder``\に移行することを推奨します。
+Spring Security 4.2.6 からランダムなソルトを使用する\ ``org.springframework.security.crypto.password.MessageDigestPasswordEncoder``\が追加され、従来提供されていた\ ``org.springframework.security.authentication.encoding.MessageDigestPasswordEncoder``\は非推奨となりました。
 
-使用するハッシュ化アルゴリズムに制約が存在しない場合は\ `ガイドラインで紹介する\ ``BCryptPasswordEncoder``\ <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#bcryptpasswordencoder>`_\に移行することを推奨します。
+これに伴い、5.4.2版開発ガイドラインでは「非推奨パッケージのPasswordEncoderの利用」を「\ `非推奨アルゴリズムのPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#passwordencoder>`_\」と改め、\ ``ShaPasswordEncoder``\の代わりに\ ``org.springframework.security.crypto.password.MessageDigestPasswordEncoder``\を使用するよう変更しました。
+
+固定のソルトを使用し続けることはセキュリティ上のリスクが伴うことから、\ ``org.springframework.security.crypto.password.PasswordEncoder``\実装クラスに移行することを推奨します。
+使用するハッシュ化アルゴリズムに制約が存在しない場合はガイドラインで紹介する\ `BCryptPasswordEncoder <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#bcryptpasswordencoder>`_\に移行することを推奨します。
 ハッシュ化アルゴリズムの制約が存在し、\ ``SHA-1``\や\ ``SHA-256``\、\ ``MD5``\等を使用しなくてはいけない場合は\ ``MessageDigestPasswordEncoder``\を使用してください。
 
 **[手順が必要なケース]**
