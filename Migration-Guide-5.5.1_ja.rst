@@ -392,19 +392,6 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
-**[Spring Security]**
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 10 45 15 15 15
-
-    * - ステップ
-      - 手順
-      - MavenMultiple Projects
-      - MavenSingle Project
-      - EclipseWTP Project
     * - .
       - セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
       - **Required by case**
@@ -2781,7 +2768,7 @@ Query(JPQL)から余分な閉じ括弧を削除してください。
 
 Spring Securityのセキュリティヘッダを書き込む\ ``HeaderWriterFilter``\において、
 Spring Security 4.2.4では、フィルタ実行時（リクエスト受付時）にセキュリティヘッダの書き込みを行っていましたが、
-Spring Security 5.0.2以降ではレスポンスのコミットまたはインクルード時にセキュリティヘッダの書き込みを行うよう変更されました。
+Spring Security 5.1.2以降ではレスポンスのコミットまたはインクルード時にセキュリティヘッダの書き込みを行うよう変更されました。
 これにより、Controller等の処理より後にセキュリティヘッダが書き込まれるようになりました。
 
 この変更により、「Spring Securityによって必ずCache-Controlヘッダが書き込まれることにより、Controller等で書き込んだ同ヘッダが有効にならない事象」が解決されました。
