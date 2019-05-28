@@ -189,6 +189,7 @@ MyBatisを3.4.6へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+
     * - X.
       - ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
       - **Optional**
@@ -217,7 +218,11 @@ MyBatisを3.4.6へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
+    * - .
+      - ランダムなソルトを使用する非推奨アルゴリズムのPasswordEncoderが実装されたことに伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Hibernate ORM]**
 
@@ -728,6 +733,131 @@ Spring Security OAuth 2.0.17 より、リダイレクトURIのホワイトリス
 リダイレクトURIのホワイトリストに、リダイレクトするすべてのパスを登録するように修正してください。
 
 開発ガイドラインの `クライアントの認証 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverclientauthentication>`_ に準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
+
+
+[Step X] ランダムなソルトを使用する非推奨アルゴリズムのPasswordEncoderが実装されたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Security 4.2.6 から\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装に、非推奨アルゴリズムに対応する\ ``MessageDigestPasswordEncoder``\が実装されました。
+非推奨アルゴリズムに対応する従来の\ ``org.springframework.security.authentication.encoding.PasswordEncoder``\は固定のソルトを使用しますが、
+\ ``org.springframework.security.crypto.password.PasswordEncoder``\はランダムなソルトを使用します。
+固定のソルトを使用し続けることはセキュリティ上のリスクが伴うことから、\ ``org.springframework.security.crypto.password.PasswordEncoder``\に移行することを推奨します。
+
+使用するハッシュ化アルゴリズムに制約が存在しない場合は\ `ガイドラインで紹介する\ ``BCryptPasswordEncoder``\ <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#bcryptpasswordencoder>`_\に移行することを推奨します。
+ハッシュ化アルゴリズムの制約が存在し、\ ``SHA-1``\や\ ``SHA-256``\、\ ``MD5``\等を使用しなくてはいけない場合は\ ``MessageDigestPasswordEncoder``\を使用してください。
+
+**[手順が必要なケース]**
+
+非推奨アルゴリズムの\ ``org.springframework.security.authentication.encoding.PasswordEncoder``\（\ ``ShaPasswordEncoder``\等）を利用している場合。
+
+**[修正方法]**
+
+従来の非推奨アルゴリズムの\ ``PasswordEncoder``\の代わりに、\ ``MessageDigestPasswordEncoder``\（\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラス）を使用します。
+
+\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラスはソルトがランダムに決まる仕様であるため、ソルトを指定することはできません。
+生成されたソルトは以下のフォーマットでハッシュ値の前に付与されます。
+
+    {\ ``salt``\}\ ``hashValue``
+
+5.4.1版開発ガイドラインの\ `ShaPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#shapasswordencoder>`_\の実装から移行する場合は、以下のように書き換えます。
+
+\ ``MessageDigestPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id ="passwordEncoder"
+        class="org.springframework.security.authentication.encoding.ShaPasswordEncoder">
+        <constructor-arg value="512" />
+        <property name="iterations" value="1000" />
+    </bean>
+
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="passwordEncoder"
+        class="org.springframework.security.crypto.password.MessageDigestPasswordEncoder">
+        <constructor-arg name="algorithm" value="SHA-512" />
+        <property name="iterations" value="1000" />
+    <bean>
+
+
+spring-security.xmlの定義を以下のように修正します。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="authenticationProvider"
+        class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
+        <!-- omitted -->
+        <property name="saltSource" ref="saltSource" />
+        <property name="userDetailsService" ref="userDetailsService" />
+        <property name="passwordEncoder" ref="passwordEncoder" />
+    </bean>
+
+    <bean id="saltSource"
+        class="org.springframework.security.authentication.dao.ReflectionSaltSource">
+        <property name="userPropertyToUse" value="username" />
+    </bean>
+
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="authenticationProvider"
+        class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
+        <!-- omitted -->
+        <property name="userDetailsService" ref="userDetailsService" />
+        <property name="passwordEncoder" ref="passwordEncoder" />
+    </bean>
+
+
+既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\に以下の処理を追加します。
+
+パスワードにソルトが付与されていない（文字列の先頭が\ ``{``\でない）場合は、ソルトをパスワードの先頭に付与します。
+
+* UserDetailsの実装クラスへの処理の追加例
+
+.. code-block:: java
+
+    public class AccountUserDetails implements UserDetails {
+
+        private final Account account;
+        private final Collection<GrantedAuthority> authorities;
+
+        public AccountUserDetails(Account account,
+                Collection<GrantedAuthority> authorities) {
+            this.account = account;
+            this.authorities = authorities;
+        }
+
+        public String getPassword() {
+            // 追加箇所 開始
+            if(!account.getPassword().startsWith("{")){
+                return "{" + getUsername() + "}" + account.getPassword();
+            }
+            // 追加箇所 終了
+            return account.getPassword();
+        }
+
+        public String getUsername() {
+            return account.getUsername();
+        }
+
+        // ommited
+
+    }
+
+
+\ ``MessageDigestPasswordEncoder``\はハッシュ化したパスワードにソルトを付与するため、ハッシュ値が移行前より長くなります。
+データベースでは適宜カラムサイズを変更する必要があります。
+
+詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
 
 
 [Step X] pom.xmlに設定しているiTextの定義例に不要な除外設定が存在したことへの対応
