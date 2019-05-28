@@ -117,21 +117,27 @@ Dozerを6.4.1へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.5.1から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
-* [\ `#858 <https://github.com/terasolunaorg/terasoluna-gfw/issues/858>`_\ ] Apply Spring Boot Dependencies 2.1
+* [\ `#11 <https://github.com/terasolunaorg/terasoluna-gfw/issues/11>`_\] SimpleI18nCodeList is not reloadble
 
 * [\ `#363 <https://github.com/terasolunaorg/terasoluna-gfw/issues/363>`_\] Support fallback language at SimpleI18nCodeList
 
-* [\ `#803 <https://github.com/terasolunaorg/terasoluna-gfw/issues/803>`_\] Resolve a locale using LocaleContextHolder on AbstractI18nCodeList.asMap
-
-* [\ `#11 <https://github.com/terasolunaorg/terasoluna-gfw/issues/11>`_\] SimpleI18nCodeList is not reloadble
-
-* [\ `#877 <https://github.com/terasolunaorg/terasoluna-gfw/issues/877>`_\ ] @ExistInCodeList support Number for NumberRangeCodeList
+* [\ `#736 <https://github.com/terasolunaorg/terasoluna-gfw/issues/736>`_\ ] Fix inappropriate dependency on terasoluna-gfw-jodatime
 
 * [\ `#757 <https://github.com/terasolunaorg/terasoluna-gfw/issues/757>`_\ ] f:query and f:u not work correctly on Spring Framework 5
 
 * [\ `#761 <https://github.com/terasolunaorg/terasoluna-gfw/issues/761>`_\ ] Suggest to add constraint annotation that validate a byte size range
 
-* [\ `#736 <https://github.com/terasolunaorg/terasoluna-gfw/issues/736>`_\ ] Fix inappropriate dependency on terasoluna-gfw-jodatime
+* [\ `#803 <https://github.com/terasolunaorg/terasoluna-gfw/issues/803>`_\] Resolve a locale using LocaleContextHolder on AbstractI18nCodeList.asMap
+
+* [\ `#858 <https://github.com/terasolunaorg/terasoluna-gfw/issues/858>`_\ ] Apply Spring Boot Dependencies 2.1
+
+* [\ `#859 <https://github.com/terasolunaorg/terasoluna-gfw/issues/859>`_\ ] Apply MyBatis 3.5.0 
+
+* [\ `#862 <https://github.com/terasolunaorg/terasoluna-gfw/issues/862>`_\ ] Update Google Guava to 27.0.1-jre
+
+* [\ `#868 <https://github.com/terasolunaorg/terasoluna-gfw/issues/868>`_\ ] Update spring-security-oauth2 to 2.2.4.RELEASE
+
+* [\ `#877 <https://github.com/terasolunaorg/terasoluna-gfw/issues/877>`_\ ] @ExistInCodeList support Number for NumberRangeCodeList
 
 5.5.1から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
@@ -145,8 +151,17 @@ Dozerを6.4.1へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.5.1から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
+* [\ `single#312 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/312>`_\ ] Improve mvc:exclude-mapping Definition of interceptors in spring-mvc.xml for security
+  [\ `multi#348 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/348>`_\ ]
+
+* [\ `single#357 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/357>`_\ ] Remove A Definition referring to Sonatype Nexus Snapshots
+  [\ `multi#457 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/457>`_\ ]
+
 * [\ `single#370 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/370>`_\ ]
   [\ `multi#424 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/424>`_\ ] Change password encoder for bcrypt to pbkdf2
+
+* [\ `single#393 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/393>`_\ ] Apply @ByteSize
+  [\ `multi#443 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/443>`_\ ]
 
 * [\ `single#396 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/396>`_\ ]
   [\ `multi#445 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/445>`_\ ] Update JDBC driver
@@ -198,62 +213,57 @@ Dozerを6.4.1へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 2.
-      - 
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - .
+    * - 3.
       - `SimpleI18nCodeList` のロケール解決方法を改善
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 4.
       - `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 5.
       - TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 6.
       - Spring Framework 5でのクエリ文字のエンコーディングの仕様変更に伴う `f:query()` と `f:u()` の変更
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 7.
       - 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 8.
       - Apache POIバージョンアップに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 9.
       - Guavaのバージョンアップに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 10.
       - `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
+    * - 11.
       - `@ExistInCodeList` で `Number` 型をサポートするよう改善
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
+    * - 12.
       - 独自カスタマイズした `CodeList` の定義方法の修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
+    * - 13.
       - `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加
       - **Optional**
       - **Optional**
@@ -272,36 +282,41 @@ Dozerを6.4.1へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - .
+    * - 14.
       - HTMLファイルにインターセプターが適用されないことへの対応
       - **Required**
       - **Required**
       - **Required**
-    * - .
+    * - 15.
       - 推奨するPasswordEncoder（アルゴリズム）の変更
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
+    * - 16.
       - パスワードの照合に複数のPasswordEncoderを利用するための変更
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
-      - JDBCドライバーのバージョンの変更
+    * - 17.
+      - 非推奨アルゴリズムのPasswordEncoderが廃止されたことに伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
+    * - 18.
       - JMSに関連するBean定義の記載ファイル変更に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
+    * - 19.
+      - JDBCドライバーのバージョンの変更
+      - **Optional**
+      - **Optional**
+      - -
+    * - 20.
       - Maven CentralのSNAPSHOTリポジトリの定義の削除
       - **Optional**
       - **Optional**
-      - **Optional**
+      - -
 
 **[Spring Framework]**
 
@@ -315,50 +330,37 @@ Dozerを6.4.1へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - .
+    * - 21.
       - iTextのサポート終了に伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
-**[Spring Framework]**
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 10 45 15 15 15
-
-    * - ステップ
-      - 手順
-      - MavenMultiple Projects
-      - MavenSingle Project
-      - EclipseWTP Project
-    * - .
+    * - 22.
       - Spring Framework 5よりJasperReportsがサポート対象外となったことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 23.
       - Spring Data 2.0 でのCrudRepositoryのメソッドシグネチャ変更に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 24.
       - 非推奨アルゴリズムのAbstractExcelViewが廃止されたことに伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 25.
       - Spring Framework 5よりSpELにnull-safetyの機能が追加されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - X.
+    * - 26.
       - アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - X.
+    * - 27.
       - ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
       - **Optional**
       - **Optional**
@@ -377,22 +379,17 @@ Dozerを6.4.1へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - .
-      - 非推奨のPasswordEncoderが廃止されたことに伴う修正
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - .
+    * - 28.
       - Spring SecurityのBase64クラスが非推奨になったことに伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 29.
       - リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 30.
       - セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
       - **Required by case**
       - **Required by case**
@@ -410,59 +407,21 @@ Dozerを6.4.1へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - .
+    * - 31.
       - Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 32.
       - PostgreSQLを使用する際にnowait句が付加されない不具合がHibernate 5.2.1より解消されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 33.
       - Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されたことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
-**[Dozer]**
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 10 45 15 15 15
-
-    * - ステップ
-      - 手順
-      - MavenMultiple Projects
-      - MavenSingle Project
-      - EclipseWTP Project
-    * - .
-      - Dozerバージョンアップに伴う対応
-      - **Required**
-      - **Required**
-      - **Required**
-    * - .
-      - XMLファイルの解析にJAXBが使われるようになったことに伴う対応
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - .
-      - 単方向マッピングのバグが修正されたことに伴う対応
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - .
-      - JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - .
-      - Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
-      - **Optional**
-      - **Optional**
-      - **Optional**
 
 **[Hibernate Validator]**
 
@@ -476,21 +435,60 @@ Dozerを6.4.1へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - .
+    * - 34.
       - 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 35.
       - Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 36.
       - Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
       - **Optional**
       - **Optional**
       - **Optional**
+
+**[Dozer]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 37.
+      - Dozerバージョンアップに伴う対応
+      - **Required**
+      - **Required**
+      - **Required**
+    * - 38.
+      - マッピング定義XMLファイルの解析にJAXBが使われるようになったことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 39.
+      - 単方向マッピングのバグが修正されたことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 40.
+      - JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - 41.
+      - Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+
 
 
 [Step 1] 依存ライブラリを更新
@@ -639,7 +637,7 @@ TERASOLUNA Server Framework for Java 5.5.1からJava SE 7がサポート対象�
 
 また、アプリケーションをJava SE 8へ移行するため、以下の手順を実施してください。
 
-pom.xmlのプロパティを修正し、利用するJavaのバージョンを変更してください。
+pomファイルのプロパティを修正し、利用するJavaのバージョンを変更してください。
 
 .. code-block:: xml
 
@@ -658,7 +656,7 @@ Java SE 7とJava SE 8には非互換が存在するため、影響の有無を�
 この場合、Java SE 8に依存する一部の機能が使用できなくなる他、Java SE 8との非互換性により意図しない動作をする可能性があります。
 必ず十分な動作検証を行い、問題がないことを確認してください。
 
-[Step X] `SimpleI18nCodeList` のロケール解決方法を改善
+[Step 3] `SimpleI18nCodeList` のロケール解決方法を改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 `SimpleI18nCodeList` のロケール解決における仕様を以下の通り変更しました。
@@ -833,7 +831,7 @@ Bean定義については上記の「JVMインスタンスのデフォルトロ�
 `LocaleResolver` のデフォルトロケールについては、開発ガイドラインの\ `国際化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Internationalization.html>`_\を参照してください。
 
 
-[Step X] `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
+[Step 4] `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 `ReloadableCodeList` （ `JdbcCodeList` 等）の `asMap` メソッドにより `Map` として取得されるコードリストがイミュータブルに変更されました。
@@ -908,7 +906,7 @@ JSPでコードリストBeanを参照し、 `asMap` メソッドによりコー�
     <form:select items="${statuses}" path="orderStatus" />
 
 
-[Step X] TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
+[Step 5] TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 \ `TraceLoggingInterceptorでwarnHandlingNanosを設定する <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Logging.html#tracelogginginterceptor>`_\ 実装例が修正されました。
@@ -980,7 +978,7 @@ JSPでコードリストBeanを参照し、 `asMap` メソッドによりコー�
     </mvc:interceptors>
 
 
-[Step X] Spring Framework 5でのクエリ文字のエンコーディングの仕様変更に伴う `f:query()` と `f:u()` の変更
+[Step 6] Spring Framework 5でのクエリ文字のエンコーディングの仕様変更に伴う `f:query()` と `f:u()` の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 4までクエリ文字として使用できていた"\ ``+``\"の文字が、Spring Framework 5 よりエンコーディング対象外となりました。
@@ -998,7 +996,7 @@ Spring Framework 4までクエリ文字として使用できていた"\ ``+``\"�
 この機能を用いる事でクエリパラメータに含まれる "\ ``+``\" のエンコーディングは可能です。
 
 
-[Step X] 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
+[Step 7] 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.4.1の共通ライブラリでは、バグにより不要な\ ``commons-logging``\への依存関係を持っていました。
@@ -1045,7 +1043,7 @@ Spring Framework 4までクエリ文字として使用できていた"\ ``+``\"�
 \ ``commons-logging``\の除外設定を行っておらず、当該APIを誤って使用していた場合は、バージョンアップによりコンパイルエラーとなります。
 この場合、\ ``commons-logging``\から\ ``SLF4J``\のAPIに置き換えることをご検討ください。
 
-[Step X] Apache POIバージョンアップに伴う対応
+[Step 8] Apache POIバージョンアップに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 サポートするApache POIのバージョンが3.15から3.17にバージョンアップしました。
@@ -1062,13 +1060,13 @@ Apache POIを利用し、かつ、3.17で削除されたAPIを利用している
 修正方法は、Apache POI 3.16-beta2の `Deprecated List (POI API Documentation) <https://jar-download.com/javaDoc/org.apache.poi/poi/3.16-beta2/deprecated-list.html>`_ をご参照ください。
 
 
-[Step X] Guavaのバージョンアップに伴う対応
+[Step 9] Guavaのバージョンアップに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 共通ライブラリが管理するGuavaのバージョンが20.0から27.0.1-jreになりました。
 
 アプリケーションで利用しているライブラリがGuavaに依存しており、27.0.1-jreでは正常に動作しない場合、
-pom.xmlで\ ``guava.version``\プロパティを定義することで、任意のバージョンを指定して利用することが可能です。
+pomファイルで\ ``guava.version``\プロパティを定義することで、任意のバージョンを指定して利用することが可能です。
 
 例として、Selenium 3.0.1を利用する場合、一部のメソッドについてGuava 27.0.1-jreでは正常に動作せず、20.0で正常に動作することを確認しています。
 これは、古いブラウザでE2Eテストを実施しており、Seleniumをspring-boot-dependenciesで管理する3.14.0にアップグレードできない場合の一例になります。
@@ -1081,7 +1079,7 @@ pom.xmlで\ ``guava.version``\プロパティを定義することで、任意�
 
 **[修正方法]**
 
-pom.xmlに\ ``guava.version``\プロパティを追加し、使用するバージョンを指定してください。
+pomファイルに\ ``guava.version``\プロパティを追加し、使用するバージョンを指定してください。
 
 * pom.xmlの定義例
 
@@ -1094,7 +1092,7 @@ pom.xmlに\ ``guava.version``\プロパティを追加し、使用するバー�
     </properties>
 
 
-[Step X] `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
+[Step 10] `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加いたしました。
@@ -1142,7 +1140,7 @@ Bean定義ファイルのクラス名 `SimpleI18nCodeList` を `SimpleReloadable
 コードリストの更新方法については、開発ガイドラインの\ `コードリストをリロードする場合 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelisttaskscheduler>`_\を参照してください。
 
 
-[Step X] `@ExistInCodeList` で `Number` 型をサポートするよう改善
+[Step 11] `@ExistInCodeList` で `Number` 型をサポートするよう改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 入力された値がコードリストに定義されていることを検証する `@ExistInCodeList` で、`Number` 型（ `Integer` 型や `Long` 型など）のフィールドを検証できるよう改善されました。
@@ -1214,7 +1212,7 @@ Formオブジェクトの `String` 型フィールドを適切な型に変更し
     }
 
 
-[Step X] 独自カスタマイズした `CodeList` の定義方法の修正
+[Step 12] 独自カスタマイズした `CodeList` の定義方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `コードリストを独自カスタマイズする方法 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#originalcustomizecodelist>`_\ の実装例が修正されました。
@@ -1268,14 +1266,14 @@ Formオブジェクトの `String` 型フィールドを適切な型に変更し
 
 * `xxx-codelist.xml` の定義例
 
-.. code-block:: java
+.. code-block:: xml
 
     <bean id="CL_YEAR" class="com.example.sample.domain.codelist.DepYearCodeList">
         <property name="dateFactory" ref="dateFactory" />
     </bean>
 
 
-[Step X] `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加
+[Step 13] `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加いたしました。
@@ -1323,7 +1321,7 @@ Formオブジェクトの `String` 型フィールドを適切な型に変更し
 この場合、元々作りこまれていたプログラムバグが顕在化した形になりますので、必ず設定値の見直しを行ってください。
 
 
-[Step X] HTMLファイルにインターセプターが適用されないことへの対応
+[Step 14] HTMLファイルにインターセプターが適用されないことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブランクプロジェクトの\ ``<mvc:interceptor>``\の定義から、\ ``.html``\で終わるパスを対象外とする設定が削除されました。
@@ -1360,7 +1358,7 @@ Formオブジェクトの `String` 型フィールドを適切な型に変更し
     </mvc:interceptors>
 
 
-[Step X] 推奨するPasswordEncoder（アルゴリズム）の変更
+[Step 15] 推奨するPasswordEncoder（アルゴリズム）の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Application Security Project)で推奨されるPBKDF2アルゴリズムの使用を推奨しています。
@@ -1400,7 +1398,7 @@ TERASOLUNA Server Framework for Javaでは5.5.1から、OWASP(Open Web Applicati
 詳細は\ `Pbkdf2PasswordEncoderのカスタマイズ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#pbkdf2passwordencoder>`_\を参照してください。
 
 
-[Step X] パスワードの照合に複数のPasswordEncoderを利用するための変更
+[Step 16] パスワードの照合に複数のPasswordEncoderを利用するための変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security 5.0 より\ ``org.springframework.security.crypto.password.DelegatingPasswordEncoder``\が追加されました。
@@ -1414,8 +1412,8 @@ Spring Security 5.0 より\ ``org.springframework.security.crypto.password.Deleg
 
 この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
 
-* 前述の「[Step X] 推奨するPasswordEncoder（アルゴリズム）の変更」により\ ``Pbkdf2PasswordEncoder``\への移行を行う場合。
-* 後述の「[Step X] 非推奨アルゴリズムのPasswordEncoderが廃止されたことに伴う修正」により\ ``MessageDigestPasswordEncoder``\への移行を行う場合。
+* 前述の「[Step 15] 推奨するPasswordEncoder（アルゴリズム）の変更」により\ ``Pbkdf2PasswordEncoder``\への移行を行う場合。
+* 後述の「[Step 17] 非推奨アルゴリズムのPasswordEncoderが廃止されたことに伴う修正」により\ ``MessageDigestPasswordEncoder``\への移行を行う場合。
 
 また、上記ケースに当てはまらない場合についても将来的に使用する\ ``PasswordEncoder``\（アルゴリズム）の変更を考慮して、直近で\ ``PasswordEncoder``\の移行を行わない場合でも\ ``DelegatingPasswordEncoder``\を利用することを推奨します。
 
@@ -1453,7 +1451,7 @@ Spring Security 5.0 より\ ``org.springframework.security.crypto.password.Deleg
 詳細については、開発ガイドラインの\ `DelegatingPasswordEncoder <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#delegatingpasswordencoder>`_\を参照してください。
 
 
-[Step X] 非推奨アルゴリズムのPasswordEncoderが廃止されたことに伴う修正
+[Step 17] 非推奨アルゴリズムのPasswordEncoderが廃止されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security 5.0 から\ ``org.springframework.security.authentication.encoding.PasswordEncoder``\が廃止されました。
@@ -1577,66 +1575,7 @@ spring-security.xmlの定義を以下のように修正します。
 詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
 
 
-[Step X] JDBCドライバーのバージョンの変更
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-ブランクプロジェクトのpomファイルで、 `PostgreSQL JDBC Driver` と `Oracle JDBC` のバージョン定義を更新しました。
-
-これらのJDBCドライバーは上位互換性が保障されているため、最新バージョンを使用することを推奨します。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
-
-* PostgreSQL 8.2以降のバージョンを使用している。
-* Oracle Database 11.1以降のバージョンを使用している。
-
-**[修正方法]**
-
-【PostgreSQLを使用する場合】
-
-pom.xmlのプロパティを修正してください。
-
-* pom.xml
-
-.. code-block:: xml
-
-    <properties>
-        <!-- omitted -->
-        <postgresql.version>42.2.5</postgresql.version> <!-- ### 修正箇所 ### -->
-        <!-- omitted -->
-    </properties>
-
-
-【Oracle Databaseを使用する場合】
-
-pom.xmlの\ ``ojdbc``\のdependency定義とプロパティを修正してください。
-設定はOracle Maven Repositoryに準拠しています。
-
-* pom.xml
-
-.. code-block:: xml
-
-    <dependencyManagement>
-        <dependencies>
-        <!-- omitted -->
-            <dependency>
-                <groupId>com.oracle.jdbc</groupId>
-                <artifactId>ojdbc8</artifactId>>  <!-- ### 修正箇所 ### -->
-                <version>${ojdbc.version}</version>
-            </dependency>
-        <!- omitted -->
-        </dependencies>
-    </dependencyManagement>
-
-    <properties>
-        <!-- omitted -->
-        <ojdbc.version>18.3</ojdbc.version> <!-- ### 修正箇所 ### -->
-        <!-- omitted -->
-    </properties>
-
-
-[Step X] JMSに関連するBean定義の記載ファイル変更に伴う修正
+[Step 18] JMSに関連するBean定義の記載ファイル変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `JMSの実装例 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/MessagingDetail/JMS.html#how-to-use>`_\にて、Bean定義を記載するファイルの整理が行われました。
@@ -1680,14 +1619,73 @@ pom.xmlの\ ``ojdbc``\のdependency定義とプロパティを修正してくだ
 
 **[備考]**
 
-開発環境と本番環境で異なるMQ製品を使用し、Bean定義の設定が環境ごとに異なる場合は、ガイドライン通りに定義を行えない場合があります。
+開発環境と本番環境で異なるMQ製品を使用し、Bean定義の設定が環境ごとに異なる場合は、開発ガイドライン通りに定義を行えない場合があります。
 \ ``jms:listener-container``\等の一部のBean定義は、プロパティプレースホルダで設定を置き換えすることができないため、 `[projectName]-env.xml` に定義を行いMavenのプロファイルを用いて設定を切り替える必要があります。
 
 
-[Step X] Maven CentralのSNAPSHOTリポジトリの定義の削除
+[Step 19] JDBCドライバーのバージョンの変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ブランクプロジェクトのpom.xmlから、参照するリポジトリとしてSonatype Nexus Snapshotsの定義を削除しました。
+ブランクプロジェクトのpomファイルで、 `PostgreSQL JDBC Driver` と `Oracle JDBC` のバージョン定義を更新しました。
+
+これらのJDBCドライバーは上位互換性が保障されているため、最新バージョンを使用することを推奨します。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
+
+* PostgreSQL 8.2以降のバージョンを使用している。
+* Oracle Database 11.1以降のバージョンを使用している。
+
+**[修正方法]**
+
+【PostgreSQLを使用する場合】
+
+pomファイルのプロパティを修正してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <properties>
+        <!-- omitted -->
+        <postgresql.version>42.2.5</postgresql.version> <!-- ### 修正箇所 ### -->
+        <!-- omitted -->
+    </properties>
+
+
+【Oracle Databaseを使用する場合】
+
+pomファイルの\ ``ojdbc``\のdependency定義とプロパティを修正してください。
+設定はOracle Maven Repositoryに準拠しています。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencyManagement>
+        <dependencies>
+        <!-- omitted -->
+            <dependency>
+                <groupId>com.oracle.jdbc</groupId>
+                <artifactId>ojdbc8</artifactId>>  <!-- ### 修正箇所 ### -->
+                <version>${ojdbc.version}</version>
+            </dependency>
+        <!- omitted -->
+        </dependencies>
+    </dependencyManagement>
+
+    <properties>
+        <!-- omitted -->
+        <ojdbc.version>18.3</ojdbc.version> <!-- ### 修正箇所 ### -->
+        <!-- omitted -->
+    </properties>
+
+
+[Step 20] Maven CentralのSNAPSHOTリポジトリの定義の削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ブランクプロジェクトのpomファイルから、参照するリポジトリとしてSonatype Nexus Snapshotsの定義を削除しました。
 
 これにより、SNAPSHOTバージョンのライブラリを参照することができなくなります。
 
@@ -1726,13 +1724,13 @@ SNAPSHOTバージョンは開発中のライブラリであり、プロジェク
     <!-- omitted -->
 
 
-[Step X] iTextのサポート終了に伴う対応
+[Step 21] iTextのサポート終了に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5.0.2以前ではiText 2.1.7をサポートしていましたが、後継のiText 5.0.0よりAGPLライセンスに変更されたため、
 Spring Framework 5.0.3以降ではiTextからフォークされた\ `OpenPDF <https://github.com/LibrePDF/OpenPDF>`_\ （LGPL 3.0とMPL 2.0のデュアルライセンス）をサポートしています。
 
-TERASOLUNAも上記変更に準拠し、5.5.1以降ではOpenPDFをサポートしています。
+TERASOLUNA Server Framework for Javaも上記変更に準拠し、5.5.1以降ではOpenPDFをサポートしています。
 
 OpenPDFでは、iText 2.1.7からいくつかのバグや脆弱性が修正されています。
 
@@ -1744,7 +1742,7 @@ iTextを利用している場合。
 
 **[修正方法]**
 
-以下のようにpom.xmlの依存関係を変更してください。
+以下のようにpomファイルの依存関係を変更してください。
 
 【修正前】
 
@@ -1802,7 +1800,7 @@ iTextを利用している場合。
     </dependencies>
 
 なお、iText 2.1.7を利用する場合、日本語の出力を行うためにはiTextAsianを依存ライブラリに追加する必要がありましたが、
-OpenPDFはデフォルトで日本語に対応しているため、追加している場合、pom.xmlから依存関係の削除が必要になります。
+OpenPDFはデフォルトで日本語に対応しているため、追加している場合、pomファイルから依存関係の削除が必要になります。
 
 iTextAsianはMaven Central Repositoryで公開されないライブラリであり、各開発プロジェクトで参照するための対応を行っていると思われます。
 これらの設定も不要となるため、併せて見直してください。
@@ -1813,8 +1811,8 @@ iTextAsianはMaven Central Repositoryで公開されないライブラリであ�
 * Nexus等のリポジトリやファイルサーバーで公開している場合、公開は不要となります。
 
 
-[Step X] Spring Framework 5よりJasperReportsがサポート対象外となったことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 22] Spring Framework 5よりJasperReportsがサポート対象外となったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5よりJasperReportsがサポート対象外となりました。
 
@@ -1845,7 +1843,7 @@ JasperReportsを継続して使用するためには、上記に相当するク�
 Spring Framework 5より、同様にVelocityもサポート対象外となりました。
 
 
-[Step X] Spring Data 2.0 でのCrudRepositoryのメソッドシグネチャ変更に伴う修正
+[Step 23] Spring Data 2.0 でのCrudRepositoryのメソッドシグネチャ変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変更されました。
@@ -1861,7 +1859,7 @@ Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変�
 * \ ``CrudRepository``\を利用している。
 
 \ ``CrudRepository``\を継承するクラスを利用する場合についても修正が必要になります。
-一覧についてはガイドラインの\ `Spring Data提供のインタフェースを継承する <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#spring-data>`_\を参照してください。
+一覧については開発ガイドラインの\ `Spring Data提供のインタフェースを継承する <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#spring-data>`_\を参照してください。
 
 また、\ ``@NoRepositoryBean``\か\ ``@RepositoryDefinition``\を付与したRepositoryインタフェースでは、\ ``CrudRepository``\の任意のメソッドを暗黙的に実装することができます。
 これらのクラスを利用している場合は影響の有無を確認し、必要に応じて修正を行ってください。
@@ -1896,7 +1894,7 @@ Spring Data 2.0から\ ``CrudRepository``\のメソッドシグネチャが変�
 \ `Optional <https://docs.oracle.com/javase/jp/8/docs/api/java/util/Optional.html>`_\のJavadoc等を参考に対応してください。
 
 
-[Step X] 非推奨アルゴリズムのAbstractExcelViewが廃止されたことに伴う修正
+[Step 24] 非推奨アルゴリズムのAbstractExcelViewが廃止されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 4.2から非推奨となっていた\ ``org.springframework.web.servlet.view.document.AbstractExcelView``\が、Spring Framework 5.0で廃止となりました。
@@ -1913,8 +1911,8 @@ Spring Framework 4.2から非推奨となっていた\ ``org.springframework.web
 \ ``AbstractXlsView``\は\ ``AbstractExcelView``\と同じくXLS形式のExcelファイルに対応するクラスになります。
 使用するExcelファイルをXLSX形式に変更できる場合は、\ ``AbstractXlsxView``\に移行することを推奨します。
 
-[Step X] Spring Framework 5よりSpELにnull-safetyの機能が追加されたことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 25] Spring Framework 5よりSpELにnull-safetyの機能が追加されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5より、SpringのコアAPIに\ `null-safety <https://docs.spring.io/spring/docs/5.1.4.RELEASE/spring-framework-reference/core.html#null-safety>`_\ の機能が取り入れられ、
 SpELが解釈される際の\ ``null``\に対する動作も変更(\ `SPR-15540 <https://jira.spring.io/browse/SPR-15540>`_\ )されました。
@@ -1954,8 +1952,8 @@ SpELを利用し、かつ、\ ``null``\ を考慮した実装を行っていな�
     }
 
 
-[Step X] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 26] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring 5.0より、アップロードされたファイルやマルチパートのリクエストが指定サイズを超過した場合に、\ ``MultipartException``\のサブクラスの\ ``MaxUploadSizeExceededException``\をスローするように改善されました。
 
 ただし、本改善ではAPサーバがスローしたサイズ超過等の例外のメッセージに応じて\ ``MultipartException``\とするか\ ``MaxUploadSizeExceededException``\を決定しており、APサーバの実装によっては超過であっても
@@ -2027,7 +2025,8 @@ Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededE
         <!-- omitted -->
     </bean>
 
-[Step X] ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
+
+[Step 27] ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインのMybatis3を使用したEntityの検索処理に、ページネーション検索の結果をソートする
@@ -2050,329 +2049,8 @@ MyBatis3で `Pageable` オブジェクトを利用した検索結果のソート
 
 詳細は\ `SQL Injection対策 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesqlinjectioncountermeasure>`_\を参照してください。
 
-[Step X] Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Hibernate 5.2.12より関連EntityのLazy Loadにおけるロードタイミングが改善されました。
-この変更により、キー項目（\ ``@Id``\項目）にアクセスしたときは関連Entityがロードされず、キー項目以外にアクセスしたときのみロードされるようになりました。
-
-キー項目にアクセスすることで関連Entityのロードを行っている場合に、この変更の影響を受ける可能性があります。
-キー項目にアクセスしてもロードが行われないため、意図しないポイントで関連Entityのロードが行われることになります。
-EntityManagerの生存期間外で関連Entityのロードが行われた場合、\ ``org.hibernate.LazyInitializationException``\が発生しますので、ご注意ください。
-
-**[手順が必要なケース]**
-
-以下の条件をすべて満たす場合
-
-* データベースアクセスにJPAを利用している
-* 関連EntityのLazy Loadを利用している
-* キー項目（\ ``@Id``\項目）にアクセスすることで関連Entityのロードを行っている
-
-なお、関連エンティティのLazy Loadを利用しているかどうかの判断は開発ガイドラインの `IDを指定してEntityを1件取得 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#identity1>`_ のNote「関連Entityのロードタイミングについて」をご参照ください。
-
-また、キー項目（\ ``@Id``\項目）にアクセスすることで関連Entityのロードを行っている実装例を以下に記載します。
-
-以下の例では、Serviceクラスから主Entity（\ ``Reserve``\）を通して、関連Entity（\ ``Customer``\）の\ ``customerCode``\にアクセスしています。
-
-主Entity
-
-.. code-block:: java
-
-    @Entity
-    @Table(name = "reserve")
-    public class Reserve implements Serializable {
-        
-        // omitted getter and setter
-        @JoinColumn(name = "customer_code", referencedColumnName = "customer_code")
-        @ManyToOne(optional = false, fetch = FetchType.LAZY)
-        private Customer customer;
-    }
-
-関連Entity
-
-.. code-block:: java
-
-    @Entity
-    @Table(name = "customer")
-    public class Customer implements Serializable {
-        
-        // omitted getter and setter
-        @Id
-        @Column(name = "customer_code")
-        private String customerCode;
-        
-        @Column(name = "customer_name")
-        private String customerName;
-    }
-
-Service
-
-.. code-block:: java
-
-    // キー項目にアクセスしている例
-    reserve.getCustomer().getCustomerCode();
-
-
-**[修正方法]**
-
-関連Entityのロードを行っている箇所では、キー項目以外にアクセスするように修正します。
-例えば上記例では、\ ``customerCode``\ではなく\ ``customerName``\にアクセスするよう修正します。
-
-**[備考]**
-
-なお、併せてLazy Loadを行う関連Entityの引き継ぎについて、
-開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ にて
-新たにWarning「意図せぬLazyInitializationExceptionの発生を防止するために」が追加されました。
-
-\ `Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.4.2_ja.html#step-x-lazy-loadentity>`_\を参照して必要な対応を行ってください。
-
-
-[Step X] PostgreSQLを使用する際にnowait句が付加されない不具合がHibernate 5.2.1より解消されたことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Hibernate 5.0では、PostgreSQLで\ ``nowait``\を使用するよう設定しても、発行するSQLに\ ``nowait``\句が付加されない場合がありました(`HHH-10797 <https://hibernate.atlassian.net/browse/HHH-10797>`_)。
-
-この不具合がHibernate 5.2.1で修正され発生しなくなりました。
-
-**[手順が必要なケース]**
-
-Hibernate 5.2.0以前とPostgreSQLを合わせて使用し、 `nowait` 句が付加されない不具合の対応を行っていた場合、必要に応じて修正を行ってください。
-
-**[修正内容]**
-
-\ `不具合の対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.3.0_ja#step-13-jpahibernate-orm%E3%81%8B%E3%82%89postgresql%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E9%9A%9B%E3%81%ABnowait%E5%8F%A5%E3%81%8C%E4%BB%98%E5%8A%A0%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E4%B8%8D%E5%85%B7%E5%90%88%E3%81%AE%E5%AF%BE%E5%BF%9C>`_\を削除してください。
-
-
-[Step X] 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-従来、Hibernate Validatorの独自アノテーションであった\ ``@Email``\、\ ``@NotBlank``\、\ ``@NotEmpty``\は、Bean Validation 2.0より標準で提供されるようになりました。
-これに伴い、Hibernate Validator 6.0より、Hibernate Validatorが提供する\ ``@Email``\、\ ``@NotBlank``\、\ ``@NotEmpty``\は非推奨となりました。
-引き続き使用することは出来ますが、Bean Validationで提供されるアノテーションを使用することを推奨します。
-
-**[手順が必要なケース]**
-
-Hibernate Validatorが提供する以下のいずれかのアノテーションを使用している場合は、次の修正を行うことを推奨します。
-
-* `org.hibernate.validator.constraints.Email`
-* `org.hibernate.validator.constraints.NotBlank`
-* `org.hibernate.validator.constraints.NotEmpty`
-
-**[修正方法]**
-
-Bean Validationで提供される標準のアノテーションに変更します。
-
-具体的には、アノテーションを利用しているJavaクラスのimport文（FormクラスやEntityクラス等）、及びメッセージ定義ファイルを修正します。
-
-以下にそれぞれの修正例を記載します。
-（Javaクラスの例では、Formクラスで利用している場合の例を記載しますが、その他のクラスで利用している場合も同様になります。）
-
-* Formクラス
-
-【修正前】
-
-.. code-block:: java
-
-    import org.hibernate.validator.constraints.Email;
-    import org.hibernate.validator.constraints.NotBlank;
-    import org.hibernate.validator.constraints.NotEmpty;
-
-    public class UserForm implements Serializable {
-
-        @Email
-        private String userMailAddress;
-
-        @NotBlank
-        private String userName;
-
-        @NotEmpty
-        private String userAddrese;
-
-        // ommited getter and setter
-    }
-
-【修正後】
-
-.. code-block:: java
-
-    import javax.validation.constraints.Email;
-    import javax.validation.constraints.NotBlank;
-    import javax.validation.constraints.NotEmpty;
-
-    public class UserForm implements Serializable {
-
-        @Email
-        private String userMailAddress;
-
-        @NotBlank
-        private String userName;
-
-        @NotEmpty
-        private String userAddrese;
-
-        // ommited getter and setter
-    }
-
-* メッセージ定義ファイル
-
-ValidationMessages.propertiesを利用している場合、アノテーションのFQCNを修正してください。
-
-【修正前】
-
-.. code-block:: properties
-
-    ## omitted
-    org.hibernate.validator.constraints.Email.message       = not a well-formed email address
-    org.hibernate.validator.constraints.NotBlank.message    = may not be empty
-    org.hibernate.validator.constraints.NotEmpty.message    = may not be empty
-
-
-【修正後】
-
-.. code-block:: properties
-
-    ## omitted
-    javax.validation.constraints.Email.message              = not a well-formed email address
-    javax.validation.constraints.NotBlank.message           = may not be empty
-    javax.validation.constraints.NotEmpty.message           = may not be empty
-
-.. note::
-
-    Hibernate Validator 6.xでは、いくつかのアノテーションのデフォルトメッセージも変更されています。
-    アプリケーションのValidationMessages.propertiesにメッセージを定義していない場合（Hibernate Validatorが用意するデフォルトメッセージを利用している場合）、出力されるメッセージが変更されます。
-    テストコードでメッセージをアサートしている場合などは、必要に応じて修正を行ってください。
-    Hibernate Validator 6.xで用意されるデフォルトメッセージは、開発ガイドラインの `Hibernate Validatorが用意するデフォルトメッセージ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-default-message-in-hibernate-validator>`_ をご参照ください。
-
-
-[Step X] Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-5.4.1以前でサポートしていたBean Validation 1.1(Hibernate Validator 5.x)では、コレクション内の値に対して入力チェックを行うためには、
-5.4.1の開発ガイドラインの `コレクション内の値をBean Validationのアノテーションを使用してチェックする方法 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-for-parameter-object-in-collection-corresponding-annotation>`_ のように、
-独自アノテーションやラッパークラスを作成する必要がありました。
-
-5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List<@NotNull String>``\のように、コレクション内の各値に対してBean ValidationやHibernate Validatorのアノテーションを付与し、チェックすることが可能になりました。
-
-共通ライブラリで提供されるアノテーションも、同様にコレクション内の各値に付与してチェックすることが可能になりました。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
-
-* 5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ に基づく入力チェックを行っている場合
-* 5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ に基づく入力チェックを行っている場合
-
-**[修正方法：Java SE 8とHibernate Validator 5.2+による実装に基づく入力チェックを行っている場合]**
-
-5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ で紹介しているような「\ ``TYPE_USE``\」を使用し、型指定部分に付加できるアノテーションを削除し、Bean Validation 2.0に準拠したアノテーションを利用します。
-以下では、5.4.1の開発ガイドラインで紹介している、共通ライブラリが提供している\ ``@ExistInCodeList``\をラップし、型指定部分に付加できる\ ``@ExistInCodeListForTypeArgument``\を実装している場合の修正例を記載します。
-
-【修正前】
-
-利用箇所
-
-.. code-block:: java
-
-    import javax.validation.Valid;
-
-    import com.example.common.validation.ExistInCodeListForTypeArgument;
-
-    public class SampleForm {
-
-        @Valid
-        private List<@ExistInCodeListForTypeArgument(codeListId = "CL_ROLE") String> roles;
-        // ommited
-
-    }
-
-【修正後】
-
-* \ ``@ExistInCodeListForTypeArgument``\を削除します。
-
-利用箇所
-
-* \ ``List``\内の要素値に対する入力チェックを有効にするために付与していた、\ ``javax.validation.Valid``\アノテーションを削除します。
-* 型指定部分には、\ ``@ExistInCodeListForTypeArgument``\の代わりに\ ``@ExistInCodeList``\を付与します。
-
-.. code-block:: java
-
-    import org.terasoluna.gfw.common.codelist.ExistInCodeList;
-
-    public class SampleForm {
-
-        private List<@ExistInCodeList(codeListId = "CL_ROLE") String> roles;
-        // ommited
-
-    }
-
-本ガイドで紹介している以外のアノテーションであっても、\ ``@Target``\に\ ``TYPE_USE``\が指定されているアノテーションについては、本ガイドの修正後と同様に実装することが可能となります。
-
-**[修正方法：Java Beanを使ったStringのラッパークラスによる実装に基づく入力チェックを行っている場合]**
-
-5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ で紹介しているネストしたBean及びFormatterを削除し、
-5.5.1の開発ガイドラインの `コレクション内の値のチェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#id8>`_ のように実装し直してください。
-
-
-[Step X] Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-5.4.1以前でサポートしていたBean Validation 1.1(Hibernate Validator 5.x)では、一つのフィールドに同じアノテーションを複数するためには、
-5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ のコード例のように、\ ``List``\で囲う必要がありました。
-
-5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List``\で囲うことなく複数指定できるようになりました。
-
-共通ライブラリで提供されるアノテーションも、同様に\ ``List``\で囲うことなく複数指定することが可能になりました。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
-
-* 5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ のコード例のように、一つのフィールドに同じアノテーションを複数するために\ ``List``\で囲んでいる場合
-
-**[修正方法]**
-
-5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ で紹介している\ ``UserForm``\クラスの修正例を記載します。
-
-【修正前】
-
-.. code-block:: java
-
-    public class UserForm implements Serializable {
-
-        @NotNull
-        @Min.List({
-                @Min(value = 18, groups = Chinese.class),
-                @Min(value = 20, groups = Japanese.class),
-                @Min(value = 21, groups = Singaporean.class)
-                })
-        @Max(200)
-        private Integer age;
-
-        // ommited
-
-    }
-
-【修正後】
-
-.. code-block:: java
-
-    public class UserForm implements Serializable {
-
-        @NotNull
-        @Min(value = 18, groups = Chinese.class)
-        @Min(value = 20, groups = Japanese.class)
-        @Min(value = 21, groups = Singaporean.class)
-        @Max(200)
-        private Integer age;
-
-        // ommited
-
-    }
-
-本ガイドで紹介している以外のアノテーションであっても、アノテーションに\ ``Repeatable``\が付与されたアノテーションについては、本ガイドの修正後と同様に実装することが可能となります。
-
-
-[Step X] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
+[Step 28] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\が非推奨となりました。
@@ -2439,8 +2117,8 @@ Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\�
     }
 
 
-[Step X] リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 29] リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security OAuth 2.2.2 より、リダイレクトURIのホワイトリストチェックの仕様が変更されました。
 
@@ -2458,317 +2136,12 @@ Spring Security OAuth 2.2.2 より、リダイレクトURIのホワイトリス�
 開発ガイドラインの `クライアントの認証 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverclientauthentication>`_ に準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
 
 
-[Step X] Dozerバージョンアップに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-サポートするDozerのバージョンが5.5.1から6.4.1にバージョンアップしました。
-
-バージョンアップに伴い、ソースコード全体に影響する以下の変更が加わりました。
-
-* ライブラリ名称に関わる変更
-    - DozerのアーティファクトIDの変更
-    - DozerおよびDozer SpringのグループIDの変更
-* Dozerを利用するソースコードに関わる変更
-    - DozerおよびDozer Springのベースパッケージ名の変更
-    - マッピング定義XMLファイルのXMLスキーマを取得するURLの変更
-
-上記のうち、ライブラリ名称に関わる変更は共通ライブラリで対応されており、利用する側での対応は不要です。
-Dozerを利用するソースコードに関わる変更に対する対応を行っていただく必要があります。
-
-なお、より理解を深めるためには、\ `DozerのGitHubで公開されているマイグレーションページ <https://github.com/DozerMapper/dozer/tree/6.4.1/docs/asciidoc/migration>`_\を合わせて参照してください。
-
-DozerおよびDozer Springのパッケージ名の変更に伴う対応
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-Dozer 5.5.1からDozer 6.4.1の間で、Dozer及びDozer Springのベースパッケージ名が
-\ ``com.github.dozermapper``\に変更され、Dozerのパッケージ名にはコアライブラリであることを明示する\ ``core``\が付与されました。
-
-結果、以下のように整理されました。
-
-* Dozer
-
-\ ``org.dozer``\　⇒　\ ``com.github.dozermapper.core``\ 
-
-* Dozer Spring
-
-\ ``org.dozer.spring``\　⇒　\ ``com.github.dozermapper.spring``\ 
-
-**[手順が必要なケース]**
-
-この手順の適用は必須です。
-
-**[修正方法]**
-
-**Bean定義ファイル**
-
-\ ``DozerBeanMapperFactoryBean``\のパッケージ名を変更します。
-ブランクプロジェクトであれば、\ ``applicationContext.xml``\を以下のように修正します。
-
-【修正前】
-
-.. code-block:: xml
-
-    <bean id="beanMapper" class="org.dozer.spring.DozerBeanMapperFactoryBean"> <!-- ### 修正箇所 ### -->
-        <property name="mappingFiles"
-            value="classpath*:/META-INF/dozer/**/*-mapping.xml" />
-    </bean>
-
-【修正後】
-
-.. code-block:: xml
-
-    <bean id="beanMapper" class="com.github.dozermapper.spring.DozerBeanMapperFactoryBean"> <!-- ### 修正箇所 ### -->
-        <property name="mappingFiles"
-            value="classpath*:/META-INF/dozer/**/*-mapping.xml" />
-    </bean>
-
-**Javaファイル（Controllerなど）**
-
-以下のように、変更後のパッケージ名のクラスを利用するように修正してください。
-例として、\ ``Mapper``\を利用している場合を記載します。
-
-【修正前】
-
-.. code-block:: java
-
-    import org.dozer.Mapper;
-
-【修正後】
-
-.. code-block:: java
-
-    import com.github.dozermapper.core.Mapper;
-
-上記は\ ``Mapper``\を利用している場合の例になりますが、
-例えば\ ``DozerConverter``\を拡張したカスタムコンバーターを作成している場合などでは、\ ``Mapper``\を利用している箇所以外も
-同様にパッケージ名を修正する対応が必要になります。
-
-
-マッピング定義XMLファイルのXMLスキーマURLに伴う対応
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-Dozer 6.1.0から、マッピング定義XMLファイルのXMLスキーマURLが変更されました。
-
-**[手順が必要なケース]**
-
-マッピング定義XMLファイル(``src/main/resources/META-INF/dozer/(任意の値)-mapping.xml``)を作成している場合、この手順の適用は必須です。
-
-**[修正方法]**
-
-DozerのXMLスキーマURLを以下のように修正してください。
-
-【修正前】
-
-.. code-block:: xml
-
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!-- ### 修正箇所 ここから ### -->
-    <mappings xmlns="http://dozer.sourceforge.net"
-          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://dozer.sourceforge.net http://dozer.sourceforge.net/schema/beanmapping.xsd">
-    <!-- ### 修正箇所 ここまで ### -->
-    <!-- omitted -->
-
-【修正後】
-
-.. code-block:: xml
-
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!-- ### 修正箇所 ここから ### -->
-    <mappings xmlns="http://dozermapper.github.io/schema/bean-mapping"
-          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://dozermapper.github.io/schema/bean-mapping https://dozermapper.github.io/schema/bean-mapping.xsd">
-    <!-- ### 修正箇所 ここまで ### -->
-    <!-- omitted -->
-
-
-[Step X] マッピング定義XMLファイルの解析にJAXBが使われるようになったことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Dozer 6.3.0から、マッピング定義XMLファイルの解析にJAXBが使われるようになりました。
-
-これにより、既存のマッピング定義XMLファイルの一部の記述がJAXBでは正常に処理されず、不具合が発生する可能性があります。
-
-例として、Dozer 6.2.0以前では無視されていたマッピング定義XMLファイルのコンテンツ（タグ内の値）の前後に存在する改行コードが、
-Dozer 6.3.0以降では値として読み取られるようになった事象を確認しています。
-
-この事象を回避する方法を以下に示します。
-
-**[修正方法]**
-
-タグ内の不要な改行を削除します。
-
-【修正前】
-
-.. code-block:: xml
-
-    <copy-by-reference>
-        org.terasoluna.tourreservation.domain.model.*
-    </copy-by-reference>
-
-【修正後】
-
-.. code-block:: xml
-
-    <copy-by-reference>org.terasoluna.tourreservation.domain.model.*</copy-by-reference>
-
-**[備考]**
-
-Java 11を利用する場合、JAXBを利用するための設定が必要となります。開発ガイドラインの `JAXBの削除 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Appendix/Java11Changes.html#jaxb>`_ を合わせて参照してください。
-
-
-[Step X] 単方向マッピングのバグが修正されたことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Dozer 6.1.0以前では、同名フィールドは\ ``<mapping>``\タグの\ ``type``\属性に\ ``one-way``\を付与しても正常に単方向マッピングとならず、逆方向でもマッピングされるバグが存在します。
-TERASOLUNA Server Framework for Java 5.4.X以前はDozer 6.1.0以前のバージョンを使用しているため、バグの影響を受けていました。
-
-具体的には、\ ``<mapping>``\タグの\ ``type``\属性に\ ``one-way``\を付与した場合、フィールドが別名であれば正常に単方向マッピングとなりますが、それ以外の項目は双方向マッピングされていました。
-
-詳細は、開発ガイドラインの `単方向・双方向マッピング <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#id5>`_ の
-Note「Dozer 6.1.0以前のバージョンに存在する単方向マッピングのバグについて」を参照してください。
-
-**[手順が必要なケース]**
-
-以下の条件をすべて満たす場合、本バグ修正の影響がないことを確認してください。
-
-* 単方向マッピングを利用している
-* 同名フィールドをマッピングしている
-
-上記に当てはまる場合、本来実現したい動作が以下のどちらに当てはまるかを確認してください。
-
-* 全てのフィールドを単方向マッピングにしたい
-* 異名フィールドのみ単方向マッピングにしたい（Dozer 6.1.0以前と同様の動作を実現したい）
-
-前者の場合、修正は不要です。
-後者の場合、以下のように修正してください。
-
-**[修正方法]**
-
-\ ``<mapping>``\タグの\ ``type``\属性から\ ``one-way``\を削除し、
-単方向マッピングにしたいフィールドの\ ``<field>``\タグの\ ``type``\属性に\ ``one-way``\を付与してください。
-
-【修正前】
-
-.. code-block:: xml
-
-    <mapping type="one-way">
-        <class-a>xxx.Source</class-a>
-        <class-b>xxx.Destination</class-b>
-        <field>
-            <a>SourceName</a>
-            <b>DestinationName</b>
-        </field>
-    </mapping>
-
-【修正後】
-
-.. code-block:: xml
-
-    <mapping>
-        <class-a>xxx.Source</class-a>
-        <class-b>xxx.Destination</class-b>
-        <field type="one-way">
-            <a>SourceName</a>
-            <b>DestinationName</b>
-        </field>
-    </mapping>
-
-
-[Step X] JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Dozer 6.4.0から、JSR-310 Date and Time APIが提供する以下のクラスのマッピングがサポートされました。
-
-* ``java.time.LocalDate``
-* ``java.time.LocalTime``
-* ``java.time.LocalDateTime``
-* ``java.time.OffsetTime``
-* ``java.time.OffsetDateTime``
-* ``java.time.ZonedDateTime``
-
-上記のクラスをマッピングするために独自にカスタムコンバーターを作成していた場合、カスタムコンバーターが不要となります。
-
-なお、上記6クラス以外をマッピングする場合は、従来通りカスタムコンバーターを作成する必要があります。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
-
-* 上記のクラスをマッピングするために独自にカスタムコンバーターを作成していた場合
-
-**[修正方法]**
-
-開発ガイドラインの `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ で作成した
-カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
-
-削除後は、Dozer標準のマッピングで従来のカスタムコンバーターの仕様を代替できることを、テスト等実施してご確認ください。
-
-**[備考]**
-
-JSR-310の日付・時刻オブジェクトから文字列への変換において、マッピング定義XMLファイルの\ ``<date-format>``\で指定したフォーマットの妥当性チェックに、本来は\ ``java.time.format.DateTimeFormatter``\が使用されるはずが
-\ ``java.text.SimpleDateFormat``\が使用されているため、 `JSR-310で使用できるはずのパターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_ が確認されています。
-
-詳細は、開発ガイドラインの `文字列から日付・時刻オブジェクトへのマッピング <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#beanconverter-string-and-datetime>`_ のWarningを参照してください。
-
-
-[Step X] Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-5.4.1以前の開発ガイドラインでは `Collectionマッピング <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#collection>`_ のTodoにおいて、
-\ ``Collection<T>``\を使用したマッピングは失敗する旨が記載されていました。
-
-実際には、Dozer 5.5.1で\ ``Collection<T>``\を使用したマッピングに対応されたため、TERASOLUNAの5.0.0以降を利用している場合、マッピングが可能です。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
-
-* \ ``Collection<T>``\をDozerを利用せず手動でコピーしている場合
-
-**[修正方法]**
-
-Dozerを利用してマッピングを行うように修正します。
-
-修正後は、Dozer標準のマッピングで\ ``Collection<T>``\のマッピングができることを、テスト等実施してご確認ください。
-
-
-[Step X] Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されたことへの対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されました。
-
-Hibernate 5.2.10以前においては、Query(JPQL)に余分な閉じ括弧があった場合、それ以降が無視された不完全なQuery(JPQL)が実行されてしまうバグが存在しましたが、
-Hibernate 5.2.11で修正され、Query(JPQL)解釈時に例外がスローされるように改善されました。
-
-ガイドラインで紹介している方法では、
-
-* Queryメソッドで\ ``@Query``\アノテーションのvalue属性に指定したJPQL
-* カスタムメソッドで\ ``EntityManager#createQuery``\に指定したJPQL
-
-で発生することを確認しています。
-
-詳細は、HibernateのJIRA( `HHH-11942 <https://hibernate.atlassian.net/browse/HHH-11942>`_ )をご参照ください。
-
-**[手順が必要なケース]**
-
-余分な閉じ括弧を含む不正なQuery(JPQL)を記載していた場合。
-
-上記に当てはまる場合、バージョンアップに伴ってQuery(JPQL)解釈時に\ ``IllegalArgumentException``\が発生します。
-
-**[修正方法]**
-
-Query(JPQL)から余分な閉じ括弧を削除してください。
-
-併せて、移行前のバージョンでは不完全なQuery(JPQL)が実行されてしまっていたため、アプリケーションの挙動に問題がなかったか、影響調査を実施してください。
-
-
-[Step X] セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 30] セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Securityのセキュリティヘッダを書き込む\ ``HeaderWriterFilter``\において、
 Spring Security 4.2.4では、フィルタ実行時（リクエスト受付時）にセキュリティヘッダの書き込みを行っていましたが、
-Spring Security 5.1.2以降ではレスポンスのコミットまたはインクルード時にセキュリティヘッダの書き込みを行うよう変更されました。
+Spring Security 5.0.2以降ではレスポンスのコミットまたはインクルード時にセキュリティヘッダの書き込みを行うよう変更されました。
 これにより、Controller等の処理より後にセキュリティヘッダが書き込まれるようになりました。
 
 この変更により、「Spring Securityによって必ずCache-Controlヘッダが書き込まれることにより、Controller等で書き込んだ同ヘッダが有効にならない事象」が解決されました。
@@ -2894,6 +2267,632 @@ Spring Security 4.2.4の\ ``HeaderWriterFilter``\については、 \ `HeaderWri
 
 期待する動作となるかどうか、開発プロジェクトにおいて十分な動作検証を行ってください。
 
+
+[Step 31] Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Hibernate 5.2.12より関連EntityのLazy Loadにおけるロードタイミングが改善されました。
+この変更により、キー項目（\ ``@Id``\項目）にアクセスしたときは関連Entityがロードされず、キー項目以外にアクセスしたときのみロードされるようになりました。
+
+キー項目にアクセスすることで関連Entityのロードを行っている場合に、この変更の影響を受ける可能性があります。
+キー項目にアクセスしてもロードが行われないため、意図しないポイントで関連Entityのロードが行われることになります。
+EntityManagerの生存期間外で関連Entityのロードが行われた場合、\ ``org.hibernate.LazyInitializationException``\が発生しますので、ご注意ください。
+
+**[手順が必要なケース]**
+
+以下の条件をすべて満たす場合
+
+* データベースアクセスにJPAを利用している
+* 関連EntityのLazy Loadを利用している
+* キー項目（\ ``@Id``\項目）にアクセスすることで関連Entityのロードを行っている
+
+なお、関連エンティティのLazy Loadを利用しているかどうかの判断は開発ガイドラインの `IDを指定してEntityを1件取得 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#identity1>`_ のNote「関連Entityのロードタイミングについて」をご参照ください。
+
+また、キー項目（\ ``@Id``\項目）にアクセスすることで関連Entityのロードを行っている実装例を以下に記載します。
+
+以下の例では、Serviceクラスから主Entity（\ ``Reserve``\）を通して、関連Entity（\ ``Customer``\）の\ ``customerCode``\にアクセスしています。
+
+主Entity
+
+.. code-block:: java
+
+    @Entity
+    @Table(name = "reserve")
+    public class Reserve implements Serializable {
+        
+        // omitted getter and setter
+        @JoinColumn(name = "customer_code", referencedColumnName = "customer_code")
+        @ManyToOne(optional = false, fetch = FetchType.LAZY)
+        private Customer customer;
+    }
+
+関連Entity
+
+.. code-block:: java
+
+    @Entity
+    @Table(name = "customer")
+    public class Customer implements Serializable {
+        
+        // omitted getter and setter
+        @Id
+        @Column(name = "customer_code")
+        private String customerCode;
+        
+        @Column(name = "customer_name")
+        private String customerName;
+    }
+
+Service
+
+.. code-block:: java
+
+    // キー項目にアクセスしている例
+    reserve.getCustomer().getCustomerCode();
+
+
+**[修正方法]**
+
+関連Entityのロードを行っている箇所では、キー項目以外にアクセスするように修正します。
+例えば上記例では、\ ``customerCode``\ではなく\ ``customerName``\にアクセスするよう修正します。
+
+**[備考]**
+
+なお、併せてLazy Loadを行う関連Entityの引き継ぎについて、
+開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ にて
+新たにWarning「意図せぬLazyInitializationExceptionの発生を防止するために」が追加されました。
+
+\ `Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.4.2_ja.html#step-x-lazy-loadentity>`_\を参照して必要な対応を行ってください。
+
+
+[Step 32] PostgreSQLを使用する際にnowait句が付加されない不具合がHibernate 5.2.1より解消されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Hibernate 5.0では、PostgreSQLで\ ``nowait``\を使用するよう設定しても、発行するSQLに\ ``nowait``\句が付加されない場合がありました(`HHH-10797 <https://hibernate.atlassian.net/browse/HHH-10797>`_)。
+
+この不具合がHibernate 5.2.1で修正され発生しなくなりました。
+
+**[手順が必要なケース]**
+
+Hibernate 5.2.0以前とPostgreSQLを合わせて使用し、 `nowait` 句が付加されない不具合の対応を行っていた場合、必要に応じて修正を行ってください。
+
+**[修正内容]**
+
+\ `不具合の対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.3.0_ja#step-13-jpahibernate-orm%E3%81%8B%E3%82%89postgresql%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E9%9A%9B%E3%81%ABnowait%E5%8F%A5%E3%81%8C%E4%BB%98%E5%8A%A0%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E4%B8%8D%E5%85%B7%E5%90%88%E3%81%AE%E5%AF%BE%E5%BF%9C>`_\を削除してください。
+
+
+[Step 33] Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されたことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されました。
+
+Hibernate 5.2.10以前においては、Query(JPQL)に余分な閉じ括弧があった場合、それ以降が無視された不完全なQuery(JPQL)が実行されてしまうバグが存在しましたが、
+Hibernate 5.2.11で修正され、Query(JPQL)解釈時に例外がスローされるように改善されました。
+
+開発ガイドラインで紹介している方法では、
+
+* Queryメソッドで\ ``@Query``\アノテーションのvalue属性に指定したJPQL
+* カスタムメソッドで\ ``EntityManager#createQuery``\に指定したJPQL
+
+で発生することを確認しています。
+
+詳細は、HibernateのJIRA( `HHH-11942 <https://hibernate.atlassian.net/browse/HHH-11942>`_ )をご参照ください。
+
+**[手順が必要なケース]**
+
+余分な閉じ括弧を含む不正なQuery(JPQL)を記載していた場合。
+
+上記に当てはまる場合、バージョンアップに伴ってQuery(JPQL)解釈時に\ ``IllegalArgumentException``\が発生します。
+
+**[修正方法]**
+
+Query(JPQL)から余分な閉じ括弧を削除してください。
+
+併せて、移行前のバージョンでは不完全なQuery(JPQL)が実行されてしまっていたため、アプリケーションの挙動に問題がなかったか、影響調査を実施してください。
+
+
+[Step 34] 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+従来、Hibernate Validatorの独自アノテーションであった\ ``@Email``\、\ ``@NotBlank``\、\ ``@NotEmpty``\は、Bean Validation 2.0より標準で提供されるようになりました。
+これに伴い、Hibernate Validator 6.0より、Hibernate Validatorが提供する\ ``@Email``\、\ ``@NotBlank``\、\ ``@NotEmpty``\は非推奨となりました。
+引き続き使用することは出来ますが、Bean Validationで提供されるアノテーションを使用することを推奨します。
+
+**[手順が必要なケース]**
+
+Hibernate Validatorが提供する以下のいずれかのアノテーションを使用している場合は、次の修正を行うことを推奨します。
+
+* `org.hibernate.validator.constraints.Email`
+* `org.hibernate.validator.constraints.NotBlank`
+* `org.hibernate.validator.constraints.NotEmpty`
+
+**[修正方法]**
+
+Bean Validationで提供される標準のアノテーションに変更します。
+
+具体的には、アノテーションを利用しているJavaクラスのimport文（FormクラスやEntityクラス等）、及びメッセージ定義ファイルを修正します。
+
+以下にそれぞれの修正例を記載します。
+（Javaクラスの例では、Formクラスで利用している場合の例を記載しますが、その他のクラスで利用している場合も同様になります。）
+
+* Formクラス
+
+【修正前】
+
+.. code-block:: java
+
+    import org.hibernate.validator.constraints.Email;
+    import org.hibernate.validator.constraints.NotBlank;
+    import org.hibernate.validator.constraints.NotEmpty;
+
+    public class UserForm implements Serializable {
+
+        @Email
+        private String userMailAddress;
+
+        @NotBlank
+        private String userName;
+
+        @NotEmpty
+        private String userAddrese;
+
+        // ommited getter and setter
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    import javax.validation.constraints.Email;
+    import javax.validation.constraints.NotBlank;
+    import javax.validation.constraints.NotEmpty;
+
+    public class UserForm implements Serializable {
+
+        @Email
+        private String userMailAddress;
+
+        @NotBlank
+        private String userName;
+
+        @NotEmpty
+        private String userAddrese;
+
+        // ommited getter and setter
+    }
+
+* メッセージ定義ファイル
+
+ValidationMessages.propertiesを利用している場合、アノテーションのFQCNを修正してください。
+
+【修正前】
+
+.. code-block:: properties
+
+    ## omitted
+    org.hibernate.validator.constraints.Email.message       = not a well-formed email address
+    org.hibernate.validator.constraints.NotBlank.message    = may not be empty
+    org.hibernate.validator.constraints.NotEmpty.message    = may not be empty
+
+
+【修正後】
+
+.. code-block:: properties
+
+    ## omitted
+    javax.validation.constraints.Email.message              = not a well-formed email address
+    javax.validation.constraints.NotBlank.message           = may not be empty
+    javax.validation.constraints.NotEmpty.message           = may not be empty
+
+.. note::
+
+    Hibernate Validator 6.xでは、いくつかのアノテーションのデフォルトメッセージも変更されています。
+    アプリケーションのValidationMessages.propertiesにメッセージを定義していない場合（Hibernate Validatorが用意するデフォルトメッセージを利用している場合）、出力されるメッセージが変更されます。
+    テストコードでメッセージをアサートしている場合などは、必要に応じて修正を行ってください。
+    Hibernate Validator 6.xで用意されるデフォルトメッセージは、開発ガイドラインの `Hibernate Validatorが用意するデフォルトメッセージ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-default-message-in-hibernate-validator>`_ をご参照ください。
+
+
+[Step 35] Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1以前でサポートしていたBean Validation 1.1(Hibernate Validator 5.x)では、コレクション内の値に対して入力チェックを行うためには、
+5.4.1の開発ガイドラインの `コレクション内の値をBean Validationのアノテーションを使用してチェックする方法 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-for-parameter-object-in-collection-corresponding-annotation>`_ のように、
+独自アノテーションやラッパークラスを作成する必要がありました。
+
+5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List<@NotNull String>``\のように、コレクション内の各値に対してBean ValidationやHibernate Validatorのアノテーションを付与し、チェックすることが可能になりました。
+
+共通ライブラリで提供されるアノテーションも、同様にコレクション内の各値に付与してチェックすることが可能になりました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* 5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ に基づく入力チェックを行っている場合
+* 5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ に基づく入力チェックを行っている場合
+
+**[修正方法：Java SE 8とHibernate Validator 5.2+による実装に基づく入力チェックを行っている場合]**
+
+5.4.1の開発ガイドラインの `Java SE 8とHibernate Validator 5.2+による実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-se-8hibernate-validator-5-2>`_ で紹介しているような「\ ``TYPE_USE``\」を使用し、型指定部分に付加できるアノテーションを削除し、Bean Validation 2.0に準拠したアノテーションを利用します。
+以下では、5.4.1の開発ガイドラインで紹介している、共通ライブラリが提供している\ ``@ExistInCodeList``\をラップし、型指定部分に付加できる\ ``@ExistInCodeListForTypeArgument``\を実装している場合の修正例を記載します。
+
+【修正前】
+
+利用箇所
+
+.. code-block:: java
+
+    import javax.validation.Valid;
+
+    import com.example.common.validation.ExistInCodeListForTypeArgument;
+
+    public class SampleForm {
+
+        @Valid
+        private List<@ExistInCodeListForTypeArgument(codeListId = "CL_ROLE") String> roles;
+        // ommited
+
+    }
+
+【修正後】
+
+* \ ``@ExistInCodeListForTypeArgument``\を削除します。
+
+利用箇所
+
+* \ ``List``\内の要素値に対する入力チェックを有効にするために付与していた、\ ``javax.validation.Valid``\アノテーションを削除します。
+* 型指定部分には、\ ``@ExistInCodeListForTypeArgument``\の代わりに\ ``@ExistInCodeList``\を付与します。
+
+.. code-block:: java
+
+    import org.terasoluna.gfw.common.codelist.ExistInCodeList;
+
+    public class SampleForm {
+
+        private List<@ExistInCodeList(codeListId = "CL_ROLE") String> roles;
+        // ommited
+
+    }
+
+本ガイドで紹介している以外のアノテーションであっても、\ ``@Target``\に\ ``TYPE_USE``\が指定されているアノテーションについては、本ガイドの修正後と同様に実装することが可能となります。
+
+**[修正方法：Java Beanを使ったStringのラッパークラスによる実装に基づく入力チェックを行っている場合]**
+
+5.4.1の開発ガイドラインの `Java Beanを使ったStringのラッパークラスによる実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#java-beanstring>`_ で紹介しているネストしたBean及びFormatterを削除し、
+5.5.1の開発ガイドラインの `コレクション内の値のチェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#id8>`_ のように実装し直してください。
+
+
+[Step 36] Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1以前でサポートしていたBean Validation 1.1(Hibernate Validator 5.x)では、一つのフィールドに同じアノテーションを複数するためには、
+5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ のコード例のように、\ ``List``\で囲う必要がありました。
+
+5.5.1でサポートするBean Validation 2.0(Hibernate Validator 6.x)より、Bean Validation 2.0の標準仕様として、\ ``List``\で囲うことなく複数指定できるようになりました。
+
+共通ライブラリで提供されるアノテーションも、同様に\ ``List``\で囲うことなく複数指定することが可能になりました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* 5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ のコード例のように、一つのフィールドに同じアノテーションを複数するために\ ``List``\で囲んでいる場合
+
+**[修正方法]**
+
+5.4.1の開発ガイドラインの `バリデーションのグループ化 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validationgroupvalidation>`_ で紹介している\ ``UserForm``\クラスの修正例を記載します。
+
+【修正前】
+
+.. code-block:: java
+
+    public class UserForm implements Serializable {
+
+        @NotNull
+        @Min.List({
+                @Min(value = 18, groups = Chinese.class),
+                @Min(value = 20, groups = Japanese.class),
+                @Min(value = 21, groups = Singaporean.class)
+                })
+        @Max(200)
+        private Integer age;
+
+        // ommited
+
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    public class UserForm implements Serializable {
+
+        @NotNull
+        @Min(value = 18, groups = Chinese.class)
+        @Min(value = 20, groups = Japanese.class)
+        @Min(value = 21, groups = Singaporean.class)
+        @Max(200)
+        private Integer age;
+
+        // ommited
+
+    }
+
+本ガイドで紹介している以外のアノテーションであっても、アノテーションに\ ``Repeatable``\が付与されたアノテーションについては、本ガイドの修正後と同様に実装することが可能となります。
+
+
+[Step 37] Dozerバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+サポートするDozerのバージョンが5.5.1から6.4.1にバージョンアップしました。
+
+バージョンアップに伴い、ソースコード全体に影響する以下の変更が加わりました。
+
+* ライブラリ名称に関わる変更
+    - DozerのアーティファクトIDの変更
+    - DozerおよびDozer SpringのグループIDの変更
+* Dozerを利用するソースコードに関わる変更
+    - DozerおよびDozer Springのベースパッケージ名の変更
+    - マッピング定義XMLファイルのXMLスキーマを取得するURLの変更
+
+上記のうち、ライブラリ名称に関わる変更は共通ライブラリで対応されており、利用する側での対応は不要です。
+Dozerを利用するソースコードに関わる変更に対する対応を行っていただく必要があります。
+
+なお、より理解を深めるためには、\ `DozerのGitHubで公開されているマイグレーションページ <https://github.com/DozerMapper/dozer/tree/6.4.1/docs/asciidoc/migration>`_\を合わせて参照してください。
+
+DozerおよびDozer Springのパッケージ名の変更に伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Dozer 5.5.1からDozer 6.4.1の間で、Dozer及びDozer Springのベースパッケージ名が
+\ ``com.github.dozermapper``\に変更され、Dozerのパッケージ名にはコアライブラリであることを明示する\ ``core``\が付与されました。
+
+結果、以下のように整理されました。
+
+* Dozer
+
+\ ``org.dozer``\　⇒　\ ``com.github.dozermapper.core``\ 
+
+* Dozer Spring
+
+\ ``org.dozer.spring``\　⇒　\ ``com.github.dozermapper.spring``\ 
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+**Bean定義ファイル**
+
+\ ``DozerBeanMapperFactoryBean``\のパッケージ名を変更します。
+ブランクプロジェクトであれば、\ ``applicationContext.xml``\を以下のように修正します。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="beanMapper" class="org.dozer.spring.DozerBeanMapperFactoryBean"> <!-- ### 修正箇所 ### -->
+        <property name="mappingFiles"
+            value="classpath*:/META-INF/dozer/**/*-mapping.xml" />
+    </bean>
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="beanMapper" class="com.github.dozermapper.spring.DozerBeanMapperFactoryBean"> <!-- ### 修正箇所 ### -->
+        <property name="mappingFiles"
+            value="classpath*:/META-INF/dozer/**/*-mapping.xml" />
+    </bean>
+
+**Javaファイル（Controllerなど）**
+
+以下のように、変更後のパッケージ名のクラスを利用するように修正してください。
+例として、\ ``Mapper``\を利用している場合を記載します。
+
+【修正前】
+
+.. code-block:: java
+
+    import org.dozer.Mapper;
+
+【修正後】
+
+.. code-block:: java
+
+    import com.github.dozermapper.core.Mapper;
+
+上記は\ ``Mapper``\を利用している場合の例になりますが、
+例えば\ ``DozerConverter``\を拡張したカスタムコンバーターを作成している場合などでは、\ ``Mapper``\を利用している箇所以外も
+同様にパッケージ名を修正する対応が必要になります。
+
+
+マッピング定義XMLファイルのXMLスキーマURLに伴う対応
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Dozer 6.1.0から、マッピング定義XMLファイルのXMLスキーマURLが変更されました。
+
+**[手順が必要なケース]**
+
+マッピング定義XMLファイル(``src/main/resources/META-INF/dozer/(任意の値)-mapping.xml``)を作成している場合、この手順の適用は必須です。
+
+**[修正方法]**
+
+DozerのXMLスキーマURLを以下のように修正してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <!-- ### 修正箇所 ここから ### -->
+    <mappings xmlns="http://dozer.sourceforge.net"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://dozer.sourceforge.net http://dozer.sourceforge.net/schema/beanmapping.xsd">
+    <!-- ### 修正箇所 ここまで ### -->
+    <!-- omitted -->
+
+【修正後】
+
+.. code-block:: xml
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <!-- ### 修正箇所 ここから ### -->
+    <mappings xmlns="http://dozermapper.github.io/schema/bean-mapping"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://dozermapper.github.io/schema/bean-mapping https://dozermapper.github.io/schema/bean-mapping.xsd">
+    <!-- ### 修正箇所 ここまで ### -->
+    <!-- omitted -->
+
+
+[Step 38] マッピング定義XMLファイルの解析にJAXBが使われるようになったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dozer 6.3.0から、マッピング定義XMLファイルの解析にJAXBが使われるようになりました。
+
+これにより、既存のマッピング定義XMLファイルの一部の記述がJAXBでは正常に処理されず、不具合が発生する可能性があります。
+
+例として、Dozer 6.2.0以前では無視されていたマッピング定義XMLファイルのコンテンツ（タグ内の値）の前後に存在する改行コードが、
+Dozer 6.3.0以降では値として読み取られるようになった事象を確認しています。
+
+この事象を回避する方法を以下に示します。
+
+**[修正方法]**
+
+タグ内の不要な改行を削除します。
+
+【修正前】
+
+.. code-block:: xml
+
+    <copy-by-reference>
+        org.terasoluna.tourreservation.domain.model.*
+    </copy-by-reference>
+
+【修正後】
+
+.. code-block:: xml
+
+    <copy-by-reference>org.terasoluna.tourreservation.domain.model.*</copy-by-reference>
+
+**[備考]**
+
+Java 11を利用する場合、JAXBを利用するための設定が必要となります。開発ガイドラインの `JAXBの削除 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Appendix/Java11Changes.html#jaxb>`_ を合わせて参照してください。
+
+
+[Step 39] 単方向マッピングのバグが修正されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dozer 6.1.0以前では、同名フィールドは\ ``<mapping>``\タグの\ ``type``\属性に\ ``one-way``\を付与しても正常に単方向マッピングとならず、逆方向でもマッピングされるバグが存在します。
+TERASOLUNA Server Framework for Java 5.4.X以前はDozer 6.1.0以前のバージョンを使用しているため、バグの影響を受けていました。
+
+具体的には、\ ``<mapping>``\タグの\ ``type``\属性に\ ``one-way``\を付与した場合、フィールドが別名であれば正常に単方向マッピングとなりますが、それ以外の項目は双方向マッピングされていました。
+
+詳細は、開発ガイドラインの `単方向・双方向マッピング <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#id5>`_ の
+Note「Dozer 6.1.0以前のバージョンに存在する単方向マッピングのバグについて」を参照してください。
+
+**[手順が必要なケース]**
+
+以下の条件をすべて満たす場合、本バグ修正の影響がないことを確認してください。
+
+* 単方向マッピングを利用している
+* 同名フィールドをマッピングしている
+
+上記に当てはまる場合、本来実現したい動作が以下のどちらに当てはまるかを確認してください。
+
+* 全てのフィールドを単方向マッピングにしたい
+* 異名フィールドのみ単方向マッピングにしたい（Dozer 6.1.0以前と同様の動作を実現したい）
+
+前者の場合、修正は不要です。
+後者の場合、以下のように修正してください。
+
+**[修正方法]**
+
+\ ``<mapping>``\タグの\ ``type``\属性から\ ``one-way``\を削除し、
+単方向マッピングにしたいフィールドの\ ``<field>``\タグの\ ``type``\属性に\ ``one-way``\を付与してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <mapping type="one-way">
+        <class-a>xxx.Source</class-a>
+        <class-b>xxx.Destination</class-b>
+        <field>
+            <a>SourceName</a>
+            <b>DestinationName</b>
+        </field>
+    </mapping>
+
+【修正後】
+
+.. code-block:: xml
+
+    <mapping>
+        <class-a>xxx.Source</class-a>
+        <class-b>xxx.Destination</class-b>
+        <field type="one-way">
+            <a>SourceName</a>
+            <b>DestinationName</b>
+        </field>
+    </mapping>
+
+
+[Step 40] JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dozer 6.4.0から、JSR-310 Date and Time APIが提供する以下のクラスのマッピングがサポートされました。
+
+* ``java.time.LocalDate``
+* ``java.time.LocalTime``
+* ``java.time.LocalDateTime``
+* ``java.time.OffsetTime``
+* ``java.time.OffsetDateTime``
+* ``java.time.ZonedDateTime``
+
+上記のクラスをマッピングするために独自にカスタムコンバーターを作成していた場合、カスタムコンバーターが不要となります。
+
+なお、上記6クラス以外をマッピングする場合は、従来通りカスタムコンバーターを作成する必要があります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* 上記のクラスをマッピングするために独自にカスタムコンバーターを作成していた場合
+
+**[修正方法]**
+
+開発ガイドラインの `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ で作成した
+カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
+
+削除後は、Dozer標準のマッピングで従来のカスタムコンバーターの仕様を代替できることを、テスト等実施してご確認ください。
+
+**[備考]**
+
+JSR-310の日付・時刻オブジェクトから文字列への変換において、マッピング定義XMLファイルの\ ``<date-format>``\で指定したフォーマットの妥当性チェックに、本来は\ ``java.time.format.DateTimeFormatter``\が使用されるはずが
+\ ``java.text.SimpleDateFormat``\が使用されているため、 `JSR-310で使用できるはずのパターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_ が確認されています。
+
+詳細は、開発ガイドラインの `文字列から日付・時刻オブジェクトへのマッピング <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#beanconverter-string-and-datetime>`_ のWarningを参照してください。
+
+
+[Step 41] Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1以前の開発ガイドラインでは `Collectionマッピング <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#collection>`_ のTodoにおいて、
+\ ``Collection<T>``\を使用したマッピングは失敗する旨が記載されていました。
+
+実際には、Dozer 5.5.1で\ ``Collection<T>``\を使用したマッピングに対応されたため、TERASOLUNA Server Framework for Java 5.0.0以降を利用している場合、マッピングが可能です。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* \ ``Collection<T>``\をDozerを利用せず手動でコピーしている場合
+
+**[修正方法]**
+
+Dozerを利用してマッピングを行うように修正します。
+
+修正後は、Dozer標準のマッピングで\ ``Collection<T>``\のマッピングができることを、テスト等実施してご確認ください。
 
 
 5.5.1用のAppendix
