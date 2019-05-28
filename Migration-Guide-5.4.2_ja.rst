@@ -87,7 +87,8 @@ MyBatisを3.4.6へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.2から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
-
+* [\ `single#396 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/396>`_\ ]
+  [\ `multi#445 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/445>`_\ ] Update JDBC driver
 
 5.4.1から5.4.2への移行手順
 --------------------------------------------------------------------------------
@@ -189,6 +190,11 @@ MyBatisを3.4.6へ更新
       - **Required**
       - **Required**
       - **Required**
+    * - .
+      - JDBCドライバーのバージョンの変更
+      - **Optional**
+      - **Optional**
+      - **Optional**
     * - .
       - JMSに関連するBean定義の記載ファイル変更に伴う修正
       - **Optional**
@@ -872,6 +878,39 @@ Formオブジェクトの `String` 型フィールドを適切な型に変更し
 
     </mvc:interceptors>
 
+
+[Step X] JDBCドライバーのバージョンの変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ブランクプロジェクトのpomファイルで、 `PostgreSQL JDBC Driver` のバージョン定義を更新しました。
+
+PostgreSQLのJDBCドライバーは上位互換性が保障されているため、最新バージョンを使用することを推奨します。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
+
+* PostgreSQL 8.2以降のバージョンを使用している。
+
+**[修正方法]**
+
+pom.xmlのプロパティを修正してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <properties>
+        <!-- omitted -->
+        <postgresql.version>42.2.5.jre7</postgresql.version> <!-- ### 修正箇所 ### -->
+        <!-- omitted -->
+    </properties>
+
+
+\ ``postgresql.version``\プロパティに指定する値は、動作環境のJavaバージョンにより異なります。
+
+* Java SE 8：\ ``42.2.5``\
+* Java SE 7：\ ``42.2.5.jre7``\
 
 [Step X] JMSに関連するBean定義の記載ファイル変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
