@@ -234,6 +234,11 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
     * - .
+      - 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
       - Apache POIバージョンアップに伴う対応
       - **Required by case**
       - **Required by case**
@@ -1124,6 +1129,53 @@ Spring Framework 4までクエリ文字として使用できていた"\ ``+``\"�
 \ ``UriComponentsBuilder``\ では、クエリパラメータに含まれる\ ``unreserved``\文字以外をエンコーディングする機能を提供しています。
 この機能を用いる事でクエリパラメータに含まれる "\ ``+``\" のエンコーディングは可能です。
 
+
+[Step X] 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1の共通ライブラリでは、バグにより不要な\ ``commons-logging``\への依存関係を持っていました。
+
+このバグは、Spring IO PlatformからSpring FrameworkおよびSpring Securityを独自にバージョンアップしていたことが原因で発生していましたが、
+5.5.1では、これらのライブラリはspring-boot-dependenciesに準拠するようになったため発生しなくなりました。
+
+**[手順が必要なケース]**
+
+この手順は任意ですが、以下のケースに一致する場合は、次の修正を適用することを推奨します。
+
+* \ ``commons-logging``\の除外設定を行っている。
+
+**[修正方法]**
+
+以下の実装例を参考に、不要となった\ ``commons-logging``\の除外設定を削除してください。
+
+* \ ``pom.xml``\の定義例
+
+.. code-block:: xml
+
+    <dependencyManagement>
+      <dependencies>
+        <!-- ### 削除箇所 開始 ### -->
+        <dependency>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-core</artifactId>
+          <exclusions>
+            <exclusion>
+              <groupId>commons-logging</groupId>
+              <artifactId>commons-logging</artifactId>
+            </exclusion>
+          </exclusions>
+        </dependency>
+        <!-- ### 削除箇所 終了 ### -->
+
+        <!-- omitted -->
+
+      </dependencies>
+    </dependencyManagement>
+
+**[備考]**
+
+\ ``commons-logging``\の除外設定を行っておらず、当該APIを誤って使用していた場合は、バージョンアップによりコンパイルエラーとなります。
+この場合、\ ``commons-logging``\から\ ``SLF4J``\のAPIに置き換えることをご検討ください。
 
 [Step X] Apache POIバージョンアップに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
