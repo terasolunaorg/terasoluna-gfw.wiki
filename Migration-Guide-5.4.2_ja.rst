@@ -69,9 +69,17 @@ MyBatisを3.4.6へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.2から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
+* [\ `#11 <https://github.com/terasolunaorg/terasoluna-gfw/issues/11>`_\] SimpleI18nCodeList is not reloadble
+
+* [\ `#877 <https://github.com/terasolunaorg/terasoluna-gfw/issues/877>`_\ ] @ExistInCodeList support Number for NumberRangeCodeList
+
 * [\ `#761 <https://github.com/terasolunaorg/terasoluna-gfw/issues/761>`_\ ] Suggest to add constraint annotation that validate a byte size range
 
 * [\ `#736 <https://github.com/terasolunaorg/terasoluna-gfw/issues/736>`_\ ] Fix inappropriate dependency on terasoluna-gfw-jodatime
+
+5.4.2から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
+
+* [\ `#809 <https://github.com/terasolunaorg/terasoluna-gfw/issues/809>`_\ ] JdbcCodeList improperly updates the code list map already registered in request
 
 .. _migration_overview_5.4.2_blank:
 
@@ -129,10 +137,25 @@ MyBatisを3.4.6へ更新
       - **Required by case**
       - **Required by case**
     * - .
+      - `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
       - TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - .
+      - `@ExistInCodeList` で `Number` 型をサポートするよう改善
+      - **Optional**
+      - **Optional**
+      - **Optional**
     * - .
       - 独自カスタマイズした `CodeList` の定義方法の修正
       - **Optional**
@@ -383,6 +406,81 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project使用時のライブラリ更新>`_ を参照してください。
 
 
+[Step X] `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`ReloadableCodeList` （ `JdbcCodeList` 等）の `asMap` メソッドにより `Map` として取得されるコードリストがイミュータブルに変更されました。
+
+従来の `ReloadableCodeList` では、コードリストを取得した後に `refresh` メソッドでコードリストがリロードされると、
+既に `asMap` メソッドで取得された `Map` の中身も更新される（イミュータブルでない）という問題がありました。
+このため例えば、Controllerで `Map` キーの存在チェックを行った後、実際にキーを指定して値を取得しようとすると `null` が得られるようなケースが発生し得ました。
+
+この変更に伴い、 `CodeListInterceptor` がリクエストスコープにコードリストを登録するタイミングが、Controllerの処理実行前（ `preHandle` メソッド）から処理実行後（ `postHandle` メソッド）に変更されました。
+なお、 `postHandle` メソッドはControllerの処理で例外がスローされた場合は実行されない点にご注意ください。（Controllerの処理でTry-Catchされた場合は除きます。）
+
+**今回の改善により、従来の実装では期待通りにコードリストを取得できなくなる場合があります。**
+
+**[手順が必要なケース１]**
+
+`CodeListInterceptor` がリクエストスコープに登録したコードリストをControllerで取得している場合。
+
+**[修正方法]**
+
+Controllerの処理実行時はリクエストスコープからコードリストを取得することができなくなります。
+ControllerにコードリストBeanをインジェクションし、 `asMap` メソッドによりコードリストを取得してください。
+
+【修正前】※コード例は一例です。
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(HttpServletRequest request) {
+
+        Map<String, String> codeListMap = request.getAttribute("CL_SAMPLE");
+
+        // ommited logics
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @Inject
+    @Named("CL_SAMPLE")
+    CodeList codeList;
+
+    @RequestMapping
+    public String handle() {
+
+        Map<String, String> codeListMap = codeList.asMap();
+
+        // ommited logics
+    }
+
+
+**[手順が必要なケース２]**
+
+Controllerの処理で例外がスローされた場合に遷移する画面でコードリストを利用している場合。（Controllerの処理でTry-Catchされた場合は除きます。）
+
+**[修正方法]**
+
+Controllerの処理で例外がスローされた場合はリクエストスコープからコードリストを取得することができなくなります。
+JSPでコードリストBeanを参照し、 `asMap` メソッドによりコードリストを取得してください。
+
+【修正前】
+
+.. code-block:: jsp
+
+    <form:select items="${statuses}" path="orderStatus" />
+
+【修正後】
+
+.. code-block:: jsp
+
+    <spring:eval var="statuses" expression="@CL_ORDERSTATUS.asMap()"/>
+    <form:select items="${statuses}" path="orderStatus" />
+
+
 [Step X] TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -453,6 +551,126 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         </mvc:interceptor>
         <!-- omitted -->
     </mvc:interceptors>
+
+
+[Step X] `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加いたしました。
+
+`SimpleReloadableI18nCodeList` は国際化に対応した `SimpleI18nCodeList` をリロード可能としたものになります。
+`JdbcCodeList` を内包する `SimpleI18nCodeList` を利用している場合は `SimpleReloadableI18nCodeList` に変更することで、
+アプリケーションを再起動することなくコードリストのリロードが可能となります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。`JdbcCodeList` を内包する `SimpleI18nCodeList` を利用している場合は、必要に応じて次の修正を行ってください。
+
+**[修正方法]**
+
+Bean定義ファイルのクラス名 `SimpleI18nCodeList` を `SimpleReloadableI18nCodeList` に変更します。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
+                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
+            </util:map>
+        </property>
+    </bean>
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleReloadableI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
+                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
+            </util:map>
+        </property>
+    </bean>
+
+コードリストの更新方法については、開発ガイドラインの\ `コードリストをリロードする場合 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelisttaskscheduler>`_\を参照してください。
+
+
+[Step X] `@ExistInCodeList` で `Number` 型をサポートするよう改善
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+入力された値がコードリストに定義されていることを検証する `@ExistInCodeList` で、`Number` 型（ `Integer` 型や `Long` 型など）のフィールドを検証できるよう改善されました。
+
+従来の `@ExistInCodeList` では検証可能な型が `Character` 型および `CharSequence` 型のみであったため、
+数値の入力を受け付けるFormオブジェクトのフィールドであっても `String` 型とせざるを得ない場合がありましたが、
+今回の改善により適切な型のフィールドを定義することが可能となります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 従来の `@ExistInCodeList` で検証するために、数値の入力を受け付けるFormオブジェクトのフィールドを `String` 型等にしている場合。
+
+**[修正方法]**
+
+Formオブジェクトの `String` 型フィールドを適切な型に変更し、必要に応じて `String` 型から適切な型への変換ロジックを削除します。
+
+【修正前】
+
+* Formオブジェクト
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ExistInCodeList(codeListId = "CL_MONTH")
+        private String month;
+
+        // ommited getter and setter
+    }
+
+* Controller
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(@Valid SampleForm form, BindingResult result) {
+
+        Integer month = Integer.valueOf(form.getMonth());
+
+        // ommited logics
+    }
+
+【修正後】
+
+* Formオブジェクト
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ExistInCodeList(codeListId = "CL_MONTH")
+        private Integer month;
+
+        // ommited getter and setter
+    }
+
+* Controller
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(@Valid SampleForm form, BindingResult result) {
+
+        Integer month = form.getMonth();
+
+        // ommited logics
+    }
 
 
 [Step X] 独自カスタマイズした `CodeList` の定義方法の修正
