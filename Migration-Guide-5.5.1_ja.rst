@@ -239,6 +239,11 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
     * - .
+      - Guavaのバージョンアップに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
       - 独自カスタマイズした `CodeList` の定義方法の修正
       - **Optional**
       - **Optional**
@@ -1135,6 +1140,38 @@ Apache POIを利用し、かつ、3.17で削除されたAPIを利用している
 
 代替APIを利用するように修正してください。
 修正方法は、Apache POI 3.16-beta2の `Deprecated List (POI API Documentation) <https://jar-download.com/javaDoc/org.apache.poi/poi/3.16-beta2/deprecated-list.html>`_ をご参照ください。
+
+
+[Step X] Guavaのバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+共通ライブラリが管理するGuavaのバージョンが20.0から27.0.1-jreになりました。
+
+アプリケーションで利用しているライブラリがGuavaに依存しており、27.0.1-jreでは正常に動作しない場合、
+pom.xmlで\ ``guava.version``\プロパティを定義することで、任意のバージョンを指定して利用することが可能です。
+
+例として、Selenium 3.0.1を利用する場合、一部のメソッドについてGuava 27.0.1-jreでは正常に動作せず、20.0で正常に動作することを確認しています。
+これは、古いブラウザでE2Eテストを実施しており、Seleniumをspring-boot-dependenciesで管理する3.14.0にアップグレードできない場合の一例になります。
+
+ただし、spring-boot-dependencies及び、共通ライブラリで管理されていないバージョンを利用する場合はアプリケーションの動作に影響がないことを、開発プロジェクトにて十分に動作検証を行ってください。
+
+**[手順が必要なケース]**
+
+* 利用しているライブラリがGuava 27.0.1-jreでは正常に動作しない場合。
+
+**[修正方法]**
+
+pom.xmlに\ ``guava.version``\プロパティを追加し、使用するバージョンを指定してください。
+
+* pom.xmlの定義例
+
+.. code-block:: xml
+
+    <properties>
+        <!-- omitted -->
+        <guava.version>20.0</guava.version> <!-- ### 追加箇所 ### -->
+        <!-- omitted -->
+    </properties>
 
 
 [Step X] 独自カスタマイズした `CodeList` の定義方法の修正
