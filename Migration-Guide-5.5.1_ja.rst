@@ -209,16 +209,6 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
     * - .
-      - Spring Framework 5でのクエリ文字のエンコーディングの仕様変更に伴う `f:query()` と `f:u()` の変更
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - .
-      - `@ExistInCodeList` で `Number` 型をサポートするよう改善
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - .
       - `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
       - **Required by case**
       - **Required by case**
@@ -243,6 +233,16 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - .
+      - `@ExistInCodeList` で `Number` 型をサポートするよう改善
+      - **Optional**
+      - **Optional**
+      - **Optional**
     * - .
       - 独自カスタマイズした `CodeList` の定義方法の修正
       - **Optional**
@@ -841,125 +841,6 @@ Bean定義については上記の「JVMインスタンスのデフォルトロ�
 `LocaleResolver` のデフォルトロケールについては、開発ガイドラインの\ `国際化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Internationalization.html>`_\を参照してください。
 
 
-[Step X] `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-`terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加いたしました。
-
-`SimpleReloadableI18nCodeList` は国際化に対応した `SimpleI18nCodeList` をリロード可能としたものになります。
-`JdbcCodeList` を内包する `SimpleI18nCodeList` を利用している場合は `SimpleReloadableI18nCodeList` に変更することで、
-アプリケーションを再起動することなくコードリストのリロードが可能となります。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。`JdbcCodeList` を内包する `SimpleI18nCodeList` を利用している場合は、必要に応じて次の修正を行ってください。
-
-**[修正方法]**
-
-Bean定義ファイルのクラス名 `SimpleI18nCodeList` を `SimpleReloadableI18nCodeList` に変更します。
-
-【修正前】
-
-.. code-block:: xml
-
-    <bean id="CL_I18N_PRICE"
-        class="org.terasoluna.gfw.common.codelist.i18n.SimpleI18nCodeList">
-        <property name="rowsByCodeList">
-            <util:map>
-                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
-                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
-            </util:map>
-        </property>
-    </bean>
-
-【修正後】
-
-.. code-block:: xml
-
-    <bean id="CL_I18N_PRICE"
-        class="org.terasoluna.gfw.common.codelist.i18n.SimpleReloadableI18nCodeList">
-        <property name="rowsByCodeList">
-            <util:map>
-                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
-                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
-            </util:map>
-        </property>
-    </bean>
-
-コードリストの更新方法については、開発ガイドラインの\ `コードリストをリロードする場合 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelisttaskscheduler>`_\を参照してください。
-
-[Step X] `@ExistInCodeList` で `Number` 型をサポートするよう改善
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-入力された値がコードリストに定義されていることを検証する `@ExistInCodeList` で、`Number` 型（ `Integer` 型や `Long` 型など）のフィールドを検証できるよう改善されました。
-
-従来の `@ExistInCodeList` では検証可能な型が `Character` 型および `CharSequence` 型のみであったため、
-数値の入力を受け付けるFormオブジェクトのフィールドであっても `String` 型とせざるを得ない場合がありましたが、
-今回の改善により適切な型のフィールドを定義することが可能となります。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
-
-* 従来の `@ExistInCodeList` で検証するために、数値の入力を受け付けるFormオブジェクトのフィールドを `String` 型等にしている場合。
-
-**[修正方法]**
-
-Formオブジェクトの `String` 型フィールドを適切な型に変更し、必要に応じて `String` 型から適切な型への変換ロジックを削除します。
-
-【修正前】
-
-* Formオブジェクト
-
-.. code-block:: java
-
-    public class SampleForm {
-
-        @ExistInCodeList(codeListId = "CL_MONTH")
-        private String month;
-
-        // ommited getter and setter
-    }
-
-* Controller
-
-.. code-block:: java
-
-    @RequestMapping
-    public String handle(@Valid SampleForm form, BindingResult result) {
-
-        Integer month = Integer.valueOf(form.getMonth());
-
-        // ommited logics
-    }
-
-【修正後】
-
-* Formオブジェクト
-
-.. code-block:: java
-
-    public class SampleForm {
-
-        @ExistInCodeList(codeListId = "CL_MONTH")
-        private Integer month;
-
-        // ommited getter and setter
-    }
-
-* Controller
-
-.. code-block:: java
-
-    @RequestMapping
-    public String handle(@Valid SampleForm form, BindingResult result) {
-
-        Integer month = form.getMonth();
-
-        // ommited logics
-    }
-
-
 [Step X] `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1172,6 +1053,126 @@ pom.xmlに\ ``guava.version``\プロパティを追加し、使用するバー�
         <guava.version>20.0</guava.version> <!-- ### 追加箇所 ### -->
         <!-- omitted -->
     </properties>
+
+
+[Step X] `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加いたしました。
+
+`SimpleReloadableI18nCodeList` は国際化に対応した `SimpleI18nCodeList` をリロード可能としたものになります。
+`JdbcCodeList` を内包する `SimpleI18nCodeList` を利用している場合は `SimpleReloadableI18nCodeList` に変更することで、
+アプリケーションを再起動することなくコードリストのリロードが可能となります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。`JdbcCodeList` を内包する `SimpleI18nCodeList` を利用している場合は、必要に応じて次の修正を行ってください。
+
+**[修正方法]**
+
+Bean定義ファイルのクラス名 `SimpleI18nCodeList` を `SimpleReloadableI18nCodeList` に変更します。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
+                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
+            </util:map>
+        </property>
+    </bean>
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleReloadableI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
+                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
+            </util:map>
+        </property>
+    </bean>
+
+コードリストの更新方法については、開発ガイドラインの\ `コードリストをリロードする場合 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelisttaskscheduler>`_\を参照してください。
+
+
+[Step X] `@ExistInCodeList` で `Number` 型をサポートするよう改善
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+入力された値がコードリストに定義されていることを検証する `@ExistInCodeList` で、`Number` 型（ `Integer` 型や `Long` 型など）のフィールドを検証できるよう改善されました。
+
+従来の `@ExistInCodeList` では検証可能な型が `Character` 型および `CharSequence` 型のみであったため、
+数値の入力を受け付けるFormオブジェクトのフィールドであっても `String` 型とせざるを得ない場合がありましたが、
+今回の改善により適切な型のフィールドを定義することが可能となります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 従来の `@ExistInCodeList` で検証するために、数値の入力を受け付けるFormオブジェクトのフィールドを `String` 型等にしている場合。
+
+**[修正方法]**
+
+Formオブジェクトの `String` 型フィールドを適切な型に変更し、必要に応じて `String` 型から適切な型への変換ロジックを削除します。
+
+【修正前】
+
+* Formオブジェクト
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ExistInCodeList(codeListId = "CL_MONTH")
+        private String month;
+
+        // ommited getter and setter
+    }
+
+* Controller
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(@Valid SampleForm form, BindingResult result) {
+
+        Integer month = Integer.valueOf(form.getMonth());
+
+        // ommited logics
+    }
+
+【修正後】
+
+* Formオブジェクト
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ExistInCodeList(codeListId = "CL_MONTH")
+        private Integer month;
+
+        // ommited getter and setter
+    }
+
+* Controller
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(@Valid SampleForm form, BindingResult result) {
+
+        Integer month = form.getMonth();
+
+        // ommited logics
+    }
 
 
 [Step X] 独自カスタマイズした `CodeList` の定義方法の修正
