@@ -841,9 +841,6 @@ PostgreSQLのJDBCドライバーは上位互換性が保障されているため
 
 **[修正方法]**
 
-JDK 8を使用する場合は、5.4.1から5.5.1への移行ガイドの\ `JDBCドライバーのバージョンの変更 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.5.1_ja.html#step-x-jdbc>`_\を参照してください。
-JDK 7を使用する場合は以下の修正を行ってください。
-
 pom.xmlのプロパティを修正してください。
 
 * pom.xml
@@ -856,6 +853,11 @@ pom.xmlのプロパティを修正してください。
         <!-- omitted -->
     </properties>
 
+
+\ ``postgresql.version``\プロパティに指定する値は、動作環境のJavaバージョンにより異なります。
+
+* Java SE 8：\ ``42.2.5``\
+* Java SE 7：\ ``42.2.5.jre7``\
 
 [Step X] JMSに関連するBean定義の記載ファイル変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
