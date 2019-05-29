@@ -4452,6 +4452,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - 
+      - serializer-2.7.2-sources.jar
+      - \-
+      - \*
+      - \*
+      - \*
     * - Xerces
       - xercesImpl-2.11.0-sources.jar
       - \-
@@ -5209,6 +5215,11 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
       - \*
       - \*
       - \*
+    * - 
+      - serializer-2.7.2.jar
+      - \*
+      - \*
+      - \*
     * - Xerces
       - xercesImpl-2.11.0
       - \*
@@ -5319,6 +5330,10 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
         sourcepath="libsrc/selenium-leg-rc-2.53.1-sources.jar" />
 
     <classpathentry kind="lib"
+        path="testlib/serializer-2.7.2.jar"
+        sourcepath="libsrc/serializer-2.7.2-sources.jar" />
+
+    <classpathentry kind="lib"
         path="testlib/websocket-api-9.4.6.v20170531.jar"
         sourcepath="libsrc/websocket-api-9.4.6.v20170531-sources.jar" />
 
@@ -5379,6 +5394,7 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
         <pathelement location="${testlib.dir}/netty-3.5.7.Final.jar"/>
         <pathelement location="${testlib.dir}/sac-1.3.jar"/>
         <pathelement location="${testlib.dir}/selenium-leg-rc-2.53.1.jar"/>
+        <pathelement location="${testlib.dir}/serializer-2.7.2.jar"/>
         <pathelement location="${testlib.dir}/websocket-api-9.4.6.v20170531.jar"/>
         <pathelement location="${testlib.dir}/websocket-client-9.4.6.v20170531.jar"/>
         <pathelement location="${testlib.dir}/websocket-common-9.4.6.v20170531.jar"/>
