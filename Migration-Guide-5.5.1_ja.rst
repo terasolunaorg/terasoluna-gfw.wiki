@@ -5463,6 +5463,11 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
       - \*
       - \*
       - \*
+    * - 
+      - listenablefuture-9999.0-empty-to-avoid-conflict-with-guava
+      - \*
+      - \*
+      - \*
     * - Google J2ObjC
       - j2objc-annotations-1.1
       - \*
@@ -5581,6 +5586,10 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
         sourcepath="libsrc/jsr305-3.0.2-sources.jar" />
 
     <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+        sourcepath="libsrc/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava-sources.jar" />
+
+    <classpathentry kind="lib"
         path="src/main/webapp/WEB-INF/lib/spring-jcl-5.1.4.RELEASE.jar"
         sourcepath="libsrc/spring-jcl-5.1.4.RELEASE-sources.jar" />
 
@@ -5627,6 +5636,7 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
         <pathelement location="${lib.dir}/jaxb-api-2.3.1.jar"/>
         <pathelement location="${lib.dir}/jboss-transaction-api_1.2_spec-1.1.1.Final.jar"/>
         <pathelement location="${lib.dir}/jsr305-3.0.2.jar"/>
+        <pathelement location="${lib.dir}/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"/>
         <pathelement location="${lib.dir}/spring-jcl-5.1.4.RELEASE.jar"/>
         <!-- omitted -->
     </path>
