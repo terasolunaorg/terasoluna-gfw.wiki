@@ -3430,7 +3430,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - 
       - \-
-      - failureaccess-1.0.1-sources.jar
+      - failureaccess-1.0.1.jar
       - \*
       - \*
       - \*
@@ -5216,7 +5216,7 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
       - \*
       - \*
     * - 
-      - serializer-2.7.2.jar
+      - serializer-2.7.2
       - \*
       - \*
       - \*
