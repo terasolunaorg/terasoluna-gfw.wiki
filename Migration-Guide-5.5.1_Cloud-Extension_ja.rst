@@ -202,7 +202,7 @@ JDK8に加えてJDK11に対応しました。
 *  (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
 
 .. code-block:: xml
-q
+
     <!-- omitted -->
     <dependencyManagement>
         <dependency>
@@ -242,7 +242,7 @@ q
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 ``WebMvcAutoConfiguration`` と ``SpringBootServletInitializer`` のクラスパスが変更となりました。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、 ``WebMvcAutoConfiguration`` と ``SpringBootServletInitializer`` のクラスパスが変更となりました。
 具体的には以下のように修正してください。
 
 .. code-block:: java
@@ -283,7 +283,7 @@ Spring Securityを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 Spring SecurityのBean定義をXMLで正しく定義していても ``SecurityAutoConfiguration`` が有効となりBean定義エラーとなるバグが発生します。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、 Spring SecurityのBean定義をXMLで正しく定義していても ``SecurityAutoConfiguration`` が有効となりBean定義エラーとなるバグが発生します。
 
 本事象を回避するために以下のように ``SecurityAutoConfiguration`` をexcludeしてください。
 
@@ -327,7 +327,7 @@ Spring Securityを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、ヘルスチェックを利用している（ ``Spring Boot Actuator`` が有効である）場合、 ``CharacterEncodingFilter`` よりも先に ``WebMvcMetricsFilter`` が適用されてしまい正しくエンコードできないバグが発生します。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、ヘルスチェックを利用している（ ``Spring Boot Actuator`` が有効である）場合、 ``CharacterEncodingFilter`` よりも先に ``WebMvcMetricsFilter`` が適用されてしまい正しくエンコードできないバグが発生します。
 本事象を回避するために以下のように ``WebMvcMetricsAutoConfiguration`` をexcludeしてください。
 
 .. code-block:: java
@@ -371,7 +371,7 @@ Spring Securityを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 Spring SecurityのBean定義をXMLで正しく定義していても ``ManagementWebSecurityAutoConfiguration`` が有効となりBean定義エラーとなるバグが発生します。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、 Spring SecurityのBean定義をXMLで正しく定義していても ``ManagementWebSecurityAutoConfiguration`` が有効となりBean定義エラーとなるバグが発生します。
 本事象を回避するために以下のように ``ManagementWebSecurityAutoConfiguration`` をexcludeしてください。
 
 .. code-block:: java
@@ -417,7 +417,7 @@ Spring Securityを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、Actuatorのプロパティ定義が変更となりました。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、Actuatorのプロパティ定義が変更となりました。
 base-pathを変更する際は ``management.endpoints.web.base-path`` に設定してください。
 
 * (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.yml``\)
@@ -463,7 +463,7 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、AutoConfigurationで自動生成されるBeanに対しXML等で定義したBeanで上書きを許容する設定が必要となりました。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、AutoConfigurationで自動生成されるBeanに対しXML等で定義したBeanで上書きを許容する設定が必要となりました。
 これに伴い、 ``spring.main.allow-bean-definition-overriding=true`` の設定を追加してください。
 
 * (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/application.yml``\)
@@ -586,7 +586,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 セッション外部管理およびキャッシュの抽象化で定義する依存ライブラリが以下のように変更となります。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、 セッション外部管理およびキャッシュの抽象化で定義する依存ライブラリが以下のように変更となります。
 
 セッション外部管理を利用する場合は以下のように修正してください。
 
@@ -637,7 +637,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 Redisを使用したキャッシュマネージャのBean定義が変更となりました。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、 Redisを使用したキャッシュマネージャのBean定義が変更となりました。
 キャッシュマネージャを利用する際は以下のようにBean定義を修正してください。
 
 * (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/src/main/resources/META-INF/spring/functionaltest-env.xml``\)
@@ -678,7 +678,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 ``@CacheConfig`` の ``cacheNames`` 属性を利用した際のキャッシュデータにキープレフィックスが付与されるようになりました。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、 ``@CacheConfig`` の ``cacheNames`` 属性を利用した際のキャッシュデータにキープレフィックスが付与されるようになりました。
 例えば、以下のように ``@CacheConfig`` と ``@Cacheable`` を設定している場合、 キャッシュキーは ``members::member/【#customerNo】`` となります。
 
 .. code-block:: java
@@ -809,7 +809,7 @@ DynamoDBを利用する場合、この手順の適用は必須です。
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-data-dynamodb`` の ``version`` を ``5.0.4`` に変更する必要があります。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、 ``spring-data-dynamodb`` の ``version`` を ``5.0.4`` に変更する必要があります。
 
 * (\ ``$YOUR_MULTIPLE_PROJECT_ROOT/projectName-web/pom.xml``\)
 
@@ -834,7 +834,7 @@ Amazon SQSとSpring JMSを併用する場合、この手順の適用は必須で
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-jms`` の ``version`` が ``5.1.4.RELEASE`` に更新されます。
+``TERASOLUNA Server Framework (spring-boot-dependencies)`` の更新に伴い、 ``spring-jms`` の ``version`` が ``5.1.4.RELEASE`` に更新されます。
 しかし、オンライン版クラウド拡張で紹介しているAmazon SQSではJMS1.1までしかサポートしていないため、
 ``spring-jms`` の ``version`` を ``4.3.21.RELEASE`` に、
 ``amazon-sqs-java-messaging-lib`` の ``version`` を ``1.0.4`` に指定する必要があります。
