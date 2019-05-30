@@ -356,11 +356,16 @@ Dozerを6.4.1へ更新
       - **Required by case**
       - **Required by case**
     * - 26.
+      - Spring Framework 5.0.0より、Spring JMSの動作にJMS 2.0のAPIが必要になったことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - 27.
       - アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 27.
+    * - 28.
       - ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
       - **Optional**
       - **Optional**
@@ -379,17 +384,17 @@ Dozerを6.4.1へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 28.
+    * - 29.
       - Spring SecurityのBase64クラスが非推奨になったことに伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 29.
+    * - 30.
       - リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 30.
+    * - 31.
       - セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
       - **Required by case**
       - **Required by case**
@@ -407,17 +412,17 @@ Dozerを6.4.1へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 31.
+    * - 32.
       - Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 32.
+    * - 33.
       - PostgreSQLを使用する際にnowait句が付加されない不具合がHibernate 5.2.1より解消されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 33.
+    * - 34.
       - Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されたことへの対応
       - **Required by case**
       - **Required by case**
@@ -435,17 +440,17 @@ Dozerを6.4.1へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 34.
+    * - 35.
       - 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 35.
+    * - 36.
       - Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 36.
+    * - 37.
       - Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
       - **Optional**
       - **Optional**
@@ -463,22 +468,22 @@ Dozerを6.4.1へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 37.
+    * - 38.
       - Dozerバージョンアップに伴う対応
       - **Required**
       - **Required**
       - **Required**
-    * - 38.
+    * - 39.
       - マッピング定義XMLファイルの解析にJAXBが使われるようになったことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 39.
+    * - 40.
       - 単方向マッピングのバグが修正されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 40.
+    * - 41.
       - JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
       - **Optional**
       - **Optional**
@@ -1952,7 +1957,44 @@ SpELを利用し、かつ、\ ``null``\ を考慮した実装を行っていな�
     }
 
 
-[Step 26] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
+[Step 26] Spring Framework 5.0.0より、Spring JMSの動作にJMS 2.0のAPIが必要になったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 5.0より、JMS 2.0がサポートされました。
+JMS 1.1との後方互換性も維持されているため、JMS 1.1で動作させることも可能ですが、JMS 1.1で動作させる場合でも、JMS 2.0のAPIをクラスパスに追加する必要があります。
+
+詳細は、\ `spring-projects/spring-framework/issues/#18366 <https://github.com/spring-projects/spring-framework/issues/18366>`_\ を参照してください。
+
+**[手順が必要なケース]**
+
+以下の全てに当てはまる場合は対応が必要です。
+
+* JMS 1.1を利用している場合
+* アプリケーションサーバがJMS 2.0に対応しておらず、JMS API 2.0のライブラリを持たない場合
+
+**[修正方法]**
+
+JMS 2.0のAPIを依存関係に追加します。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencies>
+        <!-- ### 追加箇所 開始 ### -->
+        <dependency>
+            <groupId>javax.jms</groupId>
+            <artifactId>javax.jms-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- ### 追加箇所 終了 ### -->
+
+        <!-- omitted -->
+
+    </dependencies>
+
+
+[Step 27] アップロードファイルのサイズ超過時に発生する例外が詳細化されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring 5.0より、アップロードされたファイルやマルチパートのリクエストが指定サイズを超過した場合に、\ ``MultipartException``\のサブクラスの\ ``MaxUploadSizeExceededException``\をスローするように改善されました。
 
@@ -2026,7 +2068,7 @@ Tomcat 9.0.10およびWebLogic 12.2.1.3において、\ ``MaxUploadSizeExceededE
     </bean>
 
 
-[Step 27] ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
+[Step 28] ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインのMybatis3を使用したEntityの検索処理に、ページネーション検索の結果をソートする
@@ -2050,7 +2092,7 @@ MyBatis3で `Pageable` オブジェクトを利用した検索結果のソート
 詳細は\ `SQL Injection対策 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesqlinjectioncountermeasure>`_\を参照してください。
 
 
-[Step 28] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
+[Step 29] Spring SecurityのBase64クラスが非推奨になったことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\が非推奨となりました。
@@ -2117,7 +2159,7 @@ Spring Security 5 から\ ``org.springframework.security.crypto.codec.Base64``\�
     }
 
 
-[Step 29] リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
+[Step 30] リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security OAuth 2.2.2 より、リダイレクトURIのホワイトリストチェックの仕様が変更されました。
@@ -2136,7 +2178,7 @@ Spring Security OAuth 2.2.2 より、リダイレクトURIのホワイトリス�
 開発ガイドラインの `クライアントの認証 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverclientauthentication>`_ に準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
 
 
-[Step 30] セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
+[Step 31] セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Securityのセキュリティヘッダを書き込む\ ``HeaderWriterFilter``\において、
@@ -2268,7 +2310,7 @@ Spring Security 4.2.4の\ ``HeaderWriterFilter``\については、 \ `HeaderWri
 期待する動作となるかどうか、開発プロジェクトにおいて十分な動作検証を行ってください。
 
 
-[Step 31] Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
+[Step 32] Hibernate 5.2.12より関連Entityのロードタイミングが改善されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Hibernate 5.2.12より関連EntityのLazy Loadにおけるロードタイミングが改善されました。
@@ -2345,7 +2387,7 @@ Service
 \ `Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.4.2_ja.html#step-x-lazy-loadentity>`_\を参照して必要な対応を行ってください。
 
 
-[Step 32] PostgreSQLを使用する際にnowait句が付加されない不具合がHibernate 5.2.1より解消されたことに伴う対応
+[Step 33] PostgreSQLを使用する際にnowait句が付加されない不具合がHibernate 5.2.1より解消されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Hibernate 5.0では、PostgreSQLで\ ``nowait``\を使用するよう設定しても、発行するSQLに\ ``nowait``\句が付加されない場合がありました(`HHH-10797 <https://hibernate.atlassian.net/browse/HHH-10797>`_)。
@@ -2361,7 +2403,7 @@ Hibernate 5.2.0以前とPostgreSQLを合わせて使用し、 `nowait` 句が付
 \ `不具合の対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.3.0_ja#step-13-jpahibernate-orm%E3%81%8B%E3%82%89postgresql%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E9%9A%9B%E3%81%ABnowait%E5%8F%A5%E3%81%8C%E4%BB%98%E5%8A%A0%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E4%B8%8D%E5%85%B7%E5%90%88%E3%81%AE%E5%AF%BE%E5%BF%9C>`_\を削除してください。
 
 
-[Step 33] Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されたことへの対応
+[Step 34] Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Hibernate 5.2.11において、不完全なQuery(JPQL)が実行されてしまうバグが修正されました。
@@ -2391,7 +2433,7 @@ Query(JPQL)から余分な閉じ括弧を削除してください。
 併せて、移行前のバージョンでは不完全なQuery(JPQL)が実行されてしまっていたため、アプリケーションの挙動に問題がなかったか、影響調査を実施してください。
 
 
-[Step 34] 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
+[Step 35] 一部のHibernate Validatorの独自アノテーションがBean Validation 2.0より標準で提供されるようになったことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 従来、Hibernate Validatorの独自アノテーションであった\ ``@Email``\、\ ``@NotBlank``\、\ ``@NotEmpty``\は、Bean Validation 2.0より標準で提供されるようになりました。
@@ -2492,7 +2534,7 @@ ValidationMessages.propertiesを利用している場合、アノテーション
     Hibernate Validator 6.xで用意されるデフォルトメッセージは、開発ガイドラインの `Hibernate Validatorが用意するデフォルトメッセージ <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#validation-default-message-in-hibernate-validator>`_ をご参照ください。
 
 
-[Step 35] Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
+[Step 36] Bean Validation 2.0より標準でコレクション内の値の入力チェックが可能になったことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.4.1以前でサポートしていたBean Validation 1.1(Hibernate Validator 5.x)では、コレクション内の値に対して入力チェックを行うためには、
@@ -2561,7 +2603,7 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 5.5.1の開発ガイドラインの `コレクション内の値のチェック <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Validation.html#id8>`_ のように実装し直してください。
 
 
-[Step 36] Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
+[Step 37] Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.4.1以前でサポートしていたBean Validation 1.1(Hibernate Validator 5.x)では、一つのフィールドに同じアノテーションを複数するためには、
@@ -2620,7 +2662,7 @@ ValidationMessages.propertiesを利用している場合、アノテーション
 本ガイドで紹介している以外のアノテーションであっても、アノテーションに\ ``Repeatable``\が付与されたアノテーションについては、本ガイドの修正後と同様に実装することが可能となります。
 
 
-[Step 37] Dozerバージョンアップに伴う対応
+[Step 38] Dozerバージョンアップに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 サポートするDozerのバージョンが5.5.1から6.4.1にバージョンアップしました。
@@ -2744,7 +2786,7 @@ DozerのXMLスキーマURLを以下のように修正してください。
     <!-- omitted -->
 
 
-[Step 38] マッピング定義XMLファイルの解析にJAXBが使われるようになったことに伴う対応
+[Step 39] マッピング定義XMLファイルの解析にJAXBが使われるようになったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Dozer 6.3.0から、マッピング定義XMLファイルの解析にJAXBが使われるようになりました。
@@ -2779,7 +2821,7 @@ Dozer 6.3.0以降では値として読み取られるようになった事象を
 Java 11を利用する場合、JAXBを利用するための設定が必要となります。開発ガイドラインの `JAXBの削除 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Appendix/Java11Changes.html#jaxb>`_ を合わせて参照してください。
 
 
-[Step 39] 単方向マッピングのバグが修正されたことに伴う対応
+[Step 40] 単方向マッピングのバグが修正されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Dozer 6.1.0以前では、同名フィールドは\ ``<mapping>``\タグの\ ``type``\属性に\ ``one-way``\を付与しても正常に単方向マッピングとならず、逆方向でもマッピングされるバグが存在します。
@@ -2837,7 +2879,7 @@ Note「Dozer 6.1.0以前のバージョンに存在する単方向マッピン�
     </mapping>
 
 
-[Step 40] JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
+[Step 41] JSR-310 Date and Time APIが提供する一部のクラスのマッピングがサポートされたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Dozer 6.4.0から、JSR-310 Date and Time APIが提供する以下のクラスのマッピングがサポートされました。
@@ -2874,7 +2916,7 @@ JSR-310の日付・時刻オブジェクトから文字列への変換におい�
 詳細は、開発ガイドラインの `文字列から日付・時刻オブジェクトへのマッピング <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#beanconverter-string-and-datetime>`_ のWarningを参照してください。
 
 
-[Step 41] Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
+[Step 42] Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.4.1以前の開発ガイドラインでは `Collectionマッピング <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#collection>`_ のTodoにおいて、
