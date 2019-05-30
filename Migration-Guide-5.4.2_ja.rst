@@ -71,11 +71,17 @@ MyBatisを3.4.6へ更新
 
 * [\ `#11 <https://github.com/terasolunaorg/terasoluna-gfw/issues/11>`_\] SimpleI18nCodeList is not reloadble
 
-* [\ `#877 <https://github.com/terasolunaorg/terasoluna-gfw/issues/877>`_\ ] @ExistInCodeList support Number for NumberRangeCodeList
+* [\ `#736 <https://github.com/terasolunaorg/terasoluna-gfw/issues/736>`_\ ] Fix inappropriate dependency on terasoluna-gfw-jodatime
 
 * [\ `#761 <https://github.com/terasolunaorg/terasoluna-gfw/issues/761>`_\ ] Suggest to add constraint annotation that validate a byte size range
 
-* [\ `#736 <https://github.com/terasolunaorg/terasoluna-gfw/issues/736>`_\ ] Fix inappropriate dependency on terasoluna-gfw-jodatime
+* [\ `#877 <https://github.com/terasolunaorg/terasoluna-gfw/issues/877>`_\ ] @ExistInCodeList support Number for NumberRangeCodeList
+
+* [\ `#896 <https://github.com/terasolunaorg/terasoluna-gfw/issues/896>`_\ ] Update SpringIOPlatform to Brusseles-SR17
+
+* [\ `#904 <https://github.com/terasolunaorg/terasoluna-gfw/issues/904>`_\ ] Apply MyBatis 3.4.6 and MyBatis-Spring 1.3.2
+
+* [\ `#907 <https://github.com/terasolunaorg/terasoluna-gfw/issues/907>`_\ ] Upgrade to Tomcat 8.5.40
 
 5.4.2から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
@@ -86,6 +92,12 @@ MyBatisを3.4.6へ更新
 ブランクプロジェクトの変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.2から、ブランクプロジェクトの一部設定ファイルを変更しました。
+
+* [\ `single#312 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/312>`_\ ]
+  [\ `multi#348 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/348>`_\ ] Improve mvc:exclude-mapping Definition of interceptors in spring-mvc.xml for security
+
+* [\ `single#357 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/357>`_\ ]
+  [\ `multi#457 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/457>`_\ ] Remove A Definition referring to Sonatype Nexus Snapshots
 
 * [\ `single#396 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/396>`_\ ]
   [\ `multi#445 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/445>`_\ ] Update JDBC driver
@@ -132,42 +144,37 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
-      - 
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - .
+    * - 2.
       - `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 3.
       - TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 4.
       - 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 5.
       - `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
+    * - 6.
       - `@ExistInCodeList` で `Number` 型をサポートするよう改善
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
+    * - 7.
       - 独自カスタマイズした `CodeList` の定義方法の修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
+    * - 8.
       - `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加
       - **Optional**
       - **Optional**
@@ -185,26 +192,26 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - .
+    * - 9.
       - HTMLファイルにインターセプターが適用されないことへの対応
       - **Required**
       - **Required**
       - **Required**
-    * - .
-      - JDBCドライバーのバージョンの変更
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - .
+    * - 10.
       - JMSに関連するBean定義の記載ファイル変更に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - .
+    * - 11.
+      - JDBCドライバーのバージョンの変更
+      - **Optional**
+      - **Optional**
+      - -
+    * - 12.
       - Maven CentralのSNAPSHOTリポジトリの定義の削除
       - **Optional**
       - **Optional**
-      - **Optional**
+      - -
 
 **[Spring Framework]**
 
@@ -218,13 +225,12 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
+    * - 13.
       - pom.xmlに設定しているiTextの定義例に不要な除外設定が存在したことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
-    * - X.
+    * - 14.
       - ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
       - **Optional**
       - **Optional**
@@ -242,17 +248,17 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - .
+    * - 15.
       - リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 16.
       - セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - .
+    * - 17.
       - ランダムなソルトを使用する `MessageDigestPasswordEncoder` が追加されたことに伴う修正
       - **Optional**
       - **Optional**
@@ -270,7 +276,7 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - .
+    * - 18.
       - Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応
       - **Optional**
       - **Optional**
@@ -288,7 +294,7 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - .
+    * - 19.
       - Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
       - **Optional**
       - **Optional**
@@ -306,7 +312,7 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
+    * - 20.
       - @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
       - **Required by case**
       - **Required by case**
@@ -422,7 +428,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project使用時のライブラリ更新>`_ を参照してください。
 
 
-[Step X] `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
+[Step 2] `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 `ReloadableCodeList` （ `JdbcCodeList` 等）の `asMap` メソッドにより `Map` として取得されるコードリストがイミュータブルに変更されました。
@@ -497,7 +503,7 @@ JSPでコードリストBeanを参照し、 `asMap` メソッドによりコー�
     <form:select items="${statuses}" path="orderStatus" />
 
 
-[Step X] TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
+[Step 3] TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 \ `TraceLoggingInterceptorでwarnHandlingNanosを設定する <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Logging.html#tracelogginginterceptor>`_\ 実装例が修正されました。
@@ -569,7 +575,7 @@ JSPでコードリストBeanを参照し、 `asMap` メソッドによりコー�
     </mvc:interceptors>
 
 
-[Step X] 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
+[Step 4] 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.4.1の共通ライブラリでは、バグにより不要な\ ``commons-logging``\への依存関係を持っていました。
@@ -617,7 +623,7 @@ JSPでコードリストBeanを参照し、 `asMap` メソッドによりコー�
 この場合、\ ``commons-logging``\から\ ``SLF4J``\のAPIに置き換えることをご検討ください。
 
 
-[Step X] `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
+[Step 5] `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加いたしました。
@@ -665,7 +671,7 @@ Bean定義ファイルのクラス名 `SimpleI18nCodeList` を `SimpleReloadable
 コードリストの更新方法については、開発ガイドラインの\ `コードリストをリロードする場合 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelisttaskscheduler>`_\を参照してください。
 
 
-[Step X] `@ExistInCodeList` で `Number` 型をサポートするよう改善
+[Step 6] `@ExistInCodeList` で `Number` 型をサポートするよう改善
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 入力された値がコードリストに定義されていることを検証する `@ExistInCodeList` で、`Number` 型（ `Integer` 型や `Long` 型など）のフィールドを検証できるよう改善されました。
@@ -737,7 +743,7 @@ Formオブジェクトの `String` 型フィールドを適切な型に変更し
     }
 
 
-[Step X] 独自カスタマイズした `CodeList` の定義方法の修正
+[Step 7] 独自カスタマイズした `CodeList` の定義方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `コードリストを独自カスタマイズする方法 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#originalcustomizecodelist>`_\ の実装例が修正されました。
@@ -798,7 +804,7 @@ Formオブジェクトの `String` 型フィールドを適切な型に変更し
     </bean>
 
 
-[Step X] `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加
+[Step 8] `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 `terasoluna-gfw-validator` に新規制約アノテーション `@ByteSize` を追加いたしました。
@@ -846,7 +852,7 @@ Formオブジェクトの `String` 型フィールドを適切な型に変更し
 この場合、元々作りこまれていたプログラムバグが顕在化した形になりますので、必ず設定値の見直しを行ってください。
 
 
-[Step X] HTMLファイルにインターセプターが適用されないことへの対応
+[Step 9] HTMLファイルにインターセプターが適用されないことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブランクプロジェクトの\ ``<mvc:interceptor>``\の定義から、\ ``.html``\で終わるパスを対象外とする設定が削除されました。
@@ -879,40 +885,7 @@ Formオブジェクトの `String` 型フィールドを適切な型に変更し
     </mvc:interceptors>
 
 
-[Step X] JDBCドライバーのバージョンの変更
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-ブランクプロジェクトのpomファイルで、 `PostgreSQL JDBC Driver` のバージョン定義を更新しました。
-
-PostgreSQLのJDBCドライバーは上位互換性が保障されているため、最新バージョンを使用することを推奨します。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
-
-* PostgreSQL 8.2以降のバージョンを使用している。
-
-**[修正方法]**
-
-pom.xmlのプロパティを修正してください。
-
-* pom.xml
-
-.. code-block:: xml
-
-    <properties>
-        <!-- omitted -->
-        <postgresql.version>42.2.5.jre7</postgresql.version> <!-- ### 修正箇所 ### -->
-        <!-- omitted -->
-    </properties>
-
-
-\ ``postgresql.version``\プロパティに指定する値は、動作環境のJavaバージョンにより異なります。
-
-* Java SE 8：\ ``42.2.5``\
-* Java SE 7：\ ``42.2.5.jre7``\
-
-[Step X] JMSに関連するBean定義の記載ファイル変更に伴う修正
+[Step 10] JMSに関連するBean定義の記載ファイル変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `JMSの実装例 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/MessagingDetail/JMS.html#how-to-use>`_\にて、Bean定義を記載するファイルの整理が行われました。
@@ -956,14 +929,48 @@ pom.xmlのプロパティを修正してください。
 
 **[備考]**
 
-開発環境と本番環境で異なるMQ製品を使用し、Bean定義の設定が環境ごとに異なる場合は、ガイドライン通りに定義を行えない場合があります。
+開発環境と本番環境で異なるMQ製品を使用し、Bean定義の設定が環境ごとに異なる場合は、開発ガイドライン通りに定義を行えない場合があります。
 \ ``jms:listener-container``\等の一部のBean定義は、プロパティプレースホルダで設定を置き換えすることができないため、 `[projectName]-env.xml` に定義を行いMavenのプロファイルを用いて設定を切り替える必要があります。
 
 
-[Step X] Maven CentralのSNAPSHOTリポジトリの定義の削除
+[Step 11] JDBCドライバーのバージョンの変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ブランクプロジェクトのpom.xmlから、参照するリポジトリとしてSonatype Nexus Snapshotsの定義を削除しました。
+ブランクプロジェクトのpomファイルで、 `PostgreSQL JDBC Driver` のバージョン定義を更新しました。
+
+PostgreSQLのJDBCドライバーは上位互換性が保障されているため、最新バージョンを使用することを推奨します。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
+
+* PostgreSQL 8.2以降のバージョンを使用している。
+
+**[修正方法]**
+
+pomファイルのプロパティを修正してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <properties>
+        <!-- omitted -->
+        <postgresql.version>42.2.5.jre7</postgresql.version> <!-- ### 修正箇所 ### -->
+        <!-- omitted -->
+    </properties>
+
+
+\ ``postgresql.version``\プロパティに指定する値は、動作環境のJavaバージョンにより異なります。
+
+* Java SE 8：\ ``42.2.5``\
+* Java SE 7：\ ``42.2.5.jre7``\
+
+
+[Step 12] Maven CentralのSNAPSHOTリポジトリの定義の削除
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ブランクプロジェクトのpomファイルから、参照するリポジトリとしてSonatype Nexus Snapshotsの定義を削除しました。
 
 これにより、SNAPSHOTバージョンのライブラリを参照することができなくなります。
 
@@ -1002,7 +1009,82 @@ SNAPSHOTバージョンは開発中のライブラリであり、プロジェク
     <!-- omitted -->
 
 
-[Step X] ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
+[Step 13] pom.xmlに設定しているiTextの定義例に不要な除外設定が存在したことへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1の開発ガイドラインの `カスタムViewの実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#view>`_ には、
+iTextを利用するために、\ ``pom.xml``\に定義していた依存関係の設定例に、iTextが依存するいくつかのライブラリを除外する設定がありました。
+
+この設定は、TERASOLUNA Global Frameworkが利用するitext 4.2.1では正しい設定でしたが、
+TERASOLUNA Server Framework for Java 5.4.xまでで利用するitext 2.1.7では誤った設定であったため、5.4.2で修正されました。
+
+5.4.1までの誤った設定では、不要なライブラリ\ ``org.bouncycastle:bcprov-jdk14:1.38``\がアプリケーションに含まれていました。
+
+**[手順が必要なケース]**
+
+iTextを利用し、開発ガイドラインの記載例の通りに\ ``pom.xml``\に依存関係の設定を行っている場合
+
+**[修正方法]**
+
+\ ``pom.xml``\を以下のように修正してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <dependencies>
+        <!-- omitted -->
+        <dependency>
+            <groupId>com.lowagie</groupId>
+            <artifactId>itext</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>xml-apis</artifactId>
+                    <groupId>xml-apis</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>bctsp-jdk14</artifactId>
+                    <groupId>org.bouncycastle</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>jfreechart</artifactId>
+                    <groupId>jfree</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>dom4j</artifactId>
+                    <groupId>dom4j</groupId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.swinglabs</groupId>
+                    <artifactId>pdf-renderer</artifactId>
+                </exclusion>
+                <exclusion>
+                      <groupId>org.bouncycastle</groupId>
+                      <artifactId>bcprov-jdk14</artifactId>
+                  </exclusion>
+              </exclusions>
+          </dependency>
+          <dependency>
+              <groupId>org.bouncycastle</groupId>
+              <artifactId>bcprov-jdk14</artifactId>
+              <version>1.38</version>
+          </dependency>
+    </dependencies>
+
+【修正後】
+
+.. code-block:: xml
+
+    <dependencies>
+        <!-- omitted -->
+        <dependency>
+            <groupId>com.lowagie</groupId>
+            <artifactId>itext</artifactId>
+        </dependency>
+    </dependencies>
+
+
+[Step 14] ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインのMybatis3を使用したEntityの検索処理に、ページネーション検索の結果をソートする
@@ -1026,7 +1108,7 @@ MyBatis3で `Pageable` オブジェクトを利用した検索結果のソート
 詳細は\ `SQL Injection対策 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesqlinjectioncountermeasure>`_\を参照してください。
 
 
-[Step X] リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
+[Step 15] リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security OAuth 2.0.17 より、リダイレクトURIのホワイトリストチェックの仕様が変更されました。
@@ -1045,7 +1127,7 @@ Spring Security OAuth 2.0.17 より、リダイレクトURIのホワイトリス
 開発ガイドラインの `クライアントの認証 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverclientauthentication>`_ に準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
 
 
-[Step X] セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
+[Step 16] セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Securityのセキュリティヘッダを書き込む\ ``HeaderWriterFilter``\において、
@@ -1177,7 +1259,7 @@ Spring Security 4.2.4の\ ``HeaderWriterFilter``\については、 \ `HeaderWri
 期待する動作となるかどうか、開発プロジェクトにおいて十分な動作検証を行ってください。
 
 
-[Step X] ランダムなソルトを使用する `MessageDigestPasswordEncoder` が追加されたことに伴う修正
+[Step 17] ランダムなソルトを使用する `MessageDigestPasswordEncoder` が追加されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security 4.2.6 からランダムなソルトを使用する\ ``org.springframework.security.crypto.password.MessageDigestPasswordEncoder``\が追加され、従来提供されていた\ ``org.springframework.security.authentication.encoding.MessageDigestPasswordEncoder``\は非推奨となりました。
@@ -1185,7 +1267,7 @@ Spring Security 4.2.6 からランダムなソルトを使用する\ ``org.sprin
 これに伴い、5.4.2版開発ガイドラインでは「非推奨パッケージのPasswordEncoderの利用」を「\ `非推奨アルゴリズムのPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#passwordencoder>`_\」と改め、\ ``ShaPasswordEncoder``\の代わりに\ ``org.springframework.security.crypto.password.MessageDigestPasswordEncoder``\を使用するよう変更しました。
 
 固定のソルトを使用し続けることはセキュリティ上のリスクが伴うことから、\ ``org.springframework.security.crypto.password.PasswordEncoder``\実装クラスに移行することを推奨します。
-使用するハッシュ化アルゴリズムに制約が存在しない場合はガイドラインで紹介する\ `BCryptPasswordEncoder <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#bcryptpasswordencoder>`_\に移行することを推奨します。
+使用するハッシュ化アルゴリズムに制約が存在しない場合は開発ガイドラインで紹介する\ `BCryptPasswordEncoder <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#bcryptpasswordencoder>`_\に移行することを推奨します。
 ハッシュ化アルゴリズムの制約が存在し、\ ``SHA-1``\や\ ``SHA-256``\、\ ``MD5``\等を使用しなくてはいけない場合は\ ``MessageDigestPasswordEncoder``\を使用してください。
 
 **[手順が必要なケース]**
@@ -1302,82 +1384,7 @@ spring-security.xmlの定義を以下のように修正します。
 詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
 
 
-[Step X] pom.xmlに設定しているiTextの定義例に不要な除外設定が存在したことへの対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-5.4.1の開発ガイドラインの `カスタムViewの実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#view>`_ には、
-iTextを利用するために、\ ``pom.xml``\に定義していた依存関係の設定例に、iTextが依存するいくつかのライブラリを除外する設定がありました。
-
-この設定は、TERASOLUNA Global Frameworkが利用するitext 4.2.1では正しい設定でしたが、
-TERASOLUNA Server Framework for Java 5.4.xまでで利用するitext 2.1.7では誤った設定であったため、5.4.2で修正されました。
-
-5.4.1までの誤った設定では、不要なライブラリ\ ``org.bouncycastle:bcprov-jdk14:1.38``\がアプリケーションに含まれていました。
-
-**[手順が必要なケース]**
-
-iTextを利用し、ガイドラインの記載例の通りに\ ``pom.xml``\に依存関係の設定を行っている場合
-
-**[修正方法]**
-
-\ ``pom.xml``\を以下のように修正してください。
-
-【修正前】
-
-.. code-block:: xml
-
-    <dependencies>
-        <!-- omitted -->
-        <dependency>
-            <groupId>com.lowagie</groupId>
-            <artifactId>itext</artifactId>
-            <exclusions>
-                <exclusion>
-                    <artifactId>xml-apis</artifactId>
-                    <groupId>xml-apis</groupId>
-                </exclusion>
-                <exclusion>
-                    <artifactId>bctsp-jdk14</artifactId>
-                    <groupId>org.bouncycastle</groupId>
-                </exclusion>
-                <exclusion>
-                    <artifactId>jfreechart</artifactId>
-                    <groupId>jfree</groupId>
-                </exclusion>
-                <exclusion>
-                    <artifactId>dom4j</artifactId>
-                    <groupId>dom4j</groupId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.swinglabs</groupId>
-                    <artifactId>pdf-renderer</artifactId>
-                </exclusion>
-                <exclusion>
-                      <groupId>org.bouncycastle</groupId>
-                      <artifactId>bcprov-jdk14</artifactId>
-                  </exclusion>
-              </exclusions>
-          </dependency>
-          <dependency>
-              <groupId>org.bouncycastle</groupId>
-              <artifactId>bcprov-jdk14</artifactId>
-              <version>1.38</version>
-          </dependency>
-    </dependencies>
-
-【修正後】
-
-.. code-block:: xml
-
-    <dependencies>
-        <!-- omitted -->
-        <dependency>
-            <groupId>com.lowagie</groupId>
-            <artifactId>itext</artifactId>
-        </dependency>
-    </dependencies>
-
-
-[Step X] Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応
+[Step 18] Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ にて
@@ -1429,13 +1436,13 @@ EntityをEntityManagerの生存期間外まで引き継いでしまうと、意�
     }
 
 
-[Step X] Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 19] Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.4.1以前の開発ガイドラインでは `Collectionマッピング <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#collection>`_ のTodoにおいて、
 \ ``Collection<T>``\を使用したマッピングは失敗する旨が記載されていました。
 
-実際には、Dozer 5.5.1で\ ``Collection<T>``\を使用したマッピングに対応されたため、TERASOLUNAの5.0.0以降を利用している場合、マッピングが可能です。
+実際には、Dozer 5.5.1で\ ``Collection<T>``\を使用したマッピングに対応されたため、TERASOLUNA Server Framework for Javaの5.0.0以降を利用している場合、マッピングが可能です。
 
 **[手順が必要なケース]**
 
@@ -1450,8 +1457,8 @@ Dozerを利用してマッピングを行うように修正します。
 修正後は、Dozer標準のマッピングで\ ``Collection<T>``\のマッピングができることを、テスト等実施してご確認ください。
 
 
-[Step X] @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 20] @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Lombok 1.16.22では、\ ``@Data``\と\ ``@NoArgsConstructor``\の付与順序によってはコンパイルエラーが発生する事象が確認されています。
 具体的には、\ ``@Data``\により生成されたデフォルトコンストラクタを\ ``@NoArgsConstructor``\が再度生成することによりコンパイルエラーになる事象で、Lombok 1.18.0で修正されています。
@@ -1487,10 +1494,6 @@ Lombok 1.16.22では、\ ``@Data``\と\ ``@NoArgsConstructor``\の付与順序�
     public class User {
         // ommited
     }
-
-
-[Step X] 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
 5.4.2用のAppendix
@@ -1552,8 +1555,8 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - terasoluna-gfw-security-web-5.3.1.RELEASE.jar
-      - terasoluna-gfw-security-web-5.4.2.RELEASE.jar\*
+      - terasoluna-gfw-security-web-5.4.1.RELEASE.jar
+      - terasoluna-gfw-security-web-5.4.2.RELEASE.jar
       - \*
       - \*
       - \*
@@ -1738,7 +1741,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - tiles-request-jsp-1.0.6.jar
+      - tiles-request-servlet-1.0.6.jar
       - tiles-request-servlet-1.0.7.jar
       - \*
       - \*
@@ -1800,6 +1803,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - Jboss Logging
       - jboss-logging-3.3.1.Final.jar
       - jboss-logging-3.3.2.Final.jar
+      - \*
+      - \*
+      - \*
+    * - Apache Commons Logging
+      - commons-logging-1.2.jar
+      - -
       - \*
       - \*
       - \*
@@ -1932,6 +1941,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - websocket-common-9.4.6.v20170531.jar
       - websocket-common-9.4.15.v20190215.jar
       - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.196-sources.jar
+      - h2-1.4.199-sources.jar
+      - \
       - \*
       - \*
 
@@ -2102,14 +2117,14 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \
     * - MyBatis Spring
-      - mybatis-spring-1.3.1-source.jar
-      - mybatis-spring-1.3.2-source.jar
+      - mybatis-spring-1.3.1-sources.jar
+      - mybatis-spring-1.3.2-sources.jar
       - \
       - \*
       - \
     * - Spring Data JPA
-      - spring-data-jpa-1.11.7.RELEASE-source.jar
-      - spring-data-jpa-1.11.20.RELEASE-source.jar
+      - spring-data-jpa-1.11.7.RELEASE-sources.jar
+      - spring-data-jpa-1.11.20.RELEASE-sources.jar
       - \
       - \
       - \*
@@ -2156,7 +2171,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - tiles-request-jsp-1.0.6-sources.jar
+      - tiles-request-servlet-1.0.6-sources.jar
       - tiles-request-servlet-1.0.7-sources.jar
       - \*
       - \*
@@ -2333,6 +2348,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - websocket-common-9.4.6.v20170531-sources.jar
       - websocket-common-9.4.15.v20190215-sources.jar
       - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.196-sources.jar
+      - h2-1.4.199-sources.jar
+      - \
       - \*
       - \*
 
@@ -2561,7 +2582,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - tiles-request-jsp-1.0.6
+      - tiles-request-servlet-1.0.6
       - tiles-request-servlet-1.0.7
       - \*
       - \*
@@ -2623,6 +2644,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - Jboss Logging
       - jboss-logging-3.3.1.Final
       - jboss-logging-3.3.2.Final
+      - \*
+      - \*
+      - \*
+    * - Apache Commons Logging
+      - commons-logging-1.2
+      - -
       - \*
       - \*
       - \*
@@ -2738,5 +2765,11 @@ Eclipseが起動している場合、Eclipseを終了します。
       - websocket-common-9.4.6.v20170531
       - websocket-common-9.4.15.v20190215
       - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.196-sources.jar
+      - h2-1.4.199-sources.jar
+      - \
       - \*
       - \*
