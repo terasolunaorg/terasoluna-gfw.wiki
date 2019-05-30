@@ -69,9 +69,17 @@ MyBatisを3.4.6へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.2から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
+* [\ `#11 <https://github.com/terasolunaorg/terasoluna-gfw/issues/11>`_\] SimpleI18nCodeList is not reloadble
+
+* [\ `#877 <https://github.com/terasolunaorg/terasoluna-gfw/issues/877>`_\ ] @ExistInCodeList support Number for NumberRangeCodeList
+
 * [\ `#761 <https://github.com/terasolunaorg/terasoluna-gfw/issues/761>`_\ ] Suggest to add constraint annotation that validate a byte size range
 
 * [\ `#736 <https://github.com/terasolunaorg/terasoluna-gfw/issues/736>`_\ ] Fix inappropriate dependency on terasoluna-gfw-jodatime
+
+5.4.2から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
+
+* [\ `#809 <https://github.com/terasolunaorg/terasoluna-gfw/issues/809>`_\ ] JdbcCodeList improperly updates the code list map already registered in request
 
 .. _migration_overview_5.4.2_blank:
 
@@ -79,7 +87,8 @@ MyBatisを3.4.6へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.4.2から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
-
+* [\ `single#396 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/396>`_\ ]
+  [\ `multi#445 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/445>`_\ ] Update JDBC driver
 
 5.4.1から5.4.2への移行手順
 --------------------------------------------------------------------------------
@@ -129,10 +138,30 @@ MyBatisを3.4.6へ更新
       - **Required by case**
       - **Required by case**
     * - .
+      - `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
       - TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - .
+      - 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
+      - `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - .
+      - `@ExistInCodeList` で `Number` 型をサポートするよう改善
+      - **Optional**
+      - **Optional**
+      - **Optional**
     * - .
       - 独自カスタマイズした `CodeList` の定義方法の修正
       - **Optional**
@@ -162,6 +191,11 @@ MyBatisを3.4.6へ更新
       - **Required**
       - **Required**
     * - .
+      - JDBCドライバーのバージョンの変更
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - .
       - JMSに関連するBean定義の記載ファイル変更に伴う修正
       - **Optional**
       - **Optional**
@@ -189,6 +223,7 @@ MyBatisを3.4.6へ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+
     * - X.
       - ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
       - **Optional**
@@ -207,17 +242,21 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
-      - 
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
     * - .
       - リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
+    * - .
+      - セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - .
+      - ランダムなソルトを使用する `MessageDigestPasswordEncoder` が追加されたことに伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 **[Hibernate ORM]**
 
@@ -383,6 +422,81 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 更新手順は、`Eclipse WTP Project使用時のライブラリ更新 <#eclipse-wtp-project使用時のライブラリ更新>`_ を参照してください。
 
 
+[Step X] `ReloadableCodeList` のイミュータブル対応に伴う `CodeListInterceptor` の仕様変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`ReloadableCodeList` （ `JdbcCodeList` 等）の `asMap` メソッドにより `Map` として取得されるコードリストがイミュータブルに変更されました。
+
+従来の `ReloadableCodeList` では、コードリストを取得した後に `refresh` メソッドでコードリストがリロードされると、
+既に `asMap` メソッドで取得された `Map` の中身も更新される（イミュータブルでない）という問題がありました。
+このため例えば、Controllerで `Map` キーの存在チェックを行った後、実際にキーを指定して値を取得しようとすると `null` が得られるようなケースが発生し得ました。
+
+この変更に伴い、 `CodeListInterceptor` がリクエストスコープにコードリストを登録するタイミングが、Controllerの処理実行前（ `preHandle` メソッド）から処理実行後（ `postHandle` メソッド）に変更されました。
+なお、 `postHandle` メソッドはControllerの処理で例外がスローされた場合は実行されない点にご注意ください。（Controllerの処理でTry-Catchされた場合は除きます。）
+
+**今回の改善により、従来の実装では期待通りにコードリストを取得できなくなる場合があります。**
+
+**[手順が必要なケース１]**
+
+`CodeListInterceptor` がリクエストスコープに登録したコードリストをControllerで取得している場合。
+
+**[修正方法]**
+
+Controllerの処理実行時はリクエストスコープからコードリストを取得することができなくなります。
+ControllerにコードリストBeanをインジェクションし、 `asMap` メソッドによりコードリストを取得してください。
+
+【修正前】※コード例は一例です。
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(HttpServletRequest request) {
+
+        Map<String, String> codeListMap = request.getAttribute("CL_SAMPLE");
+
+        // ommited logics
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @Inject
+    @Named("CL_SAMPLE")
+    CodeList codeList;
+
+    @RequestMapping
+    public String handle() {
+
+        Map<String, String> codeListMap = codeList.asMap();
+
+        // ommited logics
+    }
+
+
+**[手順が必要なケース２]**
+
+Controllerの処理で例外がスローされた場合に遷移する画面でコードリストを利用している場合。（Controllerの処理でTry-Catchされた場合は除きます。）
+
+**[修正方法]**
+
+Controllerの処理で例外がスローされた場合はリクエストスコープからコードリストを取得することができなくなります。
+JSPでコードリストBeanを参照し、 `asMap` メソッドによりコードリストを取得してください。
+
+【修正前】
+
+.. code-block:: jsp
+
+    <form:select items="${statuses}" path="orderStatus" />
+
+【修正後】
+
+.. code-block:: jsp
+
+    <spring:eval var="statuses" expression="@CL_ORDERSTATUS.asMap()"/>
+    <form:select items="${statuses}" path="orderStatus" />
+
+
 [Step X] TraceLoggingInterceptorでwarnHandlingNanosを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -453,6 +567,174 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         </mvc:interceptor>
         <!-- omitted -->
     </mvc:interceptors>
+
+
+[Step X] 共通ライブラリ使用時に不要な依存性が引き込まれてしまうバグ解消に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.4.1の共通ライブラリでは、バグにより不要な\ ``commons-logging``\への依存関係を持っていました。
+
+このバグは、Spring IO PlatformからSpring FrameworkおよびSpring Securityを独自にバージョンアップしていたことが原因で発生していましたが、
+5.4.2では、独自のバージョンアップを行わないため発生しなくなりました。
+
+**[手順が必要なケース]**
+
+この手順は任意ですが、以下のケースに一致する場合は、次の修正を適用することを推奨します。
+
+* \ ``commons-logging``\の除外設定を行っている。
+
+**[修正方法]**
+
+以下の実装例を参考に、不要となった\ ``commons-logging``\の除外設定を削除してください。
+
+* \ ``pom.xml``\の定義例
+
+.. code-block:: xml
+
+    <dependencyManagement>
+      <dependencies>
+        <!-- ### 削除箇所 開始 ### -->
+        <dependency>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-core</artifactId>
+          <exclusions>
+            <exclusion>
+              <groupId>commons-logging</groupId>
+              <artifactId>commons-logging</artifactId>
+            </exclusion>
+          </exclusions>
+        </dependency>
+        <!-- ### 削除箇所 終了 ### -->
+
+        <!-- omitted -->
+
+      </dependencies>
+    </dependencyManagement>
+
+**[備考]**
+
+\ ``commons-logging``\の除外設定を行っておらず、当該APIを誤って使用していた場合は、バージョンアップによりコンパイルエラーとなります。
+この場合、\ ``commons-logging``\から\ ``SLF4J``\のAPIに置き換えることをご検討ください。
+
+
+[Step X] `terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`terasoluna-gfw-common` に新規コードリスト `SimpleReloadableI18nCodeList` を追加いたしました。
+
+`SimpleReloadableI18nCodeList` は国際化に対応した `SimpleI18nCodeList` をリロード可能としたものになります。
+`JdbcCodeList` を内包する `SimpleI18nCodeList` を利用している場合は `SimpleReloadableI18nCodeList` に変更することで、
+アプリケーションを再起動することなくコードリストのリロードが可能となります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。`JdbcCodeList` を内包する `SimpleI18nCodeList` を利用している場合は、必要に応じて次の修正を行ってください。
+
+**[修正方法]**
+
+Bean定義ファイルのクラス名 `SimpleI18nCodeList` を `SimpleReloadableI18nCodeList` に変更します。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
+                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
+            </util:map>
+        </property>
+    </bean>
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="CL_I18N_PRICE"
+        class="org.terasoluna.gfw.common.codelist.i18n.SimpleReloadableI18nCodeList">
+        <property name="rowsByCodeList">
+            <util:map>
+                <entry key="en" value-ref="(en用JdbcCodeListのID)" />
+                <entry key="ja" value-ref="(ja用JdbcCodeListのID)" />
+            </util:map>
+        </property>
+    </bean>
+
+コードリストの更新方法については、開発ガイドラインの\ `コードリストをリロードする場合 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Codelist.html#codelisttaskscheduler>`_\を参照してください。
+
+
+[Step X] `@ExistInCodeList` で `Number` 型をサポートするよう改善
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+入力された値がコードリストに定義されていることを検証する `@ExistInCodeList` で、`Number` 型（ `Integer` 型や `Long` 型など）のフィールドを検証できるよう改善されました。
+
+従来の `@ExistInCodeList` では検証可能な型が `Character` 型および `CharSequence` 型のみであったため、
+数値の入力を受け付けるFormオブジェクトのフィールドであっても `String` 型とせざるを得ない場合がありましたが、
+今回の改善により適切な型のフィールドを定義することが可能となります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 従来の `@ExistInCodeList` で検証するために、数値の入力を受け付けるFormオブジェクトのフィールドを `String` 型等にしている場合。
+
+**[修正方法]**
+
+Formオブジェクトの `String` 型フィールドを適切な型に変更し、必要に応じて `String` 型から適切な型への変換ロジックを削除します。
+
+【修正前】
+
+* Formオブジェクト
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ExistInCodeList(codeListId = "CL_MONTH")
+        private String month;
+
+        // ommited getter and setter
+    }
+
+* Controller
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(@Valid SampleForm form, BindingResult result) {
+
+        Integer month = Integer.valueOf(form.getMonth());
+
+        // ommited logics
+    }
+
+【修正後】
+
+* Formオブジェクト
+
+.. code-block:: java
+
+    public class SampleForm {
+
+        @ExistInCodeList(codeListId = "CL_MONTH")
+        private Integer month;
+
+        // ommited getter and setter
+    }
+
+* Controller
+
+.. code-block:: java
+
+    @RequestMapping
+    public String handle(@Valid SampleForm form, BindingResult result) {
+
+        Integer month = form.getMonth();
+
+        // ommited logics
+    }
 
 
 [Step X] 独自カスタマイズした `CodeList` の定義方法の修正
@@ -597,6 +879,39 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     </mvc:interceptors>
 
 
+[Step X] JDBCドライバーのバージョンの変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ブランクプロジェクトのpomファイルで、 `PostgreSQL JDBC Driver` のバージョン定義を更新しました。
+
+PostgreSQLのJDBCドライバーは上位互換性が保障されているため、最新バージョンを使用することを推奨します。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
+
+* PostgreSQL 8.2以降のバージョンを使用している。
+
+**[修正方法]**
+
+pom.xmlのプロパティを修正してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <properties>
+        <!-- omitted -->
+        <postgresql.version>42.2.5.jre7</postgresql.version> <!-- ### 修正箇所 ### -->
+        <!-- omitted -->
+    </properties>
+
+
+\ ``postgresql.version``\プロパティに指定する値は、動作環境のJavaバージョンにより異なります。
+
+* Java SE 8：\ ``42.2.5``\
+* Java SE 7：\ ``42.2.5.jre7``\
+
 [Step X] JMSに関連するBean定義の記載ファイル変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -728,6 +1043,263 @@ Spring Security OAuth 2.0.17 より、リダイレクトURIのホワイトリス
 リダイレクトURIのホワイトリストに、リダイレクトするすべてのパスを登録するように修正してください。
 
 開発ガイドラインの `クライアントの認証 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverclientauthentication>`_ に準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
+
+
+[Step X] セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Securityのセキュリティヘッダを書き込む\ ``HeaderWriterFilter``\において、
+Spring Security 4.2.4では、フィルタ実行時（リクエスト受付時）にセキュリティヘッダの書き込みを行っていましたが、
+Spring Security 4.2.5以降ではレスポンスのコミット時にセキュリティヘッダの書き込みを行うよう変更されました。
+これにより、Controller等の処理より後にセキュリティヘッダが書き込まれるようになりました。
+
+この変更により、「Spring Securityによって必ずCache-Controlヘッダが書き込まれることにより、Controller等で書き込んだ同ヘッダが有効にならない事象」が解決されました。
+
+ただし、この変更は不完全であり、Cache-Controlヘッダとそれ以外のセキュリティヘッダにより動作が異なります。
+
+* Cache-Controlヘッダ
+
+  | レスポンスのコミット時にCache-Controlヘッダがない場合、Spring SecurityによってCache-Controlヘッダが書き込まれます。
+  | Controller等で同ヘッダが書き込まれた場合は、Spring Securityによる書き込みは行われません。
+
+* Cache-Controlヘッダ以外
+
+  | レスポンスのコミット時にSpring Securityによって必ず該当のセキュリティヘッダが書き込まれます。
+  | Controller等で同ヘッダが書き込まれた場合は、従来と同様に重複するがその順序が異なります。
+ 
+詳細は、開発ガイドラインの \ `セキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/LinkageWithBrowser.html#id7>`_\ の
+Warning「個別に付与したセキュリティヘッダがSpring Securityにより上書き（追加）される問題」をご参照ください。
+
+また、**この変更はDelegatingRequestMatcherHeaderWriterの動作に大きく影響します。**
+
+具体的には、\ ``DelegatingRequestMatcherHeaderWriter``\が委譲する\ ``RequestMatcher``\によるリクエストパスの判定は、セキュリティヘッダの書き込み時に行われます。
+このタイミングが変更されたことにより、リクエストがフォワードやインクルードされた場合、リクエストパスが変更され意図した通りにリクエストパスの判定が行われなくなりました。
+
+以下に、それぞれの詳細と修正方法を解説します。
+
+Cache-Controlヘッダの書き込みタイミング変更
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+以下の２点の影響があります。
+
+* ユースケースごとに異なるキャッシュ制御が可能になった
+
+  | Controller等でCache-Controlヘッダが書き込まれた場合は、Spring Securityによる書き込みが行われなくなりました。
+  | これにより、ユースケースごとに異なるキャッシュ制御が可能になりました。
+
+* \ ``SystemExceptionResolver``\の\ ``preventResponseCaching``\プロパティと併用した場合の挙動が変更された
+
+  | \ ``SystemExceptionResolver``\の\ ``preventResponseCaching``\プロパティとSpring SecurityのCache-Controlヘッダを併用した場合、\ ``SystemExceptionResolver``\が有効になるようになりました。
+  | これにより、例外時のみ異なるキャッシュ制御が行われるようになります。
+
+このうち、後者の\ ``SystemExceptionResolver``\については移行上の問題となるケースがあるので、対策することを推奨します。
+
+**[手順が必要なケース]**
+
+以下の全てに当てはまる場合は対応が必要です。
+
+* Spring SecurityのCache-Controlヘッダを有効にしている
+* \ ``SystemExceptionResolver``\の\ ``preventResponseCaching``\プロパティを有効（\ ``true``\）にしている
+
+**[修正方法]**
+
+* \ ``SystemExceptionResolver``\の\ ``preventResponseCaching``\プロパティを無効（\ ``false``\）にします。
+  開発ガイドラインの \ `HTTPレスポンスのキャッシュ制御有無 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#http>`_\ をご参照ください。
+
+Cache-Controlヘッダ以外の書き込みタイミング変更
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Spring Securityが書き込むセキュリティヘッダと同ヘッダがControllerやViewで書き込まれた場合は、従来と同様に重複しますがその順序が異なります。
+これにより、ブラウザで異なる解釈をされ挙動が変更される可能性があります。
+
+また、このレスポンスを受け取るクライアントアプリケーションやテストコードでも、順序の変更に対応する必要がある場合があります。
+
+**[手順が必要なケース]**
+
+以下の全てに当てはまる場合は対応が必要です。
+
+* Spring Securityのセキュリティヘッダを有効にしている
+* 同ヘッダをControllerやViewで書き込んでいる
+
+**[修正方法]**
+
+クライアントアプリケーションやテストコードのうち、セキュリティヘッダを参照している箇所を見直します。
+
+**[備考]**
+
+通常、同一のヘッダを重複登録しないよう設計すべきですが、
+重複登録されるヘッダの順序変更による影響を許容できない場合は、後述の「Spring Security 4.2.4の実装に戻す方法」による対応もご検討ください。
+
+DelegatingRequestMatcherHeaderWriterで意図した通りにリクエストパスの判定が行われない問題
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+具体的には、\ ``DelegatingRequestMatcherHeaderWriter``\が委譲する\ ``RequestMatcher``\によるリクエストパスの判定は、セキュリティヘッダの書き込み時に行われます。
+このタイミングが変更されたことにより、リクエストがフォワードやインクルードされた場合、リクエストパスが変更され意図した通りにリクエストパスの判定が行われなくなりました。
+
+特にTilesを使用するアプリケーションでは、Tilesによりリクエストがフォワードされるため、\ ``DelegatingRequestMatcherHeaderWriter``\が正常に動作しなくなる場合があります。  
+詳細は、開発ガイドラインの \ `リクエストパターン毎のセキュリティヘッダの出力 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/LinkageWithBrowser.html#id12>`_\ の
+Warning「指定したパスが意図した通りに認識されない問題」をご参照ください。
+
+**[手順が必要なケース]**
+
+\ ``DelegatingRequestMatcherHeaderWriter``\を利用してリクエストのパターン毎にセキュリティヘッダの出力を制御しており、以下のいずれかに当てはまる場合は対応が必要です。
+
+* Controllerでリクエストのフォワード（返却値にforward:を付与）を行っている
+* JSPでリクエストのフォワード（jsp:forwardタグ等を利用）やインクルード（jsp:includeタグ等を利用）を行っている
+* Tilesを使用し、Tilesによりリクエストがフォワードされている
+* 上記以外に任意のフォワードやインクルードを行っている
+
+上記のうち、Tilesは扱うJSPの容量により、フォワードされる場合とされない場合があることを確認しています。
+
+**[修正方法]**
+
+以下のいずれかの修正を行います。
+
+* \ ``HeaderWriterFilter``\と\ ``DelegatingRequestMatcherHeaderWriter``\を独自に実装し、フィルタ実行時にリクエストパスを判定する。
+* \ ``DelegatingRequestMatcherHeaderWriter``\が委譲する\ ``RequestMatcher``\を拡張し、フォワードやインクルード元のリクエストパスを判定する。
+
+詳細は、 \ `spring-security#6338 <https://github.com/spring-projects/spring-security/issues/6338>`_\ を参照ください。
+
+なお、上記の方法はTERASOLUNA Server Framework for Javaとして動作を保証するものではありません。
+開発プロジェクトにおいて十分な動作検証を行ってください。
+
+Spring Security 4.2.4の実装に戻す方法
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+推奨いたしませんが、上記の変更および対策が許容されない場合、
+移行前のバージョンに準拠した\ ``HeaderWriterFilter``\を独自に実装することで、移行前のバージョンの動作を再現することが可能です。
+
+実装方法は、 \ `5.3.2の開発ガイドラインのセキュリティヘッダの選択 <http://terasolunaorg.github.io/guideline/5.3.2.RELEASE/ja/Security/LinkageWithBrowser.html#id5>`_\ の
+Warning「アプリケーションサーバによってはCache-Controlヘッダが正しく設定されない問題」をご参照ください。
+
+Spring Security 4.2.4の\ ``HeaderWriterFilter``\については、 \ `HeaderWriterFilter.java <https://github.com/spring-projects/spring-security/blob/4.2.4.RELEASE/web/src/main/java/org/springframework/security/web/header/HeaderWriterFilter.java>`_\ を参照ください。
+
+期待する動作となるかどうか、開発プロジェクトにおいて十分な動作検証を行ってください。
+
+
+[Step X] ランダムなソルトを使用する `MessageDigestPasswordEncoder` が追加されたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Security 4.2.6 からランダムなソルトを使用する\ ``org.springframework.security.crypto.password.MessageDigestPasswordEncoder``\が追加され、従来提供されていた\ ``org.springframework.security.authentication.encoding.MessageDigestPasswordEncoder``\は非推奨となりました。
+
+これに伴い、5.4.2版開発ガイドラインでは「非推奨パッケージのPasswordEncoderの利用」を「\ `非推奨アルゴリズムのPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#passwordencoder>`_\」と改め、\ ``ShaPasswordEncoder``\の代わりに\ ``org.springframework.security.crypto.password.MessageDigestPasswordEncoder``\を使用するよう変更しました。
+
+固定のソルトを使用し続けることはセキュリティ上のリスクが伴うことから、\ ``org.springframework.security.crypto.password.PasswordEncoder``\実装クラスに移行することを推奨します。
+使用するハッシュ化アルゴリズムに制約が存在しない場合はガイドラインで紹介する\ `BCryptPasswordEncoder <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#bcryptpasswordencoder>`_\に移行することを推奨します。
+ハッシュ化アルゴリズムの制約が存在し、\ ``SHA-1``\や\ ``SHA-256``\、\ ``MD5``\等を使用しなくてはいけない場合は\ ``MessageDigestPasswordEncoder``\を使用してください。
+
+**[手順が必要なケース]**
+
+非推奨アルゴリズムの\ ``org.springframework.security.authentication.encoding.PasswordEncoder``\（\ ``ShaPasswordEncoder``\等）を利用している場合。
+
+**[修正方法]**
+
+従来の非推奨アルゴリズムの\ ``PasswordEncoder``\の代わりに、\ ``MessageDigestPasswordEncoder``\（\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラス）を使用します。
+
+\ ``org.springframework.security.crypto.password.PasswordEncoder``\の実装クラスはソルトがランダムに決まる仕様であるため、ソルトを指定することはできません。
+生成されたソルトは以下のフォーマットでハッシュ値の前に付与されます。
+
+    {\ ``salt``\}\ ``hashValue``
+
+5.4.1版開発ガイドラインの\ `ShaPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/Authentication.html#shapasswordencoder>`_\の実装から移行する場合は、以下のように書き換えます。
+
+\ ``MessageDigestPasswordEncoder``\を\ ``applicationContext.xml``\にBean定義してください。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id ="passwordEncoder"
+        class="org.springframework.security.authentication.encoding.ShaPasswordEncoder">
+        <constructor-arg value="512" />
+        <property name="iterations" value="1000" />
+    </bean>
+
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="passwordEncoder"
+        class="org.springframework.security.crypto.password.MessageDigestPasswordEncoder">
+        <constructor-arg name="algorithm" value="SHA-512" />
+        <property name="iterations" value="1000" />
+    <bean>
+
+
+spring-security.xmlの定義を以下のように修正します。
+
+【修正前】
+
+.. code-block:: xml
+
+    <bean id="authenticationProvider"
+        class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
+        <!-- omitted -->
+        <property name="saltSource" ref="saltSource" />
+        <property name="userDetailsService" ref="userDetailsService" />
+        <property name="passwordEncoder" ref="passwordEncoder" />
+    </bean>
+
+    <bean id="saltSource"
+        class="org.springframework.security.authentication.dao.ReflectionSaltSource">
+        <property name="userPropertyToUse" value="username" />
+    </bean>
+
+
+【修正後】
+
+.. code-block:: xml
+
+    <bean id="authenticationProvider"
+        class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
+        <!-- omitted -->
+        <property name="userDetailsService" ref="userDetailsService" />
+        <property name="passwordEncoder" ref="passwordEncoder" />
+    </bean>
+
+
+既に固定のソルトでハッシュ化されたパスワードに対応するため、\ ``UserDetails``\に以下の処理を追加します。
+
+パスワードにソルトが付与されていない（文字列の先頭が\ ``{``\でない）場合は、ソルトをパスワードの先頭に付与します。
+
+* UserDetailsの実装クラスへの処理の追加例
+
+.. code-block:: java
+
+    public class AccountUserDetails implements UserDetails {
+
+        private final Account account;
+        private final Collection<GrantedAuthority> authorities;
+
+        public AccountUserDetails(Account account,
+                Collection<GrantedAuthority> authorities) {
+            this.account = account;
+            this.authorities = authorities;
+        }
+
+        public String getPassword() {
+            // 追加箇所 開始
+            if(!account.getPassword().startsWith("{")){
+                return "{" + getUsername() + "}" + account.getPassword();
+            }
+            // 追加箇所 終了
+            return account.getPassword();
+        }
+
+        public String getUsername() {
+            return account.getUsername();
+        }
+
+        // ommited
+
+    }
+
+
+\ ``MessageDigestPasswordEncoder``\はハッシュ化したパスワードにソルトを付与するため、ハッシュ値が移行前より長くなります。
+データベースでは適宜カラムサイズを変更する必要があります。
+
+詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
 
 
 [Step X] pom.xmlに設定しているiTextの定義例に不要な除外設定が存在したことへの対応
