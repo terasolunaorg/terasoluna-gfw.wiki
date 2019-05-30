@@ -151,17 +151,17 @@ Dozerを6.4.1へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.5.1から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
-* [\ `single#312 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/312>`_\ ] Improve mvc:exclude-mapping Definition of interceptors in spring-mvc.xml for security
-  [\ `multi#348 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/348>`_\ ]
+* [\ `single#312 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/312>`_\ ]
+  [\ `multi#348 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/348>`_\ ] Improve mvc:exclude-mapping Definition of interceptors in spring-mvc.xml for security
 
-* [\ `single#357 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/357>`_\ ] Remove A Definition referring to Sonatype Nexus Snapshots
-  [\ `multi#457 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/457>`_\ ]
+* [\ `single#357 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/357>`_\ ]
+  [\ `multi#457 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/457>`_\ ] Remove A Definition referring to Sonatype Nexus Snapshots
 
 * [\ `single#370 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/370>`_\ ]
   [\ `multi#424 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/424>`_\ ] Change password encoder for bcrypt to pbkdf2
 
-* [\ `single#393 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/393>`_\ ] Apply @ByteSize
-  [\ `multi#443 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/443>`_\ ]
+* [\ `single#393 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/393>`_\ ]
+  [\ `multi#443 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/443>`_\ ] Apply @ByteSize
 
 * [\ `single#396 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/396>`_\ ]
   [\ `multi#445 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/445>`_\ ] Update JDBC driver
