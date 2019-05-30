@@ -95,7 +95,7 @@ MyBatisを3.4.6へ更新
 
 * [\ `single#312 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/312>`_\ ]
   [\ `multi#348 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/348>`_\ ] Improve mvc:exclude-mapping Definition of interceptors in spring-mvc.xml for security
- 
+
 * [\ `single#357 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/357>`_\ ]
   [\ `multi#457 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/457>`_\ ] Remove A Definition referring to Sonatype Nexus Snapshots
 
@@ -1556,7 +1556,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - 
       - terasoluna-gfw-security-web-5.3.1.RELEASE.jar
-      - terasoluna-gfw-security-web-5.4.2.RELEASE.jar\*
+      - terasoluna-gfw-security-web-5.4.2.RELEASE.jar
       - \*
       - \*
       - \*
@@ -1741,7 +1741,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - tiles-request-jsp-1.0.6.jar
+      - tiles-request-servlet-1.0.6.jar
       - tiles-request-servlet-1.0.7.jar
       - \*
       - \*
@@ -1803,6 +1803,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - Jboss Logging
       - jboss-logging-3.3.1.Final.jar
       - jboss-logging-3.3.2.Final.jar
+      - \*
+      - \*
+      - \*
+    * - Apache Commons Logging
+      - commons-logging-1.2.jar
+      - -
       - \*
       - \*
       - \*
@@ -1935,6 +1941,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - websocket-common-9.4.6.v20170531.jar
       - websocket-common-9.4.15.v20190215.jar
       - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.196-sources.jar
+      - h2-1.4.199-sources.jar
+      - \
       - \*
       - \*
 
@@ -2105,14 +2117,14 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \
     * - MyBatis Spring
-      - mybatis-spring-1.3.1-source.jar
-      - mybatis-spring-1.3.2-source.jar
+      - mybatis-spring-1.3.1-sources.jar
+      - mybatis-spring-1.3.2-sources.jar
       - \
       - \*
       - \
     * - Spring Data JPA
-      - spring-data-jpa-1.11.7.RELEASE-source.jar
-      - spring-data-jpa-1.11.20.RELEASE-source.jar
+      - spring-data-jpa-1.11.7.RELEASE-sources.jar
+      - spring-data-jpa-1.11.20.RELEASE-sources.jar
       - \
       - \
       - \*
@@ -2159,7 +2171,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - tiles-request-jsp-1.0.6-sources.jar
+      - tiles-request-servlet-1.0.6-sources.jar
       - tiles-request-servlet-1.0.7-sources.jar
       - \*
       - \*
@@ -2336,6 +2348,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - websocket-common-9.4.6.v20170531-sources.jar
       - websocket-common-9.4.15.v20190215-sources.jar
       - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.196-sources.jar
+      - h2-1.4.199-sources.jar
+      - \
       - \*
       - \*
 
@@ -2564,7 +2582,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - tiles-request-jsp-1.0.6
+      - tiles-request-servlet-1.0.6
       - tiles-request-servlet-1.0.7
       - \*
       - \*
@@ -2626,6 +2644,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - Jboss Logging
       - jboss-logging-3.3.1.Final
       - jboss-logging-3.3.2.Final
+      - \*
+      - \*
+      - \*
+    * - Apache Commons Logging
+      - commons-logging-1.2
+      - -
       - \*
       - \*
       - \*
@@ -2741,5 +2765,11 @@ Eclipseが起動している場合、Eclipseを終了します。
       - websocket-common-9.4.6.v20170531
       - websocket-common-9.4.15.v20190215
       - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.196-sources.jar
+      - h2-1.4.199-sources.jar
+      - \
       - \*
       - \*
