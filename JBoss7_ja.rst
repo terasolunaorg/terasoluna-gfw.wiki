@@ -13,14 +13,14 @@ JBoss EAP 7を利用する際の注意点
       - Browser
       - Mail Server
       - Message Queue
-    * - 5.4.1.RELEASE
-      - CentOS 7.3
-      - OpenJDK 8u151
-      - JBoss EAP 7.0.0
-      - PostgreSQL 9.6.5
-      - Firefox ESR 38 (38.8.0)
-      - Postfix 2.10.1 + Dovecot 2.2.10
-      - ActiveMQ 5.14.5
+    * - 5.5.1.RELEASE
+      - CentOS 7.4
+      - OpenJDK 8u161
+      - JBoss EAP 7.2.0
+      - PostgreSQL 10.2
+      - Firefox ESR 60 (60.3.0)
+      - Postfix 3.2.2 + Dovecot 2.3.1
+      - ActiveMQ 5.15.3
 
 はじめに
 ====================================================================================================================
@@ -29,7 +29,7 @@ JBoss EAP(JBoss Enterprise Application Platform)7環境においてTERASOLUNA Se
 以下の設定が必要となる。
 
 * \ ``jboss-deployment-structure.xml``\ の作成と設定
-* サーブレットコンテナのデフォルトエンコーディングの設定
+* サーブレットコンテナのデフォルトエンコーディングの設定(JBoss EAP 7.1.0以前を使用する場合)
 
 
 jboss-deployment-structure.xmlの作成と設定
@@ -94,6 +94,8 @@ jboss-deployment-structure.xmlの作成と設定
 
 サーブレットコンテナのデフォルトエンコーディングの設定
 ====================================================================================================================
+| **JBoss EAP 7.1.0以前を使用する場合のみ、この設定を行ってください。**
+
 | JBoss上でServlet 3.0のファイルアップロード機能を使用すると、ファイル名のマルチバイト文字が文字化けすることがある。
 | これを回避するためには、エンコーディングの設定が必要となる。
 | WEB-INF直下に\ ``jboss-web.xml``\ を作成し、文字コードを指定する。

@@ -13,51 +13,83 @@ WebLogic 12cを利用する際の注意点
       - Browser
       - Mail Server
       - Message Queue
-    * - 5.4.1.RELEASE
-      - CentOS 7.3
-      - OracleJDK 8u151
-      - WebLogic 12.2.1.2
-      - Oracle 12.1.0.2.0
-      - Firefox ESR 38 (38.8.0)
-      - Postfix 2.10.1 + Dovecot 2.2.10
-      - ActiveMQ 5.14.5
+    * - 5.5.1.RELEASE
+      - CentOS 7.4
+      - OracleJDK 8u172
+      - WebLogic 12.2.1.3
+      - Oracle 18.3.0.0.0
+      - Firefox ESR 60 (60.3.0)
+      - Postfix 3.2.2 + Dovecot 2.3.1
+      - ActiveMQ 5.15.3
 
 weblogic.xmlの追加
 ================================================================================
 
-- Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラス（ライブラリ）を、WebLogicの\ ``lib``\ディレクトリ内のクラス（ライブラリ）より優先してロードするために以下の設定をする。WebLogicには、WebLogicの\ ``lib``\ディレクトリにクラス（ライブラリ）が格納されており、Webアプリケーションのクラス（ライブラリ）と競合して例外がスローされるためである。
+Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラス（ライブラリ）を、WebLogicの\ ``lib``\ディレクトリ内のクラス（ライブラリ）より優先してロードする
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-`projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
+| WebLogicには、WebLogicの\ ``lib``\ディレクトリにクラスが格納されており、Webアプリケーションのクラスと競合して例外がスローされる場合がある。
+| Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラスを、WebLogicの\ ``lib``\ディレクトリ内のクラスより優先してロードするためには、以下のいずれかの設定を行なう。
 
-.. code-block:: xml
+* \ ``prefer-application-packages``\を使用する方法
 
-    <container-descriptor>
-        <prefer-web-inf-classes>true</prefer-web-inf-classes>
-    </container-descriptor>
+  | \ ``prefer-application-packages``\で指定したパッケージは、常にWeb アプリケーションの\ ``WEB-INF``\ ディレクトリ内からロードされる。
+  | この設定を行うことで5.5.1および5.4.2のアプリケーションが正常に動作することを確認している。
 
-WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
+  `projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
-.. note::
+  .. code-block:: xml
 
-   \ ``prefer-web-inf-classes``\を\ ``true``\にすると、Webアプリケーションの"antlr.jar"が優先され、Webアプリケーションのデプロイ時に\ ``java.lang.ClassCastException: antlr.CommonToken cannot be cast to antlr.Token``\ という例外がスローされる可能性がある。Webアプリケーションのデプロイには、WebLogicの"antlr.jar"が利用されなければならないためである。
+      <container-descriptor>
+          <prefer-application-packages>
+              <package-name>org.hibernate.validator.*</package-name>
+              <package-name>javax.validation.*</package-name>
+              <package-name>com.fasterxml.jackson.*</package-name>
+              <package-name>org.joda.*</package-name>
+              <package-name>org.slf4j.*</package-name>
+          </prefer-application-packages>        
+      </container-descriptor>
 
-`<DOMAIN_HOME>/bin/setDomainEnv.sh`
+* \ ``prefer-web-inf-classes``\を使用する方法
 
-変更前
+  | \ ``prefer-web-inf-classes``\に\ ``true``\を指定すると、Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラスがWebLogicの\ ``lib``\ディレクトリ内のクラスより優先してロードされる。
+  | この設定を行うことで5.4.2のアプリケーションが正常に動作することを確認している。
+  | 5.5.1のアプリケーションでは、Bean Validation 2.0の読み込みに失敗しアプリケーションが起動できないことが確認されている。
 
-.. code-block:: sh
+  `projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
-    JAVA_OPTIONS="${JAVA_OPTIONS}"
-    export JAVA_OPTIONS
+  .. code-block:: xml
 
-変更後
+      <container-descriptor>
+          <prefer-web-inf-classes>true</prefer-web-inf-classes>
+      </container-descriptor>
 
-.. code-block:: sh
+  .. note::
 
-    JAVA_OPTIONS="${JAVA_OPTIONS} -DANTLR_USE_DIRECT_CLASS_LOADING=true"
-    export JAVA_OPTIONS
+     \ ``prefer-web-inf-classes``\を\ ``true``\に設定した場合、WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ にパラメータ\ ``-DANTLR_USE_DIRECT_CLASS_LOADING=true``\ の追加が必要である。
+     \ ``prefer-web-inf-classes``\を\ ``true``\にすると、Webアプリケーションの"antlr.jar"が優先され、Webアプリケーションのデプロイ時に\ ``java.lang.ClassCastException: antlr.CommonToken cannot be cast to antlr.Token``\ という例外がスローされる可能性がある。Webアプリケーションのデプロイには、WebLogicの"antlr.jar"が利用されなければならないためである。
 
-- URL 書き換えを無効にする。これによって、セッション ID が URL にエンコーディングされ、クッキーがブラウザで無効の場合にセッション トラッキングが実行さないようにする。デフォルトは\ ``true``\ である。(\ ``jsessionId``\ をブラウザのURLに出力しないため。)
+      `<DOMAIN_HOME>/bin/setDomainEnv.sh`
+
+      変更前
+
+      .. code-block:: sh
+
+          JAVA_OPTIONS="${JAVA_OPTIONS}"
+          export JAVA_OPTIONS
+
+      変更後
+
+      .. code-block:: sh
+
+          JAVA_OPTIONS="${JAVA_OPTIONS} -DANTLR_USE_DIRECT_CLASS_LOADING=true"
+          export JAVA_OPTIONS
+
+URL 書き換えを無効にする
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+URL 書き換えを無効にする。これによって、セッション ID が URL にエンコーディングされ、クッキーがブラウザで無効の場合にセッション トラッキングが実行さないようにする。
+デフォルトは\ ``true``\ である。(\ ``jsessionId``\ をブラウザのURLに出力しないため。)
 
 `projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
@@ -71,7 +103,7 @@ WebLogicの\ ``<DOMAIN_HOME>/bin/setDomainEnv.sh``\ の\ ``JAVA_OPTIONS``\ に�
 BASIC認証
 ================================================================================
 
-- WebLogicはデフォルトの状態では、リクエストにAuthorizationヘッダが付いていると、WebLogicのBASIC認証機能が作動してしまう。そのため、Webアプリケーション側でBASIC認証を設定する必要がある場合は、WLSTコンソールからWebLogicのセキュリティ設定を変更してBASIC認証をオフに設定する必要がある。
+WebLogicはデフォルトの状態では、リクエストにAuthorizationヘッダが付いていると、WebLogicのBASIC認証機能が作動してしまう。そのため、Webアプリケーション側でBASIC認証を設定する必要がある場合は、WLSTコンソールからWebLogicのセキュリティ設定を変更してBASIC認証をオフに設定する必要がある。
 
 WLSTコンソールの起動
 
@@ -99,7 +131,7 @@ WLSTコマンドを実行して、BASIC認証をオフに設定
 Java Required Files(JRF)について
 ================================================================================
 
-- TERASOLUNA Server Frameworkでは、JRFを有効にしていない状態のWebLogicで検証している。（Oracle Fusion Middleware InfrastructureやOracle JdeveloperをインストールしないでOracle WebLogic Serverのみをインストールする。）
+TERASOLUNA Server Frameworkでは、JRFを有効にしていない状態のWebLogicで検証している。（Oracle Fusion Middleware InfrastructureやOracle JdeveloperをインストールしないでOracle WebLogic Serverのみをインストールする。）
 
 .. note::
 
@@ -109,6 +141,35 @@ Java Required Files(JRF)について
 SOAPクライアントのタイムアウトの設定について
 ================================================================================
 
-- WebLogicでSOAPクライアントのタイムアウトを設定するには\ ``JaxWsPortProxyFactoryBean``\のカスタムプロパティに対して\ ``value-type``\属性で\ ``Integer``\型を指定する必要がある。プロパティに\ ``value-type``\属性を指定しなかった場合、WebLogicのJAX-WS実装ライブラリが\ ``String``\型から\ ``Integer``\型へのキャストを試みて失敗し、\ ``org.springframework.remoting.RemoteAccessException``\が発生する。
+WebLogicでSOAPクライアントのタイムアウトを設定するには\ ``JaxWsPortProxyFactoryBean``\のカスタムプロパティに対して\ ``value-type``\属性で\ ``Integer``\型を指定する必要がある。プロパティに\ ``value-type``\属性を指定しなかった場合、WebLogicのJAX-WS実装ライブラリが\ ``String``\型から\ ``Integer``\型へのキャストを試みて失敗し、\ ``org.springframework.remoting.RemoteAccessException``\が発生する。
 
 実装方法については開発ガイドラインの `タイムアウトの設定 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/SOAP.html#id14>`_ を参照されたい。
+
+
+Java 8標準のJAXB APIとDozerの依存ライブラリのJAXB APIがクラスローディング時に競合する事象への対応
+================================================================================
+
+Java 11よりJAXBが削除されるため、Dozer 6.3より、JAXB APIがDozerの依存ライブラリに追加された。
+これにより、WebLogic + Java 8環境下でDozerを依存関係に持つアプリケーションをデプロイしようとすると、
+クラスローディング時にJava 8標準のJAXB APIとDozerの依存ライブラリのJAXB APIが競合し、デプロイに失敗する事象が確認されている。
+
+本事象は、5.5.1の試験環境である、WebLogic 12.2.1.3とOracleJDK 8u172のバージョンの組み合わせで発生することを確認した。
+
+5.5.1以降のterasoluna-gfw-recommended-dependenciesに依存しているアプリケーションでは、
+以下のように、Dozerが依存するJAXB APIを依存関係から除外することで回避できる。
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>org.terasoluna.gfw</groupId>
+       <artifactId>terasoluna-gfw-recommended-dependencies</artifactId>
+       <type>pom</type>
+       <exclusions>
+           <exclusion>
+               <groupId>javax.xml.bind</groupId>
+               <artifactId>jaxb-api</artifactId>
+           </exclusion>
+       </exclusions>
+   </dependency>
+
+

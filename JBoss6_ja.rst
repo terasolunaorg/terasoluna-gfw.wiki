@@ -13,14 +13,14 @@ JBoss EAP 6を利用する際の注意点
       - Browser
       - Mail Server
       - Message Queue
-    * - 5.4.1.RELEASE
-      - CentOS 7.3
-      - OpenJDK 8u151
-      - JBoss EAP 6.4.0.CVE-2015-7501
-      - PostgreSQL 9.6.5
+    * - 5.4.2.RELEASE
+      - CentOS 7.4
+      - OpenJDK 8u161
+      - JBoss EAP 6.4.0
+      - PostgreSQL 9.6.10
       - Firefox ESR 38 (38.8.0)
-      - Postfix 2.10.1 + Dovecot 2.2.10
-      - ActiveMQ 5.14.5
+      - Postfix 3.2.2 + Dovecot 2.3.1
+      - ActiveMQ 5.15.3
 
 はじめに
 ====================================================================================================================
