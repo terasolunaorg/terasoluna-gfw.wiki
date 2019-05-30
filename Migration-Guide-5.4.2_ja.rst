@@ -79,7 +79,7 @@ MyBatisを3.4.6へ更新
 
 * [\ `#896 <https://github.com/terasolunaorg/terasoluna-gfw/issues/896>`_\ ] Update SpringIOPlatform to Brusseles-SR17
 
-* [\ `#896 <https://github.com/terasolunaorg/terasoluna-gfw/issues/904>`_\ ] Apply MyBatis 3.4.6 and MyBatis-Spring 1.3.2
+* [\ `#904 <https://github.com/terasolunaorg/terasoluna-gfw/issues/904>`_\ ] Apply MyBatis 3.4.6 and MyBatis-Spring 1.3.2
 
 * [\ `#907 <https://github.com/terasolunaorg/terasoluna-gfw/issues/907>`_\ ] Upgrade to Tomcat 8.5.40
 
