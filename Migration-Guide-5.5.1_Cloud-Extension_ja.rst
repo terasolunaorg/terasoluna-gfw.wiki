@@ -18,7 +18,7 @@
 
 * spring-cloud-dependenciesをGreenwich.RELEASEへ更新
 
-* JDK11に対応
+* 新規にJava SE 11のサポートを開始
 
 .. update_spring_cloud_dependencies:
 
@@ -36,14 +36,14 @@ spring-cloud-dependenciesをGreenwich.RELEASEへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 spring-cloud-dependenciesをGreenwich.RELEASEへ更新しました。
 
-JDK11に対応
+新規にJava SE 11のサポートを開始
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-JDK8に加えてJDK11に対応しました。
+サポート対象であるJava SE 8に加えて、新規にJava SE 11のサポートを開始しました。
 
  .. note::
 
-   JDK8とJDK11ではGCの内部構造が異なるための性能テスト等により、リソースの消費量を確認し、チューニングしてください。
-   
+   Java SE 8からJava SE 11に移行を行う場合は、GCの内部構造が異なるので性能テスト等によりリソースの消費量を確認し、チューニングしてください。
+
 
 
 1.0.1から1.1.1への移行手順
