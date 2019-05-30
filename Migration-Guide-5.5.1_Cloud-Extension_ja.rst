@@ -1,4 +1,4 @@
-5.4.1から5.5.1への移行ガイド
+1.0.1から1.1.1への移行ガイド
 =====================================
 
 .. only:: html
@@ -9,25 +9,44 @@
 
 .. __migration_overview_1.1.1_cloud_extension:
 
-オンライン版クラウド拡張1.0.1から1.1.1への変更
+1.1.1での主な変更点
 --------------------------------------------------------------------------------
 
-5.5.1への変更に伴い、オンライン版クラウド拡張が1.0.1から1.1.1へと変更となりました。
+1.1.1での主な変更点は以下の通りです。
 
-主な変更点は以下の通りです。
-
+* TERASOLUNA Server Framework for Java を 5.5.1へ更新
 
 * spring-cloud-dependenciesをGreenwich.RELEASEへ更新
 
+* JDK11に対応
+
 .. update_spring_cloud_dependencies:
+
+TERASOLUNA Server Framework for Javaを5.5.1へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1.1.1から、TERASOLUNA Server Framework for Javaを5.5.1へ更新しました。
+
+ .. note::
+
+   TERASOLUNA Server Framework for JavaのMigrating Guide (5.4.1 to 5.5.1)を参照してください。
+   
 
 
 spring-cloud-dependenciesをGreenwich.RELEASEへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-spring-cloud-dependenciesをGreenwich.RELEASEに更新しました。
+spring-cloud-dependenciesをGreenwich.RELEASEへ更新しました。
+
+JDK11に対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+JDK8に加えてJDK11に対応しました。
+
+ .. note::
+
+   JDK8とJDK11ではGCの内部構造が異なるための性能テスト等により、リソースの消費量を確認し、チューニングしてください。
+   
 
 
-オンライン版クラウド拡張1.0.1から1.1.1への移行手順
+1.0.1から1.1.1への移行手順
 --------------------------------------------------------------------------------
 
 移行手順は、以下の通りです。
@@ -81,9 +100,6 @@ spring-cloud-dependenciesをGreenwich.RELEASEに更新しました。
     * - 7.
       - XMLによるBean定義の上書きを許容する対応
       - **Required**
-    * - 8.
-      - 使用が非推奨となったHibernate Validatorのアノテーションに対する修正
-      - **Required by case**
 
 **[Spring Cloud AWS]**
 
@@ -95,13 +111,13 @@ spring-cloud-dependenciesをGreenwich.RELEASEに更新しました。
     * - ステップ
       - 手順
       - Your Projects
-    * - 9.
+    * - 8.
       - ResourcePatternResolverの定義方法変更に伴う修正
       - **Required by case**
-    * - 10.
+    * - 9.
       - CloudWatchMetricPropertiesの仕様変更に伴う修正
       - **Required by case**
-    * - 11.
+    * - 10.
       - ContextStackAutoConfigurationの仕様変更に伴う修正
       - **Required by case**
 
@@ -115,16 +131,16 @@ spring-cloud-dependenciesをGreenwich.RELEASEに更新しました。
     * - ステップ
       - 手順
       - Your Projects
-    * - 12.
+    * - 11.
       - spring-boot-starter-data-redisの依存ライブラリ変更に伴う修正
       - **Required by case**
-    * - 13.
+    * - 12.
       - Bean定義変更に伴う修正
       - **Required by case**
-    * - 14.
+    * - 13.
       - cacheNamesアノテーションの仕様変更に伴う修正
       - **Required by case**
-    * - 15.
+    * - 14.
       - CrudRepositoryの仕様変更に伴う修正
       - **Required by case**
 
@@ -138,7 +154,7 @@ spring-cloud-dependenciesをGreenwich.RELEASEに更新しました。
     * - ステップ
       - 手順
       - Your Projects
-    * - 16.
+    * - 15.
       - Spring Bootと互換性のあるversionに修正
       - **Required by case**
 
@@ -152,9 +168,24 @@ spring-cloud-dependenciesをGreenwich.RELEASEに更新しました。
     * - ステップ
       - 手順
       - Your Projects
-    * - 17.
+    * - 16.
       - Amazon SQSがサポートするJMSのversionに合わせた修正
       - **Required by case**
+
+**[Apache Commons Codec]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.75\linewidth}|p{0.15\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 75 15
+
+    * - ステップ
+      - 手順
+      - Your Projects
+    * - 17.
+      - [\ `CODEC-134 <https://issues.apache.org/jira/browse/CODEC-134>`_\ ]Apache Commons Codecの脆弱性解決のための修正
+      - **Required**
+
 
 
 [Step 1] 依存ライブラリを更新
@@ -165,6 +196,23 @@ spring-cloud-dependenciesをGreenwich.RELEASEに更新しました。
 この手順の適用は必須です。
 
 **[修正方法]**
+
+親プロジェクトのpomファイルについて ``terasoluna-gfw-parent`` の ``version`` を ``5.5.1.RELEASE`` に修正してください。
+
+*  (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
+
+.. code-block:: xml
+q
+    <!-- omitted -->
+    <dependencyManagement>
+        <dependency>
+            <groupId>org.terasoluna.gfw</groupId>
+            <artifactId>terasoluna-gfw-parent</artifactId>
+            <version>5.5.1.RELEASE</version>                        <!-- ### 修正箇所 ### -->
+            <relativePath />
+        </dependency>
+    </dependencyManagement>
+    <!-- omitted -->
 
 親プロジェクトのpomファイルについて ``spring-cloud-dependencies`` の ``version`` を ``Greenwich.RELEASE`` に修正してください。
 
@@ -206,7 +254,7 @@ spring-cloud-dependenciesをGreenwich.RELEASEに更新しました。
     import org.springframework.boot.autoconfigure.jmx.JmxAutoConfiguration;
     import org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration;                    <!-- ### 修正箇所 ### -->
     import org.springframework.boot.builder.SpringApplicationBuilder;
-    import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;                    <!-- ### 修正箇所 ### -->
+    import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;                     <!-- ### 修正箇所 ### -->
     import org.springframework.context.annotation.ImportResource;
 
     @ImportResource({ "classpath*:META-INF/spring/applicationContext.xml", "classpath*:META-INF/spring/spring-security.xml",
@@ -428,29 +476,7 @@ base-pathを変更する際は ``management.endpoints.web.base-path`` に設定�
         allow-bean-definition-overriding: true                    <!-- ### 修正箇所 ### -->
     <!-- omitted -->
 
-
-[Step 8] 使用が非推奨となったHibernate Validatorのアノテーションに対する修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-**[手順が必要なケース]**
-
-``org.hibernate.validator.constraints`` のアノテーション ``@Email`` 、 ``@NotBlank`` 、 ``@NotEmpty`` を利用している場合、この手順の適用は必須です。
-
-**[修正方法]**
-
-``TERASOLUNA Server Framework`` の更新に伴い、``org.hibernate.validator.constraints`` のアノテーション ``@Email`` 、 ``@NotBlank`` 、 ``@NotEmpty`` の使用が非推奨となりました。
-これらを使用する場合は ``javax.validation.constraints`` のアノテーションを使用するよう修正してください。
-
-.. code-block:: java
-
-    <!-- omitted -->
-    import javax.validation.constraints.Email;                    <!-- ### 追加箇所ここから ### -->
-    import javax.validation.constraints.NotBlank;                    <!-- ### 追加箇所ここから ### -->
-    import javax.validation.constraints.NotEmpty;                    <!-- ### 追加箇所ここから ### -->
-    <!-- omitted -->
-
-
-[Step 9] ResourcePatternResolverの定義方法変更に伴う修正
+[Step 8] ResourcePatternResolverの定義方法変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -477,7 +503,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
     <!-- omitted -->
 
 
-[Step 10] CloudWatchMetricPropertiesの仕様変更に伴う修正
+[Step 9] CloudWatchMetricPropertiesの仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -517,7 +543,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
             <!-- omitted -->
 
             PutMetricDataRequest request = new PutMetricDataRequest()
-                    .withNamespace(namespace)                    <!-- ### 修正箇所 ### -->
+                    .withNamespace(namespace)                           <!-- ### 修正箇所 ### -->
                     .withMetricData(
                             // Used
                             new MetricDatum().withDimensions(InstanceIdDimension,
@@ -527,7 +553,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
             <!-- omitted -->
 
 
-[Step 11] ContextStackAutoConfigurationの仕様変更に伴う修正
+[Step 10] ContextStackAutoConfigurationの仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -551,7 +577,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
     <!-- omitted -->
 
 
-[Step 12] spring-boot-starter-data-redisの依存ライブラリ変更に伴う修正
+[Step 11] spring-boot-starter-data-redisの依存ライブラリ変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -602,7 +628,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
     <!-- omitted -->
 
 
-[Step 13] Bean定義変更に伴う修正
+[Step 12] Bean定義変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -643,7 +669,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
     <!-- omitted -->
 
 
-[Step 14] キャッシュアノテーションのcacheNames属性の仕様変更に伴う修正
+[Step 13] キャッシュアノテーションのcacheNames属性の仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -669,7 +695,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
     }
 
 
-[Step 15] CrudRepositoryの仕様変更に伴う修正
+[Step 14] CrudRepositoryの仕様変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -744,7 +770,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
           Optional<ShardingAccount> shardingAccount = accountShardKeyRepository                    <!-- ### 修正箇所 ### -->
                   .findById(acccount);
           if (shardingAccount != null) {
-              dataSourceKey = shardingAccount.get().getDataSourceKey();                    <!-- ### 修正箇所 ### -->
+              dataSourceKey = shardingAccount.get().getDataSourceKey();                            <!-- ### 修正箇所 ### -->
           }
         }
         // omitted...
@@ -774,7 +800,7 @@ Spring Cloud AWSを使用したS3内のAntパターンによるオブジェク�
     }
 
 
-[Step 16] Spring Bootと互換性のあるversionに修正
+[Step 15] Spring Bootと互換性のあるversionに修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -799,7 +825,7 @@ DynamoDBを利用する場合、この手順の適用は必須です。
 
 
 
-[Step 17] Amazon SQSがサポートするJMSのversionに合わせた修正
+[Step 16] Amazon SQSがサポートするJMSのversionに合わせた修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順が必要なケース]**
@@ -808,7 +834,7 @@ Amazon SQSとSpring JMSを併用する場合、この手順の適用は必須で
 
 **[修正方法]**
 
-``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-jms`` の ``version`` が ``5.1.3.RELEASE`` に更新されます。
+``TERASOLUNA Server Framework`` の更新に伴い、 ``spring-jms`` の ``version`` が ``5.1.4.RELEASE`` に更新されます。
 しかし、オンライン版クラウド拡張で紹介しているAmazon SQSではJMS1.1までしかサポートしていないため、
 ``spring-jms`` の ``version`` を ``4.3.21.RELEASE`` に、
 ``amazon-sqs-java-messaging-lib`` の ``version`` を ``1.0.4`` に指定する必要があります。
@@ -827,7 +853,40 @@ Amazon SQSとSpring JMSを併用する場合、この手順の適用は必須で
          <dependency>
              <groupId>com.amazonaws</groupId>
              <artifactId>amazon-sqs-java-messaging-lib</artifactId>
-             <version>1.0.4</version>                    <!-- ### 修正箇所 ### -->
+             <version>1.0.4</version>                             <!-- ### 修正箇所 ### -->
          </dependency>
      </dependencies>
     <!-- omitted -->
+
+
+
+[Step 17] [CODEC-134] Apache Commons Codecの脆弱性解決のための修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**[手順が必要なケース]**
+
+Apache Commons CodecのBase64を使用している場合、この手順の適用は必須です。
+
+**[修正方法]**
+脆弱性解決のため、``java.util.Base64``に変更となりました。以下のように修正する必要があります。
+
+【修正前】
+
+.. code-block:: java
+
+    <!-- omitted -->
+    import org.apache.commons.codec.binary.Base64;
+    <!-- omitted -->
+    String base64policy = Base64.encodeBase64String(policyDocument.getBytes(StandardCharsets.UTF_8));
+    <!-- omitted -->
+
+【修正後】
+
+.. code-block:: java
+
+    <!-- omitted -->
+    import java.util.Base64;
+    <!-- omitted -->
+    String base64policy = Base64.getEncoder().encodeToString(policyDocument.getBytes(StandardCharsets.UTF_8));
+    <!-- omitted -->
+
