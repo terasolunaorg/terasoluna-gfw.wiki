@@ -96,9 +96,6 @@ MyBatisを3.4.6へ更新
 * [\ `single#312 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/312>`_\ ]
   [\ `multi#348 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/348>`_\ ] Improve mvc:exclude-mapping Definition of interceptors in spring-mvc.xml for security
 
-* [\ `single#357 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/357>`_\ ]
-  [\ `multi#457 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/457>`_\ ] Remove A Definition referring to Sonatype Nexus Snapshots
-
 * [\ `single#396 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/396>`_\ ]
   [\ `multi#445 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/445>`_\ ] Update JDBC driver
 
@@ -207,11 +204,6 @@ MyBatisを3.4.6へ更新
       - **Optional**
       - **Optional**
       - -
-    * - 12.
-      - Maven CentralのSNAPSHOTリポジトリの定義の削除
-      - **Optional**
-      - **Optional**
-      - -
 
 **[Spring Framework]**
 
@@ -225,12 +217,12 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 13.
+    * - 12.
       - pom.xmlに設定しているiTextの定義例に不要な除外設定が存在したことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 14.
+    * - 13.
       - ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
       - **Optional**
       - **Optional**
@@ -248,17 +240,17 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 15.
+    * - 14.
       - リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 16.
+    * - 15.
       - セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 17.
+    * - 16.
       - ランダムなソルトを使用する `MessageDigestPasswordEncoder` が追加されたことに伴う修正
       - **Optional**
       - **Optional**
@@ -276,7 +268,7 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 18.
+    * - 17.
       - Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応
       - **Optional**
       - **Optional**
@@ -294,7 +286,7 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 19.
+    * - 18.
       - Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
       - **Optional**
       - **Optional**
@@ -312,7 +304,7 @@ MyBatisを3.4.6へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 20.
+    * - 19.
       - @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
       - **Required by case**
       - **Required by case**
@@ -967,49 +959,7 @@ pomファイルのプロパティを修正してください。
 * Java SE 7：\ ``42.2.5.jre7``\
 
 
-[Step 12] Maven CentralのSNAPSHOTリポジトリの定義の削除
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-ブランクプロジェクトのpomファイルから、参照するリポジトリとしてSonatype Nexus Snapshotsの定義を削除しました。
-
-これにより、SNAPSHOTバージョンのライブラリを参照することができなくなります。
-
-SNAPSHOTバージョンは開発中のライブラリであり、プロジェクト内において開発中のものを除き、使用することは推奨いたしません。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。必要に応じて、次の修正を行ってください。
-
-**[修正方法]**
-
-プロジェクトの\ ``pom.xml``\より、以下の定義を削除してください。
-
-.. code-block:: xml
-
-    <!-- omitted -->
-
-    </organization>
-    <!-- ### 削除開始 ### -->
-    <repositories>
-        <repository>
-            <id>sonatype-nexus-snapshots</id>
-            <name>Sonatype Nexus Snapshots</name>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
-    <!-- ### 削除終了 ### -->
-    <build>
-
-    <!-- omitted -->
-
-
-[Step 13] pom.xmlに設定しているiTextの定義例に不要な除外設定が存在したことへの対応
+[Step 12] pom.xmlに設定しているiTextの定義例に不要な除外設定が存在したことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.4.1の開発ガイドラインの `カスタムViewの実装 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#view>`_ には、
@@ -1084,7 +1034,7 @@ iTextを利用し、開発ガイドラインの記載例の通りに\ ``pom.xml`
     </dependencies>
 
 
-[Step 14] ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
+[Step 13] ページネーションの検索結果をSQLでソートする方法の追加に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインのMybatis3を使用したEntityの検索処理に、ページネーション検索の結果をソートする
@@ -1108,7 +1058,7 @@ MyBatis3で `Pageable` オブジェクトを利用した検索結果のソート
 詳細は\ `SQL Injection対策 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessMyBatis3.html#dataaccessmybatis3howtousesqlinjectioncountermeasure>`_\を参照してください。
 
 
-[Step 15] リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
+[Step 14] リダイレクトURIのホワイトリストチェックの仕様が変更されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security OAuth 2.0.17 より、リダイレクトURIのホワイトリストチェックの仕様が変更されました。
@@ -1127,7 +1077,7 @@ Spring Security OAuth 2.0.17 より、リダイレクトURIのホワイトリス
 開発ガイドラインの `クライアントの認証 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverclientauthentication>`_ に準拠した実装の場合は、認証パラメータを管理するDBのテーブルにリダイレクトURIのレコードを追加してください。
 
 
-[Step 16] セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
+[Step 15] セキュリティヘッダが書き込まれるタイミングが変更されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Securityのセキュリティヘッダを書き込む\ ``HeaderWriterFilter``\において、
@@ -1259,7 +1209,7 @@ Spring Security 4.2.4の\ ``HeaderWriterFilter``\については、 \ `HeaderWri
 期待する動作となるかどうか、開発プロジェクトにおいて十分な動作検証を行ってください。
 
 
-[Step 17] ランダムなソルトを使用する `MessageDigestPasswordEncoder` が追加されたことに伴う修正
+[Step 16] ランダムなソルトを使用する `MessageDigestPasswordEncoder` が追加されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security 4.2.6 からランダムなソルトを使用する\ ``org.springframework.security.crypto.password.MessageDigestPasswordEncoder``\が追加され、従来提供されていた\ ``org.springframework.security.authentication.encoding.MessageDigestPasswordEncoder``\は非推奨となりました。
@@ -1384,7 +1334,7 @@ spring-security.xmlの定義を以下のように修正します。
 詳細については、開発ガイドラインの\ `MessageDigestPasswordEncoderの利用 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/Security/Authentication.html#messagedigestpasswordencoder>`_\を参照してください。
 
 
-[Step 18] Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応
+[Step 17] Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.4.2.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ にて
@@ -1436,7 +1386,7 @@ EntityをEntityManagerの生存期間外まで引き継いでしまうと、意�
     }
 
 
-[Step 19] Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
+[Step 18] Collection<T>を使用したBean間のマッピングに関する記載の削除に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.4.1以前の開発ガイドラインでは `Collectionマッピング <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#collection>`_ のTodoにおいて、
@@ -1457,7 +1407,7 @@ Dozerを利用してマッピングを行うように修正します。
 修正後は、Dozer標準のマッピングで\ ``Collection<T>``\のマッピングができることを、テスト等実施してご確認ください。
 
 
-[Step 20] @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
+[Step 19] @Dataと@NoArgsConstructorの付与順序によってコンパイルエラーが発生する事象への対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Lombok 1.16.22では、\ ``@Data``\と\ ``@NoArgsConstructor``\の付与順序によってはコンパイルエラーが発生する事象が確認されています。
