@@ -2334,7 +2334,7 @@ Service
 開発ガイドラインの `OpenEntityManagerInViewInterceptorの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#openentitymanagerinviewinterceptor>`_ にて
 新たにWarning「意図せぬLazyInitializationExceptionの発生を防止するために」が追加されました。
 
-\ `Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.4.2_ja.html#step-17-lazy-loadentity>`_\を参照して必要な対応を行ってください。
+\ `Lazy Loadを行う関連Entityの引き継ぎの注意点追加に伴う対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.4.2_ja#step-17-lazy-load%E3%82%92%E8%A1%8C%E3%81%86%E9%96%A2%E9%80%A3entity%E3%81%AE%E5%BC%95%E3%81%8D%E7%B6%99%E3%81%8E%E3%81%AE%E6%B3%A8%E6%84%8F%E7%82%B9%E8%BF%BD%E5%8A%A0%E3%81%AB%E4%BC%B4%E3%81%86%E5%AF%BE%E5%BF%9C>`_\を参照して必要な対応を行ってください。
 
 
 [Step 32] PostgreSQLを使用する際にnowait句が付加されない不具合がHibernate 5.2.1より解消されたことに伴う対応
