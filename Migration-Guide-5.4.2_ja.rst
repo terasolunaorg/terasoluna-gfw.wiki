@@ -863,6 +863,8 @@ Formオブジェクトの `String` 型フィールドを適切な型に変更し
 
 * \ ``spring-mvc.xml``\の定義例
 
+.. code-block:: xml
+
         <!-- omitted -->
 
         <mvc:interceptor>
