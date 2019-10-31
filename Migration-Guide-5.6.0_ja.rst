@@ -1,0 +1,338 @@
+5.5.1から5.6.0への移行ガイド
+=====================================
+
+.. only:: html
+
+ .. contents:: 目次
+    :depth: 2
+    :local:
+
+5.6.0での主な変更点
+--------------------
+
+5.6.0での主な変更点は以下の通りです。
+
+
+* spring-boot-dependenciesを2.2.0へ更新
+* Spring Frameworkを5.2.0へ更新
+* Spring Securityを5.2.0へ更新
+* MyBatisを3.5.Xへ更新
+* Hibernate ORMを5.X.Xへ更新
+* Hibernate Validatorを6.X.Xへ更新
+* Dozerを6.X.Xへ更新
+* 共通ライブラリの仕様を一部変更
+* ブランクプロジェクトの変更
+
+.. migration_overview_5.6.0_spring_boot:
+.. migration_overview_5.6.0_java_support
+.. migration_overview_5.6.0_spring_fw:
+.. migration_overview_5.6.0_spring_security:
+.. migration_overview_5.6.0_mybatis:
+.. migration_overview_5.6.0_hibernate:
+.. migration_overview_5.6.0_hibernate_validator:
+.. migration_overview_5.6.0_dozer:
+.. migration_overview_5.6.0_gfw_function:
+.. migration_overview_5.6.0_blank:
+
+
+
+.. _migration_overview_5.6.0_spring_boot:
+
+spring-boot-dependenciesを2.2.0へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.6.0から、spring-boot-dependencies 2.2.0.RELEASEへ更新しました。
+
+.. _migration_overview_5.6.0_spring_fw:
+
+Spring Frameworkを5.2.0へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.6.0から、Spring Framework 5.2.0.RELEASEへ更新しました。
+
+
+.. _migration_overview_5.6.0_spring_security:
+
+Spring Securityを5.2.0へ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.6.0から、Spring Security 5.2.0.RELEASEへ更新しました。
+
+
+.. _migration_overview_5.6.0_mybatis:
+
+MyBatisを3.5.Xへ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.6.0から、MyBatis 3.5.Xへ更新しました。この更新にあわせて、MyBatis Springを2.0.Xへ更新しました。
+
+
+.. _migration_overview_5.6.0_hibernate:
+
+Hibernate ORMを5.X.Xへ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.6.0から、Hibernate ORM 5.X.Xへ更新しました。
+
+
+.. _migration_overview_5.6.0_hibernate_validator:
+
+Hibernate Validatorを6.0.Xへ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.6.0から、Hibernate Validator 6.0.Xへ更新しました。
+
+
+.. _migration_overview_5.6.0_dozer:
+
+Dozerを6.X.Xへ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.6.0から、Dozer 6.X.Xへ更新しました。
+
+
+.. _migration_overview_5.6.0_gfw_function:
+
+共通ライブラリの仕様を一部変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.6.0から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
+
+* [\ `#XXX <https://github.com/terasolunaorg/terasoluna-gfw/issues/XXX>`_\] XXX
+
+
+.. _migration_overview_5.6.0_blank:
+
+ブランクプロジェクトの変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+5.6.0から、ブランクプロジェクトの一部設定ファイルを変更しました。
+
+* [\ `single#XXX <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/XXX>`_\ ]
+  [\ `multi#XXX <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/XXX>`_\ ] XXX
+
+5.5.1から5.6.0への移行手順
+--------------------------------------------------------------------------------
+
+移行手順は、以下の通りです。
+
+ .. note:: **凡例**
+
+    | **Required** : 手順の適用は必須
+    | **Required by case** : 手順の適用は条件付きで必須
+    | **Optional** : 手順の適用を推奨 (必要に応じて手順の適用を実施)
+    | **-** : 手順の適用は必要なし
+
+**[全般]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - 1.
+      - 依存ライブラリを更新
+      - **Required**
+      - **Required**
+      - **Required**
+
+
+**[共通ライブラリ]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - X.
+      - XXX
+      - **Required**
+      - **Required**
+      - **Required**
+
+
+**[Blank project]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - X.
+      - XXX
+      - **Required**
+      - **Required**
+      - **Required**
+
+
+**[Spring Framework]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - X.
+      - XXX
+      - **Required**
+      - **Required**
+      - **Required**
+
+
+**[Spring Security]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - X.
+      - XXX
+      - **Required**
+      - **Required**
+      - **Required**
+
+
+[Step 1] 依存ライブラリを更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。
+以下に、この手順により更新される代表的な依存ライブラリを示します。
+
+.. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 35 25 25 15
+
+    * - ライブラリ名
+      - 更新前バージョン
+      - 更新後バージョン
+      - 備考
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - 5.5.1.RELEASE
+      - **5.6.0.RELEASE**
+      -
+    * - Spring Framework
+      - 5.1.4.RELEASE
+      - **5.2.0.RELEASE**
+      -
+    * - Spring Data
+      - 2.1.4.RELEASE
+      - **2.X.X.RELEASE**
+      -
+    * - Spring Security
+      - 5.1.3.RELEASE
+      - **5.2.0.RELEASE**
+      -
+    * - Spring Security OAuth2
+      - 2.2.4.RELEASE
+      - **2.X.X.RELEASE**
+      -
+    * - MyBatis3
+      - 3.5.0
+      - **3.5.X**
+      -
+    * - MyBatis Spring
+      - 2.0.0
+      - **2.0.X**
+      -
+    * - Hibernate ORM
+      - 5.3.7.Final
+      - **5.X.X.Final**
+      -
+    * - Hibernate Validator
+      - 6.0.14.Final
+      - **6.0.X.Final**
+      -
+    * - Jackson
+      - 2.9.8
+      - **2.X.X**
+      -
+    * - Dozer
+      - 6.4.1
+      - **6.X.X**
+      -
+    * - Joda Time
+      - 2.10.1
+      - **2.X.X**
+      -
+    * - Apache HttpClient
+      - 4.5.6
+      - **4.X.X**
+      -
+    * - Guava
+      - 27.0.1-jre
+      - **X.X.X**
+      -
+    * - Lombok
+      - 1.18.4
+      - **1.X.X**
+      -
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+
+[Step 1-1] Maven Multiple Projectsを利用している場合
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`__
+を使用して作成したプロジェクト向けです。
+
+親プロジェクトのpomファイルの ``version`` を ``5.6.0.RELEASE`` に修正してください。
+
+* (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
+
+.. code-block:: xml
+
+    <!-- omitted -->
+    <parent>
+        <groupId>org.terasoluna.gfw</groupId>
+        <artifactId>terasoluna-gfw-parent</artifactId>
+        <version>5.6.0.RELEASE</version>                    <!-- ### 修正箇所 ### -->
+    </parent>
+    <!-- omitted -->
+
+
+[Step 1-2] Maven Single Projectを利用している場合
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-blank>`__
+を使用して作成したプロジェクト、又は `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
+からダウンロードしたプロジェクト向けです。
+
+プロジェクトのpomファイルの ``version`` を ``5.6.0.RELEASE`` にしてください。
+
+*  (``$YOUR_SINGLE_PROJECT/pom.xml``)
+
+.. code-block:: xml
+
+    <!-- omitted -->
+    <parent>
+        <groupId>org.terasoluna.gfw</groupId>
+        <artifactId>terasoluna-gfw-parent</artifactId>
+        <version>5.6.0.RELEASE</version>                    <!-- ### 修正箇所 ### -->
+    </parent>
+    <!-- omitted -->
+
+
+[Step X] XXX
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
