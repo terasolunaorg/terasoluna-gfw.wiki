@@ -184,10 +184,10 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - XXX
-      - **Required**
-      - **Required**
-      - **Required**
+      - Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[Spring Security]**
@@ -332,7 +332,31 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <!-- omitted -->
 
 
-[Step X] XXX
+[Step X] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Data 2.2より、削除予定であった複数の非推奨APIが削除されました。
+
+これにより、削除されたAPIを利用しているソースコードでは、代替APIに変更する必要があります。
+
+**[手順が必要なケース]**
+
+以下の例のように、削除されたAPIを利用している場合は対応が必要です。
+
+* `PageRequest` クラスのコンストラクタ `new PageRequest(...)` を利用している。
+* `Sort` クラスのコンストラクタ `new Sort(...)` を利用している。
+
+**[修正方法]**
+
+以下のように代替APIに変更します。（引数の異なる他のコンストラクタも削除されていますが、方針は同様）
+
+* `PageRequest` クラスのコンストラクタ `new PageRequest(...)` を利用している場合、イミュータブルな `PageRequest.of(...)` に変更します。
+* `Sort` クラスのコンストラクタ `new Sort(...)` を利用している場合、イミュータブルな `Sort.by(...)` に変更します。
+
+.. note::
+
+    本変更に伴い、開発ガイドラインでは、\ `PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\の実装例が修正されています。
+
+
 
 
