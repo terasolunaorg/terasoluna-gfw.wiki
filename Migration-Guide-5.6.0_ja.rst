@@ -350,15 +350,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 
 **[修正方法]**
 
-以下のように代替APIに変更します。（引数の異なる他のコンストラクタも削除されていますが、方針は同様）
-
-* `PageRequest` クラスのコンストラクタ `new PageRequest(...)` を利用している場合、イミュータブルな `PageRequest.of(...)` に変更します。
-* `Sort` クラスのコンストラクタ `new Sort(...)` を利用している場合、イミュータブルな `Sort.by(...)` に変更します。
-
-.. note::
-
-    本変更に伴い、開発ガイドラインでは、\ `PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\の実装例が修正されています。
-
+5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドを利用するように変更します。
 
 
 
