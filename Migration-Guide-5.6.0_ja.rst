@@ -184,10 +184,10 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - XXX
-      - **Required**
-      - **Required**
-      - **Required**
+      - Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[Spring Security]**
@@ -332,7 +332,27 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <!-- omitted -->
 
 
-[Step X] XXX
+[Step X] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Data 2.2より、ページネーションに関わるクラスから非推奨APIが削除されました。
+
+なお、TERASOLUNA Server Framework for Javaのガイドラインでは利用していませんが、ページネーションに関わるクラス以外からも、従来非推奨であったクラスやAPIが削除されています。
+
+詳細は、\ `DATACMNS-1496 <https://jira.spring.io/browse/DATACMNS-1496>`_\及びspring-data-commonsプロジェクトの\ `commit <https://github.com/spring-projects/spring-data-commons/commit/0bf160eb971819ea64bed92c5bc1fa323fd5f2b7>`_\を参照してください。
+
+**[手順が必要なケース]**
+
+以下の例のように、削除されたAPIを利用している場合は対応が必要です。
+
+* 5.5.1の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\に従い、 `fallbackPageable` や `fallbackSort` プロパティでパラメータの初期値を指定している場合
+* 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合
+
+**[修正方法]**
+
+5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドによりBeanを生成するように変更します。
+
+独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
+
 
 
