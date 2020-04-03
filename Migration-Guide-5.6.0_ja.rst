@@ -350,7 +350,9 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 
 **[修正方法]**
 
-5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドを利用するように変更します。
+5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドによりBeanを生成するように変更します。
+
+独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
 
 
 
