@@ -345,8 +345,8 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 
 以下の例のように、削除されたAPIを利用している場合は対応が必要です。
 
-* `PageRequest` クラスのコンストラクタ `new PageRequest(...)` を利用している。
-* `Sort` クラスのコンストラクタ `new Sort(...)` を利用している。
+* 5.5.1の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\に従い、 `fallbackPageable` や `fallbackSort` プロパティでパラメータの初期値を指定している場合
+* 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合
 
 **[修正方法]**
 
