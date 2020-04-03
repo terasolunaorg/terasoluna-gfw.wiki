@@ -339,7 +339,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 
 なお、TERASOLUNA Server Framework for Javaのガイドラインでは利用していませんが、ページネーションに関わるクラス以外からも、従来非推奨であったクラスやAPIが削除されています。
 
-詳細は、\ `DATACMNS-1496 <https://jira.spring.io/browse/DATACMNS-1496>`_\を参考にしてください。
+詳細は、\ `DATACMNS-1496 <https://jira.spring.io/browse/DATACMNS-1496>`_\及びspring-data-commonsプロジェクトの\ `commit <https://github.com/spring-projects/spring-data-commons/commit/0bf160eb971819ea64bed92c5bc1fa323fd5f2b7>`_\を参照してください。
 
 **[手順が必要なケース]**
 
