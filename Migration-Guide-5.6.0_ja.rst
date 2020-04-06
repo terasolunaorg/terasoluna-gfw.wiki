@@ -203,10 +203,10 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - XXX
-      - **Required**
-      - **Required**
-      - **Required**
+      - イベントリスナクラスを格納するパッケージの明示に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 [Step 1] 依存ライブラリを更新
@@ -353,6 +353,26 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドによりBeanを生成するように変更します。
 
 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
+
+
+[Step X] イベントリスナクラスを格納するパッケージの明示に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、イベントリスナクラスを格納するパッケージを明示するように変更を行いました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* イベントリスナクラスを、アプリケーションの `domain` パッケージ配下以外に格納している場合
+
+**[修正方法]**
+
+格納先を `domain` パッケージ配下に変更します。
+
+ただし、 `SessionFixationProtectionEvent` はspring-security-webに定義されているため、ブランクプロジェクトのデフォルト設定ではdomainモジュールから参照することが出来ません。
+
+このイベントをハンドリングする場合はwebモジュール（ `web` パッケージ配下）に置くことになりますが、スキャン対象の定義が煩雑になるためコンポーネントスキャン機能を利用せずbean定義することを検討してください。
 
 
 
