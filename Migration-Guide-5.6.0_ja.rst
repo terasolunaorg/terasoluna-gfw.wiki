@@ -207,6 +207,11 @@ Dozerを6.X.Xへ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - X.
+      - @EventListenerが処理する認証イベントの指定方法を改善
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 [Step 1] 依存ライブラリを更新
@@ -413,6 +418,44 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
         <!-- omitted -->
 
     </dependencies>
+
+
+[Step X] @EventListenerが処理する認証イベントの指定方法を改善
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法が改善されました。
+
+従来、 `@EventListener` が処理する認証イベントは引数で指定していましたが、 `@ExceptionHandler` が処理する例外クラスの指定方法と合わせ、属性値で指定するように変更を行いました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* イベントリスナについて、開発ガイドラインに準拠した実装を行っている。
+
+**[修正方法]**
+
+以下の例を参考に `@EventListener` アノテーションの属性値に認証イベントクラスを指定します。
+
+【修正前】
+
+.. code-block:: java
+
+    @EventListener
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @EventListener(AuthenticationFailureBadCredentialsEvent.class)
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
 
 
 
