@@ -208,7 +208,7 @@ Dozerを6.X.Xへ更新
       - **Optional**
       - **Optional**
     * - X.
-      - @EventListenerが処理する認証イベントの指定方法を改善
+      - @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
@@ -420,7 +420,7 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
     </dependencies>
 
 
-[Step X] @EventListenerが処理する認証イベントの指定方法を改善
+[Step X] @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法が改善されました。
