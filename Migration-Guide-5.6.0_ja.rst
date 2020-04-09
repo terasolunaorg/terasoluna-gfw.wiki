@@ -203,10 +203,10 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - XXX
-      - **Required**
-      - **Required**
-      - **Required**
+      - イベントリスナクラスを格納するパッケージの明示に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 [Step 1] 依存ライブラリを更新
@@ -353,6 +353,22 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドによりBeanを生成するように変更します。
 
 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
+
+
+[Step X] イベントリスナクラスを格納するパッケージの明示に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、イベントリスナクラスを格納するパッケージを明示するように変更を行いました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。イベントリスナクラスを実装・利用している場合、必要に応じて修正を行ってください。
+
+**[修正方法]**
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\を参考に、イベントリスナクラスを格納するパッケージを見直してください。
+
+なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
 
 
 
