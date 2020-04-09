@@ -366,11 +366,9 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 
 **[修正方法]**
 
-格納先を `domain` パッケージ配下に変更します。
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\を参考に、イベントリスナクラスを格納するパッケージを見直してください。
 
-ただし、 `SessionFixationProtectionEvent` はspring-security-webに定義されているため、ブランクプロジェクトのデフォルト設定ではdomainモジュールから参照することが出来ません。
-
-このイベントをハンドリングする場合はwebモジュール（ `web` パッケージ配下）に置くことになりますが、スキャン対象の定義が煩雑になるためコンポーネントスキャン機能を利用せずbean定義することを検討してください。
+なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
 
 
 
