@@ -377,7 +377,8 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 Spring Boot 2.2からJavaMailの依存関係が削除されたため、JavaMailへの依存関係を共通ライブラリで管理するように変更を行いました。
 
 上記に当たり、TERASOLUNA Server Framework for Javaの本バージョンでは\ `Spring Boot <https://docs.spring.io/spring-boot/docs/2.2.4.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_\ でサポートされる
-`javax.activation:javax.activation-api` とバージョンを揃えるため、JavaMailから `javax.activation:activation` への依存関係を排除しています。
+`javax.activation:javax.activation-api` とバージョンを揃えるため、JavaMailから `javax.activation:activation` への依存関係を排除し、
+別途共通ライブラリで管理するようになった `com.sun.activation:javax.activation` への依存関係を追加するよう変更しました。
 
 **[手順が必要なケース]**
 
