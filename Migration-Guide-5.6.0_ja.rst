@@ -462,10 +462,6 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 
 複数のイベントを一つのイベントリスナで処理する場合、以下のように修正します。
 
-なお、メソッド引数では複数のイベントを指定出来ませんが、単一のイベントのみを指定した場合、指定していないイベントが通知されるとイベントと引数の型が一致しないため `java.lang.IllegalStateException: argument type mismatch` が発生します。
-イベントをメソッド内で利用する場合、メソッド引数では `Object` 型で受け取り、利用時にキャストする必要があることにご注意ください。
-
-
 【修正前】
 
 .. code-block:: java
@@ -488,7 +484,7 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 
     @EventListener({AuthenticationFailureBadCredentialsEvent.class, AuthenticationFailureDisabledEvent.class})
     public void handleAuthenticationFailureEvents(
-        Object event) {
+        AbstractAuthenticationFailureEvent event) {
         // omitted
     }
 
