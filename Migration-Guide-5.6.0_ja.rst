@@ -398,6 +398,10 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 .. code-block:: xml
 
     <dependencies>
+        <dependency>
+            <groupId>com.sun.mail</groupId>
+            <artifactId>javax.mail</artifactId>
+        </dependency>
         <!-- ### 追加箇所 開始 ### -->
         <dependency>
             <groupId>com.sun.activation</groupId>
