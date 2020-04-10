@@ -434,6 +434,7 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 * イベントリスナについて、開発ガイドラインに準拠した実装を行っている。
 
 なお、属性値で指定する場合、複数のイベントを一つのイベントリスナで処理することが可能になります。
+これにより、同一の処理内容にも関わらず、イベントごとに複数のイベントリスナを実装していた場合、一つのイベントリスナで実装することが可能になります。
 
 **[修正方法]**
 
@@ -456,6 +457,35 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
     @EventListener(AuthenticationFailureBadCredentialsEvent.class)
     public void handleBadCredentials(
         AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+複数のイベントを一つのイベントリスナで処理する場合、以下のように修正します。
+ただし、イベントをメソッド内で利用する場合、メソッド引数では `Object` 型で受け取り、利用時にキャストする必要があることにご注意ください。
+
+【修正前】
+
+.. code-block:: java
+
+    @EventListener
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+    @EventListener
+    public void handleDisabled(
+        AuthenticationFailureDisabledEvent event) {
+        // omitted
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @EventListener({AuthenticationFailureBadCredentialsEvent.class, AuthenticationFailureDisabledEvent.class})
+    public void handleAuthenticationFailureEvents(
+        Object event) {
         // omitted
     }
 
