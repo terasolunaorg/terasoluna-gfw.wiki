@@ -380,6 +380,8 @@ Spring Boot 2.2からJavaMailの依存関係が削除されたため、JavaMail�
 `javax.activation:javax.activation-api` とバージョンを揃えるため、JavaMailから `javax.activation:activation` への依存関係を排除し、
 別途共通ライブラリで管理するようになった `com.sun.activation:javax.activation` への依存関係を追加するよう変更しました。
 
+JavaMailから `javax.activation:activation` への依存関係を排除したため、本手順による移行を行わない場合、必要なクラスが不足し実行時エラーとなる点にご注意ください。
+
 **[手順が必要なケース]**
 
 以下の全てに当てはまる場合は対応が必要です。
