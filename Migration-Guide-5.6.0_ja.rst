@@ -99,8 +99,8 @@ Dozerを6.X.Xへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.6.0から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
-* [\ `single#XXX <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/XXX>`_\ ]
-  [\ `multi#XXX <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/XXX>`_\ ] XXX
+* [\ `single#402 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/402>`_\ ]
+  [\ `multi#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/454>`_\ ] Schema location for Spring can be replaced from `http` to `https`.
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
@@ -165,10 +165,10 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - XXX
-      - **Required**
-      - **Required**
-      - **Required**
+      - Spring用のXMLスキーマがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[Spring Framework]**
@@ -496,5 +496,31 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 
 ただし、アノテーションの属性値にはクラスリテラルのみ指定可能なため、ジェネリクスを指定することができません。
 イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
+
+
+[Step X] Spring用のXMLスキーマがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 5.1.6より、Spring用のXMLスキーマがセキュアなhttpsアドレスで管理されるようになりました。
+
+これにより、XMLスキーマをhttpsアドレスで参照できるようになりました。
+
+ただし、Spring Security 5.2.0で導入された、\ `spring-projects/spring-security#6011 <https://github.com/spring-projects/spring-security/issues/6011>`_\の対応ミスにより発生したバグ（XMLスキーマをhttpsアドレスで参照しない（httpアドレスで参照する）場合、ローカルでのXSDの解決に失敗する）のため、
+Spring Securityで提供されるXMLスキーマ（ `https://www.springframework.org/schema/security/spring-security.xsd` ）については、XMLスキーマをリモート解決できない環境でアプリケーションを動作するときは必ずhttpsアドレスで参照する必要があります。
+
+なお、Spring Frameworkで提供されるXMLスキーマについては、httpアドレスでの管理も継続されております。
+
+**[手順が必要なケース]**
+
+XMLスキーマをリモート解決できない環境でアプリケーションを動作する場合、この手順の適用は必須です。
+
+ただし、Spring Frameworkで提供されるXMLスキーマについてはhttpアドレスでの管理も継続されているため、変更は任意です。
+
+**[修正方法]**
+
+XMLスキーマをhttpsアドレスで参照します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#413 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/413>`_\及び\ `terasolunaorg/terasoluna-gfw-web-multi-blank#468 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/468>`_\を参考にしてください。
+
 
 
