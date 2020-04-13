@@ -207,6 +207,11 @@ Dozerを6.X.Xへ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - X.
+      - @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 [Step 1] 依存ライブラリを更新
@@ -414,5 +419,82 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 
     </dependencies>
 
+
+[Step X] @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法が改善されました。
+
+従来、 `@EventListener` が処理する認証イベントは引数で指定していましたが、 `@ExceptionHandler` が処理する例外クラスの指定方法と合わせ、属性値で指定するように変更を行いました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* イベントリスナについて、開発ガイドラインに準拠した実装を行っている。
+
+なお、属性値で指定する場合、複数のイベントを一つのイベントリスナで処理することが可能になります。
+これにより、同一の処理内容にも関わらず、イベントごとに複数のイベントリスナを実装していた場合、一つのイベントリスナで実装することが可能になります。
+
+**[修正方法]**
+
+以下の例を参考に `@EventListener` アノテーションの属性値に認証イベントクラスを指定します。
+
+【修正前】
+
+.. code-block:: java
+
+    @EventListener
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @EventListener(AuthenticationFailureBadCredentialsEvent.class)
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+複数のイベントを一つのイベントリスナで処理する場合、以下のように修正します。
+
+引数には、認証イベントの親クラス `AbstractAuthenticationEvent` か `AbstractAuthenticationFailureEvent` を指定します。
+
+【修正前】
+
+.. code-block:: java
+
+    @EventListener
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+    @EventListener
+    public void handleDisabled(
+        AuthenticationFailureDisabledEvent event) {
+        // omitted
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @EventListener({AuthenticationFailureBadCredentialsEvent.class, AuthenticationFailureDisabledEvent.class})
+    public void handleAuthenticationFailureEvents(
+        AbstractAuthenticationFailureEvent event) {
+        // omitted
+    }
+
+**[備考]**
+
+開発ガイドラインでは取り上げていませんが、認証イベント以外のイベントも `@EventListener` アノテーションの属性値に指定することが可能です。
+
+ただし、アノテーションの属性値にはクラスリテラルのみ指定可能なため、ジェネリクスを指定することができません。
+イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
 
 
