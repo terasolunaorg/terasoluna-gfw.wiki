@@ -462,6 +462,8 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 
 複数のイベントを一つのイベントリスナで処理する場合、以下のように修正します。
 
+引数には、認証イベントの親クラス `AbstractAuthenticationEvent` か `AbstractAuthenticationFailureEvent` を指定します。
+
 【修正前】
 
 .. code-block:: java
