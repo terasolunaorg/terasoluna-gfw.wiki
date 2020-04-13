@@ -386,7 +386,7 @@ Spring Security 5.2.1より、ControllerやViewで書き込まれたヘッダが
 [手順が必要なケース]
 
 * ControllerやViewでセキュリティヘッダを書き込んでいる
-* 同ヘッダをSpring Securityで有効にしている
+* 同ヘッダをSpring Securityで有効にしており、上書き（追加）されることを期待している。
 
 [修正方法]
 
