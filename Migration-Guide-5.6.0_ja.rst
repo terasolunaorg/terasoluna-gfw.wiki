@@ -188,6 +188,11 @@ Dozerを6.X.Xへ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - X.
+      - セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[Spring Security]**
@@ -358,6 +363,27 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドによりBeanを生成するように変更します。
 
 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
+
+
+[Step X] セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Security 5.2.1より、ControllerやViewで書き込まれたヘッダが、Spring Securityによって上書き（追加）されないよう変更されました。なお、Cache-Controlヘッダは従来から上書き（追加）されないよう実装されており、今回の変更はCache-Controlヘッダ以外に影響します。
+
+従来はController等とSpring Securityで書き込むヘッダが重複している場合、ブラウザによってどちらか、もしくは両方が有効になっていました。
+現バージョンより重複しなくなったため、ブラウザによってはヘッダ重複時から挙動が変わる可能性があります。
+
+[手順が必要なケース]
+
+Spring Securityがサポートするセキュリティヘッダ（Cache-Controlヘッダ以外）で以下の条件をすべて満たす場合、修正が必要です。
+
+* Spring Securityによるヘッダ書き込みを有効にしている
+* ControllerやView等で独自に同じヘッダを書き込んでいる
+* 従来のバージョンでは、ブラウザでの挙動としてSpring Securityで書き込まれたヘッダが有効となっていた
+
+[修正方法]
+
+ControllerやView等で独自に同じヘッダを書き込んでいるコードを削除してください。
 
 
 [Step X] イベントリスナクラスを格納するパッケージの明示に伴う修正
