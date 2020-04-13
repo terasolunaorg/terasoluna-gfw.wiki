@@ -146,10 +146,10 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - XXX
-      - **Required**
-      - **Required**
-      - **Required**
+      - JavaMailへの依存関係を共通ライブラリで管理することに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[Blank project]**
@@ -209,6 +209,11 @@ Dozerを6.X.Xへ更新
       - EclipseWTP Project
     * - X.
       - イベントリスナクラスを格納するパッケージの明示に伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - X.
+      - @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
@@ -360,22 +365,6 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
 
 
-[Step X] イベントリスナクラスを格納するパッケージの明示に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、イベントリスナクラスを格納するパッケージを明示するように変更を行いました。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。イベントリスナクラスを実装・利用している場合、必要に応じて修正を行ってください。
-
-**[修正方法]**
-
-開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\を参考に、イベントリスナクラスを格納するパッケージを見直してください。
-
-なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
-
-
 [Step X] セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -395,4 +384,143 @@ Spring Securityがサポートするセキュリティヘッダ（Cache-Control�
 [修正方法]
 
 ControllerやView等で独自に同じヘッダを書き込んでいるコードを削除してください。
+
+
+[Step X] イベントリスナクラスを格納するパッケージの明示に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、イベントリスナクラスを格納するパッケージを明示するように変更を行いました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。イベントリスナクラスを実装・利用している場合、必要に応じて修正を行ってください。
+
+**[修正方法]**
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\を参考に、イベントリスナクラスを格納するパッケージを見直してください。
+
+なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
+
+
+[Step X] JavaMailへの依存関係を共通ライブラリで管理することに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Boot 2.2からJavaMailの依存関係が削除されたため、JavaMailへの依存関係を共通ライブラリで管理するように変更を行いました。
+
+上記に当たり、TERASOLUNA Server Framework for Javaの本バージョンでは\ `Spring Boot <https://docs.spring.io/spring-boot/docs/2.2.4.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_\ でサポートされる
+`javax.activation:javax.activation-api` とバージョンを揃えるため、JavaMailから `javax.activation:activation` への依存関係を排除し、
+別途共通ライブラリで管理するようになった `com.sun.activation:javax.activation` への依存関係を追加するよう変更しました。
+
+JavaMailから `javax.activation:activation` への依存関係を排除したため、本手順による移行を行わない場合、必要なクラスが不足し実行時エラーとなる点にご注意ください。
+
+**[手順が必要なケース]**
+
+以下の全てに当てはまる場合は対応が必要です。
+
+* JavaMailを利用している場合
+* アプリケーションサーバがJavaBeans Activation Frameworkのライブラリを持たない場合
+
+**[修正方法]**
+
+アプリケーションに追加する場合は、JavaBeans Activation Frameworkを依存関係に追加します。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencies>
+        <dependency>
+            <groupId>com.sun.mail</groupId>
+            <artifactId>javax.mail</artifactId>
+        </dependency>
+        <!-- ### 追加箇所 開始 ### -->
+        <dependency>
+            <groupId>com.sun.activation</groupId>
+            <artifactId>javax.activation</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- ### 追加箇所 終了 ### -->
+
+        <!-- omitted -->
+
+    </dependencies>
+
+
+[Step X] @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法が改善されました。
+
+従来、 `@EventListener` が処理する認証イベントは引数で指定していましたが、 `@ExceptionHandler` が処理する例外クラスの指定方法と合わせ、属性値で指定するように変更を行いました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* イベントリスナについて、開発ガイドラインに準拠した実装を行っている。
+
+なお、属性値で指定する場合、複数のイベントを一つのイベントリスナで処理することが可能になります。
+これにより、同一の処理内容にも関わらず、イベントごとに複数のイベントリスナを実装していた場合、一つのイベントリスナで実装することが可能になります。
+
+**[修正方法]**
+
+以下の例を参考に `@EventListener` アノテーションの属性値に認証イベントクラスを指定します。
+
+【修正前】
+
+.. code-block:: java
+
+    @EventListener
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @EventListener(AuthenticationFailureBadCredentialsEvent.class)
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+複数のイベントを一つのイベントリスナで処理する場合、以下のように修正します。
+
+引数には、認証イベントの親クラス `AbstractAuthenticationEvent` か `AbstractAuthenticationFailureEvent` を指定します。
+
+【修正前】
+
+.. code-block:: java
+
+    @EventListener
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+    @EventListener
+    public void handleDisabled(
+        AuthenticationFailureDisabledEvent event) {
+        // omitted
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @EventListener({AuthenticationFailureBadCredentialsEvent.class, AuthenticationFailureDisabledEvent.class})
+    public void handleAuthenticationFailureEvents(
+        AbstractAuthenticationFailureEvent event) {
+        // omitted
+    }
+
+**[備考]**
+
+開発ガイドラインでは取り上げていませんが、認証イベント以外のイベントも `@EventListener` アノテーションの属性値に指定することが可能です。
+
+ただし、アノテーションの属性値にはクラスリテラルのみ指定可能なため、ジェネリクスを指定することができません。
+イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
+
 
