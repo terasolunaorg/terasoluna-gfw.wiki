@@ -146,10 +146,10 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - XXX
-      - **Required**
-      - **Required**
-      - **Required**
+      - JavaMailへの依存関係を共通ライブラリで管理することに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[Blank project]**
@@ -369,6 +369,50 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\を参考に、イベントリスナクラスを格納するパッケージを見直してください。
 
 なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
+
+
+[Step X] JavaMailへの依存関係を共通ライブラリで管理することに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Boot 2.2からJavaMailの依存関係が削除されたため、JavaMailへの依存関係を共通ライブラリで管理するように変更を行いました。
+
+上記に当たり、TERASOLUNA Server Framework for Javaの本バージョンでは\ `Spring Boot <https://docs.spring.io/spring-boot/docs/2.2.4.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_\ でサポートされる
+`javax.activation:javax.activation-api` とバージョンを揃えるため、JavaMailから `javax.activation:activation` への依存関係を排除し、
+別途共通ライブラリで管理するようになった `com.sun.activation:javax.activation` への依存関係を追加するよう変更しました。
+
+JavaMailから `javax.activation:activation` への依存関係を排除したため、本手順による移行を行わない場合、必要なクラスが不足し実行時エラーとなる点にご注意ください。
+
+**[手順が必要なケース]**
+
+以下の全てに当てはまる場合は対応が必要です。
+
+* JavaMailを利用している場合
+* アプリケーションサーバがJavaBeans Activation Frameworkのライブラリを持たない場合
+
+**[修正方法]**
+
+アプリケーションに追加する場合は、JavaBeans Activation Frameworkを依存関係に追加します。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencies>
+        <dependency>
+            <groupId>com.sun.mail</groupId>
+            <artifactId>javax.mail</artifactId>
+        </dependency>
+        <!-- ### 追加箇所 開始 ### -->
+        <dependency>
+            <groupId>com.sun.activation</groupId>
+            <artifactId>javax.activation</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- ### 追加箇所 終了 ### -->
+
+        <!-- omitted -->
+
+    </dependencies>
 
 
 
