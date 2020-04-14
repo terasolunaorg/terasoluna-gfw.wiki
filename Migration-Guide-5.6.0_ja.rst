@@ -166,9 +166,9 @@ Dozerを6.X.Xへ更新
       - EclipseWTP Project
     * - X.
       - Spring用のXMLスキーマがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
+      - **Required**
+      - **Required**
+      - **Required**
 
 
 **[Spring Framework]**
@@ -512,9 +512,11 @@ Spring Securityで提供されるXMLスキーマ（ `https://www.springframework
 
 **[手順が必要なケース]**
 
-XMLスキーマをリモート解決できない環境でアプリケーションを動作する場合、この手順の適用は必須です。
+この手順の適用は必須です。
 
-ただし、Spring Frameworkで提供されるXMLスキーマについてはhttpアドレスでの管理も継続されているため、変更は任意です。
+**※XMLスキーマをリモート解決可能な環境では修正を行わなくても動作はいたしますが、開発環境、試験環境、本番環境全てで確認をしなければならず、加えて、httpsアドレスへ変更することによるデメリットが存在しないことから、本移行ガイドでは必須の手順として記載しております。**
+
+なお、Spring Frameworkで提供されるXMLスキーマについてはhttpアドレスでの管理も継続されておりますが、合わせて修正することを推奨いたします。
 
 **[修正方法]**
 
