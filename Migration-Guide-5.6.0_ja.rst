@@ -165,7 +165,7 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - Spring用のXMLスキーマがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
+      - Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
       - **Required**
       - **Required**
       - **Required**
@@ -498,7 +498,7 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
 
 
-[Step X] Spring用のXMLスキーマがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
+[Step X] Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5.1.6より、Spring用のXMLスキーマがセキュアなhttpsアドレスで管理されるようになりました。
