@@ -501,14 +501,18 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 [Step X] Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Framework 5.1.6より、Spring用のXMLスキーマがセキュアなhttpsアドレスで管理されるようになりました。
+Spring Framework 5.1.6より、Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなHTTPSサーバで管理されるようになりました。
+これに伴い、ブランクプロジェクトのBean定義ファイルで参照するURLを `https://～` に変更しました。
 
-これにより、XMLスキーマをhttpsアドレスで参照できるようになりました。
+なお、XMLスキーマ定義ファイルは通常Webで公開されているファイルを参照しますが、
+オフライン環境などでアクセスできない場合はJarファイルに含まれるファイルを参照し、スキーマ定義を解決します。
 
-ただし、Spring Security 5.2.0で導入された、\ `spring-projects/spring-security#6011 <https://github.com/spring-projects/spring-security/issues/6011>`_\の対応ミスにより発生したバグ（XMLスキーマをhttpsアドレスで参照しない（httpアドレスで参照する）場合、ローカルでのXSDの解決に失敗する）のため、
-Spring Securityで提供されるXMLスキーマ（ `https://www.springframework.org/schema/security/spring-security.xsd` ）については、XMLスキーマをリモート解決できない環境でアプリケーションを動作するときは必ずhttpsアドレスで参照する必要があります。
+Webで公開されているファイルはHTTP、HTTPSどちらでも参照することができますが、
+Jarファイルに含まれるファイルはSpring Securityのみ、HTTPSでしか参照できません。
+これはSpring Securityの不具合によるもので、Spring Security 5.2.2以降で修正されます。
 
-なお、Spring Frameworkで提供されるXMLスキーマについては、httpアドレスでの管理も継続されております。
+XMLスキーマ定義ファイルが解決できない場合、アプリケーションの起動に失敗します。
+本フレームワークでは、動作時の問題を防止するため一律HTTPSで参照することを推奨いたします。
 
 **[手順が必要なケース]**
 
