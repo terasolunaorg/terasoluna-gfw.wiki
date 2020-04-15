@@ -350,12 +350,27 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 [Step X] `f:query()` でクエリ文字列に変換したBoolean型の値が意図しない値にバインディングされるバグの修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Boolean型の値を `f:query()` を使用してクエリ文字列へ変換する際のルールを修正しました。
+`f:query()` によりオブジェクトをクエリ文字列に変換してリクエストパラメータとして引き継いだ場合、Boolean型プロパティの `null` 値がSpring MVCのバインディング処理で異なる値に復元される不具合がありました。
 
-従来の `f:query()` では、渡されたオブジェクトのプロパティ値が `null` の場合、一律 「 ``_`` (アンダースコア) + プロパティ名」に変換していました。
-このクエリ文字列をSpring Web MVCのバインディング処理で使用すると、Boolean型の場合プロパティには ``false`` がバインドされ、バインディングの前後でプロパティの値が ``null`` から ``false`` に変わってしまいます。
+このため、Boolean型プロパティの変換ルールを変更いたしました。以下に、 `selected` プロパティを引き継ぐケースを例示します。
 
-修正後の `f:query()` では値が `null` かつBoolean型の場合のクエリ文字列を 「プロパティ名」にすることで、バインディング後もプロパティの値が ``null`` になるようにしました。
+.. tabularcolumns:: |p{0.15\linewidth}|p{0.20\linewidth}|p{0.25\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 15 20 25 20
+
+    * - 
+      - 変更前の値
+      - クエリ文字列
+      - 復元される値
+    * - 変更前
+      - `null`
+      - `_selected=`
+      - `false`
+    * - 変更後
+      - `null`
+      - `selected=`
+      - `null`
 
 `f:query()` のクエリ文字列への変換ルールの詳細は、\ `f:query() 関数仕様 <https://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/TagLibAndELFunctions.html#id8>`_\を参照してください。
 
