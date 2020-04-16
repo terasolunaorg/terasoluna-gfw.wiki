@@ -219,6 +219,25 @@ Dozerを6.X.Xへ更新
       - **Optional**
 
 
+**[Dozer]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - X.
+      - JSR-310 Date and Time APIで使用できるはずのパターン文字が使用できない不具合が解消したことに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+
+
 [Step 1] 依存ライブラリを更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。
@@ -522,5 +541,22 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 
 ただし、アノテーションの属性値にはクラスリテラルのみ指定可能なため、ジェネリクスを指定することができません。
 イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
+
+
+[Step X] JSR-310 Date and Time APIで使用できるはずのパターン文字が使用できない不具合が解消したことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dozer 6.4.0では、JSR-310の日付・時刻オブジェクトから文字列への変換において、マッピング定義XMLファイルの `<date-format>` で指定したフォーマットの妥当性チェックに `java.text.SimpleDateFormat` が使用されていましたが、Dozer 6.5.0より `java.time.format.DateTimeFormatter` が使用されるよう修正されました。
+これにより、JSR-310で使用できるはずのパターン文字が使用できない不具合が解消されました。
+
+**[手順が必要なケース]**
+
+この手順は任意ですが以下のケースに当てはまる場合は、次の確認を行うことを推奨します。
+
+* Dozerを使用してJSR-310の日付・時刻オブジェクトから文字列への変換を行っている。
+
+**[確認内容]**
+
+テスト等を実施して、日付・時刻オブジェクトから文字列の変換が意図通りに動作するかご確認ください。
 
 
