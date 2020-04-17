@@ -509,7 +509,7 @@ Spring Framework 5.1.6より、Springが提供するBean定義のXMLスキーマ
 
 Webで公開されているファイルはHTTP、HTTPSどちらでも参照することができますが、
 Jarファイルに含まれるファイルはSpring Securityのみ、HTTPSでしか参照できません。
-これはSpring Securityの不具合によるもので、Spring Security 5.2.2以降で修正されます。
+これはSpring Securityの不具合によるもので、Spring Security 5.2.2以降で修正（\ `spring-projects/spring-security#7623 <https://github.com/spring-projects/spring-security/pull/7623>`_\）されます。
 
 XMLスキーマ定義ファイルが解決できない場合、アプリケーションの起動に失敗します。
 本フレームワークでは、動作時の問題を防止するため一律HTTPSで参照することを推奨いたします。
