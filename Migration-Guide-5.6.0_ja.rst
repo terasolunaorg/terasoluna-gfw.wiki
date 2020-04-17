@@ -99,8 +99,8 @@ Dozerを6.X.Xへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.6.0から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
-* [\ `single#XXX <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/XXX>`_\ ]
-  [\ `multi#XXX <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/XXX>`_\ ] XXX
+* [\ `single#402 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/402>`_\ ]
+  [\ `multi#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/454>`_\ ] Schema location for Spring can be replaced from `http` to `https`.
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
@@ -165,7 +165,7 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - XXX
+      - Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
       - **Required**
       - **Required**
       - **Required**
@@ -522,5 +522,33 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 
 ただし、アノテーションの属性値にはクラスリテラルのみ指定可能なため、ジェネリクスを指定することができません。
 イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
+
+
+[Step X] Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 5.1.6より、Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなHTTPSサーバで管理されるようになりました。
+これに伴い、ブランクプロジェクトのBean定義ファイルで参照するURLを `https://～` に変更しました。
+
+なお、XMLスキーマ定義ファイルは通常Webで公開されているファイルを参照しますが、
+オフライン環境などでアクセスできない場合はJarファイルに含まれるファイルを参照し、スキーマ定義を解決します。
+
+Webで公開されているファイルはHTTP、HTTPSどちらでも参照することができますが、
+Jarファイルに含まれるファイルはSpring Securityのみ、HTTPSでしか参照できません。
+これはSpring Securityの不具合によるもので、Spring Security 5.2.2以降で修正（\ `spring-projects/spring-security#7623 <https://github.com/spring-projects/spring-security/pull/7623>`_\）されます。
+
+XMLスキーマ定義ファイルが解決できない場合、アプリケーションの起動に失敗します。
+本フレームワークでは、動作時の問題を防止するため一律HTTPSで参照することを推奨いたします。
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+XMLスキーマをhttpsアドレスで参照します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#413 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/413>`_\及び\ `terasolunaorg/terasoluna-gfw-web-multi-blank#468 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/468>`_\を参考にしてください。
+
 
 
