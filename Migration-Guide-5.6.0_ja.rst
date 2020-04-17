@@ -90,7 +90,7 @@ Dozerを6.X.Xへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.6.0から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
-* [\ `#XXX <https://github.com/terasolunaorg/terasoluna-gfw/issues/XXX>`_\] XXX
+* [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
 
 
 .. _migration_overview_5.6.0_blank:
@@ -145,6 +145,11 @@ Dozerを6.X.Xへ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
+    * - X.
+      - `f:query()` でクエリ文字列に変換したBoolean型の値が意図しない値にバインディングされるバグの修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - X.
       - JavaMailへの依存関係を共通ライブラリで管理することに伴う修正
       - **Required by case**
@@ -340,6 +345,41 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         <version>5.6.0.RELEASE</version>                    <!-- ### 修正箇所 ### -->
     </parent>
     <!-- omitted -->
+
+
+[Step X] `f:query()` でクエリ文字列に変換したBoolean型の値が意図しない値にバインディングされるバグの修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`f:query()` によりオブジェクトをクエリ文字列に変換してリクエストパラメータとして引き継いだ場合、Boolean型プロパティの `null` 値がSpring MVCのバインディング処理で異なる値に復元される不具合がありました。
+
+このため、Boolean型プロパティの変換ルールを変更いたしました。以下に、 `selected` プロパティを引き継ぐケースを例示します。
+
+.. tabularcolumns:: |p{0.15\linewidth}|p{0.20\linewidth}|p{0.25\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 15 20 25 20
+
+    * - 
+      - 変更前の値
+      - クエリ文字列
+      - 復元される値
+    * - 変更前
+      - `null`
+      - `_selected=`
+      - `false`
+    * - 変更後
+      - `null`
+      - `selected=`
+      - `null`
+
+`f:query()` のクエリ文字列への変換ルールの詳細は、\ `f:query() 関数仕様 <https://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/TagLibAndELFunctions.html#id8>`_\を参照してください。
+
+**[手順が必要なケース]**
+
+以下の条件をすべて満たす場合、本修正の影響の有無を確認し、必要に応じて修正を行ってください。
+
+* `f:query()` を用いたクエリ文字列への変換の対象に、Boolean型のプロパティが含まれている
+* Boolean型のプロパティが `null` を持つ可能性がある
 
 
 [Step X] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
