@@ -45,11 +45,17 @@ Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラス�
               <package-name>org.hibernate.validator.*</package-name>
               <package-name>javax.validation.*</package-name>
               <package-name>com.fasterxml.jackson.*</package-name>
-              <package-name>org.apache.xmlbeans.*</package-name>
               <package-name>org.joda.*</package-name>
               <package-name>org.slf4j.*</package-name>
           </prefer-application-packages>        
       </container-descriptor>
+
+  .. note::
+     開発ガイドラインの `Excelファイルのダウンロード <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#excel>`_ に基づいて\ ``Apache POI``\を使用している場合、WebLogicの\ ``lib``\ディレクトリに格納されている\ ``XmlBeans``\では正常に動作しないため、\ ``prefer-application-packages``\に下記を追加する必要がある。
+
+    .. code-block:: xml
+
+         <package-name>org.apache.xmlbeans.*</package-name>
 
 * \ ``prefer-web-inf-classes``\を使用する方法
 
