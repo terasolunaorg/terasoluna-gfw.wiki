@@ -91,6 +91,7 @@ Dozerを6.X.Xへ更新
 5.6.0から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
 * [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
+* [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
 
 
 .. _migration_overview_5.6.0_blank:
@@ -155,6 +156,11 @@ Dozerを6.X.Xへ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - X.
+      - 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Blank project]**
@@ -590,5 +596,22 @@ XMLスキーマをhttpsアドレスで参照します。
 
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#413 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/413>`_\及び\ `terasolunaorg/terasoluna-gfw-web-multi-blank#468 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/468>`_\を参考にしてください。
 
+
+[Step X] 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+TERASOLUNA Server Framework for Java 5.6.0より、共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージは共通ライブラリで提供されるようになりました。
+
+これにより、ブランクプロジェクトのValidationMessages.propertiesで定義していたデフォルトエラーメッセージは不要になります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。ValidationMessages.propertiesで定義していたデフォルトエラーメッセージを **変更していない** 場合、必要に応じて修正を行ってください。
+
+**[修正方法]**
+
+ValidationMessages.propertiesから共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージを削除します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#412 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/412>`_\及び\ `terasolunaorg/terasoluna-gfw-web-multi-blank#467 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/467>`_\を参考にしてください。
 
 
