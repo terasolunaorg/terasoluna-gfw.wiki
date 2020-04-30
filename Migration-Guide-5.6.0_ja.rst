@@ -106,6 +106,8 @@ Dozerを6.X.Xへ更新
   [\ `multi#466 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/466>`_\ ] Provide default validation message in ContributorValidationMessages.properties
 * [\ `single#424 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/424>`_\ ]
   [\ `multi#476 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/476>`_\ ] Prepare xml namespace "util" for using SimpleMapCodeList
+* [\ `single#414 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/414>`_\ ]
+  [\ `multi#478 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/478>`_\ ] Provide trace logs about mapped handler method
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
@@ -191,6 +193,11 @@ Dozerを6.X.Xへ更新
       - **Required**
     * - X.
       - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - X.
+      - ブランクプロジェクトのログ出力設定を変更したことに伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -733,5 +740,25 @@ commons-fileuploadのバージョン定義を追加してください。
 bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追加します。
 
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#425 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/425>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#477 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/477>`_\を参考にしてください。
+
+
+[Step X] ブランクプロジェクトのログ出力設定を変更したことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 5.1.0において、\ `ログ出力の見直し <https://github.com/spring-projects/spring-framework/issues/21437>`_\が行われたことにより、TERASOLUNA Server Framework for Java 5.4.1まで出力されていた起動時のリクエストマッピングログ（参考：5.4.1の\ `11.1.3.5. プロジェクトの動作確認 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/Tutorial/TutorialTodo.html#id16>`_\）は、5.5.1より出力されなくなっていました。
+
+TERASOLUNA Server Framework for Java 5.6.0のブランクプロジェクトでは、 `org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping` に対して `trace` レベルのログを出力するように設定しており、これにより、5.4.1以前と同様に起動時のリクエストマッピングログが出力されます。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。
+
+**[修正方法]**
+
+`RequestMappingHandlerMapping` に対して `trace` レベルのログを出力するように設定します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#426 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/426>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#479 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/479>`_\を参考にしてください。
+
+
 
 
