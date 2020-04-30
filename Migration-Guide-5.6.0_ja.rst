@@ -155,6 +155,11 @@ Dozerを6.X.Xへ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - X.
+      - Commons FileUploadのサポート終了に伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[Blank project]**
@@ -589,6 +594,70 @@ XMLスキーマ定義ファイルが解決できない場合、アプリケー�
 XMLスキーマをhttpsアドレスで参照します。
 
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#413 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/413>`_\及び\ `terasolunaorg/terasoluna-gfw-web-multi-blank#468 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/468>`_\を参考にしてください。
+
+
+[Step X] Commons FileUploadのサポート終了に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+TERASOLUNA Server Framework for Java 5.6.0からCommons FileUploadがサポート対象外となりました。
+
+**[手順が必要なケース]**
+
+Commons FileUploadを利用している場合、この手順の適用は必須です。
+
+以下のいずれかの修正を行います。
+
+* Step X-1：Servlet 3.0のファイルアップロード機能を利用するように変更する。
+* Step X-2：Commons FileUploadの利用を継続する。
+
+なお、開発ガイドラインの `4.9.1. Overview <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_ のNoteに記載のあるような、
+Servlet 3.0のファイルアップロード機能を利用することで不具合の発生するアプリケーションサーバを利用していない場合、Servlet 3.0のファイルアップロード機能を利用するように変更することを推奨します。
+
+[Step X-1] Servlet 3.0のファイルアップロード機能を利用するように変更する場合
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+**[修正方法]**
+
+開発ガイドラインの `4.9.4.2. Commons FileUpload を使用したファイルのアップロード <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#commons-fileupload>`_ に記載された、
+Commons FileUpload を利用するための設定を削除し、 `4.9.2.1.1. Servlet 3.0のアップロード機能を有効化するための設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#servlet-3-0>`_ を参考に、
+Servlet 3.0のファイルアップロード機能を有効化してください。
+
+なお、 `4.9.4.2. Commons FileUpload を使用したファイルのアップロード <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#commons-fileupload>`_ の
+MultipartFilterのマッピング定義につきましては、Servlet 3.0のファイルアップロード機能を利用する場合でも必要となります。
+詳細は `4.9.2.1.2. Servlet Filterの設定 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#servlet-filter>`_ をご確認ください。
+
+[Step X-2] Commons FileUploadの利用を継続する場合
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+**[修正方法]**
+
+commons-fileuploadのバージョン定義を追加してください。
+
+以下の例では、TERASOLUNA Server Framework for Java 5.5.1でサポートしていたバージョンの利用を継続しています。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencyManagement>
+        <dependencies>
+        <!-- omitted -->
+            <!-- ### 追加箇所開始 ### -->
+            <dependency>
+                <groupId>commons-fileupload</groupId>
+                <artifactId>commons-fileupload</artifactId>
+                <version>${commons-fileupload.version}</version>
+            </dependency>
+            <!-- ### 追加箇所終了 ### -->
+        <!- omitted -->
+        </dependencies>
+    </dependencyManagement>
+
+    <properties>
+        <!-- omitted -->
+        <commons-fileupload.version>1.3.3</commons-fileupload.version> <!-- ### 追加箇所 ### -->
+        <!-- omitted -->
+    </properties>
 
 
 
