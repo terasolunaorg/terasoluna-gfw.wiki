@@ -102,6 +102,8 @@ Dozerを6.X.Xへ更新
 
 * [\ `single#402 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/402>`_\ ]
   [\ `multi#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/454>`_\ ] Schema location for Spring can be replaced from `http` to `https`.
+* [\ `single#411 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/411>`_\ ]
+  [\ `multi#466 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/466>`_\ ] Provide default validation message in ContributorValidationMessages.properties
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
