@@ -620,7 +620,7 @@ ValidationMessages.propertiesから共通ライブラリが提供するBean Vali
 
 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージはHibernate Validatorの機能を利用して提供しております。
 
-このため、ガイドラインでは紹介しておりませんが、Hibernate Validator以外の実装を利用している場合、デフォルトメッセージが有効にならないことにご注意ください。
+このため、Hibernate Validator以外の実装を利用している場合、デフォルトメッセージが有効にならないことにご注意ください。
 
 **[備考②]**
 
