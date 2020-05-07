@@ -599,7 +599,14 @@ XMLスキーマをhttpsアドレスで参照します。
 [Step X] Commons FileUploadのサポート終了に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TERASOLUNA Server Framework for Java 5.6.0からCommons FileUploadがサポート対象外となりました。
+開発ガイドラインで紹介しているファイルのアップロードは、Servlet 3.0からサポートされたファイルアップロード機能を利用します。
+
+ただし、Servlet 3.0のファイルアップロード機能を利用することで不具合の発生するアプリケーションサーバが存在するため、
+TERASOLUNA Server Framework for Java 5.5.1までは回避手段としてCommons FileUploadをサポートし、使用方法の解説を行っておりました。
+
+問題が発生するアプリケーションサーバのバージョンが総じて古いことから、TERASOLUNA Server Framework for Java 5.6.0からCommons FileUploadはサポート対象外となりました。
+
+詳細は、開発ガイドラインの `4.9.1. Overview <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_ をご確認ください。
 
 **[手順が必要なケース]**
 
