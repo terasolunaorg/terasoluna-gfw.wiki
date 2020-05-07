@@ -617,8 +617,7 @@ Commons FileUploadを利用している場合、この手順の適用は必須�
 * Step X-1：Servlet 3.0のファイルアップロード機能を利用するように変更する。
 * Step X-2：Commons FileUploadの利用を継続する。
 
-なお、開発ガイドラインの `4.9.1. Overview <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_ のNoteに記載のあるような、
-Servlet 3.0のファイルアップロード機能を利用することで不具合の発生するアプリケーションサーバを利用していない場合、Servlet 3.0のファイルアップロード機能を利用するように変更することを推奨します。
+なお、「Step X-2：Commons FileUploadの利用を継続する。」方法につきましては、TERASOLUNAのサポート対象外の方法になります。
 
 [Step X-1] Servlet 3.0のファイルアップロード機能を利用するように変更する場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -635,6 +634,13 @@ MultipartFilterのマッピング定義につきましては、Servlet 3.0のフ
 
 [Step X-2] Commons FileUploadの利用を継続する場合
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+**こちらの方法は、TERASOLUNAのサポート対象外の方法になります。**
+
+開発ガイドラインの `4.9.1. Overview <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_ のNoteに記載のあるような、
+Servlet 3.0のファイルアップロード機能を利用することで不具合の発生するアプリケーションサーバの利用を継続しなければならない場合に限り、こちらの方法を採用するようにしてください。
+
+特段の事情がない限り、アプリケーションサーバのバージョンアップを行い、Servlet 3.0のファイルアップロード機能を利用することを推奨いたします。
 
 **[修正方法]**
 
