@@ -614,6 +614,6 @@ TERASOLUNA Server Framework for Java 5.6.0より、共通ライブラリが提�
 
 ValidationMessages.propertiesから共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージを削除します。
 
-修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#412 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/412>`_\及び\ `terasolunaorg/terasoluna-gfw-web-multi-blank#467 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/467>`_\を参考にしてください。
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#412 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/412>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#467 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/467>`_\を参考にしてください。
 
 
