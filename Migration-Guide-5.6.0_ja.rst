@@ -638,13 +638,6 @@ Servlet 3.0のファイルアップロード機能の有効化、 `4.9.2.1.2. Se
 
 **[修正方法②]**
 
-**こちらの方法は、TERASOLUNAのサポート対象外の方法になります。**
-
-開発ガイドラインの `4.9.1. Overview <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_ のNoteに記載のあるような、
-Servlet 3.0のファイルアップロード機能を利用することで不具合の発生するアプリケーションサーバの利用を継続しなければならない場合に限り、こちらの方法を採用するようにしてください。
-
-特段の事情がない限り、アプリケーションサーバのバージョンアップを行い、Servlet 3.0のファイルアップロード機能を利用することを推奨いたします。
-
 commons-fileuploadのバージョン定義を追加してください。
 
 以下の例では、TERASOLUNA Server Framework for Java 5.5.1でサポートしていたバージョンの利用を継続しています。
@@ -672,6 +665,9 @@ commons-fileuploadのバージョン定義を追加してください。
         <commons-fileupload.version>1.3.3</commons-fileupload.version> <!-- ### 追加箇所 ### -->
         <!-- omitted -->
     </properties>
+
+5.6.0以降、TERASOLUNAチームではCommons FileUploadを利用したファイルアップロードの検証を行っておりません。
+プロジェクトチームの責任の下、正常に動作することをご確認ください。
 
 
 
