@@ -646,7 +646,6 @@ commons-fileuploadのバージョン定義を追加してください。
 
     <dependencyManagement>
         <dependencies>
-        <!-- omitted -->
             <!-- ### 追加箇所開始 ### -->
             <dependency>
                 <groupId>commons-fileupload</groupId>
@@ -654,7 +653,9 @@ commons-fileuploadのバージョン定義を追加してください。
                 <version>${commons-fileupload.version}</version>
             </dependency>
             <!-- ### 追加箇所終了 ### -->
-        <!- omitted -->
+
+            <!- omitted -->
+
         </dependencies>
     </dependencyManagement>
 
