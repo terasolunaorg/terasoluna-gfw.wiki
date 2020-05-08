@@ -627,8 +627,6 @@ Commons FileUploadを利用している場合、この手順の適用は必須�
 ご利用のアプリケーションサーバで不具合が発生するかどうかは、
 開発ガイドラインの `4.9.1. Overview <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_ のNoteを参考にしてください。
 
-なお、「修正方法②：Commons FileUploadの利用を継続する。」方法につきましては、TERASOLUNAのサポート対象外の方法になります。
-
 **[修正方法①]**
 
 開発ガイドラインの `4.9.4.2. Commons FileUpload を使用したファイルのアップロード <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#commons-fileupload>`_ に記載された、
