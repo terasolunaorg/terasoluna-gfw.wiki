@@ -638,6 +638,7 @@ Servlet 3.0のファイルアップロード機能の有効化、 `4.9.2.1.2. Se
 
 **[修正方法②]**
 
+アプリケーションのルートpomの\ ``dependencyManagement``\ 要素内に
 commons-fileuploadのバージョン定義を追加してください。
 
 以下の例では、TERASOLUNA Server Framework for Java 5.5.1でサポートしていたバージョンの利用を継続しています。
