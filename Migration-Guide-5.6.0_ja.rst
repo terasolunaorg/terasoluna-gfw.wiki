@@ -612,10 +612,21 @@ TERASOLUNA Server Framework for Java 5.5.1までは回避手段としてCommons 
 
 Commons FileUploadを利用している場合、この手順の適用は必須です。
 
-以下のいずれかの修正を行います。
+ご利用のアプリケーションサーバに応じて、修正方法を選択してください。
+
+Servlet 3.0のファイルアップロード機能を利用した場合でも、不具合の発生しないアプリケーションサーバを利用している、
+またはバージョンアップ可能である場合、
 
 * 修正方法①：Servlet 3.0のファイルアップロード機能を利用するように変更する。
+
+Servlet 3.0のファイルアップロード機能を利用することにより、不具合の発生するバージョンのアプリケーションサーバを利用している場合、
+
 * 修正方法②：Commons FileUploadの利用を継続する。
+
+を選択してください。
+
+ご利用のアプリケーションサーバで不具合が発生するかどうかは、
+開発ガイドラインの `4.9.1. Overview <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_ のNoteを参考にしてください。
 
 なお、「修正方法②：Commons FileUploadの利用を継続する。」方法につきましては、TERASOLUNAのサポート対象外の方法になります。
 
