@@ -604,7 +604,7 @@ XMLスキーマをhttpsアドレスで参照します。
 ただし、Servlet 3.0のファイルアップロード機能を利用することで不具合の発生するアプリケーションサーバが存在するため、
 TERASOLUNA Server Framework for Java 5.5.1までは回避手段としてCommons FileUploadをサポートし、使用方法の解説を行っておりました。
 
-問題が発生するアプリケーションサーバのバージョンが総じて古いことから、TERASOLUNA Server Framework for Java 5.6.0からCommons FileUploadはサポート対象外となりました。
+問題が発生するアプリケーションサーバのバージョンが総じて古いことから、TERASOLUNA Server Framework for Java 5.5.xにてCommons FileUploadのサポートを終了しました。
 
 詳細は、開発ガイドラインの `4.9.1. Overview <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#overview>`_ をご確認ください。
 
