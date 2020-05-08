@@ -614,15 +614,12 @@ Commons FileUploadを利用している場合、この手順の適用は必須�
 
 以下のいずれかの修正を行います。
 
-* Step X-1：Servlet 3.0のファイルアップロード機能を利用するように変更する。
-* Step X-2：Commons FileUploadの利用を継続する。
+* 修正方法①：Servlet 3.0のファイルアップロード機能を利用するように変更する。
+* 修正方法②：Commons FileUploadの利用を継続する。
 
-なお、「Step X-2：Commons FileUploadの利用を継続する。」方法につきましては、TERASOLUNAのサポート対象外の方法になります。
+なお、「修正方法②：Commons FileUploadの利用を継続する。」方法につきましては、TERASOLUNAのサポート対象外の方法になります。
 
-[Step X-1] Servlet 3.0のファイルアップロード機能を利用するように変更する場合
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-**[修正方法]**
+**[修正方法①]**
 
 開発ガイドラインの `4.9.4.2. Commons FileUpload を使用したファイルのアップロード <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#commons-fileupload>`_ に記載された、
 Commons FileUpload を利用するための設定を削除し、 `4.9.2.1.1. Servlet 3.0のアップロード機能を有効化するための設定 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#servlet-3-0>`_ を参考に、
@@ -632,8 +629,7 @@ Servlet 3.0のファイルアップロード機能を有効化してください
 MultipartFilterのマッピング定義につきましては、Servlet 3.0のファイルアップロード機能を利用する場合でも必要となります。
 詳細は `4.9.2.1.2. Servlet Filterの設定 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#servlet-filter>`_ をご確認ください。
 
-[Step X-2] Commons FileUploadの利用を継続する場合
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+**[修正方法②]**
 
 **こちらの方法は、TERASOLUNAのサポート対象外の方法になります。**
 
@@ -641,8 +637,6 @@ MultipartFilterのマッピング定義につきましては、Servlet 3.0のフ
 Servlet 3.0のファイルアップロード機能を利用することで不具合の発生するアプリケーションサーバの利用を継続しなければならない場合に限り、こちらの方法を採用するようにしてください。
 
 特段の事情がない限り、アプリケーションサーバのバージョンアップを行い、Servlet 3.0のファイルアップロード機能を利用することを推奨いたします。
-
-**[修正方法]**
 
 commons-fileuploadのバージョン定義を追加してください。
 
