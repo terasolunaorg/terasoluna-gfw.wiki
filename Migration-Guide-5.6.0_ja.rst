@@ -633,12 +633,8 @@ Servlet 3.0のファイルアップロード機能を利用することにより
 **[修正方法①]**
 
 開発ガイドラインの `4.9.4.2. Commons FileUpload を使用したファイルのアップロード <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#commons-fileupload>`_ に記載された、
-Commons FileUpload を利用するための設定を削除し、 `4.9.2.1.1. Servlet 3.0のアップロード機能を有効化するための設定 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#servlet-3-0>`_ を参考に、
-Servlet 3.0のファイルアップロード機能を有効化してください。
-
-なお、 `4.9.4.2. Commons FileUpload を使用したファイルのアップロード <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#commons-fileupload>`_ の
-MultipartFilterのマッピング定義につきましては、Servlet 3.0のファイルアップロード機能を利用する場合でも必要となります。
-詳細は `4.9.2.1.2. Servlet Filterの設定 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#servlet-filter>`_ をご確認ください。
+Commons FileUpload を利用するための設定を削除し、 `4.9.2.1.1. Servlet 3.0のアップロード機能を有効化するための設定 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#servlet-3-0>`_ を参考に
+Servlet 3.0のファイルアップロード機能の有効化、 `4.9.2.1.2. Servlet Filterの設定 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#servlet-filter>`_ を参考にServlet Filterの設定をしてください。
 
 **[修正方法②]**
 
