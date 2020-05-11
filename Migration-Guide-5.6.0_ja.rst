@@ -91,6 +91,7 @@ Dozerを6.X.Xへ更新
 5.6.0から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
 * [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
+* [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
 
 
 .. _migration_overview_5.6.0_blank:
@@ -101,6 +102,8 @@ Dozerを6.X.Xへ更新
 
 * [\ `single#402 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/402>`_\ ]
   [\ `multi#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/454>`_\ ] Schema location for Spring can be replaced from `http` to `https`.
+* [\ `single#411 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/411>`_\ ]
+  [\ `multi#466 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/466>`_\ ] Provide default validation message in ContributorValidationMessages.properties
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
@@ -155,6 +158,11 @@ Dozerを6.X.Xへ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - X.
+      - 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
     * - X.
       - Commons FileUploadのサポート終了に伴う対応
       - **Required by case**
@@ -596,6 +604,38 @@ XMLスキーマをhttpsアドレスで参照します。
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#413 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/413>`_\及び\ `terasolunaorg/terasoluna-gfw-web-multi-blank#468 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/468>`_\を参考にしてください。
 
 
+[Step X] 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+TERASOLUNA Server Framework for Java 5.6.0より、共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージは共通ライブラリで提供されるようになりました。
+
+これにより、ブランクプロジェクトのValidationMessages.propertiesで定義していたデフォルトエラーメッセージは不要になります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。ValidationMessages.propertiesで定義していたデフォルトエラーメッセージを **変更していない** 場合、必要に応じて修正を行ってください。
+
+**[修正方法]**
+
+ValidationMessages.propertiesから共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージを削除します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#412 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/412>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#467 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/467>`_\を参考にしてください。
+
+**[備考①]**
+
+共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージはHibernate Validatorの機能を利用して提供しております。
+
+このため、Hibernate Validator以外の実装を利用している場合、デフォルトメッセージが有効にならないことにご注意ください。
+
+**[備考②]**
+
+デフォルトエラーメッセージは以下のファイルで定義されております。
+
+* `terasoluna-gfw-common/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-common/src/main/resources/ContributorValidationMessages.properties>`_
+* `terasoluna-gfw-validator/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-validator/src/main/resources/ContributorValidationMessages.properties>`_
+* `terasoluna-gfw-codepoints/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-codepoints/src/main/resources/ContributorValidationMessages.properties>`_
+
+
 [Step X] Commons FileUploadのサポート終了に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -668,6 +708,5 @@ commons-fileuploadのバージョン定義を追加してください。
 
 5.6.0以降、TERASOLUNAチームではCommons FileUploadを利用したファイルアップロードの検証を行っておりません。
 プロジェクトチームの責任の下、正常に動作することをご確認ください。
-
 
 
