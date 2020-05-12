@@ -720,15 +720,15 @@ commons-fileuploadのバージョン定義を追加してください。
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 共通ライブラリが提供する `<t:pagination>` タグで出力される「Inner Element」は、現在のページ位置によって3つの状態（ `disabled` 、 `active` 、指定なし）のいずれかの状態をとります。
-TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」状態、もしくは「 `active` 」状態の「Inner Element」にのみ、class属性に値を設定することが可能でした。
+TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」状態、もしくは「 `active` 」状態の「Inner Element」にのみ、スタイルシートを設定することが可能でした。
 
-5.6.0より、「指定なし」状態の「Inner Element」のclass属性にもスタイルシートのクラス名が設定出来るようになりました。
+5.6.0より、「指定なし」状態の「Inner Element」にもスタイルシートが設定出来るようになりました。
 
 **[手順が必要なケース]**
 
 この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
 
-* 「指定なし」状態の「Inner Element」のclass属性に値を設定するために独自の実装を行っている。
+* 「指定なし」状態の「Inner Element」のスタイルシートを設定するために独自の実装を行っている。
 
 **[修正方法]**
 
