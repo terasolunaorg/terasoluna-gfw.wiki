@@ -190,7 +190,7 @@ Dozerを6.X.Xへ更新
       - **Required**
       - **Required**
     * - X.
-      - ブランクプロジェクトのcodelist.xmlにutilネームスペースを追加したことに伴う対応
+      - ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -717,10 +717,10 @@ commons-fileuploadのバージョン定義を追加してください。
 プロジェクトチームの責任の下、正常に動作することをご確認ください。
 
 
-[Step X] ブランクプロジェクトのcodelist.xmlにutilネームスペースを追加したことに伴う対応
+[Step X] ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TERASOLUNA Server Framework for Java 5.6.0より、ブランクプロジェクトのcodelist.xmlに `SimpleMapCodeList` 及び `SimpleI18nCodeList` で利用する `util` ネームスペースをデフォルトで追加しました。
+TERASOLUNA Server Framework for Java 5.6.0より、ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)に `SimpleMapCodeList` 及び `SimpleI18nCodeList` で利用する `util` ネームスペースをデフォルトで追加しました。
 
 **[手順が必要なケース]**
 
@@ -728,7 +728,7 @@ TERASOLUNA Server Framework for Java 5.6.0より、ブランクプロジェク�
 
 **[修正方法]**
 
-codelist.xmlに `util` ネームスペースを追加します。
+bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追加します。
 
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#425 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/425>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#477 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/477>`_\を参考にしてください。
 
