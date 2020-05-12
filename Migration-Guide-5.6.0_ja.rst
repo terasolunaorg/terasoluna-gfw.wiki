@@ -724,7 +724,7 @@ TERASOLUNA Server Framework for Java 5.6.0より、ブランクプロジェク�
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。将来的に `SimpleMapCodeList` 及び `SimpleI18nCodeList` を利用する可能性がある場合、必要に応じて修正を行ってください。
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
 
 **[修正方法]**
 
