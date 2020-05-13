@@ -190,7 +190,7 @@ Dozerを6.X.Xへ更新
       - **Required**
       - **Required**
     * - X.
-      - ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+      - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -717,7 +717,7 @@ commons-fileuploadのバージョン定義を追加してください。
 プロジェクトチームの責任の下、正常に動作することをご確認ください。
 
 
-[Step X] ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+[Step X] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、TERASOLUNA Server Framework for Java 5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
