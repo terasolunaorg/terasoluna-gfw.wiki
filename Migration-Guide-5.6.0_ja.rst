@@ -720,7 +720,7 @@ commons-fileuploadのバージョン定義を追加してください。
 [Step X] ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TERASOLUNA Server Framework for Java 5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースが不足していたため、開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、文法エラーや起動時エラーとなっていました。
+開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、TERASOLUNA Server Framework for Java 5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースが不足していたため、文法エラーや起動時エラーとなっていました。
 
 5.6.0より、ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)に `util` ネームスペースをデフォルトで追加しました。
 
