@@ -104,6 +104,8 @@ Dozerを6.X.Xへ更新
   [\ `multi#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/454>`_\ ] Schema location for Spring can be replaced from `http` to `https`.
 * [\ `single#411 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/411>`_\ ]
   [\ `multi#466 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/466>`_\ ] Provide default validation message in ContributorValidationMessages.properties
+* [\ `single#424 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/424>`_\ ]
+  [\ `multi#476 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/476>`_\ ] Prepare xml namespace "util" for using SimpleMapCodeList
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
@@ -187,6 +189,11 @@ Dozerを6.X.Xへ更新
       - **Required**
       - **Required**
       - **Required**
+    * - X.
+      - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Spring Framework]**
@@ -708,5 +715,23 @@ commons-fileuploadのバージョン定義を追加してください。
 
 5.6.0以降、TERASOLUNAチームではCommons FileUploadを利用したファイルアップロードの検証を行っておりません。
 プロジェクトチームの責任の下、正常に動作することをご確認ください。
+
+
+[Step X] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、TERASOLUNA Server Framework for Java 5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
+
+5.6.0よりBean定義しやすいように、ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)に `util` ネームスペースをあらかじめ宣言しておくよう修正しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+**[修正方法]**
+
+bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追加します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#425 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/425>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#477 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/477>`_\を参考にしてください。
 
 
