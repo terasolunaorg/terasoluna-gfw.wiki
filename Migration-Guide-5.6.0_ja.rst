@@ -719,16 +719,19 @@ commons-fileuploadのバージョン定義を追加してください。
 [Step X] <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-共通ライブラリが提供する `<t:pagination>` タグで出力される「Inner Element」は、現在のページ位置によって3つの状態（ `disabled` 、 `active` 、指定なし）のいずれかの状態をとります。
-TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」状態、もしくは「 `active` 」状態の「Inner Element」にのみ、スタイルシートを設定することが可能でした。
+共通ライブラリが提供する `<t:pagination>` タグは、 \ `4.4.1.3.2.2. ページネーションリンクのHTML構造 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-page-display-paginationlink-htmlstructure>`_\のようなHTML構造をとります。
 
-5.6.0より、「指定なし」状態の「Inner Element」にもスタイルシートが設定出来るようになりました。
+「Inner Element」のスタイルクラスを指定するための「Inner Element Class」は、 \ `Note：「Inner Element Class」の設定値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-paginationlink-innerelementclass>`_\のように、現在のページ位置によって3つの値（ `disabled` 、 `active` 、指定なし）のいずれかになります。
+
+TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」及び「 `active` 」については `<t:pagination>` タグのパラメータに値を指定することで任意の値に変更することが可能でしたが、「指定なし」については変更することが出来なかったため、スタイルクラスの指定は出来ませんでした。
+
+5.6.0より、「指定なし」の「Inner Element Class」にも `<t:pagination>` タグのパラメータに値を指定することでスタイルクラスを指定することが可能になりました。
 
 **[手順が必要なケース]**
 
 この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
 
-* 「指定なし」状態の「Inner Element」のスタイルシートを設定するために独自の実装を行っている。
+* 「指定なし」の「Inner Element Class」に値を指定するために独自の実装を行っている。
 
 **[修正方法]**
 
