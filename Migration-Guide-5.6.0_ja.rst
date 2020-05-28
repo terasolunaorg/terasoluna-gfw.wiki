@@ -92,6 +92,7 @@ Dozerを6.X.Xへ更新
 
 * [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
 * [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
+* [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
 
 
 .. _migration_overview_5.6.0_blank:
@@ -170,7 +171,11 @@ Dozerを6.X.Xへ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
-
+    * - X.
+      - BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 **[Blank project]**
 
@@ -715,6 +720,45 @@ commons-fileuploadのバージョン定義を追加してください。
 
 5.6.0以降、TERASOLUNAチームではCommons FileUploadを利用したファイルアップロードの検証を行っておりません。
 プロジェクトチームの責任の下、正常に動作することをご確認ください。
+
+
+[Step X] BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+\ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を共通ライブラリで管理するように変更を行いました。
+
+Spring Security 5.2よりArgon2アルゴリズムを利用した\ ``Argon2PasswordEncoder``\ がサポートされましたが、
+Argon2アルゴリズムはBouncyCastle 1.61以降からサポートされているため、それ以前のバージョンだと\ ``NoClassDefFoundError``\ が発生します。
+上記を回避するため共通ライブラリであらかじめ依存関係を解決することになりました。
+
+この変更により、\ ``org.bouncycastle:bcprov-jdk15on``\ のバージョン定義を行う必要がなくなりました。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* \ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を定義している場合。
+* パスワードのハッシュ化に` Argon2PasswordEncoder``\ を使用する場合。
+
+**[修正方法]**
+
+\ ``org.bouncycastle:bcprov-jdk15on``\ の\ ``<version>``\ タグを削除してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencyManagement>
+        <dependencies>
+        <!-- omitted -->
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk15on</artifactId>
+                <version>${bouncycastle.version}</version> <!-- ### 削除箇所 ### -->
+            </dependency>
+        <!- omitted -->
+        </dependencies>
+    </dependencyManagement>
 
 
 [Step X] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
