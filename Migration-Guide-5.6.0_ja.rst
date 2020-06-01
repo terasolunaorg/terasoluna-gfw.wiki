@@ -746,7 +746,7 @@ bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追�
 [Step X] Hamcrestバージョンアップに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Bootのバージョン更新に伴い、利用するHamcrestのバージョンが1.3から2.1にバージョンアップしました。
+Spring Bootのバージョンアップに伴い、利用するHamcrestのバージョンが1.3から2.1にバージョンアップしました。
 
 Hamcrest 2.xでは、\ `従来のhamcrest-core及びhamcrest-libraryにあたるモジュールがhamcrestに統合 <http://hamcrest.org/JavaHamcrest/distributables.html#previous-versions-of-hamcrest>`_\されました。
 
