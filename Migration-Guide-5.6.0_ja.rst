@@ -197,7 +197,7 @@ Dozerを6.X.Xへ更新
       - **Optional**
       - **Optional**
     * - X.
-      - ブランクプロジェクトのログ出力設定を変更したことに伴う対応
+      - リクエストマッピング情報のログレベル変更に伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -742,7 +742,7 @@ bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追�
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#425 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/425>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#477 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/477>`_\を参考にしてください。
 
 
-[Step X] ブランクプロジェクトのログ出力設定を変更したことに伴う対応
+[Step X] リクエストマッピング情報のログレベル変更に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.com/spring-projects/spring-framework/issues/21437>`_\に伴い、アプリケーション起動時にログに出力されるリクエストマッピング情報が改善されました。
