@@ -756,10 +756,10 @@ Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.co
 
 **[修正方法]**
 
-`RequestMappingHandlerMapping` に対して `trace` レベルのログを出力するように設定します。
+`org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping` に対してTRACEレベルのログを出力するように設定します。
 
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#426 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/426>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#479 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/479>`_\を参考にしてください。
 
-
+なお、多くのリクエストマッピングを設定している場合は出力されるログも多くなりますので、本番環境向けにはログレベルをDEBUG以上に変更することを推奨します。
 
 
