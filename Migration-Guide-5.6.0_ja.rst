@@ -725,24 +725,20 @@ commons-fileuploadのバージョン定義を追加してください。
 [Step X] BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-\ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を共通ライブラリで管理するように変更を行いました。
+TERASOLUNA Server Framework for Java 5.5.1以前は、\ ``SCryptPasswordEncoder``\ を使用する場合、
+\ ``org.bouncycastle:bcprov-jdk15on``\ の依存関係を任意で定義するようアナウンスしていました。
 
-Spring Security 5.2よりArgon2アルゴリズムを利用した\ ``Argon2PasswordEncoder``\ がサポートされましたが、
-Argon2アルゴリズムはBouncyCastle 1.61以降からサポートされているため、それ以前のバージョンだと\ ``NoClassDefFoundError``\ が発生します。
-上記を回避するため共通ライブラリであらかじめ依存関係を解決することになりました。
-
-この変更により、\ ``org.bouncycastle:bcprov-jdk15on``\ のバージョン定義を行う必要がなくなりました。
+5.6.0より、共通ライブラリで\ ``org.bouncycastle:bcprov-jdk15on:1.64``\ の管理を行うようになったため、バージョン定義が不要になりました。
 
 **[手順が必要なケース]**
 
 以下のケースに当てはまる場合、必要に応じて修正を行ってください。
 
-* \ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を定義している場合。
-* パスワードのハッシュ化に` Argon2PasswordEncoder``\ を使用する場合。
+* \ ``org.bouncycastle:bcprov-jdk15on:1.64``\ 以外のバージョンを使用する場合。
 
 **[修正方法]**
 
-\ ``org.bouncycastle:bcprov-jdk15on``\ の\ ``<version>``\ タグを削除してください。
+\ ``org.bouncycastle:bcprov-jdk15on``\ の依存定義に任意のバージョンを指定してください。
 
 * pom.xml
 
@@ -754,7 +750,7 @@ Argon2アルゴリズムはBouncyCastle 1.61以降からサポートされてい
             <dependency>
                 <groupId>org.bouncycastle</groupId>
                 <artifactId>bcprov-jdk15on</artifactId>
-                <version>${bouncycastle.version}</version> <!-- ### 削除箇所 ### -->
+                <version>${bouncycastle.version}</version> <!-- ### 追加箇所 ### -->
             </dependency>
         <!- omitted -->
         </dependencies>
