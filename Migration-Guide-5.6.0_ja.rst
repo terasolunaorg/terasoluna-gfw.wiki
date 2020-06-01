@@ -771,6 +771,10 @@ hamcrestについてはjunitによりhamcrest-coreを介して推移的に依存
 .. code-block:: xml
 
     <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+        </dependency>
         <!-- ### 削除箇所開始 ### -->
         <dependency>
             <groupId>org.hamcrest</groupId>
