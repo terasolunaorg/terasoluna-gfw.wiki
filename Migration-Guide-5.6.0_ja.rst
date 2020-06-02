@@ -754,17 +754,14 @@ Hamcrest 2.xでは、\ `従来のhamcrest-core及びhamcrest-libraryにあたる
 
 **[手順が必要なケース]**
 
-この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+この手順の適用は任意です。以下のケースに当てはまる場合は、修正をご検討ください。
 
-* pomファイルの依存関係にhamcrest-core、もしくはhamcrest-libraryを定義している。
-
-※hamcrest-coreはjunitにより推移的に依存関係が解決されるため、定義していない場合があります。
+* pomファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している。
 
 **[修正方法]**
 
-hamcrest-core及びhamcrest-libraryの依存関係を削除します。
-
-hamcrestについてはjunitによりhamcrest-coreを介して推移的に依存関係が解決されるため、改めて定義する必要はありません。
+フレームワークスタックに従いテスティングフレームワークとしてJUnit4を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除します。
+JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりhamcrestが解決されます。
 
 * pom.xml
 
@@ -790,7 +787,8 @@ hamcrestについてはjunitによりhamcrest-coreを介して推移的に依存
 
     </dependencies>
 
-
+独自にテスティングフレームワークとしてJUnit4以外を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除してhamcrestに置き換えます。
+JUnit4以外はサポートしていないため、コード例は省略します。
 
 
 
