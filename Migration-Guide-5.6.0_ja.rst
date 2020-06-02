@@ -725,7 +725,7 @@ commons-fileuploadのバージョン定義を追加してください。
 
 TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」及び「 `active` 」については `<t:pagination>` タグのパラメータに値を指定することで任意の値に変更することが可能でしたが、「指定なし」については変更することが出来なかったため、スタイルクラスの指定は出来ませんでした。
 
-5.6.0より、「指定なし」の「Inner Element Class」にも `<t:pagination>` タグで新たにサポートされた  `innerElementClass` パラメータに値を指定することでスタイルクラスを指定することが可能になりました。
+「指定なし」の「Inner Element Class」にスタイルクラスを指定するため、5.6.0より  `innerElementClass` パラメータを追加しました。
 
 **[手順が必要なケース]**
 
