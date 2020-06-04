@@ -733,7 +733,7 @@ TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」及び�
 
 * 「指定なし」の「Inner Element Class」に値を指定するために独自の実装を行っている。
 
-なお、  `innerElementClass` パラメータを利用しない場合、従来通り  `class` 属性は付与されないため、既存の実装に影響はございません。
+なお、  `innerElementClass` パラメータを利用しない場合、従来通りスタイルクラスは付与されないため、既存の実装に影響はございません。
 
 **[修正方法]**
 
