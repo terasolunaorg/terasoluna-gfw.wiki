@@ -546,17 +546,31 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 [Step X] JSR-310 Date and Time APIで使用できるはずのパターン文字が使用できない不具合が解消したことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Dozer 6.4.0では、JSR-310の日付・時刻オブジェクトから文字列への変換において、マッピング定義XMLファイルの `<date-format>` で指定したフォーマットの妥当性チェックに `java.text.SimpleDateFormat` が使用されていましたが、Dozer 6.5.0より `java.time.format.DateTimeFormatter` が使用されるよう修正されました。
-これにより、JSR-310で使用できるはずのパターン文字が使用できない不具合が解消されました。
+TERASOLUNA Server Framework for Java 5.5.1がサポートするDozer 6.4.1では、JSR-310の日付・時刻オブジェクトから文字列への変換において、
+\ `JSR-310で使用できるはずのパターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_\が存在していました。
+
+具体的には、実際の文字列変換には `java.time.format.DateTimeFormatter` が使用されるにも関わらず、
+マッピング定義XMLファイルの `<date-format>` で指定したフォーマットの妥当性チェックには `java.text.SimpleDateFormat` が使用されていたため、
+`java.text.SimpleDateFormat` で使用可能なパターン文字のみマッピング可能だったという事象になります。
+
+この不具合は5.6.0がサポートするDozer 6.5.0で修正されました。
+
+なお、本修正に伴い、従来使用可能であったパターン文字が使用できなくなる等の影響はございません。
+
+従来使用可能であったパターン文字の詳細は、 `SimpleDateFormatのJavadoc <https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html>`_ をご確認ください。
 
 **[手順が必要なケース]**
 
-この手順は任意ですが以下のケースに当てはまる場合は、次の確認を行うことを推奨します。
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
 
-* Dozerを使用してJSR-310の日付・時刻オブジェクトから文字列への変換を行っている。
+* 上記の不具合を回避するために独自にカスタムコンバーターを作成していた場合
 
-**[確認内容]**
+**[修正方法]**
 
-テスト等を実施して、日付・時刻オブジェクトから文字列の変換が意図通りに動作するかご確認ください。
+開発ガイドラインの `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ で作成した
+カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
+
+削除後は、Dozer標準のマッピングで従来のカスタムコンバーターの仕様を代替できることを、テスト等実施してご確認ください。
+
 
 
