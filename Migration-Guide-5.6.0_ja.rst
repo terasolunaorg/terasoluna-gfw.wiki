@@ -93,6 +93,7 @@ Dozerを6.X.Xへ更新
 * [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
 * [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
 * [\ `#928 <https://github.com/terasolunaorg/terasoluna-gfw/issues/928>`_\] Enable to set default class attribute to page item (inner element).
+* [\ `#950 <https://github.com/terasolunaorg/terasoluna-gfw/issues/950>`_\] Upgrade to hamcrest 2.x
 
 
 .. _migration_overview_5.6.0_blank:
@@ -105,6 +106,12 @@ Dozerを6.X.Xへ更新
   [\ `multi#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/454>`_\ ] Schema location for Spring can be replaced from `http` to `https`.
 * [\ `single#411 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/411>`_\ ]
   [\ `multi#466 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/466>`_\ ] Provide default validation message in ContributorValidationMessages.properties
+* [\ `single#424 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/424>`_\ ]
+  [\ `multi#476 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/476>`_\ ] Prepare xml namespace "util" for using SimpleMapCodeList
+* [\ `single#429 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/429>`_\ ]
+  [\ `multi#480 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/480>`_\ ] Upgrade to hamcrest 2.x
+* [\ `single#414 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/414>`_\ ]
+  [\ `multi#478 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/478>`_\ ] Provide trace logs about mapped handler method
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
@@ -174,6 +181,11 @@ Dozerを6.X.Xへ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - X.
+      - Hamcrestバージョンアップに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Blank project]**
@@ -193,6 +205,16 @@ Dozerを6.X.Xへ更新
       - **Required**
       - **Required**
       - **Required**
+    * - X.
+      - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - X.
+      - リクエストマッピング情報のログレベル変更に伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Spring Framework]**
@@ -740,5 +762,92 @@ TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」及び�
 独自に行った実装を削除し、 `innerElementClass` パラメータを利用します。
 
 5.6.0の開発ガイドライン \ `4.4.1.3.2.3. JSPタブライブラリのパラメータについて <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#jsp>`_\を参考に修正してください。
+
+
+[Step X] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、TERASOLUNA Server Framework for Java 5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
+
+5.6.0よりBean定義しやすいように、ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)に `util` ネームスペースをあらかじめ宣言しておくよう修正しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。必要に応じて、次の修正を行ってください。
+
+**[修正方法]**
+
+bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追加します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#425 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/425>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#477 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/477>`_\を参考にしてください。
+
+
+[Step X] Hamcrestバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Bootのバージョンアップに伴い、利用するHamcrestが1.3から2.1にバージョンアップしました。
+
+Hamcrest 2.xでは、\ `従来のブランクプロジェクトや開発ガイドラインで利用していたhamcrest-core及びhamcrest-libraryにあたるモジュールがhamcrestに統合 <http://hamcrest.org/JavaHamcrest/distributables.html#previous-versions-of-hamcrest>`_\されました。
+
+後方互換性のためhamcrest-core及びhamcrest-libraryも引き続き利用することが出来ますが、これらのライブラリにはクラスは含まれておらず、実態としてはすべてhamcrestを参照する形となっております。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合は、修正をご検討ください。
+
+* pomファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している。
+
+**[修正方法]**
+
+フレームワークスタックに従いテスティングフレームワークとしてJUnit4を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除します。
+JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりhamcrestが解決されます。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+        </dependency>
+        <!-- ### 削除箇所開始 ### -->
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-library</artifactId>
+        </dependency>
+        <!-- ### 削除箇所終了 ### -->
+
+        <!- omitted -->
+
+    </dependencies>
+
+独自にテスティングフレームワークとしてJUnit4以外を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除してhamcrestに置き換えます。
+JUnit4以外はサポートしていないため、コード例は省略します。
+
+
+[Step X] リクエストマッピング情報のログレベル変更に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.com/spring-projects/spring-framework/issues/21437>`_\に伴い、アプリケーション起動時にログに出力されるリクエストマッピング情報が改善されました。
+これにより、当該ログに出力される情報が整理されるとともに、ログレベルがINFOからTRACEに修正され、本番環境向けの設定では起動時に出力されるログが削減されます。
+
+ブランクプロジェクトはデバッグ向けの設定を基本としており、本変更に伴いデフォルト設定で当該TRACEログを出力するよう変更いたしました。
+
+**[手順が必要なケース]**
+
+この手順は任意ですが、デバッグ効率向上のため実施することを推奨します。
+
+**[修正方法]**
+
+`org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping` に対してTRACEレベルのログを出力するように設定します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#426 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/426>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#479 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/479>`_\を参考にしてください。
+
+なお、多くのリクエストマッピングを設定している場合は出力されるログも多くなりますので、本番環境向けにはログレベルをDEBUG以上に変更することを推奨します。
 
 
