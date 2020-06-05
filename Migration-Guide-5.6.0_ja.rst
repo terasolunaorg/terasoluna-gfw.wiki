@@ -109,6 +109,8 @@ Dozerを6.X.Xへ更新
   [\ `multi#476 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/476>`_\ ] Prepare xml namespace "util" for using SimpleMapCodeList
 * [\ `single#429 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/429>`_\ ]
   [\ `multi#480 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/480>`_\ ] Upgrade to hamcrest 2.x
+* [\ `single#414 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/414>`_\ ]
+  [\ `multi#478 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/478>`_\ ] Provide trace logs about mapped handler method
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
@@ -199,6 +201,11 @@ Dozerを6.X.Xへ更新
       - **Required**
     * - X.
       - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - X.
+      - リクエストマッピング情報のログレベル変更に伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -791,7 +798,24 @@ JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりh
 JUnit4以外はサポートしていないため、コード例は省略します。
 
 
+[Step X] リクエストマッピング情報のログレベル変更に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.com/spring-projects/spring-framework/issues/21437>`_\に伴い、アプリケーション起動時にログに出力されるリクエストマッピング情報が改善されました。
+これにより、当該ログに出力される情報が整理されるとともに、ログレベルがINFOからTRACEに修正され、本番環境向けの設定では起動時に出力されるログが削減されます。
 
+ブランクプロジェクトはデバッグ向けの設定を基本としており、本変更に伴いデフォルト設定で当該TRACEログを出力するよう変更いたしました。
+
+**[手順が必要なケース]**
+
+この手順は任意ですが、デバッグ効率向上のため実施することを推奨します。
+
+**[修正方法]**
+
+`org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping` に対してTRACEレベルのログを出力するように設定します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#426 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/426>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#479 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/479>`_\を参考にしてください。
+
+なお、多くのリクエストマッピングを設定している場合は出力されるログも多くなりますので、本番環境向けにはログレベルをDEBUG以上に変更することを推奨します。
 
 
