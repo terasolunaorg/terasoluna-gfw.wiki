@@ -725,20 +725,20 @@ commons-fileuploadのバージョン定義を追加してください。
 [Step X] BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TERASOLUNA Server Framework for Java 5.5.1以前は、\ ``SCryptPasswordEncoder``\ を使用する場合、
-\ ``org.bouncycastle:bcprov-jdk15on``\ の依存関係を任意で定義するようアナウンスしていました。
+5.6.0より、共通ライブラリで\ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を管理するよう変更しました。
 
-5.6.0より、共通ライブラリで\ ``org.bouncycastle:bcprov-jdk15on:1.64``\ の管理を行うようになったため、バージョン定義が不要になりました。
+これにより、パスワードをハッシュ化するために\ ``SCryptPasswordEncoder``\ や5.6.0からサポートする\ ``Argon2PasswordEncoder``\を使用する際に、\ ``bcprov-jdk15on``\ のバージョンをアプリケーションで独自に管理する必要がなくなりました。
 
 **[手順が必要なケース]**
 
 以下のケースに当てはまる場合、必要に応じて修正を行ってください。
 
-* \ ``org.bouncycastle:bcprov-jdk15on:1.64``\ 以外のバージョンを使用する場合。
+* \ ``bcprov-jdk15on``\ への依存関係をアプリケーションで管理している場合
 
 **[修正方法]**
 
-\ ``org.bouncycastle:bcprov-jdk15on``\ の依存定義に任意のバージョンを指定してください。
+pom.xmlの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関係管理の定義を削除してください。
+ライブラリのバージョンを\ ``<properties>``\ で管理している場合、同様に削除してください。
 
 * pom.xml
 
@@ -746,16 +746,25 @@ TERASOLUNA Server Framework for Java 5.5.1以前は、\ ``SCryptPasswordEncoder`
 
     <dependencyManagement>
         <dependencies>
-        <!-- omitted -->
+            <!-- ### 削除箇所開始 ### -->
             <dependency>
                 <groupId>org.bouncycastle</groupId>
                 <artifactId>bcprov-jdk15on</artifactId>
-                <version>${bouncycastle.version}</version> <!-- ### 追加箇所 ### -->
+                <version>${bouncycastle.version}</version>
             </dependency>
-        <!- omitted -->
+            <!-- ### 削除箇所終了 ### -->
         </dependencies>
     </dependencyManagement>
 
+    <properties>
+        <!-- ### 削除箇所開始 ### -->
+        <bouncycastle.version>x.x.x</bouncycastle.version>
+        <!-- ### 削除箇所終了 ### -->
+    </properties>
+
+なお、共通ライブラリに定義された\ ``bcprov-jdk15on``\ のバージョンを変更したい場合、
+上記のコード例を参考にしつつ\ ``<properties>``\ に\ ``bouncycastle.version``\プロパティを定義し、任意のバージョンを指定してください。 
+5.6.0の共通ライブラリで管理するバージョンは1.64となります。
 
 [Step X] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
