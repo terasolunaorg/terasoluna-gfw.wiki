@@ -290,6 +290,25 @@ Dozerを6.X.Xへ更新
       - **Optional**
 
 
+**[Jakarta Mail (JavaMail)]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - X.
+      - JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
+
+
 [Step 1] 依存ライブラリを更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。
@@ -942,4 +961,22 @@ Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.co
 
 なお、多くのリクエストマッピングを設定している場合は出力されるログも多くなりますので、本番環境向けにはログレベルをDEBUG以上に変更することを推奨します。
 
+
+[Step X] JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.5.1までの開発ガイドラインにおける\ `8.1.4.2. JavaMailでマルチバイト文字を使用する際の注意点 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/MessagingDetail/Email.html#email-note-of-when-sending>`_\ で解説していた不具合が解消されていたことを確認しました。
+
+送信するメールの本文の終端がマルチバイト文字で終わっていると、終端に余計な文字（「?」や「w)」等）が出力される不具合があり、
+終端に半角文字や改行コード（CRLF）を追加することで回避するよう解説していましたが、この事象はJavaMail 1.4.4で既に解消されていました。
+
+**[手順が必要なケース]**
+
+この手順は以下の場合に該当しますが、手順を実施するかどうかは任意です。
+
+* メール本文の終端に、意図的に半角文字や改行コード（CRLF）を追加している場合
+
+**[修正方法]**
+
+メール本文の終端に半角文字や改行コード（CRLF）を追加しているロジックを削除します。
 
