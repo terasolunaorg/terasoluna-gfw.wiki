@@ -239,6 +239,11 @@ Dozerを6.X.Xへ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - X.
+      - AsyncRestTemplateにスレッドプールを設定する方法の修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[Spring Security]**
@@ -465,6 +470,28 @@ Spring Securityがサポートするセキュリティヘッダ（Cache-Control�
 [修正方法]
 
 ControllerやView等で独自に同じヘッダを書き込んでいるコードを削除してください。
+
+
+[Step X] AsyncRestTemplateにスレッドプールを設定する方法の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
+
+5.5.1までの開発ガイドラインでは\ ``ThreadPoolTaskExecutor``\の\ ``maxPoolSize``\プロパティに\ ``100``\を指定することで、同時実行可能な最大スレッド数が100になると説明していましたが、
+実際には\ ``maxPoolSize``\プロパティを設定しただけでは１スレッドのままとなり、並列処理が行われないことが分かりました。
+非同期リクエストが実行中の場合、後続のリクエストはキューイングされ待ち状態となります。
+
+詳細はNote「AsyncRestTemplateのカスタマイズ方法」をご確認ください。
+
+**[手順が必要なケース]**
+
+以下のケースと一致する場合は、次の修正を行ってください。
+
+* 開発ガイドラインを参考にして、\ ``ThreadPoolTaskExecutor``\に\ ``maxPoolSize``\プロパティのみ指定している場合。
+
+**[修正方法]**
+
+5.6.0の開発ガイドライン \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」を参考に適切なプロパティを設定してください。
 
 
 [Step X] イベントリスナクラスを格納するパッケージの明示に伴う修正
