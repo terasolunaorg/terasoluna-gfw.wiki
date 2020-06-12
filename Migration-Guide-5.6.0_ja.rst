@@ -232,7 +232,7 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - JSR-310 Date and Time APIで使用できるはずのパターン文字が使用できない不具合が解消したことに伴う修正
+      - JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -543,21 +543,22 @@ JavaMailから `javax.activation:activation` への依存関係を排除した�
 イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
 
 
-[Step X] JSR-310 Date and Time APIで使用できるはずのパターン文字が使用できない不具合が解消したことに伴う修正
+[Step X] JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TERASOLUNA Server Framework for Java 5.5.1がサポートするDozer 6.4.1では、JSR-310の日付・時刻オブジェクトから文字列への変換において、
-\ `JSR-310で使用できるはずのパターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_\が存在していました。
+Dozer 6.4.1 で発生していたJSR-310の日付・時刻オブジェクトから文字列への変換において\ `JSR-310で使用できるはずの日時パターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_\が、Dozer 6.5.0で解消されました。
 
-具体的には、実際の文字列変換には `java.time.format.DateTimeFormatter` が使用されるにも関わらず、
-マッピング定義XMLファイルの `<date-format>` で指定したフォーマットの妥当性チェックには `java.text.SimpleDateFormat` が使用されていたため、
-`java.text.SimpleDateFormat` で使用可能なパターン文字のみマッピング可能だったという事象になります。
+文字列とJSR-310の日付・時刻オブジェクトのマッピングにおいて、マッピング定義XMLファイルの\ `date-format` \ に
+\ `java.time.format.DateTimeFormatter` \ ではなく\ `java.text.SimpleDateFormat` \ の日時パターン文字しか使用できなかった事象で、
+例えば以下のようなパターンが指定できませんでした。
 
-この不具合は5.6.0がサポートするDozer 6.5.0で修正されました。
+* \ `uuuu` \ ：西暦での年（代替として\ `yyyy` \ を利用すると、暦をつけた場合に年が変わってしまう）
+* \ `D` \ ：その年の何日目か（別の方法で計算する必要が生じる）
 
-なお、本修正に伴い、従来使用可能であったパターン文字が使用できなくなる等の影響はございません。
+それぞれの日時パターン文字については以下を参照ください。
 
-従来使用可能であったパターン文字の詳細は、 `SimpleDateFormatのJavadoc <https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html>`_ をご確認ください。
+* \ `DateTimeFormatterのJavadoc <https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html>`_\  (Dozer 6.5.0で利用可能なパターン)
+* \ `SimpleDateFormatのJavadoc <https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html>`_\  (Dozer 6.4.1で利用可能なパターン)
 
 **[手順が必要なケース]**
 
@@ -567,10 +568,8 @@ TERASOLUNA Server Framework for Java 5.5.1がサポートするDozer 6.4.1では
 
 **[修正方法]**
 
-開発ガイドラインの `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ で作成した
+開発ガイドラインの \ `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ \ で作成した
 カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
 
-削除後は、Dozer標準のマッピングで従来のカスタムコンバーターの仕様を代替できることを、テスト等実施してご確認ください。
-
-
+Dozer標準のマッピングで意図した通りのマッピングができることを、テスト等実施してご確認ください。
 
