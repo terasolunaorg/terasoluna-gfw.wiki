@@ -396,10 +396,11 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 
 5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
 
-5.5.1までの開発ガイドラインでは\ ``ThreadPoolTaskExecutor``\の\ ``maxPoolSize``\プロパティに\ ``100``\を指定することで、同時に使用するスレッド数が100になると説明していました。
-実際には、\ ``maxPoolSize``\プロパティを設定しただけではスレッド数は1になります。
+5.5.1までの開発ガイドラインでは\ ``ThreadPoolTaskExecutor``\の\ ``maxPoolSize``\プロパティに\ ``100``\を指定することで、同時実行可能な最大スレッド数が100になると説明していましたが、
+実際には\ ``maxPoolSize``\プロパティを設定しただけでは１スレッドのままとなり、並列処理が行われないことが分かりました。
+非同期リクエストが実行中の場合、後続のリクエストはキューイングされ待ち状態となります。
 
-具体的な挙動につきましては上記5.6.0の開発ガイドラインのNoteをご確認ください。
+詳細はNote「AsyncRestTemplateのカスタマイズ方法」をご確認ください。
 
 **[手順が必要なケース]**
 
