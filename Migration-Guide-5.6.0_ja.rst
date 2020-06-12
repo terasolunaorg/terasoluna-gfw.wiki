@@ -92,6 +92,7 @@ Dozerを6.X.Xへ更新
 
 * [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
 * [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
+* [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
 * [\ `#928 <https://github.com/terasolunaorg/terasoluna-gfw/issues/928>`_\] Enable to set default class attribute to page item (inner element).
 * [\ `#950 <https://github.com/terasolunaorg/terasoluna-gfw/issues/950>`_\] Upgrade to hamcrest 2.x
 
@@ -173,6 +174,11 @@ Dozerを6.X.Xへ更新
       - **Optional**
     * - X.
       - Commons FileUploadのサポート終了に伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - X.
+      - BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -763,6 +769,51 @@ commons-fileuploadのバージョン定義を追加してください。
 
 5.6.0以降、TERASOLUNAチームではCommons FileUploadを利用したファイルアップロードの検証を行っておりません。
 プロジェクトチームの責任の下、正常に動作することをご確認ください。
+
+
+[Step X] BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.6.0より、共通ライブラリで\ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を管理するよう変更しました。
+
+これにより、パスワードをハッシュ化するために\ ``SCryptPasswordEncoder``\ や5.6.0からサポートする\ ``Argon2PasswordEncoder``\を使用する際に、\ ``bcprov-jdk15on``\ のバージョンをアプリケーションで独自に管理する必要がなくなりました。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* \ ``bcprov-jdk15on``\ への依存関係をアプリケーションで管理している場合
+
+**[修正方法]**
+
+pom.xmlの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関係管理の定義を削除してください。
+ライブラリのバージョンを\ ``<properties>``\ で管理している場合、同様に削除してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- ### 削除箇所開始 ### -->
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk15on</artifactId>
+                <version>${bouncycastle.version}</version>
+            </dependency>
+            <!-- ### 削除箇所終了 ### -->
+        </dependencies>
+    </dependencyManagement>
+
+    <properties>
+        <!-- ### 削除箇所開始 ### -->
+        <bouncycastle.version>x.x.x</bouncycastle.version>
+        <!-- ### 削除箇所終了 ### -->
+    </properties>
+
+なお、共通ライブラリに定義された\ ``bcprov-jdk15on``\ のバージョンを変更したい場合、
+上記のコード例を参考にしつつ\ ``<properties>``\ に\ ``bouncycastle.version``\プロパティを定義し、任意のバージョンを指定してください。 
+5.6.0の共通ライブラリで管理するバージョンは1.64となります。
 
 
 [Step X] <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
