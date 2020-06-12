@@ -34,7 +34,7 @@ Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラス�
 * \ ``prefer-application-packages``\を使用する方法
 
   | \ ``prefer-application-packages``\で指定したパッケージは、常にWeb アプリケーションの\ ``WEB-INF``\ ディレクトリ内からロードされる。
-  | この設定を行うことで5.5.1および5.4.2のアプリケーションが正常に動作することを確認している。
+  | この設定を行うことで5.5.1以降および5.4.2のアプリケーションが正常に動作することを確認している。
 
   `projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
@@ -42,26 +42,41 @@ Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラス�
 
       <container-descriptor>
           <prefer-application-packages>
-              <package-name>org.hibernate.validator.*</package-name>
-              <package-name>javax.validation.*</package-name>
-              <package-name>com.fasterxml.jackson.*</package-name>
-              <package-name>org.joda.*</package-name>
-              <package-name>org.slf4j.*</package-name>
+              <package-name>org.hibernate.validator.*</package-name><!-- (1) -->
+              <package-name>javax.validation.*</package-name><!-- (2) -->
+              <package-name>com.fasterxml.jackson.*</package-name><!-- (3) -->
+              <package-name>org.joda.*</package-name><!-- (4) -->
+              <package-name>org.slf4j.*</package-name><!-- (5) -->
+              <package-name>org.apache.xmlbeans.*</package-name><!-- (6) -->
           </prefer-application-packages>        
       </container-descriptor>
 
-  .. note::
-     開発ガイドラインの `Excelファイルのダウンロード <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#excel>`_ に基づいて\ ``Apache POI``\を使用している場合、WebLogicの\ ``lib``\ディレクトリに格納されている\ ``XmlBeans``\では正常に動作しないため、\ ``prefer-application-packages``\に下記を追加する必要がある。
+  .. tabularcolumns:: |p{0.10\linewidth}|p{0.80\linewidth}|
+  .. list-table::
+     :header-rows: 1
+     :widths: 10 80
 
-    .. code-block:: xml
 
-         <package-name>org.apache.xmlbeans.*</package-name>
+     * - 項番
+       - 説明
+     * - | (1)
+       - | Hibernate Validatorが正常に動作しないため、当該パッケージの優先度を変更する。
+     * - | (2)
+       - | Bean Validationのバージョンが競合しエラーが発生する場合があるため、当該パッケージの優先度を変更する。（5.4.x以前では変更しなくてもエラーは発生しない）
+     * - | (3)
+       - | Jacksonが正常に動作しないため、当該パッケージの優先度を変更する。
+     * - | (4)
+       - | Joda Timeが正常に動作しないため、当該パッケージの優先度を変更する。
+     * - | (5)
+       - | アプリケーションログが正常に出力されないため、SLF4Jのパッケージの優先度を変更する。
+     * - | (6)
+       - | Apache POIを利用する場合、XMLBeansのバージョンが競合しエラーが発生する場合があるため、当該パッケージの優先度を変更する。（5.5.x以前では変更しなくてもエラーは発生しない）
 
 * \ ``prefer-web-inf-classes``\を使用する方法
 
   | \ ``prefer-web-inf-classes``\に\ ``true``\を指定すると、Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラスがWebLogicの\ ``lib``\ディレクトリ内のクラスより優先してロードされる。
   | この設定を行うことで5.4.2のアプリケーションが正常に動作することを確認している。
-  | 5.5.1のアプリケーションでは、Bean Validation 2.0の読み込みに失敗しアプリケーションが起動できないことが確認されている。
+  | 5.5.1以降のアプリケーションでは、Bean Validation 2.0の読み込みに失敗しアプリケーションが起動できないことが確認されている。
 
   `projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
