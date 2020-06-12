@@ -163,11 +163,6 @@ Dozerを6.X.Xへ更新
       - **Required by case**
       - **Required by case**
     * - X.
-      - JavaMailへの依存関係を共通ライブラリで管理することに伴う修正
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - X.
       - 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
       - **Optional**
       - **Optional**
@@ -221,6 +216,25 @@ Dozerを6.X.Xへ更新
       - **Optional**
       - **Optional**
       - **Optional**
+
+
+**[Spring Boot]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - X.
+      - JavaMailからJakarta Mailにアップグレードされたことに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
 
 
 **[Spring Framework]**
@@ -338,6 +352,10 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - 2.10.1
       - **2.X.X**
       -
+    * - Jakarta Mail (JavaMail)
+      - 1.6.2
+      - **1.6.4**
+      -
     * - Apache HttpClient
       - 4.5.6
       - **4.X.X**
@@ -434,6 +452,46 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 * Boolean型のプロパティが `null` を持つ可能性がある
 
 
+[Step X] JavaMailからJakarta Mailにアップグレードされたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサポートされます。
+
+**[手順が必要なケース]**
+
+以下のケースと一致する場合は、次の修正を行ってください。
+
+* アプリケーションでJavaMailを利用して、メールの送受信を行っている場合
+
+**[修正方法]**
+
+アプリケーションのpomの\ ``<dependency>``\ のJavaMailへの依存関係を以下のように変更してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencies>
+        <dependency>
+            <groupId>com.sun.mail</groupId>
+            <!-- ### 削除箇所開始 ### -->
+            <artifactId>javax.mail</artifactId>
+            <!-- ### 削除箇所終了 ### -->
+            <!-- ### 追加箇所開始 ### -->
+            <artifactId>jakarta.mail</artifactId>
+            <!-- ### 追加箇所終了 ### -->
+        </dependency>
+
+        <!- omitted -->
+
+    </dependencies>
+
+なお、フェイクサーバとしてGreenMailを利用している場合、GreenMailはJavaMailに依存しています。
+
+クラスパス内にJakarta MailとJavaMailが存在するとバージョン違いによる不整合が発生することが懸念されるため、JavaMailへの依存関係を除外することを推奨します。
+詳細は開発ガイドラインの\ `8.1.4.5. GreenMailを利用したテスト <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/MessagingDetail/Email.html#greenmail>`_\ を参照してください。
+
+
 [Step X] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -514,50 +572,6 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\を参考に、イベントリスナクラスを格納するパッケージを見直してください。
 
 なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
-
-
-[Step X] JavaMailへの依存関係を共通ライブラリで管理することに伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Spring Boot 2.2からJavaMailの依存関係が削除されたため、JavaMailへの依存関係を共通ライブラリで管理するように変更を行いました。
-
-上記に当たり、TERASOLUNA Server Framework for Javaの本バージョンでは\ `Spring Boot <https://docs.spring.io/spring-boot/docs/2.2.4.RELEASE/reference/htmlsingle/#appendix-dependency-versions>`_\ でサポートされる
-`javax.activation:javax.activation-api` とバージョンを揃えるため、JavaMailから `javax.activation:activation` への依存関係を排除し、
-別途共通ライブラリで管理するようになった `com.sun.activation:javax.activation` への依存関係を追加するよう変更しました。
-
-JavaMailから `javax.activation:activation` への依存関係を排除したため、本手順による移行を行わない場合、必要なクラスが不足し実行時エラーとなる点にご注意ください。
-
-**[手順が必要なケース]**
-
-以下の全てに当てはまる場合は対応が必要です。
-
-* JavaMailを利用している場合
-* アプリケーションサーバがJavaBeans Activation Frameworkのライブラリを持たない場合
-
-**[修正方法]**
-
-アプリケーションに追加する場合は、JavaBeans Activation Frameworkを依存関係に追加します。
-
-* pom.xml
-
-.. code-block:: xml
-
-    <dependencies>
-        <dependency>
-            <groupId>com.sun.mail</groupId>
-            <artifactId>javax.mail</artifactId>
-        </dependency>
-        <!-- ### 追加箇所 開始 ### -->
-        <dependency>
-            <groupId>com.sun.activation</groupId>
-            <artifactId>javax.activation</artifactId>
-            <scope>runtime</scope>
-        </dependency>
-        <!-- ### 追加箇所 終了 ### -->
-
-        <!-- omitted -->
-
-    </dependencies>
 
 
 [Step X] @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
