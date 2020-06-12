@@ -93,6 +93,8 @@ Dozerを6.X.Xへ更新
 * [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
 * [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
 * [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
+* [\ `#928 <https://github.com/terasolunaorg/terasoluna-gfw/issues/928>`_\] Enable to set default class attribute to page item (inner element).
+* [\ `#950 <https://github.com/terasolunaorg/terasoluna-gfw/issues/950>`_\] Upgrade to hamcrest 2.x
 
 
 .. _migration_overview_5.6.0_blank:
@@ -107,6 +109,10 @@ Dozerを6.X.Xへ更新
   [\ `multi#466 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/466>`_\ ] Provide default validation message in ContributorValidationMessages.properties
 * [\ `single#424 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/424>`_\ ]
   [\ `multi#476 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/476>`_\ ] Prepare xml namespace "util" for using SimpleMapCodeList
+* [\ `single#429 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/429>`_\ ]
+  [\ `multi#480 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/480>`_\ ] Upgrade to hamcrest 2.x
+* [\ `single#414 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/414>`_\ ]
+  [\ `multi#478 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/478>`_\ ] Provide trace logs about mapped handler method
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
@@ -176,6 +182,17 @@ Dozerを6.X.Xへ更新
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - X.
+      - <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - X.
+      - Hamcrestバージョンアップに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+
 
 **[Blank project]**
 
@@ -196,6 +213,11 @@ Dozerを6.X.Xへ更新
       - **Required**
     * - X.
       - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - X.
+      - リクエストマッピング情報のログレベル変更に伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -220,6 +242,11 @@ Dozerを6.X.Xへ更新
       - **Required by case**
     * - X.
       - セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - X.
+      - AsyncRestTemplateにスレッドプールを設定する方法の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -449,6 +476,28 @@ Spring Securityがサポートするセキュリティヘッダ（Cache-Control�
 [修正方法]
 
 ControllerやView等で独自に同じヘッダを書き込んでいるコードを削除してください。
+
+
+[Step X] AsyncRestTemplateにスレッドプールを設定する方法の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
+
+5.5.1までの開発ガイドラインでは\ ``ThreadPoolTaskExecutor``\の\ ``maxPoolSize``\プロパティに\ ``100``\を指定することで、同時実行可能な最大スレッド数が100になると説明していましたが、
+実際には\ ``maxPoolSize``\プロパティを設定しただけでは１スレッドのままとなり、並列処理が行われないことが分かりました。
+非同期リクエストが実行中の場合、後続のリクエストはキューイングされ待ち状態となります。
+
+詳細はNote「AsyncRestTemplateのカスタマイズ方法」をご確認ください。
+
+**[手順が必要なケース]**
+
+以下のケースと一致する場合は、次の修正を行ってください。
+
+* 開発ガイドラインを参考にして、\ ``ThreadPoolTaskExecutor``\に\ ``maxPoolSize``\プロパティのみ指定している場合。
+
+**[修正方法]**
+
+5.6.0の開発ガイドライン \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」を参考に適切なプロパティを設定してください。
 
 
 [Step X] イベントリスナクラスを格納するパッケージの明示に伴う修正
@@ -766,6 +815,33 @@ pom.xmlの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関
 上記のコード例を参考にしつつ\ ``<properties>``\ に\ ``bouncycastle.version``\プロパティを定義し、任意のバージョンを指定してください。 
 5.6.0の共通ライブラリで管理するバージョンは1.64となります。
 
+
+[Step X] <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+共通ライブラリが提供する `<t:pagination>` タグは、 \ `4.4.1.3.2.2. ページネーションリンクのHTML構造 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-page-display-paginationlink-htmlstructure>`_\のようなHTML構造をとります。
+
+「Inner Element」のスタイルクラスを指定するための「Inner Element Class」は、 \ `Note：「Inner Element Class」の設定値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-paginationlink-innerelementclass>`_\のように、現在のページ位置によって3つの値（ `disabled` 、 `active` 、指定なし）のいずれかになります。
+
+TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」及び「 `active` 」については `<t:pagination>` タグのパラメータに値を指定することで任意の値に変更することが可能でしたが、「指定なし」については変更することが出来なかったため、スタイルクラスの指定は出来ませんでした。
+
+「指定なし」の「Inner Element Class」にスタイルクラスを指定するため、5.6.0より  `innerElementClass` パラメータを追加しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 「指定なし」の「Inner Element Class」に値を指定するために独自の実装を行っている。
+
+なお、  `innerElementClass` パラメータを利用しない場合、従来通りスタイルクラスは付与されないため、既存の実装に影響はございません。
+
+**[修正方法]**
+
+独自に行った実装を削除し、 `innerElementClass` パラメータを利用します。
+
+5.6.0の開発ガイドライン \ `4.4.1.3.2.3. JSPタブライブラリのパラメータについて <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#jsp>`_\を参考に修正してください。
+
+
 [Step X] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -782,5 +858,74 @@ pom.xmlの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関
 bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追加します。
 
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#425 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/425>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#477 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/477>`_\を参考にしてください。
+
+
+[Step X] Hamcrestバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Bootのバージョンアップに伴い、利用するHamcrestが1.3から2.1にバージョンアップしました。
+
+Hamcrest 2.xでは、\ `従来のブランクプロジェクトや開発ガイドラインで利用していたhamcrest-core及びhamcrest-libraryにあたるモジュールがhamcrestに統合 <http://hamcrest.org/JavaHamcrest/distributables.html#previous-versions-of-hamcrest>`_\されました。
+
+後方互換性のためhamcrest-core及びhamcrest-libraryも引き続き利用することが出来ますが、これらのライブラリにはクラスは含まれておらず、実態としてはすべてhamcrestを参照する形となっております。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合は、修正をご検討ください。
+
+* pomファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している。
+
+**[修正方法]**
+
+フレームワークスタックに従いテスティングフレームワークとしてJUnit4を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除します。
+JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりhamcrestが解決されます。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+        </dependency>
+        <!-- ### 削除箇所開始 ### -->
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-library</artifactId>
+        </dependency>
+        <!-- ### 削除箇所終了 ### -->
+
+        <!- omitted -->
+
+    </dependencies>
+
+独自にテスティングフレームワークとしてJUnit4以外を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除してhamcrestに置き換えます。
+JUnit4以外はサポートしていないため、コード例は省略します。
+
+
+[Step X] リクエストマッピング情報のログレベル変更に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.com/spring-projects/spring-framework/issues/21437>`_\に伴い、アプリケーション起動時にログに出力されるリクエストマッピング情報が改善されました。
+これにより、当該ログに出力される情報が整理されるとともに、ログレベルがINFOからTRACEに修正され、本番環境向けの設定では起動時に出力されるログが削減されます。
+
+ブランクプロジェクトはデバッグ向けの設定を基本としており、本変更に伴いデフォルト設定で当該TRACEログを出力するよう変更いたしました。
+
+**[手順が必要なケース]**
+
+この手順は任意ですが、デバッグ効率向上のため実施することを推奨します。
+
+**[修正方法]**
+
+`org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping` に対してTRACEレベルのログを出力するように設定します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#426 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/426>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#479 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/479>`_\を参考にしてください。
+
+なお、多くのリクエストマッピングを設定している場合は出力されるログも多くなりますので、本番環境向けにはログレベルをDEBUG以上に変更することを推奨します。
 
 
