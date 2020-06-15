@@ -304,9 +304,9 @@ Dozerを6.X.Xへ更新
       - EclipseWTP Project
     * - X.
       - JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Jakarta Mail (JavaMail)]**
