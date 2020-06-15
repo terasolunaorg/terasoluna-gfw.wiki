@@ -290,6 +290,25 @@ Dozerを6.X.Xへ更新
       - **Optional**
 
 
+**[Dozer]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+      - EclipseWTP Project
+    * - X.
+      - JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
+      - **Optional**
+      - **Optional**
+      - **Optional**
+
+
 **[Jakarta Mail (JavaMail)]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -671,6 +690,37 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
 
 
+[Step X] JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dozer 6.4.1 で発生していたJSR-310の日付・時刻オブジェクトから文字列への変換において\ `JSR-310で使用できるはずの日時パターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_\が、Dozer 6.5.0で解消されました。
+
+文字列とJSR-310の日付・時刻オブジェクトのマッピングにおいて、マッピング定義XMLファイルの\ `date-format` \ に
+\ `java.time.format.DateTimeFormatter` \ ではなく\ `java.text.SimpleDateFormat` \ の日時パターン文字しか使用できなかった事象で、
+例えば以下のようなパターンが指定できませんでした。
+
+* \ `uuuu` \ ：西暦での年（代替として\ `yyyy` \ を利用すると、暦をつけた場合に年が変わってしまう）
+* \ `D` \ ：その年の何日目か（別の方法で計算する必要が生じる）
+
+それぞれの日時パターン文字については以下を参照ください。
+
+* \ `DateTimeFormatterのJavadoc <https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html>`_\  (Dozer 6.5.0で利用可能なパターン)
+* \ `SimpleDateFormatのJavadoc <https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html>`_\  (Dozer 6.4.1で利用可能なパターン)
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* 上記の不具合を回避するために独自にカスタムコンバーターを作成していた場合
+
+**[修正方法]**
+
+開発ガイドラインの \ `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ \ で作成した
+カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
+
+Dozer標準のマッピングで意図した通りのマッピングができることを、テスト等実施してご確認ください。
+
+
 [Step X] Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -979,4 +1029,5 @@ Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.co
 **[修正方法]**
 
 メール本文の終端に半角文字や改行コード（CRLF）を追加しているロジックを削除します。
+
 
