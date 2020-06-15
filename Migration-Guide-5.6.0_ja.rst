@@ -169,7 +169,7 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - X.
-      - log4jdbc-remixがサポート対象外となったことに伴う修正
+      - log4jdbc-remixのサポートを終了したことに伴う修正
       - **Required**
       - **Required**
       - **Required**
@@ -346,14 +346,46 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <!-- omitted -->
 
 
-[Step X] log4jdbc-remixがサポート対象外となったことに伴う修正
+[Step X] log4jdbc-remixのサポートを終了したことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Mybatis 3.5.1よりJDBC 4.2の仕様に対応したJDBCが必須となりました。
-log4jdbc-remixはJDBC 4.0の仕様に準拠する形で実装されており、Mybatis 3.5.1以降と合わせて使用すると一部のTypeHandlerが動作しません。
-これによりterasoluna-gfw 5.6.0からlog4jdbc-remixがサポート対象外となりました。
+5.6.0よりlog4jdbc-remixのサポートを終了し、ブランクプロジェクトから設定を削除し、開発ガイドラインから解説を削除いたしました。
+log4jdbc-remixは主にデバッグ向けのサポート機能であり、主に開発生産性に影響します。
 
-ブランクプロジェクトでは、Logbackのログ出力設定を変更することでlog4jdbc-remixが出力していたログの一部を代替しています。
+サポート終了の理由は、MyBatis 3.5.1よりJDBC 4.2に準拠したJDBCが必須となったことによるものです。
+これより古いバージョンに準拠したJDBCを利用した場合、メソッドシグネチャ不整合による実行時エラーが発生する可能性があります。
+log4jdbc-remixはJDBC 4.2に準拠しておらず、また既にメンテナンスが終了しているとみられ準拠する見込みがないことから、サポートを終了することといたしました。
+
+| このサポート終了に伴い、5.6.0のブランクプロジェクトではO/R Mapperのログ出力設定の見直しを行いました。
+| ブランクプロジェクトで出力していたlog4jdbc-remixのログとO/R Mapperのログの対応は以下の通りです。
+
+.. tabularcolumns:: |p{0.25\linewidth}|p{0.15\linewidth}|p{0.15\linewidth}|p{0.15\linewidth}|p{0.30\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 25 15 15 15 30
+
+    * - ログ内容
+      - log4jdbc-remix
+      - MyBatis 3
+      - JPA（Hibernate）
+      - 備考
+    * - 発行したSQL
+      - DEBUG(*)
+      - DEBUG(*)
+      - DEBUG+TRACE
+      - MyBatis 3およびJPA（Hibernate）ではPrepared StatementとParameterを別々のログとして出力
+    * - 処理されたレコード件数
+      - なし
+      - DEBUG(*)
+      - なし
+      - MyBatis 3のみ
+    * - SELECTされたレコード内容
+      - INFO(*)
+      - TRACE
+      - TRACE
+      - 
+
+(*)は5.5.1のブランクプロジェクトで出力されていたログ
 
 **[手順が必要なケース]**
 
@@ -361,130 +393,97 @@ log4jdbc-remixはJDBC 4.0の仕様に準拠する形で実装されており、M
 
 **[修正方法]**
 
-`log4jdbc.properties` を削除してください。
+アプリケーションからlog4jdbc-remixの設定を排除するため、以下を実施してください。
 
-`[projectName]-env.xml` からlog4jdbcの設定を削除し、Bean IDを変更してください。
+1. `log4jdbc.properties` を削除してください。
 
-【修正前】
+2. `[projectName]-env.xml` からlog4jdbcの設定を削除し、Bean IDを変更してください。
 
-.. code-block:: xml
+    .. code-block:: xml
 
-    <!-- ### 変更箇所 ### -->
-    <bean id="realDataSource" class="org.apache.commons.dbcp2.BasicDataSource"
-        destroy-method="close">
-        <property name="driverClassName" value="${database.driverClassName}" />
-        <property name="url" value="${database.url}" />
-        <property name="username" value="${database.username}" />
-        <property name="password" value="${database.password}" />
-        <property name="defaultAutoCommit" value="false" />
-        <property name="maxTotal" value="${cp.maxActive}" />
-        <property name="maxIdle" value="${cp.maxIdle}" />
-        <property name="minIdle" value="${cp.minIdle}" />
-        <property name="maxWaitMillis" value="${cp.maxWait}" />
-    </bean>
+        <!-- ### 削除箇所 ### -->
+        <bean id="realDataSource"
+        <!-- ### 削除箇所 終了 ### -->
+        <!-- ### 追加箇所 ### -->
+        <bean id="dataSource"
+        <!-- ### 追加箇所 終了 ### -->
+            class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+            <property name="driverClassName" value="${database.driverClassName}" />
+            <property name="url" value="${database.url}" />
+            <property name="username" value="${database.username}" />
+            <property name="password" value="${database.password}" />
+            <property name="defaultAutoCommit" value="false" />
+            <property name="maxTotal" value="${cp.maxActive}" />
+            <property name="maxIdle" value="${cp.maxIdle}" />
+            <property name="minIdle" value="${cp.minIdle}" />
+            <property name="maxWaitMillis" value="${cp.maxWait}" />
+        </bean>
 
-    <!-- ### 削除箇所 開始 ### -->
-    <bean id="dataSource" class="net.sf.log4jdbc.Log4jdbcProxyDataSource">
-        <constructor-arg index="0" ref="realDataSource" />
-    </bean>
-    <!-- ### 削除箇所 終了 ### -->
+        <!-- ### 削除箇所 開始 ### -->
+        <bean id="dataSource" class="net.sf.log4jdbc.Log4jdbcProxyDataSource">
+            <constructor-arg index="0" ref="realDataSource" />
+        </bean>
+        <!-- ### 削除箇所 終了 ### -->
+
+3. `logback.xml` からlog4jdbc-remixのログ出力設定を削除してください。
+
+    .. code-block:: xml
+
+        <!-- ### 削除箇所 開始 ### -->
+        <logger name="jdbc.sqltiming">
+            <level value="debug" />
+        </logger>
+
+        <!-- only for development -->
+        <logger name="jdbc.resultsettable">
+            <level value="debug" />
+        </logger>
+        <!-- ### 削除箇所 終了 ### -->
 
 
-【修正後】
+| log4jdbc-remixを代替するため、任意で `logback.xml` にO/R Mapperのログ出力設定を追加してください。
+| なお、本番環境向けにはログレベルをINFOレベル以上に変更することを推奨します。
 
-.. code-block:: xml
+1. MyBatis 3を利用している場合
 
-    <!-- ### 変更箇所 ### -->
-    <bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource"
-        destroy-method="close">
-        <property name="driverClassName" value="${database.driverClassName}" />
-        <property name="url" value="${database.url}" />
-        <property name="username" value="${database.username}" />
-        <property name="password" value="${database.password}" />
-        <property name="defaultAutoCommit" value="false" />
-        <property name="maxTotal" value="${cp.maxActive}" />
-        <property name="maxIdle" value="${cp.maxIdle}" />
-        <property name="minIdle" value="${cp.minIdle}" />
-        <property name="maxWaitMillis" value="${cp.maxWait}" />
-    </bean>
+    .. code-block:: xml
 
-|
+        <!-- Application Loggers -->
+        <logger name="xxxxxx.yyyyyy.zzzzzz">
+            <level value="debug" />
+        </logger>
 
-`logback.xml` からlog4jdbc用の設定を削除し、代替となるログ出力設定を追加してください。
-`xxxxxx.yyyyyy.zzzzz` にはプロジェクトのグループIDが入ります。
+        <!-- ### 追加箇所 開始 ### -->
+        <logger name="xxxxxx.yyyyyy.zzzzzz.domain.repository">
+            <level value="trace" />
+        </logger>
+        <!-- ### 追加箇所 終了 ### -->
 
-【修正前】
+    `xxxxxx.yyyyyy.zzzzz` にはプロジェクトのグループIDが入ります。
 
-.. code-block:: xml
+2. JPA（Hibernate）を利用している場合
 
-    <!-- ### 削除箇所 開始 ### -->
-    <logger name="jdbc.sqltiming">
-        <level value="debug" />
-    </logger>
+    .. code-block:: xml
 
-    <!-- only for development -->
-    <logger name="jdbc.resultsettable">
-        <level value="debug" />
-    </logger>
-    <!-- ### 削除箇所 終了 ### -->
+        <!-- ### 追加箇所 開始 ### -->
+        <logger name="org.hibernate.SQL" additivity="true">
+            <level value="debug" />
+        </logger>
+        <logger name="org.hibernate.type">
+            <level value="trace" />
+        </logger>
+        <!-- ### 追加箇所 終了 ### -->
 
-|
+3. 共通ライブラリで提供するDateFactoryやSequencerを利用している場合
 
-【修正後】
+    .. code-block:: xml
 
-.. code-block:: xml
+        <!-- ### 追加箇所 開始 ### -->
+        <logger name="org.springframework.jdbc.core.JdbcTemplate">
+            <level value="trace" />
+        </logger>
+        <!-- ### 追加箇所 終了 ### -->
 
-    <!-- Application Loggers -->
-    <logger name="xxxxxx.yyyyyy.zzzzzz">
-        <level value="debug" />
-    </logger>
-
-    <!-- ### 追加箇所 開始 ### -->
-    <logger name="xxxxxx.yyyyyy.zzzzzz.domain.repository">
-        <level value="trace" />
-    </logger>
-    <!-- ### 追加箇所 終了 ### -->
-
-    <!-- omitted -->
-
-    <!-- 3rdparty Loggers -->
-    <logger name="org.springframework">
-        <level value="warn" />
-    </logger>
-
-    <logger name="org.springframework.web.servlet">
-        <level value="info" />
-    </logger>
-
-    <!-- ### 追加箇所 開始 ### -->
-    <logger name="org.springframework.jdbc.core.JdbcTemplate">
-        <level value="trace" />
-    </logger>
-    <!-- ### 追加箇所 終了 ### -->
-
-|
-
-JPA用のブランクプロジェクトを使用している場合は `logback.xml` に対して、上記変更と合わせて以下のログ出力設定を追加してください。
-
-.. code-block:: xml
-
-    <logger name="org.springframework.jdbc.core.JdbcTemplate">
-        <level value="trace" />
-    </logger>
-
-    <!-- ### 追加箇所 開始 ### -->
-    <logger name="org.hibernate.SQL" additivity="true">
-        <level value="debug" />
-    </logger>
-    <logger name="org.hibernate.type">
-        <level value="trace" />
-    </logger>
-    <!-- ### 追加箇所 終了 ### -->
-    <logger name="org.hibernate.engine.transaction">
-        <level value="debug" />
-    </logger>
-
-|
 
 [Step X] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
