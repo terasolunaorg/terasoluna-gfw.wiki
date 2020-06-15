@@ -288,6 +288,11 @@ Dozerを6.X.Xへ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - X.
+      - Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Dozer]**
@@ -1029,5 +1034,27 @@ Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.co
 **[修正方法]**
 
 メール本文の終端に半角文字や改行コード（CRLF）を追加しているロジックを削除します。
+
+
+[Step X] Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+\ `CVE-2020-5408 <https://tanzu.vmware.com/security/cve-2020-5408>`_\への対応のため、Spring Security 4.2.16, 5.0.16, 5.1.10, 5.2.4, 5.3.2より `org.springframework.security.crypto.encrypt.Encryptors#queryableText` メソッドが非推奨となりました。
+
+`Encryptors#queryableText` メソッドによる暗号化では結果が毎回同一となるため、暗号化した結果への辞書攻撃を行うことで暗号化前の平文を取得されてしまう脆弱性が存在します。
+
+5.5.1以前の開発ガイドラインでは、 `9.8.2.1.1. 文字列の暗号化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Encryption.html#id12>`_ の「同一の暗号化結果を取得する。」で紹介しておりましたが、5.6.0より削除しました。
+
+**[手順が必要なケース]**
+
+`Encryptors#queryableText` メソッドを利用している場合、実装を見直すことを推奨します。
+
+**[修正方法]**
+
+復号する必要のない文字列（パスワードなど）の暗号化に利用している場合、開発ガイドラインの `9.2.2.5. パスワードのハッシュ化 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationpasswordhashing>`_ を参考に、暗号化ではなくハッシュ化することを推奨します。
+
+復号する必要がある文字列の暗号化に利用している場合であっても、開発ガイドラインの `9.8.2.1.1. 文字列の暗号化 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Encryption.html#id12>`_ を参考に、毎回結果が変わる方法で暗号化することを推奨します。
+
+また、Javaのロジック内で暗号化したデータを持ちまわるような実装を行っている場合、意図せず脆弱性を埋め込んでしまう可能性があるため、暗号化したデータはデータストアでのみ管理する方針で実装を見直すことを推奨いたします。
 
 
