@@ -93,6 +93,7 @@ Dozerを6.X.Xへ更新
 * [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
 * [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
 * [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
+* [\ `#933 <https://github.com/terasolunaorg/terasoluna-gfw/issues/933>`_\] Updating self defined libraries
 * [\ `#928 <https://github.com/terasolunaorg/terasoluna-gfw/issues/928>`_\] Enable to set default class attribute to page item (inner element).
 * [\ `#950 <https://github.com/terasolunaorg/terasoluna-gfw/issues/950>`_\] Upgrade to hamcrest 2.x
 
@@ -174,6 +175,11 @@ Dozerを6.X.Xへ更新
       - **Required by case**
     * - X.
       - BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
+    * - X.
+      - Apache POIバージョンアップに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -897,6 +903,74 @@ pom.xmlの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関
 なお、共通ライブラリに定義された\ ``bcprov-jdk15on``\ のバージョンを変更したい場合、
 上記のコード例を参考にしつつ\ ``<properties>``\ に\ ``bouncycastle.version``\プロパティを定義し、任意のバージョンを指定してください。 
 5.6.0の共通ライブラリで管理するバージョンは1.64となります。
+
+
+[Step X] Apache POIバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| 5.5.1で利用していたApache POIを3.17に \ `CVE-2019-12415 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-12415>`_\ の脆弱性が発見されたため、4.1.1にアップグレードしました。
+| ブランクプロジェクトを利用されている場合は、自動的にアップグレードが適用されます。
+
+これにより、主に開発ガイドラインの以下に準じて実装された機能が影響を受けます。
+
+* \ `4.10.2.2. Excelファイルのダウンロード <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#excel>`_\
+
+    Apache POIのアップグレードにより、一部の非推奨APIが削除されています。これにより、今まで正常に動作していたクラスがコンパイルエラーとなる可能性があります。
+
+* \ `10.2.2.1.1.2. Spring Test DBUnitを利用したテスト <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/UnitTest/ImplementsOfUnitTest/ImplementsOfTestByLayer.html#spring-test-dbunit>`_\
+
+    | 開発ガイドラインでは、Spring Test DBUnitを利用してExcel形式のデータ定義ファイルを利用した事前条件の構築やアサーションを解説しています。
+    | Spring Test DBUnit 1.3.0が利用するDBUnit 2.5.4は、Apache POI 3.xに依存しており、Apache POI 4.xを利用した場合は前述の非推奨APIの削除により実行時エラーとなることが確認されています。
+
+    なお、2020年6月現在最新のDBUnit 2.7.0はApache POI 3.xに依存しています。
+    DBUnit 2.7.1でApache POI 4.xに対応することが予定されておりますが、Spring Test DBUnitは個人開発のライブラリで既に開発を停止しているとみられることから、正式に対応される見通しはついていません。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* Apache POIを利用した機能（Excelファイルのダウンロード等）を実装している場合
+
+以下のケースに当てはまる場合、修正を行ってください。
+
+* Spring Test DBUnitでExcel形式のデータ定義ファイルを利用している場合
+
+**[修正方法①] Apache POIを利用した機能（Excelファイルのダウンロード等）を実装している場合**
+
+| コンパイルエラーとなる箇所を特定し、別のAPIを利用するよう修正してください。
+| コンパイルエラーとならず動作に問題がない場合は必ずしも修正の必要はありませんが、Apache POI 4.2で削除される予定の非推奨APIもあるため、ご留意ください。
+
+非推奨APIについては以下を参考にしてください。
+
+* \ `Apache POI 3.17における非推奨API <https://poi.apache.org/apidocs/3.17/deprecated-list.html>`_\
+* \ `Apache POI 4.0における非推奨API <https://poi.apache.org/apidocs/4.0/deprecated-list.html>`_\
+* \ `Apache POI 4.1における非推奨API <https://poi.apache.org/apidocs/4.1/deprecated-list.html>`_\
+
+**[修正方法②] Spring Test DBUnitでExcel形式のデータ定義ファイルを利用している場合**
+
+以下の条件を考慮し、適切な対応を選択してください。
+
+* Spring Test DBUnit以外でApache POIを利用していない（する予定もない）場合
+
+    Apache POIを3.xにダウングレードしてください。
+    以下の例では、5.5.1で利用してるApache POI 3.17にダウングレードしています。
+
+    * pom.xml
+
+    .. code-block:: xml
+
+        <properties>
+            <!-- ### 追加箇所開始 ### -->
+            <poi.version>3.17</poi.version>
+            <!-- ### 追加箇所終了 ### -->
+        </properties>
+
+    なお、前述の通りApache POI 3.17は脆弱性を含むため、テスト以外では使用しないよう留意してください。
+
+* Spring Test DBUnit以外でApache POIを利用している（する予定がある）場合
+
+    | Excel形式のデータ定義ファイルを利用することをやめ、CSV形式など他の形式の利用を検討してください。
+    | または、\ `10.2.2.1.1.1. Spring Test標準機能のみを利用したテスト <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/UnitTest/ImplementsOfUnitTest/ImplementsOfTestByLayer.html#spring-test>`_\ への変更をご検討ください。
 
 
 [Step X] <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
