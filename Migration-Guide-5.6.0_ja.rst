@@ -297,6 +297,11 @@ Dozerを6.X.Xへ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - X.
+      - Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Dozer]**
@@ -1172,4 +1177,37 @@ Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.co
 
 メール本文の終端に半角文字や改行コード（CRLF）を追加しているロジックを削除します。
 
+
+[Step X] Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+\ `CVE-2020-5408 <https://tanzu.vmware.com/security/cve-2020-5408>`_\ によりSpring Securityの `org.springframework.security.crypto.encrypt.Encryptors#queryableText` メソッドが非推奨となるため、
+開発ガイドラインの \ `9.8.2.1.1. 文字列の暗号化 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/Security/Encryption.html#id12>`_\ から該当する解説を削除いたしました。
+
+`Encryptors#queryableText` メソッドによる暗号化では結果が毎回同一となるため、特に暗号化したテキストをユーザが参照可能な方式を採用している場合、
+辞書攻撃を行うことで暗号化前の平文やソルトを推測されてしまう脆弱性が存在します。
+
+**[手順が必要なケース]**
+
+この手順は任意ですが、 `Encryptors#queryableText` メソッドを利用している場合は以下の修正方法をご確認のうえ、実装を見直すことを推奨します。
+
+**[修正方法]**
+
+以下のポイントに従い、暗号化したテキストを扱う方式の見直しを検討してください。
+
+* 暗号化方式の推測を難しくする
+
+    `Encryptors#queryableText` メソッドではなく `Encryptors#text` メソッドを利用し、暗号化した結果が毎回変わるように実装することを検討してください。
+    入力値と暗号化したテキストの比較を行いたい場合は、復号したうえで比較する必要があります。
+
+    また、暗号化に使用するソルトに固定値を用いている場合は、ランダム性を加えることを検討してください。
+
+    もし、暗号化したテキストを復号する必要がない場合は \ `9.2.2.5. パスワードのハッシュ化 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationpasswordhashing>`_\ の利用を検討してください。
+
+* 暗号化したテキストがユーザに漏洩するのを防止する
+
+    暗号化したテキストは可能な限り堅牢なデータストア（データベース等）のみに格納するようにしてください。
+    アプリケーション内に保持する場合であっても、可能な限りメモリ上に残さないこと、外部（ユーザや他システム）から参照できないことを考慮し、必要最小限の箇所のみで保持することを検討してください。
+
+    特に暗号化したテキストを外部と共有する場合は、必ず `Encryptors#text` メソッドを利用した暗号化に変更することを推奨いたします。
 
