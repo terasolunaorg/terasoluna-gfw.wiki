@@ -34,7 +34,7 @@ Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラス�
 * \ ``prefer-application-packages``\を使用する方法
 
   | \ ``prefer-application-packages``\で指定したパッケージは、常にWeb アプリケーションの\ ``WEB-INF``\ ディレクトリ内からロードされる。
-  | この設定を行うことで5.5.1および5.4.2のアプリケーションが正常に動作することを確認している。
+  | この設定を行うことで5.5.1以降および5.4.2のアプリケーションが正常に動作することを確認している。
 
   `projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
@@ -42,19 +42,41 @@ Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラス�
 
       <container-descriptor>
           <prefer-application-packages>
-              <package-name>org.hibernate.validator.*</package-name>
-              <package-name>javax.validation.*</package-name>
-              <package-name>com.fasterxml.jackson.*</package-name>
-              <package-name>org.joda.*</package-name>
-              <package-name>org.slf4j.*</package-name>
+              <package-name>org.hibernate.validator.*</package-name><!-- (1) -->
+              <package-name>javax.validation.*</package-name><!-- (2) -->
+              <package-name>com.fasterxml.jackson.*</package-name><!-- (3) -->
+              <package-name>org.joda.*</package-name><!-- (4) -->
+              <package-name>org.slf4j.*</package-name><!-- (5) -->
+              <package-name>org.apache.xmlbeans.*</package-name><!-- (6) -->
           </prefer-application-packages>        
       </container-descriptor>
+
+  .. tabularcolumns:: |p{0.10\linewidth}|p{0.80\linewidth}|
+  .. list-table::
+     :header-rows: 1
+     :widths: 10 80
+
+
+     * - 項番
+       - 説明
+     * - | (1)
+       - | Hibernate Validatorが正常に動作しないため、当該パッケージの優先度を変更する。
+     * - | (2)
+       - | Bean Validationのバージョンが競合しエラーが発生する場合があるため、当該パッケージの優先度を変更する。
+     * - | (3)
+       - | Jacksonが正常に動作しないため、当該パッケージの優先度を変更する。
+     * - | (4)
+       - | Joda Timeが正常に動作しないため、当該パッケージの優先度を変更する。
+     * - | (5)
+       - | アプリケーションログが正常に出力されないため、SLF4Jのパッケージの優先度を変更する。
+     * - | (6)
+       - | Apache POIを利用する場合、XMLBeansのバージョンが競合しエラーが発生する場合があるため、当該パッケージの優先度を変更する。（5.5.x以前では変更しなくてもエラーは発生しない）
 
 * \ ``prefer-web-inf-classes``\を使用する方法
 
   | \ ``prefer-web-inf-classes``\に\ ``true``\を指定すると、Web アプリケーションの\ ``WEB-INF``\ ディレクトリ内のクラスがWebLogicの\ ``lib``\ディレクトリ内のクラスより優先してロードされる。
   | この設定を行うことで5.4.2のアプリケーションが正常に動作することを確認している。
-  | 5.5.1のアプリケーションでは、Bean Validation 2.0の読み込みに失敗しアプリケーションが起動できないことが確認されている。
+  | 5.5.1以降のアプリケーションでは、Bean Validation 2.0の読み込みに失敗しアプリケーションが起動できないことが確認されている。
 
   `projectName-web/src/main/webapp/WEB-INF/weblogic.xml`
 
@@ -146,17 +168,22 @@ WebLogicでSOAPクライアントのタイムアウトを設定するには\ ``J
 実装方法については開発ガイドラインの `タイムアウトの設定 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/SOAP.html#id14>`_ を参照されたい。
 
 
-Java 8標準のJAXB APIとDozerの依存ライブラリのJAXB APIがクラスローディング時に競合する事象への対応
+JAXBのクラス競合への対応
 ================================================================================
 
-Java 11よりJAXBが削除されるため、Dozer 6.3より、JAXB APIがDozerの依存ライブラリに追加された。
-これにより、WebLogic + Java 8環境下でDozerを依存関係に持つアプリケーションをデプロイしようとすると、
-クラスローディング時にJava 8標準のJAXB APIとDozerの依存ライブラリのJAXB APIが競合し、デプロイに失敗する事象が確認されている。
+| 5.5.1で利用しているDozer 6.4.1、および5.6.0で利用しているDozer 6.5.0およびHibernate ORM 5.4.10についての注意点である。
+| 事象が確認されているため記載するが、アプリケーションの実装や実行環境により必ず発生するとは限らないことに留意されたい。
 
-本事象は、5.5.1の試験環境である、WebLogic 12.2.1.3とOracleJDK 8u172のバージョンの組み合わせで発生することを確認した。
+Dozer 6.3よりマッピング定義XMLファイルの解釈にJAXBを利用するようになったため、 `jaxb-api` に依存している。
+Dozer 6.5よりJava 11環境での動作のため、 `jaxb-api` の代わりに `jaxb-runtime` に依存している。
+また、Hibernate ORM 5.4.10も同様に `jaxb-runtime` に依存している。
 
-5.5.1以降のterasoluna-gfw-recommended-dependenciesに依存しているアプリケーションでは、
-以下のように、Dozerが依存するJAXB APIを依存関係から除外することで回避できる。
+5.5.1のアプリケーションでは、Java 8環境においてはJDKとJAXBのクラス競合が発生し、WebLogicへのデプロイに失敗する事象が確認されている。(\*1)
+5.6.0のアプリケーションでは、クラス競合は確認されていないが、実装方法によってはクラス競合が発生する可能性があることに留意されたい。
+
+\*1) WebLogic 12.2.1.3とOracleJDK 8u172の組み合わせで発生することを確認している。
+
+5.5.1のアプリケーションでは、以下のように `jaxb-api` を依存関係から除外することで回避できる。
 
 .. code-block:: xml
 
@@ -172,4 +199,33 @@ Java 11よりJAXBが削除されるため、Dozer 6.3より、JAXB APIがDozer�
        </exclusions>
    </dependency>
 
+5.6.0のアプリケーションでクラス競合が発生する場合、同様に以下のように `jaxb-runtime` を除外することができる。
+例では推移的依存関係の排除（ `exclusion` ）で除外しているが、 `provided` スコープの `jaxb-runtime` を定義することでも除外することができる。
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>org.terasoluna.gfw</groupId>
+       <artifactId>terasoluna-gfw-recommended-dependencies</artifactId>
+       <type>pom</type>
+       <exclusions>
+           <exclusion>
+               <groupId>org.glassfish.jaxb</groupId>
+               <artifactId>jaxb-runtime</artifactId>
+           </exclusion>
+       </exclusions>
+   </dependency>
+   <dependency>
+       <groupId>org.terasoluna.gfw</groupId>
+       <artifactId>terasoluna-gfw-jpa-dependencies</artifactId>
+       <type>pom</type>
+       <exclusions>
+           <exclusion>
+               <groupId>org.glassfish.jaxb</groupId>
+               <artifactId>jaxb-runtime</artifactId>
+           </exclusion>
+       </exclusions>
+   </dependency>
+
+なお、WebLogicは12.2.1.4の時点で、正式にJava 11に対応していないことに留意されたい。
 

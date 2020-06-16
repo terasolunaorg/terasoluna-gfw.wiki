@@ -116,3 +116,50 @@ jboss-deployment-structure.xmlの作成と設定
 |
 
 上記例では、"UTF-8"が適用される。
+
+
+JAXBのクラス競合への対応
+================================================================================
+
+| 5.6.0で利用しているDozer 6.5.0およびHibernate ORM 5.4.10についての注意点である。
+| 事象が確認されているため記載するが、アプリケーションの実装や実行環境により必ず発生するとは限らないことに留意されたい。
+
+Dozer 6.3よりマッピング定義XMLファイルの解釈にJAXBを利用するようになり、
+Dozer 6.5よりJava 11環境での動作のため、 `jaxb-runtime` に依存している。
+また、Hibernate ORM 5.4.10も同様に `jaxb-runtime` に依存している。
+
+5.6.0のアプリケーションでは、JBossとJAXBのクラス競合が発生し、JBossへのデプロイに失敗する事象が確認されている。(\*1)
+
+\*1) JBoss EAP 7.2.0で発生することを確認している。
+
+5.6.0のアプリケーションでは、以下のように `jaxb-runtime` を除外することができる。
+例では推移的依存関係の排除（ `exclusion` ）で除外しているが、 `provided` スコープの `jaxb-runtime` を定義することでも除外することができる。
+
+.. code-block:: xml
+
+   <dependency>
+       <groupId>org.terasoluna.gfw</groupId>
+       <artifactId>terasoluna-gfw-recommended-dependencies</artifactId>
+       <type>pom</type>
+       <exclusions>
+           <exclusion>
+               <groupId>org.glassfish.jaxb</groupId>
+               <artifactId>jaxb-runtime</artifactId>
+           </exclusion>
+       </exclusions>
+   </dependency>
+   <dependency>
+       <groupId>org.terasoluna.gfw</groupId>
+       <artifactId>terasoluna-gfw-jpa-dependencies</artifactId>
+       <type>pom</type>
+       <exclusions>
+           <exclusion>
+               <groupId>org.glassfish.jaxb</groupId>
+               <artifactId>jaxb-runtime</artifactId>
+           </exclusion>
+       </exclusions>
+   </dependency>
+
+なお、JBossのサーバモジュールから除外することでも回避できると思われるが、
+ここでは「各ライブラリの実行環境にJAXBがないことを想定してライブラリの依存関係に追加されている」ことを考慮し、実行環境にある場合はライブラリの依存関係から除外している。
+
