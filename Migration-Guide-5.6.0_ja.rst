@@ -524,10 +524,10 @@ log4jdbc-remixはJDBC 4.2に準拠しておらず、また既にメンテナン�
 
     .. code-block:: xml
 
-        <!-- ### 削除箇所 ### -->
+        <!-- ### 削除箇所 開始 ### -->
         <bean id="realDataSource"
         <!-- ### 削除箇所 終了 ### -->
-        <!-- ### 追加箇所 ### -->
+        <!-- ### 追加箇所 開始 ### -->
         <bean id="dataSource"
         <!-- ### 追加箇所 終了 ### -->
             class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
