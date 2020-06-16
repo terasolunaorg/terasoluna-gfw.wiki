@@ -90,6 +90,7 @@ Dozerを6.X.Xへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.6.0から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
+* [\ `#947 <https://github.com/terasolunaorg/terasoluna-gfw/issues/947>`_\] Remove log4jdbc-remix
 * [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
 * [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
 * [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
@@ -104,6 +105,8 @@ Dozerを6.X.Xへ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.6.0から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
+* [\ `single#417 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/417>`_\ ]
+  [\ `multi#469 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/469>`_\ ] Reflect: Remove log4jdbc-remix
 * [\ `single#402 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/402>`_\ ]
   [\ `multi#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/454>`_\ ] Schema location for Spring can be replaced from `http` to `https`.
 * [\ `single#411 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/411>`_\ ]
@@ -207,6 +210,11 @@ Dozerを6.X.Xへ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
+    * - X.
+      - log4jdbc-remixのサポートを終了したことに伴う修正
+      - **Required**
+      - **Required**
+      - **Required**
     * - X.
       - Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
       - **Required**
@@ -459,6 +467,145 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         <version>5.6.0.RELEASE</version>                    <!-- ### 修正箇所 ### -->
     </parent>
     <!-- omitted -->
+
+
+[Step X] log4jdbc-remixのサポートを終了したことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.6.0よりlog4jdbc-remixのサポートを終了し、ブランクプロジェクトから設定を削除し、開発ガイドラインから解説を削除いたしました。
+log4jdbc-remixは主にデバッグ向けのサポート機能であり、主に開発生産性に影響します。
+
+サポート終了の理由は、MyBatis 3.5.1よりJDBC 4.2に準拠したJDBCが必須となったことによるものです。
+これより古いバージョンに準拠したJDBCを利用した場合、メソッドシグネチャ不整合による実行時エラーが発生する可能性があります。
+log4jdbc-remixはJDBC 4.2に準拠しておらず、また既にメンテナンスが終了しているとみられ準拠する見込みがないことから、サポートを終了することといたしました。
+
+| このサポート終了に伴い、5.6.0のブランクプロジェクトではO/R Mapperのログ出力設定の見直しを行いました。
+| ブランクプロジェクトで出力していたlog4jdbc-remixのログとO/R Mapperのログの対応は以下の通りです。
+
+.. tabularcolumns:: |p{0.25\linewidth}|p{0.15\linewidth}|p{0.15\linewidth}|p{0.15\linewidth}|p{0.30\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 25 15 15 15 30
+
+    * - ログ内容
+      - log4jdbc-remix
+      - MyBatis 3
+      - JPA（Hibernate）
+      - 備考
+    * - 発行したSQL
+      - DEBUG(*)
+      - DEBUG(*)
+      - DEBUG+TRACE
+      - MyBatis 3およびJPA（Hibernate）ではPrepared StatementとParameterを別々のログとして出力
+    * - 処理されたレコード件数
+      - なし
+      - DEBUG(*)
+      - なし
+      - MyBatis 3のみ
+    * - SELECTされたレコード内容
+      - INFO(*)
+      - TRACE
+      - TRACE
+      - 
+
+(*)は5.5.1のブランクプロジェクトで出力されていたログ
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+アプリケーションからlog4jdbc-remixの設定を排除するため、以下を実施してください。
+
+1. `log4jdbc.properties` を削除してください。
+
+2. `[projectName]-env.xml` からlog4jdbcの設定を削除し、Bean IDを変更してください。
+
+    .. code-block:: xml
+
+        <!-- ### 削除箇所 開始 ### -->
+        <bean id="realDataSource"
+        <!-- ### 削除箇所 終了 ### -->
+        <!-- ### 追加箇所 開始 ### -->
+        <bean id="dataSource"
+        <!-- ### 追加箇所 終了 ### -->
+            class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+            <property name="driverClassName" value="${database.driverClassName}" />
+            <property name="url" value="${database.url}" />
+            <property name="username" value="${database.username}" />
+            <property name="password" value="${database.password}" />
+            <property name="defaultAutoCommit" value="false" />
+            <property name="maxTotal" value="${cp.maxActive}" />
+            <property name="maxIdle" value="${cp.maxIdle}" />
+            <property name="minIdle" value="${cp.minIdle}" />
+            <property name="maxWaitMillis" value="${cp.maxWait}" />
+        </bean>
+
+        <!-- ### 削除箇所 開始 ### -->
+        <bean id="dataSource" class="net.sf.log4jdbc.Log4jdbcProxyDataSource">
+            <constructor-arg index="0" ref="realDataSource" />
+        </bean>
+        <!-- ### 削除箇所 終了 ### -->
+
+3. `logback.xml` からlog4jdbc-remixのログ出力設定を削除してください。
+
+    .. code-block:: xml
+
+        <!-- ### 削除箇所 開始 ### -->
+        <logger name="jdbc.sqltiming">
+            <level value="debug" />
+        </logger>
+
+        <!-- only for development -->
+        <logger name="jdbc.resultsettable">
+            <level value="debug" />
+        </logger>
+        <!-- ### 削除箇所 終了 ### -->
+
+
+| log4jdbc-remixを代替するため、任意で `logback.xml` にO/R Mapperのログ出力設定を追加してください。
+| なお、本番環境向けにはログレベルをINFOレベル以上に変更することを推奨します。
+
+1. MyBatis 3を利用している場合
+
+    .. code-block:: xml
+
+        <!-- Application Loggers -->
+        <logger name="xxxxxx.yyyyyy.zzzzzz">
+            <level value="debug" />
+        </logger>
+
+        <!-- ### 追加箇所 開始 ### -->
+        <logger name="xxxxxx.yyyyyy.zzzzzz.domain.repository">
+            <level value="trace" />
+        </logger>
+        <!-- ### 追加箇所 終了 ### -->
+
+    `xxxxxx.yyyyyy.zzzzz` にはプロジェクトのグループIDが入ります。
+
+2. JPA（Hibernate）を利用している場合
+
+    .. code-block:: xml
+
+        <!-- ### 追加箇所 開始 ### -->
+        <logger name="org.hibernate.SQL" additivity="true">
+            <level value="debug" />
+        </logger>
+        <logger name="org.hibernate.type">
+            <level value="trace" />
+        </logger>
+        <!-- ### 追加箇所 終了 ### -->
+
+3. 共通ライブラリで提供するDateFactoryやSequencerを利用している場合
+
+    .. code-block:: xml
+
+        <!-- ### 追加箇所 開始 ### -->
+        <logger name="org.springframework.jdbc.core.JdbcTemplate">
+            <level value="trace" />
+        </logger>
+        <!-- ### 追加箇所 終了 ### -->
 
 
 [Step X] `f:query()` でクエリ文字列に変換したBoolean型の値が意図しない値にバインディングされるバグの修正
