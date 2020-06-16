@@ -59,6 +59,7 @@ jboss-deployment-structure.xmlの作成と設定
            <exclude-subsystems>
                <subsystem name="jaxrs" /><!-- (7) -->
                <subsystem name="jpa" /><!-- (8) -->
+               <subsystem name="logging" /><!-- (9) -->
            </exclude-subsystems>
        </deployment>
    </jboss-deployment-structure>
@@ -87,10 +88,21 @@ jboss-deployment-structure.xmlの作成と設定
      - | Jacksonのバージョンが競合しエラーが発生するため、JAX-RSサブシステムが働かないように除外する。(Jacksonを使う場合は本設定が必要)
    * - | (8)
      - | javax.persistence.api・Javassistのバージョンが競合しエラーが発生する場合があるため、JPAサブシステムが働かないように除外する。(5.3.0.RELEASEでは除外しなくてもエラーは発生しないが、O/R MapperとしてJPAを使う場合は本設定を推奨)
+   * - | (9)
+     - | アプリケーションログにJPAのデバッグ・トレースログが正常に出力されない場合、LOGGINGサブシステムが働かないように除外する。(O/R MapperとしてJPAを使う場合は本設定を推奨) [2] 
 
 | [1]
 | アプリケーション内でApache ActiveMQ固有のクラスを使用する場合は、JBossのリソースアダプタの仕組みを利用するために追加したActiveMQモジュールを"javax.jms.api"モジュールと同様の方法で参照する必要がある（JBossのリソースアダプタの仕組みについては、\ `Resource Adapters <https://access.redhat.com/documentation/en-us/red_hat_jboss_enterprise_application_platform/7.0/html/configuring_messaging/resource_adapters>`_\を参照されたい）。
 | なお、ActiveMQに関連するjarファイルをwarファイルの中に含める方法もあるが、この方法での動作検証は行っていない。
+
+| [2]
+| Servlet 3.0のファイルアップロード機能を利用する場合、アップロードされたファイルの削除において以下のようなログが出力される可能性がある。
+| 実際にファイルがメモリまたはストレージに滞留することは確認されておらず、影響はないと考えられるが、問題がある場合はCommons FileUploadの利用も検討されたい。
+
+.. code-block:: console
+
+    level:WARN 	logger:o.s.w.m.support.StandardServletMultipartResolver	message:Failed to perform cleanup of multipart items java.lang.IllegalStateException: UT010057: multipart config was not present on Servlet
+
 
 サーブレットコンテナのデフォルトエンコーディングの設定
 ====================================================================================================================

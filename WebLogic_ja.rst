@@ -168,6 +168,26 @@ WebLogicでSOAPクライアントのタイムアウトを設定するには\ ``J
 実装方法については開発ガイドラインの `タイムアウトの設定 <http://terasolunaorg.github.io/guideline/5.4.1.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/SOAP.html#id14>`_ を参照されたい。
 
 
+JPAのログ出力について
+================================================================================
+
+\ `5.5.1から5.6.0への移行ガイド <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.6.0_ja>`_\ のSTEP「log4jdbc-remixのサポートを終了したことに伴う修正」にて
+JPA（Hibernate）のログ出力設定について解説しているが、WebLogicではJPAプロバイダとしてWebLogicに含まれるJPA実装が利用されるため、アプリケーションの `logback.xml` で設定してもログが出力されないことが確認されている。
+
+「Oracle® Fusion Middleware Oracle WebLogic Server JDBCデータ・ソースの管理」の \ `20 WebLogic JDBCリソースのモニタリング <https://docs.oracle.com/cd/E92951_01/wls/JDBCA/monitor.htm>`_\ 等を参考に、
+WebLogicの機能を利用してSQLをログ出力することを検討されたい。
+
+なお、アプリケーションでSQLをログ出力したい場合は以下の方法が考えられるが、いずれも各開発プロジェクトでテストを実施し、品質を確保されたい。
+
+* 5.6.0からサポート対象外となったlog4jdbc-remixを利用する
+
+    利用するJDBCのバージョンやJPAプロバイダの実装により実行時エラーが発生する可能性があることに留意されたい。
+
+* log4jdbc-remixのようにデータソースBeanをプロキシするような実装を行う
+
+    実装方法の解説は省略する。
+
+
 JAXBのクラス競合への対応
 ================================================================================
 
