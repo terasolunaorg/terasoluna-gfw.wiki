@@ -117,6 +117,8 @@ Dozerを6.X.Xへ更新
   [\ `multi#480 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/480>`_\ ] Upgrade to hamcrest 2.x
 * [\ `single#414 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/414>`_\ ]
   [\ `multi#478 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/478>`_\ ] Provide trace logs about mapped handler method
+* [\ `single#418 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/418>`_\ ]
+  [\ `multi#470 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/470>`_\ ] JDBC Driver version up
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
@@ -215,6 +217,11 @@ Dozerを6.X.Xへ更新
       - **Required**
       - **Required**
       - **Required**
+    * - X.
+      - Oracle JDBC DriverがMavenセントラルリポジトリで公開されたことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - X.
       - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
       - **Optional**
@@ -1070,6 +1077,90 @@ TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」及び�
 独自に行った実装を削除し、 `innerElementClass` パラメータを利用します。
 
 5.6.0の開発ガイドライン \ `4.4.1.3.2.3. JSPタブライブラリのパラメータについて <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#jsp>`_\を参考に修正してください。
+
+
+[Step X] Oracle JDBC DriverがMavenセントラルリポジトリで公開されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+\ `Oracle Developers : Oracle JDBC drivers on Maven Central <https://medium.com/oracledevs/oracle-jdbc-drivers-on-maven-central-64fcf724d8b>`_\でアナウンスされているように、Oracle JDBC DriverがMavenセントラルリポジトリで公開されました。
+Mavenセントラルリポジトリでの公開に伴い、MavenのグループIDが変更されています。
+
+これまではOracleのHPからJarファイルをダウンロードして利用するか、Oracleが公開するMavenリポジトリから取得して利用する必要がありましたが、今後は基本的にセントラルリポジトリを利用することを推奨します。
+特にOracleが公開するMavenリポジトリについては、継続して運用はされるものの、今後新しいJDBC Driverがアップロードされることはないようです。
+
+これに伴い、ブランクプロジェクトではOracle JDBC DriverをMavenセントラルリポジトリから取得するよう、依存関係の定義を変更しています。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* Oralce JDBC Driverを利用している場合
+
+**[修正方法]**
+
+アプリケーションのルートpom.xmlの `<dependencyManagement>` 配下を以下のように変更する。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <!-- ### 削除箇所開始 ### -->
+                <groupId>com.oracle.jdbc</groupId>
+                <!-- ### 削除箇所終了 ### -->
+                <!-- ### 追加箇所開始 ### -->
+                <groupId>com.oracle.ojdbc</groupId>
+                <!-- ### 追加箇所終了 ### -->
+                <artifactId>ojdbc8</artifactId>
+                <version>${ojdbc.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+アプリケーションの各モジュールpom.xmlの `<dependencies>` 配下を以下のように変更する。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencies>
+        <dependency>
+            <!-- ### 削除箇所開始 ### -->
+            <groupId>com.oracle.jdbc</groupId>
+            <!-- ### 削除箇所終了 ### -->
+            <!-- ### 追加箇所開始 ### -->
+            <groupId>com.oracle.ojdbc</groupId>
+            <!-- ### 追加箇所終了 ### -->
+            <artifactId>ojdbc8</artifactId>
+        </dependency>
+    </dependencies>
+
+なお、これまでOracle JDBC Driverを開発プロジェクトのNexusにデプロイしていた場合や、
+アプリケーションのpom.xmlにApache Maven Install Pluginの設定を行いローカル環境にインストールしていた場合は、
+任意で削除等を行ってください。
+
+**[補足①] ojdbc8とojdbc10について**
+
+Oracle JDBC Driverにはojdbc8とojdbc10があり、以下のような違いがあります。
+
+* ojdbc8
+
+    JDK 8でコンパイルされ、JDK 8、JDK 10、JDK 11で動作保証されているType 4 Driver
+
+* ojdbc10
+
+    | JDK 10でコンパイルされ、JDK 11で動作保証されているType 4 Driver
+    | 19.3.0.0以降のDriverが提供されている
+
+**[補足②] 2020/06/30時点での最新情報**
+
+Mavenセントラルリポジトリで公開されているOracle JDBC DriverのグループIDが変更され、
+最新は \ `Oracle Developers : All in and New GroupIds — Oracle JDBC drivers on Maven Central <https://medium.com/oracledevs/all-in-and-new-groupids-oracle-jdbc-drivers-on-maven-central-a76d545954c6>`_\でアナウンスされているように、
+`com.oracle.database.jdbc` となります。
+
+ブランクプロジェクトおよび本Migration Guideでは開発期間の都合上１世代前のグループIDを使用しますが、最新に合わせることを推奨します。
 
 
 [Step X] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
