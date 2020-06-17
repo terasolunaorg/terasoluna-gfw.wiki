@@ -1326,3 +1326,1843 @@ Dozer標準のマッピングで意図した通りのマッピングができる
 メール本文の終端に半角文字や改行コード（CRLF）を追加しているロジックを削除します。
 
 
+
+5.6.0用のAppendix
+--------------------------------------------------------------------------------
+
+.. _Eclipse_WTP_Project:
+
+Eclipse WTP Project使用時のライブラリ更新
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+この更新手順は、`release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
+からダウンロードしたEclipse WTPプロジェクト向けです。
+
+ .. note:: **凡例**
+
+    | **[テーブルヘッダ]**
+
+    | **Non** : O/R Mapperに非依存のブランクプロジェクト
+    | **MB3** : MyBatis3用のブランクプロジェクト
+    | **JPA** : JPA用のブランクプロジェクト
+
+    | **[備考欄]**
+
+    | \* : オペレーション対象
+
+[Step 1]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+`Eclipse WTP Project of 5.6.0.RELEASE <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.6.0.RELEASE>`_ をダウンロードしてください。
+
+[Step 2]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+Eclipseが起動している場合、Eclipseを終了します。
+
+[Step 3]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+``$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/lib`` のjarファイルを更新(削除して追加)してください。
+
+.. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 25 30 30 5 5 5
+
+    * - ライブラリ名
+      - 削除ファイル
+      - 追加ファイル
+      - Non
+      - MB3
+      - JPA
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - terasoluna-gfw-common-5.5.1.RELEASE.jar
+      - terasoluna-gfw-common-5.6.0.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-jodatime-5.5.1.RELEASE.jar
+      - terasoluna-gfw-jodatime-5.6.0.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-security-web-5.5.1.RELEASE.jar
+      - terasoluna-gfw-security-web-5.6.0.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-web-5.5.1.RELEASE.jar
+      - terasoluna-gfw-web-5.6.0.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-web-jsp-5.5.1.RELEASE.jar
+      - terasoluna-gfw-web-jsp-5.6.0.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - Spring Framework
+      - spring-aop-5.1.4.RELEASE.jar
+      - spring-aop-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-aspects-5.1.4.RELEASE.jar
+      - spring-aspects-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-beans-5.1.4.RELEASE.jar
+      - spring-beans-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-context-5.1.4.RELEASE.jar
+      - spring-context-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-context-support-5.1.4.RELEASE.jar
+      - spring-context-support-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-core-5.1.4.RELEASE.jar
+      - spring-core-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-expression-5.1.4.RELEASE.jar
+      - spring-expression-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-jcl-5.1.4.RELEASE.jar
+      - spring-jcl-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-jdbc-5.1.4.RELEASE.jar
+      - spring-jdbc-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-orm-5.1.4.RELEASE.jar
+      - spring-orm-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-tx-5.1.4.RELEASE.jar
+      - spring-tx-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-web-5.1.4.RELEASE.jar
+      - spring-web-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-webmvc-5.1.4.RELEASE.jar
+      - spring-webmvc-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - Spring Data Commons
+      - spring-data-commons-2.1.4.RELEASE.jar
+      - spring-data-commons-2.2.4.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - Spring Security
+      - spring-security-acl-5.1.3.RELEASE.jar
+      - spring-security-acl-5.2.1.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-config-5.1.3.RELEASE.jar
+      - spring-security-config-5.2.1.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-core-5.1.3.RELEASE.jar
+      - spring-security-core-5.2.1.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-taglibs-5.1.3.RELEASE.jar
+      - spring-security-taglibs-5.2.1.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-web-5.1.3.RELEASE.jar
+      - spring-security-web-5.2.1.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - MyBatis3
+      - mybatis-3.5.0.jar
+      - mybatis-3.5.3.jar
+      - \
+      - \*
+      - \
+    * - MyBatis Spring
+      - mybatis-spring-2.0.0.jar
+      - mybatis-spring-2.0.3.jar
+      - \
+      - \*
+      - \
+    * - Hibernate
+      - hibernate-commons-annotations-5.0.4.Final.jar
+      - hibernate-commons-annotations-5.1.0.Final.jar
+      - \
+      - \
+      - \*
+    * - 
+      - hibernate-core-5.3.7.Final.jar
+      - hibernate-core-5.4.10.Final.jar
+      - \
+      - \
+      - \*
+    * - 
+      - hibernate-entitymanager-5.3.7.Final.jar
+      - hibernate-entitymanager-5.4.10.Final.jar
+      - \
+      - \
+      - \*
+    * - 
+      - jandex-2.0.5.Final.jar
+      - jandex-2.1.1.Final.jar
+      - \
+      - \
+      - \*
+    * - 
+      - javassist-3.23.1-GA.jar
+      - javassist-3.24.0-GA.jar
+      - \
+      - \
+      - \*
+    * - AspectJ
+      - aspectjrt-1.9.2.jar
+      - aspectjrt-1.9.5.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - aspectjweaver-1.9.2.jar
+      - aspectjweaver-1.9.5.jar
+      - \*
+      - \*
+      - \*
+    * - Log4Jdbc Remix
+      - log4jdbc-remix-0.2.7.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - SLF4J
+      - slf4j-api-1.7.25.jar
+      - slf4j-api-1.7.30.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - jcl-over-slf4j-1.7.25.jar
+      - jcl-over-slf4j-1.7.30.jar
+      - \*
+      - \*
+      - \*
+    * - Jackson
+      - jackson-annotations-2.9.0.jar
+      - jackson-annotations-2.10.2.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-core-2.9.8.jar
+      - jackson-core-2.10.2.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-databind-2.9.8.jar
+      - jackson-databind-2.10.2.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-datatype-joda-2.9.8.jar
+      - jackson-datatype-joda-2.10.2.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-datatype-jsr310-2.9.8.jar
+      - jackson-datatype-jsr310-2.10.2.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - classmate-1.4.0.jar
+      - classmate-1.5.1.jar
+      - \*
+      - \*
+      - \*
+    * - Hibernate Validator
+      - hibernate-validator-6.0.14.Final.jar
+      - hibernate-validator-6.0.18.Final.jar
+      - \*
+      - \*
+      - \*
+    * - Dozer
+      - dozer-core-6.4.1.jar
+      - dozer-core-6.5.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - dozer-spring4-6.4.1.jar
+      - dozer-spring4-6.5.0.jar
+      - \*
+      - \*
+      - \*
+    * - Jboss Logging
+      - jboss-logging-3.3.2.Final.jar
+      - jboss-logging-3.4.1.Final.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-dbcp2-2.5.0.jar
+      - commons-dbcp2-2.7.0.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-lang3-3.8.1.jar
+      - commons-lang3-3.9.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-pool2-2.6.0.jar
+      - commons-pool2-2.7.0.jar
+      - \*
+      - \*
+      - \*
+    * - Apache Commons BeanUtils
+      - commons-beanutils-1.9.3.jar
+      - commons-beanutils-1.9.4.jar
+      - \*
+      - \*
+      - \*
+    * - Joda Time
+      - joda-time-2.10.1.jar
+      - joda-time-2.10.5.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat
+      - tomcat-el-api-9.0.10.jar
+      - tomcat-el-api-9.0.30.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-jsp-api-9.0.10.jar
+      - tomcat-jsp-api-9.0.30.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-servlet-api-9.0.10.jar
+      - tomcat-servlet-api-9.0.30.jar
+      - \*
+      - \*
+      - \*
+    * - Byte Buddy
+      - byte-buddy-1.9.7.jar
+      - byte-buddy-1.10.6.jar
+      - \
+      - \
+      - \*
+    * - Javax
+      - javax.activation-api-1.2.0.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - Jakarta
+      - \-
+      - jakarta.activation-api-1.2.1.jar
+      - \
+      - \
+      - \*
+    * - 
+      - \-
+      - jakarta.xml.bind-api-2.3.2.jar
+      - \
+      - \
+      - \*
+    * - TXW2 Runtime
+      - \-
+      - txw2-2.3.2.jar
+      - \
+      - \
+      - \*
+    * - JAXB
+      - jaxb-api-2.3.1.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - 
+      - \-
+      - jaxb-runtime-2.3.2.jar
+      - \
+      - \
+      - \*
+    * - FastInfoset
+      - \-
+      - FastInfoset-1.2.16.jar
+      - \
+      - \
+      - \*
+    * - Extended StAX API
+      - \-
+      - stax-ex-1.8.1.jar
+      - \
+      - \
+      - \*
+    * - Istack Common Utility Code Runtime
+      - \-
+      - istack-commons-runtime-3.0.8.jar
+      - \
+      - \
+      - \*
+
+
+[Step 4]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+``$YOUR_ECLIPSE_WTP_PROJECT/testlib`` のjarファイルを更新(削除して追加)してください。
+
+.. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 25 30 30 5 5 5
+
+    * - ライブラリ名
+      - 削除ファイル
+      - 追加ファイル
+      - Non
+      - MB3
+      - JPA
+    * - Spring TestContext Framework
+      - spring-test-5.1.4.RELEASE.jar
+      - spring-test-5.2.3.RELEASE.jar
+      - \*
+      - \*
+      - \*
+    * - Apache Commons Codec
+      - commons-codec-1.11.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-9.0.10.jar
+      - tomcat-embed-el-9.0.30.jar
+      - \*
+      - \*
+      - \*
+    * - Mockito Core
+      - mockito-core-2.23.4.jar
+      - mockito-core-3.1.0.jar
+      - \*
+      - \*
+      - \*
+    * - Byte Buddy
+      - byte-buddy-1.9.7.jar
+      - byte-buddy-1.10.6.jar
+      - \*
+      - \*
+      - \
+    * - 
+      - byte-buddy-agent-1.9.7.jar
+      - byte-buddy-agent-1.10.6.jar
+      - \*
+      - \*
+      - \*
+    * - Hamcrest
+      - \-
+      - hamcrest-2.1.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - hamcrest-core-1.3.jar
+      - hamcrest-core-2.1.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - hamcrest-library-1.3.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - Apache HTTPClient
+      - httpclient-4.5.6.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - 
+      - httpcore-4.4.10.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - Selenium
+      - selenium-api-3.14.0.jar
+      - selenium-api-3.141.59.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-chrome-driver-3.14.0.jar
+      - selenium-chrome-driver-3.141.59.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-edge-driver-3.14.0.jar
+      - selenium-edge-driver-3.141.59.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-firefox-driver-3.14.0.jar
+      - selenium-firefox-driver-3.141.59.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-ie-driver-3.14.0.jar
+      - selenium-ie-driver-3.141.59.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-java-3.14.0.jar
+      - selenium-java-3.141.59.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-opera-driver-3.14.0.jar
+      - selenium-opera-driver-3.141.59.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-remote-driver-3.14.0.jar
+      - selenium-remote-driver-3.141.59.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-safari-driver-3.14.0.jar
+      - selenium-safari-driver-3.141.59.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-support-3.14.0.jar
+      - selenium-support-3.141.59.jar
+      - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.197.jar
+      - h2-1.4.200.jar
+      - \
+      - \*
+      - \*
+    * - Squareup
+      - okhttp-3.10.0.jar
+      - okhttp-3.14.6.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - okio-1.14.1.jar
+      - okio-1.14.0.jar
+      - \*
+      - \*
+      - \*
+
+
+[Step 5]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+``$YOUR_ECLIPSE_WTP_PROJECT/libsrc`` のソース格納用jarファイルを更新(削除して追加)してください。
+
+.. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 25 30 30 5 5 5
+
+    * - ライブラリ名
+      - 削除ファイル
+      - 追加ファイル
+      - Non
+      - MB3
+      - JPA
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - terasoluna-gfw-common-5.5.1.RELEASE-sources.jar
+      - terasoluna-gfw-common-5.6.0.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-jodatime-5.5.1.RELEASE-sources.jar
+      - terasoluna-gfw-jodatime-5.6.0.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-security-web-5.5.1.RELEASE-sources.jar
+      - terasoluna-gfw-security-web-5.6.0.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-web-5.5.1.RELEASE-sources.jar
+      - terasoluna-gfw-web-5.6.0.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-web-jsp-5.5.1.RELEASE-sources.jar
+      - terasoluna-gfw-web-jsp-5.6.0.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Spring Framework
+      - spring-aop-5.1.4.RELEASE-sources.jar
+      - spring-aop-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-aspects-5.1.4.RELEASE-sources.jar
+      - spring-aspects-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-beans-5.1.4.RELEASE-sources.jar
+      - spring-beans-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-context-5.1.4.RELEASE-sources.jar
+      - spring-context-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-context-support-5.1.4.RELEASE-sources.jar
+      - spring-context-support-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-core-5.1.4.RELEASE-sources.jar
+      - spring-core-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-expression-5.1.4.RELEASE-sources.jar
+      - spring-expression-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-jcl-5.1.4.RELEASE-sources.jar
+      - spring-jcl-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-jdbc-5.1.4.RELEASE-sources.jar
+      - spring-jdbc-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-orm-5.1.4.RELEASE-sources.jar
+      - spring-orm-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-tx-5.1.4.RELEASE-sources.jar
+      - spring-tx-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-web-5.1.4.RELEASE-sources.jar
+      - spring-web-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-webmvc-5.1.4.RELEASE-sources.jar
+      - spring-webmvc-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Spring Data Commons
+      - spring-data-commons-2.1.4.RELEASE-sources.jar
+      - spring-data-commons-2.2.4.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Spring Security
+      - spring-security-acl-5.1.3.RELEASE-sources.jar
+      - spring-security-acl-5.2.1.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-config-5.1.3.RELEASE-sources.jar
+      - spring-security-config-5.2.1.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-core-5.1.3.RELEASE-sources.jar
+      - spring-security-core-5.2.1.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-taglibs-5.1.3.RELEASE-sources.jar
+      - spring-security-taglibs-5.2.1.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-web-5.1.3.RELEASE-sources.jar
+      - spring-security-web-5.2.1.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - MyBatis3
+      - mybatis-3.5.0-sources.jar
+      - mybatis-3.5.3-sources.jar
+      - \
+      - \*
+      - \
+    * - MyBatis Spring
+      - mybatis-spring-2.0.0-sources.jar
+      - mybatis-spring-2.0.3-sources.jar
+      - \
+      - \*
+      - \
+    * - Hibernate
+      - hibernate-commons-annotations-5.0.4.Final-sources.jar
+      - hibernate-commons-annotations-5.1.0.Final-sources.jar
+      - \
+      - \
+      - \*
+    * - 
+      - hibernate-core-5.3.7.Final-sources.jar
+      - hibernate-core-5.4.10.Final-sources.jar
+      - \
+      - \
+      - \*
+    * - 
+      - hibernate-entitymanager-5.3.7.Final-sources.jar
+      - hibernate-entitymanager-5.4.10.Final-sources.jar
+      - \
+      - \
+      - \*
+    * - 
+      - jandex-2.0.5.Final-sources.jar
+      - jandex-2.1.1.Final-sources.jar
+      - \
+      - \
+      - \*
+    * - 
+      - javassist-3.23.1-GA-sources.jar
+      - javassist-3.24.0-GA-sources.jar
+      - \
+      - \
+      - \*
+    * - AspectJ
+      - aspectjrt-1.9.2-sources.jar
+      - aspectjrt-1.9.5-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - aspectjweaver-1.9.2-sources.jar
+      - aspectjweaver-1.9.5-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Log4Jdbc Remix
+      - log4jdbc-remix-0.2.7-sources.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - SLF4J
+      - slf4j-api-1.7.25-sources.jar
+      - slf4j-api-1.7.30-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - jcl-over-slf4j-1.7.25-sources.jar
+      - jcl-over-slf4j-1.7.30-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Jackson
+      - jackson-annotations-2.9.0-sources.jar
+      - jackson-annotations-2.10.2-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-core-2.9.8-sources.jar
+      - jackson-core-2.10.2-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-databind-2.9.8-sources.jar
+      - jackson-databind-2.10.2-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-datatype-joda-2.9.8-sources.jar
+      - jackson-datatype-joda-2.10.2-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-datatype-jsr310-2.9.8-sources.jar
+      - jackson-datatype-jsr310-2.10.2-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - classmate-1.4.0-sources.jar
+      - classmate-1.5.1-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Hibernate Validator
+      - hibernate-validator-6.0.14.Final-sources.jar
+      - hibernate-validator-6.0.18.Final-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Dozer
+      - dozer-core-6.4.1-sources.jar
+      - dozer-core-6.5.0-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - dozer-spring4-6.4.1-sources.jar
+      - dozer-spring4-6.5.0-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Jboss Logging
+      - jboss-logging-3.3.2.Final-sources.jar
+      - jboss-logging-3.4.1.Final-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-dbcp2-2.5.0-sources.jar
+      - commons-dbcp2-2.7.0-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-lang3-3.8.1-sources.jar
+      - commons-lang3-3.9-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-pool2-2.6.0-sources.jar
+      - commons-pool2-2.7.0-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Apache Commons BeanUtils
+      - commons-beanutils-1.9.3-sources.jar
+      - commons-beanutils-1.9.4-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Joda Time
+      - joda-time-2.10.1-sources.jar
+      - joda-time-2.10.5-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat
+      - tomcat-el-api-9.0.10-sources.jar
+      - tomcat-el-api-9.0.30-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-jsp-api-9.0.10-sources.jar
+      - tomcat-jsp-api-9.0.30-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-servlet-api-9.0.10-sources.jar
+      - tomcat-servlet-api-9.0.30-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Byte Buddy
+      - byte-buddy-1.9.7-sources.jar
+      - byte-buddy-1.10.6-sources.jar
+      - \
+      - \
+      - \*
+    * - Javax
+      - javax.activation-api-1.2.0-sources.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - Jakarta
+      - \-
+      - jakarta.activation-api-1.2.1-sources.jar
+      - \
+      - \
+      - \*
+    * - 
+      - \-
+      - jakarta.xml.bind-api-2.3.2-sources.jar
+      - \
+      - \
+      - \*
+    * - TXW2 Runtime
+      - \-
+      - txw2-2.3.2-sources.jar
+      - \
+      - \
+      - \*
+    * - JAXB
+      - jaxb-api-2.3.1-sources.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - 
+      - \-
+      - jaxb-runtime-2.3.2-sources.jar
+      - \
+      - \
+      - \*
+    * - FastInfoset
+      - \-
+      - FastInfoset-1.2.16-sources.jar
+      - \
+      - \
+      - \*
+    * - Extended StAX API
+      - \-
+      - stax-ex-1.8.1-sources.jar
+      - \
+      - \
+      - \*
+    * - Istack Common Utility Code Runtime
+      - \-
+      - istack-commons-runtime-3.0.8-sources.jar
+      - \
+      - \
+      - \*
+    * - Spring TestContext Framework
+      - spring-test-5.1.4.RELEASE-sources.jar
+      - spring-test-5.2.3.RELEASE-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Apache Commons Codec
+      - commons-codec-1.11-sources.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-9.0.10-sources.jar
+      - tomcat-embed-el-9.0.30-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Mockito Core
+      - mockito-core-2.23.4-sources.jar
+      - mockito-core-3.1.0-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Byte Buddy
+      - byte-buddy-1.9.7-sources.jar
+      - byte-buddy-1.10.6-sources.jar
+      - \*
+      - \*
+      - \
+    * - 
+      - byte-buddy-agent-1.9.7-sources.jar
+      - byte-buddy-agent-1.10.6-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Hamcrest
+      - \-
+      - hamcrest-2.1-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - hamcrest-core-1.3-sources.jar
+      - hamcrest-core-2.1-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - hamcrest-library-1.3-sources.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - Apache HTTPClient
+      - httpclient-4.5.6-sources.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - 
+      - httpcore-4.4.10-sources.jar
+      - \-
+      - \*
+      - \*
+      - \*
+    * - Selenium
+      - selenium-api-3.14.0-sources.jar
+      - selenium-api-3.141.59-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-chrome-driver-3.14.0-sources.jar
+      - selenium-chrome-driver-3.141.59-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-edge-driver-3.14.0-sources.jar
+      - selenium-edge-driver-3.141.59-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-firefox-driver-3.14.0-sources.jar
+      - selenium-firefox-driver-3.141.59-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-ie-driver-3.14.0-sources.jar
+      - selenium-ie-driver-3.141.59-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-java-3.14.0-sources.jar
+      - selenium-java-3.141.59-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-opera-driver-3.14.0-sources.jar
+      - selenium-opera-driver-3.141.59-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-remote-driver-3.14.0-sources.jar
+      - selenium-remote-driver-3.141.59-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-safari-driver-3.14.0-sources.jar
+      - selenium-safari-driver-3.141.59-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-support-3.14.0-sources.jar
+      - selenium-support-3.141.59-sources.jar
+      - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.197-sources.jar
+      - h2-1.4.200-sources.jar
+      - \
+      - \*
+      - \*
+    * - Squareup
+      - okhttp-3.10.0-sources.jar
+      - okhttp-3.14.6-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - okio-1.14.1-sources.jar
+      - okio-1.14.0-sources.jar
+      - \*
+      - \*
+      - \*
+
+
+[Step 6]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+置換文字列を使用して、参照ライブラリを更新してください。
+
+*  ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
+*  ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
+
+.. tabularcolumns:: |p{0.25\linewidth}|p{0.30\linewidth}|p{0.30\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 25 30 30 5 5 5
+
+    * - ライブラリ名
+      - 置換対象文字
+      - 置換文字
+      - Non
+      - MB3
+      - JPA
+    * - TERASOLUNA Server Framework for Java (5.x) Common Library
+      - terasoluna-gfw-common-5.5.1.RELEASE
+      - terasoluna-gfw-common-5.6.0.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-jodatime-5.5.1.RELEASE
+      - terasoluna-gfw-jodatime-5.6.0.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-security-web-5.5.1.RELEASE
+      - terasoluna-gfw-security-web-5.6.0.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-web-5.5.1.RELEASE
+      - terasoluna-gfw-web-5.6.0.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - terasoluna-gfw-web-jsp-5.5.1.RELEASE
+      - terasoluna-gfw-web-jsp-5.6.0.RELEASE
+      - \*
+      - \*
+      - \*
+    * - Spring Framework
+      - spring-aop-5.1.4.RELEASE
+      - spring-aop-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-aspects-5.1.4.RELEASE
+      - spring-aspects-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-beans-5.1.4.RELEASE
+      - spring-beans-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-context-5.1.4.RELEASE
+      - spring-context-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-context-support-5.1.4.RELEASE
+      - spring-context-support-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-core-5.1.4.RELEASE
+      - spring-core-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-expression-5.1.4.RELEASE
+      - spring-expression-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-jcl-5.1.4.RELEASE
+      - spring-jcl-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-jdbc-5.1.4.RELEASE
+      - spring-jdbc-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-orm-5.1.4.RELEASE
+      - spring-orm-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-tx-5.1.4.RELEASE
+      - spring-tx-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-web-5.1.4.RELEASE
+      - spring-web-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-webmvc-5.1.4.RELEASE
+      - spring-webmvc-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - Spring Data Commons
+      - spring-data-commons-2.1.4.RELEASE
+      - spring-data-commons-2.2.4.RELEASE
+      - \*
+      - \*
+      - \*
+    * - Spring Security
+      - spring-security-acl-5.1.3.RELEASE
+      - spring-security-acl-5.2.1.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-config-5.1.3.RELEASE
+      - spring-security-config-5.2.1.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-core-5.1.3.RELEASE
+      - spring-security-core-5.2.1.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-taglibs-5.1.3.RELEASE
+      - spring-security-taglibs-5.2.1.RELEASE
+      - \*
+      - \*
+      - \*
+    * - 
+      - spring-security-web-5.1.3.RELEASE
+      - spring-security-web-5.2.1.RELEASE
+      - \*
+      - \*
+      - \*
+    * - MyBatis3
+      - mybatis-3.5.0
+      - mybatis-3.5.3
+      - \
+      - \*
+      - \
+    * - MyBatis Spring
+      - mybatis-spring-2.0.0
+      - mybatis-spring-2.0.3
+      - \
+      - \*
+      - \
+    * - Hibernate
+      - hibernate-commons-annotations-5.0.4.Final
+      - hibernate-commons-annotations-5.1.0.Final
+      - \
+      - \
+      - \*
+    * - 
+      - hibernate-core-5.3.7.Final
+      - hibernate-core-5.4.10.Final
+      - \
+      - \
+      - \*
+    * - 
+      - hibernate-entitymanager-5.3.7.Final
+      - hibernate-entitymanager-5.4.10.Final
+      - \
+      - \
+      - \*
+    * - 
+      - jandex-2.0.5.Final
+      - jandex-2.1.1.Final
+      - \
+      - \
+      - \*
+    * - 
+      - javassist-3.23.1-GA
+      - javassist-3.24.0-GA
+      - \
+      - \
+      - \*
+    * - AspectJ
+      - aspectjrt-1.9.2
+      - aspectjrt-1.9.5
+      - \*
+      - \*
+      - \*
+    * - 
+      - aspectjweaver-1.9.2
+      - aspectjweaver-1.9.5
+      - \*
+      - \*
+      - \*
+    * - SLF4J
+      - slf4j-api-1.7.25
+      - slf4j-api-1.7.30
+      - \*
+      - \*
+      - \*
+    * - 
+      - jcl-over-slf4j-1.7.25
+      - jcl-over-slf4j-1.7.30
+      - \*
+      - \*
+      - \*
+    * - Jackson
+      - jackson-annotations-2.9.0
+      - jackson-annotations-2.10.2
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-core-2.9.8
+      - jackson-core-2.10.2
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-databind-2.9.8
+      - jackson-databind-2.10.2
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-datatype-joda-2.9.8
+      - jackson-datatype-joda-2.10.2
+      - \*
+      - \*
+      - \*
+    * - 
+      - jackson-datatype-jsr310-2.9.8
+      - jackson-datatype-jsr310-2.10.2
+      - \*
+      - \*
+      - \*
+    * - 
+      - classmate-1.4.0
+      - classmate-1.5.1
+      - \*
+      - \*
+      - \*
+    * - Hibernate Validator
+      - hibernate-validator-6.0.14.Final
+      - hibernate-validator-6.0.18.Final
+      - \*
+      - \*
+      - \*
+    * - Dozer
+      - dozer-core-6.4.1
+      - dozer-core-6.5.0
+      - \*
+      - \*
+      - \*
+    * - 
+      - dozer-spring4-6.4.1
+      - dozer-spring4-6.5.0
+      - \*
+      - \*
+      - \*
+    * - Jboss Logging
+      - jboss-logging-3.3.2.Final
+      - jboss-logging-3.4.1.Final
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-dbcp2-2.5.0
+      - commons-dbcp2-2.7.0
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-lang3-3.8.1
+      - commons-lang3-3.9
+      - \*
+      - \*
+      - \*
+    * - 
+      - commons-pool2-2.6.0
+      - commons-pool2-2.7.0
+      - \*
+      - \*
+      - \*
+    * - Apache Commons BeanUtils
+      - commons-beanutils-1.9.3
+      - commons-beanutils-1.9.4
+      - \*
+      - \*
+      - \*
+    * - Joda Time
+      - joda-time-2.10.1
+      - joda-time-2.10.5
+      - \*
+      - \*
+      - \*
+    * - Tomcat
+      - tomcat-el-api-9.0.10
+      - tomcat-el-api-9.0.30
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-jsp-api-9.0.10
+      - tomcat-jsp-api-9.0.30
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-servlet-api-9.0.10
+      - tomcat-servlet-api-9.0.30
+      - \*
+      - \*
+      - \*
+    * - Byte Buddy
+      - byte-buddy-1.9.7
+      - byte-buddy-1.10.6
+      - \
+      - \
+      - \*
+    * - Spring TestContext Framework
+      - spring-test-5.1.4.RELEASE
+      - spring-test-5.2.3.RELEASE
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-9.0.10
+      - tomcat-embed-el-9.0.30
+      - \*
+      - \*
+      - \*
+    * - Mockito Core
+      - mockito-core-2.23.4
+      - mockito-core-3.1.0
+      - \*
+      - \*
+      - \*
+    * - Byte Buddy
+      - byte-buddy-1.9.7
+      - byte-buddy-1.10.6
+      - \*
+      - \*
+      - \
+    * - 
+      - byte-buddy-agent-1.9.7
+      - byte-buddy-agent-1.10.6
+      - \*
+      - \*
+      - \*
+    * - Hamcrest
+      - hamcrest-core-1.3
+      - hamcrest-core-2.1
+      - \*
+      - \*
+      - \*
+    * - Selenium
+      - selenium-api-3.14.0
+      - selenium-api-3.141.59
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-chrome-driver-3.14.0
+      - selenium-chrome-driver-3.141.59
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-edge-driver-3.14.0
+      - selenium-edge-driver-3.141.59
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-firefox-driver-3.14.0
+      - selenium-firefox-driver-3.141.59
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-ie-driver-3.14.0
+      - selenium-ie-driver-3.141.59
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-java-3.14.0
+      - selenium-java-3.141.59
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-opera-driver-3.14.0
+      - selenium-opera-driver-3.141.59
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-remote-driver-3.14.0
+      - selenium-remote-driver-3.141.59
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-safari-driver-3.14.0
+      - selenium-safari-driver-3.141.59
+      - \*
+      - \*
+      - \*
+    * - 
+      - selenium-support-3.14.0
+      - selenium-support-3.141.59
+      - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.197
+      - h2-1.4.200
+      - \
+      - \*
+      - \*
+    * - Squareup
+      - okhttp-3.10.0
+      - okhttp-3.14.6
+      - \*
+      - \*
+      - \*
+    * - 
+      - okio-1.14.1
+      - okio-1.14.0
+      - \*
+      - \*
+      - \*
+
+
+[Step 7]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjarファイル)を削除してください。
+
+* ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
+
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.55\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 30 55 5 5 5
+
+    * - ライブラリ名
+      - 削除対象jarファイルのプレフィックス
+      - Non
+      - MB3
+      - JPA
+    * - Log4Jdbc Remix
+      - log4jdbc-remix-0.2.7
+      - \*
+      - \*
+      - \*
+    * - Javax
+      - javax.activation-api-1.2.0
+      - \*
+      - \*
+      - \*
+    * - JAXB
+      - jaxb-api-2.3.1
+      - \*
+      - \*
+      - \*
+    * - Apache Commons Codec
+      - commons-codec-1.11
+      - \*
+      - \*
+      - \*
+    * - Hamcrest
+      - hamcrest-library-1.3
+      - \*
+      - \*
+      - \*
+    * - Apache HTTPClient
+      - httpclient-4.5.6
+      - \*
+      - \*
+      - \*
+    * - 
+      - httpcore-4.4.10
+      - \*
+      - \*
+      - \*
+
+**[修正方法]**
+
+``.classpath``
+
+.. code-block:: xml
+
+    <!-- ### 以下のクラスパスエントリーの削除が必要 ### -->
+
+    <!-- omitted -->
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/log4jdbc-remix-0.2.7.jar"
+        sourcepath="libsrc/log4jdbc-remix-0.2.7-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/javax.activation-api-1.2.0.jar"
+        sourcepath="libsrc/javax.activation-api-1.2.0-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/jaxb-api-2.3.1.jar"
+        sourcepath="libsrc/jaxb-api-2.3.1-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/commons-codec-1.11.jar"
+        sourcepath="libsrc/commons-codec-1.11-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/hamcrest-library-1.3.jar"
+        sourcepath="libsrc/hamcrest-library-1.3-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/httpclient-4.5.6.jar"
+        sourcepath="libsrc/httpclient-4.5.6-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/httpcore-4.4.10.jar"
+        sourcepath="libsrc/httpcore-4.4.10-sources.jar" />
+
+    <!-- omitted -->
+
+``build.xml``
+
+.. code-block:: xml
+
+    <!-- ### 以下のクラスパスエントリーの削除が必要 ### -->
+
+    <path id="build.classpath">
+        <!-- omitted -->
+        <pathelement location="${lib.dir}/log4jdbc-remix-0.2.7.jar"/>
+        <pathelement location="${lib.dir}/javax.activation-api-1.2.0.jar"/>
+        <pathelement location="${lib.dir}/jaxb-api-2.3.1.jar"/>
+        <!-- omitted -->
+    </path>
+
+    <path id="build.test.classpath">
+        <!-- omitted -->
+        <pathelement location="${testlib.dir}/commons-codec-1.11.jar"/>
+        <pathelement location="${testlib.dir}/hamcrest-library-1.3.jar"/>
+        <pathelement location="${testlib.dir}/httpclient-4.5.6.jar"/>
+        <pathelement location="${testlib.dir}/httpcore-4.4.10.jar"/>
+        <!-- omitted -->
+    </path>
+
+
+[Step 8]
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル以下)を追加してください。
+
+* ``$YOUR_ECLIPSE_WTP_PROJECT/.classpath``
+* ``$YOUR_ECLIPSE_WTP_PROJECT/build.xml``
+
+.. tabularcolumns:: |p{0.30\linewidth}|p{0.55\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|p{0.05\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 30 55 5 5 5
+
+    * - ライブラリ名
+      - 追加対象jarファイルのプレフィックス
+      - Non
+      - MB3
+      - JPA
+    * - Jakarta
+      - jakarta.activation-api-1.2.1
+      - \
+      - \
+      - \*
+    * - 
+      - jakarta.xml.bind-api-2.3.2
+      - \
+      - \
+      - \*
+    * - Jaxb
+      - jaxb-runtime-2.3.2
+      - \
+      - \
+      - \*
+    * - TXW2 Runtime
+      - txw2-2.3.2
+      - \
+      - \
+      - \*
+    * - FastInfoset
+      - FastInfoset-1.2.16
+      - \
+      - \
+      - \*
+    * - Extended StAX API
+      - stax-ex-1.8.1
+      - \
+      - \
+      - \*
+    * - Istack Common Utility Code Runtime
+      - istack-commons-runtime-3.0.8
+      - \
+      - \
+      - \*
+    * - Hamcrest
+      - hamcrest-2.1
+      - \*
+      - \*
+      - \*
+
+
+**[修正方法]**
+
+``.classpath``
+
+.. code-block:: xml
+
+    <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
+
+    <!-- omitted -->
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/jakarta.activation-api-1.2.1.jar"
+        sourcepath="libsrc/jakarta.activation-api-1.2.1-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/jakarta.xml.bind-api-2.3.2.jar"
+        sourcepath="libsrc/jakarta.xml.bind-api-2.3.2-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/jaxb-runtime-2.3.2.jar"
+        sourcepath="libsrc/jaxb-runtime-2.3.2-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/txw2-2.3.2.jar"
+        sourcepath="libsrc/txw2-2.3.2-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/FastInfoset-1.2.16.jar"
+        sourcepath="libsrc/FastInfoset-1.2.16-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/stax-ex-1.8.1.jar"
+        sourcepath="libsrc/stax-ex-1.8.1-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/istack-commons-runtime-3.0.8.jar"
+        sourcepath="libsrc/istack-commons-runtime-3.0.8-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/hamcrest-2.1.jar"
+        sourcepath="libsrc/hamcrest-2.1-sources.jar" />
+
+    <!-- omitted -->
+
+``build.xml``
+
+.. code-block:: xml
+
+    <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
+
+    <path id="build.classpath">
+        <!-- omitted -->
+        <pathelement location="${lib.dir}/jakarta.activation-api-1.2.1.jar"/>
+        <pathelement location="${lib.dir}/jakarta.xml.bind-api-2.3.2.jar"/>
+        <pathelement location="${lib.dir}/jaxb-runtime-2.3.2.jar"/>
+        <pathelement location="${lib.dir}/txw2-2.3.2.jar"/>
+        <pathelement location="${lib.dir}/FastInfoset-1.2.16.jar"/>
+        <pathelement location="${lib.dir}/stax-ex-1.8.1.jar"/>
+        <pathelement location="${lib.dir}/istack-commons-runtime-3.0.8.jar"/>
+        <!-- omitted -->
+    </path>
+
+    <path id="build.test.classpath">
+        <!-- omitted -->
+        <pathelement location="${testlib.dir}/hamcrest-2.1.jar"/>
+        <!-- omitted -->
+    </path>
