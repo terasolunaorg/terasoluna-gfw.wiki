@@ -163,32 +163,32 @@ Dozerを6.X.Xへ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
+    * - 2.
       - `f:query()` でクエリ文字列に変換したBoolean型の値が意図しない値にバインディングされるバグの修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - X.
-      - 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
-      - **Optional**
-      - **Optional**
-      - **Optional**
-    * - X.
+    * - 3.
       - BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - X.
+    * - 4.
       - Apache POIバージョンアップに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - X.
+    * - 5.
+      - 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
+    * - 6.
       - <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
-    * - X.
+    * - 7.
       - Hamcrestバージョンアップに伴う対応
       - **Optional**
       - **Optional**
@@ -207,27 +207,27 @@ Dozerを6.X.Xへ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
+    * - 8.
       - log4jdbc-remixのサポートを終了したことに伴う修正
       - **Required**
       - **Required**
       - **Required**
-    * - X.
+    * - 9.
       - Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
       - **Required**
       - **Required**
       - **Required**
-    * - X.
+    * - 10.
       - Oracle JDBC DriverがMavenセントラルリポジトリで公開されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - X.
+    * - 11.
       - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
-    * - X.
+    * - 12.
       - リクエストマッピング情報のログレベル変更に伴う対応
       - **Optional**
       - **Optional**
@@ -246,7 +246,7 @@ Dozerを6.X.Xへ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
+    * - 13.
       - JavaMailからJakarta Mailにアップグレードされたことに伴う修正
       - **Required by case**
       - **Required by case**
@@ -265,17 +265,17 @@ Dozerを6.X.Xへ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
+    * - 14.
       - Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - X.
+    * - 15.
       - セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - X.
+    * - 16.
       - AsyncRestTemplateにスレッドプールを設定する方法の修正
       - **Required by case**
       - **Required by case**
@@ -294,17 +294,17 @@ Dozerを6.X.Xへ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
+    * - 17.
       - イベントリスナクラスを格納するパッケージの明示に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - X.
+    * - 18.
       - @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - X.
+    * - 19.
       - Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
       - **Optional**
       - **Optional**
@@ -323,7 +323,7 @@ Dozerを6.X.Xへ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
+    * - 20.
       - JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
       - **Optional**
       - **Optional**
@@ -342,7 +342,7 @@ Dozerを6.X.Xへ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - X.
+    * - 21.
       - JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う修正
       - **Optional**
       - **Optional**
@@ -369,63 +369,51 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       -
     * - Spring Framework
       - 5.1.4.RELEASE
-      - **5.2.0.RELEASE**
+      - **5.2.4.RELEASE**
       -
     * - Spring Data
       - 2.1.4.RELEASE
-      - **2.X.X.RELEASE**
+      - **2.2.4.RELEASE**
       -
     * - Spring Security
       - 5.1.3.RELEASE
-      - **5.2.0.RELEASE**
+      - **5.2.1.RELEASE**
       -
     * - Spring Security OAuth2
       - 2.2.4.RELEASE
-      - **2.X.X.RELEASE**
+      - **2.4.0.RELEASE**
       -
     * - MyBatis3
       - 3.5.0
-      - **3.5.X**
+      - **3.5.3**
       -
     * - MyBatis Spring
       - 2.0.0
-      - **2.0.X**
+      - **2.0.3**
       -
     * - Hibernate ORM
       - 5.3.7.Final
-      - **5.X.X.Final**
+      - **5.4.10.Final**
       -
     * - Hibernate Validator
       - 6.0.14.Final
-      - **6.0.X.Final**
+      - **6.0.18.Final**
       -
     * - Jackson
       - 2.9.8
-      - **2.X.X**
+      - **2.10.2**
       -
     * - Dozer
       - 6.4.1
-      - **6.X.X**
+      - **6.5.0**
       -
     * - Joda Time
       - 2.10.1
-      - **2.X.X**
+      - **2.10.5**
       -
     * - Jakarta Mail (JavaMail)
       - 1.6.2
       - **1.6.4**
-      -
-    * - Apache HttpClient
-      - 4.5.6
-      - **4.X.X**
-      -
-    * - Guava
-      - 27.0.1-jre
-      - **X.X.X**
-      -
-    * - Lombok
-      - 1.18.4
-      - **1.X.X**
       -
 
 **[手順が必要なケース]**
@@ -476,7 +464,261 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <!-- omitted -->
 
 
-[Step X] log4jdbc-remixのサポートを終了したことに伴う修正
+[Step 2] `f:query()` でクエリ文字列に変換したBoolean型の値が意図しない値にバインディングされるバグの修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+`f:query()` によりオブジェクトをクエリ文字列に変換してリクエストパラメータとして引き継いだ場合、Boolean型プロパティの `null` 値がSpring MVCのバインディング処理で異なる値に復元される不具合がありました。
+
+このため、Boolean型プロパティの変換ルールを変更いたしました。以下に、 `selected` プロパティを引き継ぐケースを例示します。
+
+.. tabularcolumns:: |p{0.15\linewidth}|p{0.20\linewidth}|p{0.25\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 15 20 25 20
+
+    * - 
+      - 変更前の値
+      - クエリ文字列
+      - 復元される値
+    * - 変更前
+      - `null`
+      - `_selected=`
+      - `false`
+    * - 変更後
+      - `null`
+      - `selected=`
+      - `null`
+
+`f:query()` のクエリ文字列への変換ルールの詳細は、\ `f:query() 関数仕様 <https://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/TagLibAndELFunctions.html#id8>`_\を参照してください。
+
+**[手順が必要なケース]**
+
+以下の条件をすべて満たす場合、本修正の影響の有無を確認し、必要に応じて修正を行ってください。
+
+* `f:query()` を用いたクエリ文字列への変換の対象に、Boolean型のプロパティが含まれている
+* Boolean型のプロパティが `null` を持つ可能性がある
+
+
+[Step 3] BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.6.0より、共通ライブラリで\ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を管理するよう変更しました。
+
+これにより、パスワードをハッシュ化するために\ ``SCryptPasswordEncoder``\ や5.6.0からサポートする\ ``Argon2PasswordEncoder``\を使用する際に、\ ``bcprov-jdk15on``\ のバージョンをアプリケーションで独自に管理する必要がなくなりました。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* \ ``bcprov-jdk15on``\ への依存関係をアプリケーションで管理している場合
+
+**[修正方法]**
+
+pom.xmlの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関係管理の定義を削除してください。
+ライブラリのバージョンを\ ``<properties>``\ で管理している場合、同様に削除してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- ### 削除箇所開始 ### -->
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk15on</artifactId>
+                <version>${bouncycastle.version}</version>
+            </dependency>
+            <!-- ### 削除箇所終了 ### -->
+        </dependencies>
+    </dependencyManagement>
+
+    <properties>
+        <!-- ### 削除箇所開始 ### -->
+        <bouncycastle.version>x.x.x</bouncycastle.version>
+        <!-- ### 削除箇所終了 ### -->
+    </properties>
+
+なお、共通ライブラリに定義された\ ``bcprov-jdk15on``\ のバージョンを変更したい場合、
+上記のコード例を参考にしつつ\ ``<properties>``\ に\ ``bouncycastle.version``\プロパティを定義し、任意のバージョンを指定してください。 
+5.6.0の共通ライブラリで管理するバージョンは1.64となります。
+
+
+[Step 4] Apache POIバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| 5.5.1で利用していたApache POIを3.17に \ `CVE-2019-12415 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-12415>`_\ の脆弱性が発見されたため、4.1.1にアップグレードしました。
+| ブランクプロジェクトを利用されている場合は、自動的にアップグレードが適用されます。
+
+これにより、主に開発ガイドラインの以下に準じて実装された機能が影響を受けます。
+
+* \ `4.10.2.2. Excelファイルのダウンロード <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#excel>`_\
+
+    Apache POIのアップグレードにより、一部の非推奨APIが削除されています。これにより、今まで正常に動作していたクラスがコンパイルエラーとなる可能性があります。
+
+* \ `10.2.2.1.1.2. Spring Test DBUnitを利用したテスト <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/UnitTest/ImplementsOfUnitTest/ImplementsOfTestByLayer.html#spring-test-dbunit>`_\
+
+    | 開発ガイドラインでは、Spring Test DBUnitを利用してExcel形式のデータ定義ファイルを利用した事前条件の構築やアサーションを解説しています。
+    | Spring Test DBUnit 1.3.0が利用するDBUnit 2.5.4は、Apache POI 3.xに依存しており、Apache POI 4.xを利用した場合は前述の非推奨APIの削除により実行時エラーとなることが確認されています。
+
+    なお、2020年6月現在最新のDBUnit 2.7.0はApache POI 3.xに依存しています。
+    DBUnit 2.7.1でApache POI 4.xに対応することが予定されておりますが、Spring Test DBUnitは個人開発のライブラリで既に開発を停止しているとみられることから、正式に対応される見通しはついていません。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* Apache POIを利用した機能（Excelファイルのダウンロード等）を実装している場合
+
+以下のケースに当てはまる場合、修正を行ってください。
+
+* Spring Test DBUnitでExcel形式のデータ定義ファイルを利用している場合
+
+**[修正方法①] Apache POIを利用した機能（Excelファイルのダウンロード等）を実装している場合**
+
+| コンパイルエラーとなる箇所を特定し、別のAPIを利用するよう修正してください。
+| コンパイルエラーとならず動作に問題がない場合は必ずしも修正の必要はありませんが、Apache POI 4.2で削除される予定の非推奨APIもあるため、ご留意ください。
+
+非推奨APIについては以下を参考にしてください。
+
+* \ `Apache POI 3.17における非推奨API <https://poi.apache.org/apidocs/3.17/deprecated-list.html>`_\
+* \ `Apache POI 4.0における非推奨API <https://poi.apache.org/apidocs/4.0/deprecated-list.html>`_\
+* \ `Apache POI 4.1における非推奨API <https://poi.apache.org/apidocs/4.1/deprecated-list.html>`_\
+
+**[修正方法②] Spring Test DBUnitでExcel形式のデータ定義ファイルを利用している場合**
+
+以下の条件を考慮し、適切な対応を選択してください。
+
+* Spring Test DBUnit以外でApache POIを利用していない（する予定もない）場合
+
+    Apache POIを3.xにダウングレードしてください。
+    以下の例では、5.5.1で利用してるApache POI 3.17にダウングレードしています。
+
+    * pom.xml
+
+    .. code-block:: xml
+
+        <properties>
+            <!-- ### 追加箇所開始 ### -->
+            <poi.version>3.17</poi.version>
+            <!-- ### 追加箇所終了 ### -->
+        </properties>
+
+    なお、前述の通りApache POI 3.17は脆弱性を含むため、テスト以外では使用しないよう留意してください。
+
+* Spring Test DBUnit以外でApache POIを利用している（する予定がある）場合
+
+    | Excel形式のデータ定義ファイルを利用することをやめ、CSV形式など他の形式の利用を検討してください。
+    | または、\ `10.2.2.1.1.1. Spring Test標準機能のみを利用したテスト <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/UnitTest/ImplementsOfUnitTest/ImplementsOfTestByLayer.html#spring-test>`_\ への変更をご検討ください。
+
+
+[Step 5] 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+TERASOLUNA Server Framework for Java 5.6.0より、共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージは共通ライブラリで提供されるようになりました。
+
+これにより、ブランクプロジェクトのValidationMessages.propertiesで定義していたデフォルトエラーメッセージは不要になります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。ValidationMessages.propertiesで定義していたデフォルトエラーメッセージを **変更していない** 場合、必要に応じて修正を行ってください。
+
+**[修正方法]**
+
+ValidationMessages.propertiesから共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージを削除します。
+
+修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#412 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/412>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#467 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/467>`_\を参考にしてください。
+
+**[備考①]**
+
+共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージはHibernate Validatorの機能を利用して提供しております。
+
+このため、Hibernate Validator以外の実装を利用している場合、デフォルトメッセージが有効にならないことにご注意ください。
+
+**[備考②]**
+
+デフォルトエラーメッセージは以下のファイルで定義されております。
+
+* `terasoluna-gfw-common/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-common/src/main/resources/ContributorValidationMessages.properties>`_
+* `terasoluna-gfw-validator/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-validator/src/main/resources/ContributorValidationMessages.properties>`_
+* `terasoluna-gfw-codepoints/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-codepoints/src/main/resources/ContributorValidationMessages.properties>`_
+
+
+[Step 6] <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+共通ライブラリが提供する `<t:pagination>` タグは、 \ `4.4.1.3.2.2. ページネーションリンクのHTML構造 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-page-display-paginationlink-htmlstructure>`_\のようなHTML構造をとります。
+
+「Inner Element」のスタイルクラスを指定するための「Inner Element Class」は、 \ `Note：「Inner Element Class」の設定値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-paginationlink-innerelementclass>`_\のように、現在のページ位置によって3つの値（ `disabled` 、 `active` 、指定なし）のいずれかになります。
+
+TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」及び「 `active` 」については `<t:pagination>` タグのパラメータに値を指定することで任意の値に変更することが可能でしたが、「指定なし」については変更することが出来なかったため、スタイルクラスの指定は出来ませんでした。
+
+「指定なし」の「Inner Element Class」にスタイルクラスを指定するため、5.6.0より  `innerElementClass` パラメータを追加しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 「指定なし」の「Inner Element Class」に値を指定するために独自の実装を行っている。
+
+なお、  `innerElementClass` パラメータを利用しない場合、従来通りスタイルクラスは付与されないため、既存の実装に影響はございません。
+
+**[修正方法]**
+
+独自に行った実装を削除し、 `innerElementClass` パラメータを利用します。
+
+5.6.0の開発ガイドライン \ `4.4.1.3.2.3. JSPタブライブラリのパラメータについて <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#jsp>`_\を参考に修正してください。
+
+
+[Step 7] Hamcrestバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Bootのバージョンアップに伴い、利用するHamcrestが1.3から2.1にバージョンアップしました。
+
+Hamcrest 2.xでは、\ `従来のブランクプロジェクトや開発ガイドラインで利用していたhamcrest-core及びhamcrest-libraryにあたるモジュールがhamcrestに統合 <http://hamcrest.org/JavaHamcrest/distributables.html#previous-versions-of-hamcrest>`_\されました。
+
+後方互換性のためhamcrest-core及びhamcrest-libraryも引き続き利用することが出来ますが、これらのライブラリにはクラスは含まれておらず、実態としてはすべてhamcrestを参照する形となっております。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合は、修正をご検討ください。
+
+* pomファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している。
+
+**[修正方法]**
+
+フレームワークスタックに従いテスティングフレームワークとしてJUnit4を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除します。
+JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりhamcrestが解決されます。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+        </dependency>
+        <!-- ### 削除箇所開始 ### -->
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-library</artifactId>
+        </dependency>
+        <!-- ### 削除箇所終了 ### -->
+
+        <!- omitted -->
+
+    </dependencies>
+
+独自にテスティングフレームワークとしてJUnit4以外を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除してhamcrestに置き換えます。
+JUnit4以外はサポートしていないため、コード例は省略します。
+
+
+[Step 8] log4jdbc-remixのサポートを終了したことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0よりlog4jdbc-remixのサポートを終了し、ブランクプロジェクトから設定を削除し、開発ガイドラインから解説を削除いたしました。
@@ -615,274 +857,8 @@ log4jdbc-remixはJDBC 4.2に準拠しておらず、また既にメンテナン�
         <!-- ### 追加箇所 終了 ### -->
 
 
-[Step X] `f:query()` でクエリ文字列に変換したBoolean型の値が意図しない値にバインディングされるバグの修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-`f:query()` によりオブジェクトをクエリ文字列に変換してリクエストパラメータとして引き継いだ場合、Boolean型プロパティの `null` 値がSpring MVCのバインディング処理で異なる値に復元される不具合がありました。
-
-このため、Boolean型プロパティの変換ルールを変更いたしました。以下に、 `selected` プロパティを引き継ぐケースを例示します。
-
-.. tabularcolumns:: |p{0.15\linewidth}|p{0.20\linewidth}|p{0.25\linewidth}|p{0.20\linewidth}|
-.. list-table::
-    :header-rows: 1
-    :widths: 15 20 25 20
-
-    * - 
-      - 変更前の値
-      - クエリ文字列
-      - 復元される値
-    * - 変更前
-      - `null`
-      - `_selected=`
-      - `false`
-    * - 変更後
-      - `null`
-      - `selected=`
-      - `null`
-
-`f:query()` のクエリ文字列への変換ルールの詳細は、\ `f:query() 関数仕様 <https://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/TagLibAndELFunctions.html#id8>`_\を参照してください。
-
-**[手順が必要なケース]**
-
-以下の条件をすべて満たす場合、本修正の影響の有無を確認し、必要に応じて修正を行ってください。
-
-* `f:query()` を用いたクエリ文字列への変換の対象に、Boolean型のプロパティが含まれている
-* Boolean型のプロパティが `null` を持つ可能性がある
-
-
-[Step X] JavaMailからJakarta Mailにアップグレードされたことに伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサポートされます。
-
-**[手順が必要なケース]**
-
-以下のケースと一致する場合は、次の修正を行ってください。
-
-* アプリケーションでJavaMailを利用して、メールの送受信を行っている場合
-
-**[修正方法]**
-
-アプリケーションのpomの\ ``<dependency>``\ のJavaMailへの依存関係を以下のように変更してください。
-
-* pom.xml
-
-.. code-block:: xml
-
-    <dependencies>
-        <dependency>
-            <groupId>com.sun.mail</groupId>
-            <!-- ### 削除箇所開始 ### -->
-            <artifactId>javax.mail</artifactId>
-            <!-- ### 削除箇所終了 ### -->
-            <!-- ### 追加箇所開始 ### -->
-            <artifactId>jakarta.mail</artifactId>
-            <!-- ### 追加箇所終了 ### -->
-        </dependency>
-
-        <!- omitted -->
-
-    </dependencies>
-
-なお、フェイクサーバとしてGreenMailを利用している場合、GreenMailはJavaMailに依存しています。
-
-クラスパス内にJakarta MailとJavaMailが存在するとバージョン違いによる不整合が発生することが懸念されるため、JavaMailへの依存関係を除外することを推奨します。
-詳細は開発ガイドラインの\ `8.1.4.5. GreenMailを利用したテスト <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/MessagingDetail/Email.html#greenmail>`_\ を参照してください。
-
-
-[Step X] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Spring Data 2.2より、ページネーションに関わるクラスから非推奨APIが削除されました。
-
-なお、TERASOLUNA Server Framework for Javaのガイドラインでは利用していませんが、ページネーションに関わるクラス以外からも、従来非推奨であったクラスやAPIが削除されています。
-
-詳細は、\ `DATACMNS-1496 <https://jira.spring.io/browse/DATACMNS-1496>`_\及びspring-data-commonsプロジェクトの\ `commit <https://github.com/spring-projects/spring-data-commons/commit/0bf160eb971819ea64bed92c5bc1fa323fd5f2b7>`_\を参照してください。
-
-**[手順が必要なケース]**
-
-以下の例のように、削除されたAPIを利用している場合は対応が必要です。
-
-* 5.5.1の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\に従い、 `fallbackPageable` や `fallbackSort` プロパティでパラメータの初期値を指定している場合
-* 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合
-
-**[修正方法]**
-
-5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドによりBeanを生成するように変更します。
-
-独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
-
-
-[Step X] セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Spring Security 5.2.1より、ControllerやViewで書き込まれたヘッダが、Spring Securityによって上書き（追加）されないよう変更されました。なお、Cache-Controlヘッダは従来から上書き（追加）されないよう実装されており、今回の変更はCache-Controlヘッダ以外に影響します。
-
-従来はController等とSpring Securityで書き込むヘッダが重複している場合、ブラウザによってどちらか、もしくは両方が有効になっていました。
-現バージョンより重複しなくなったため、ブラウザによってはヘッダ重複時から挙動が変わる可能性があります。
-
-[手順が必要なケース]
-
-Spring Securityがサポートするセキュリティヘッダ（Cache-Controlヘッダ以外）で以下の条件をすべて満たす場合、修正が必要です。
-
-* Spring Securityによるヘッダ書き込みを有効にしている
-* ControllerやView等で独自に同じヘッダを書き込んでいる
-* 従来のバージョンでは、ブラウザでの挙動としてSpring Securityで書き込まれたヘッダが有効となっていた
-
-[修正方法]
-
-ControllerやView等で独自に同じヘッダを書き込んでいるコードを削除してください。
-
-
-[Step X] AsyncRestTemplateにスレッドプールを設定する方法の修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
-
-5.5.1までの開発ガイドラインでは\ ``ThreadPoolTaskExecutor``\の\ ``maxPoolSize``\プロパティに\ ``100``\を指定することで、同時実行可能な最大スレッド数が100になると説明していましたが、
-実際には\ ``maxPoolSize``\プロパティを設定しただけでは１スレッドのままとなり、並列処理が行われないことが分かりました。
-非同期リクエストが実行中の場合、後続のリクエストはキューイングされ待ち状態となります。
-
-詳細はNote「AsyncRestTemplateのカスタマイズ方法」をご確認ください。
-
-**[手順が必要なケース]**
-
-以下のケースと一致する場合は、次の修正を行ってください。
-
-* 開発ガイドラインを参考にして、\ ``ThreadPoolTaskExecutor``\に\ ``maxPoolSize``\プロパティのみ指定している場合。
-
-**[修正方法]**
-
-5.6.0の開発ガイドライン \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」を参考に適切なプロパティを設定してください。
-
-
-[Step X] イベントリスナクラスを格納するパッケージの明示に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、イベントリスナクラスを格納するパッケージを明示するように変更を行いました。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。イベントリスナクラスを実装・利用している場合、必要に応じて修正を行ってください。
-
-**[修正方法]**
-
-開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\を参考に、イベントリスナクラスを格納するパッケージを見直してください。
-
-なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
-
-
-[Step X] @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法が改善されました。
-
-従来、 `@EventListener` が処理する認証イベントは引数で指定していましたが、 `@ExceptionHandler` が処理する例外クラスの指定方法と合わせ、属性値で指定するように変更を行いました。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
-
-* イベントリスナについて、開発ガイドラインに準拠した実装を行っている。
-
-なお、属性値で指定する場合、複数のイベントを一つのイベントリスナで処理することが可能になります。
-これにより、同一の処理内容にも関わらず、イベントごとに複数のイベントリスナを実装していた場合、一つのイベントリスナで実装することが可能になります。
-
-**[修正方法]**
-
-以下の例を参考に `@EventListener` アノテーションの属性値に認証イベントクラスを指定します。
-
-【修正前】
-
-.. code-block:: java
-
-    @EventListener
-    public void handleBadCredentials(
-        AuthenticationFailureBadCredentialsEvent event) {
-        // omitted
-    }
-
-【修正後】
-
-.. code-block:: java
-
-    @EventListener(AuthenticationFailureBadCredentialsEvent.class)
-    public void handleBadCredentials(
-        AuthenticationFailureBadCredentialsEvent event) {
-        // omitted
-    }
-
-複数のイベントを一つのイベントリスナで処理する場合、以下のように修正します。
-
-引数には、認証イベントの親クラス `AbstractAuthenticationEvent` か `AbstractAuthenticationFailureEvent` を指定します。
-
-【修正前】
-
-.. code-block:: java
-
-    @EventListener
-    public void handleBadCredentials(
-        AuthenticationFailureBadCredentialsEvent event) {
-        // omitted
-    }
-
-    @EventListener
-    public void handleDisabled(
-        AuthenticationFailureDisabledEvent event) {
-        // omitted
-    }
-
-【修正後】
-
-.. code-block:: java
-
-    @EventListener({AuthenticationFailureBadCredentialsEvent.class, AuthenticationFailureDisabledEvent.class})
-    public void handleAuthenticationFailureEvents(
-        AbstractAuthenticationFailureEvent event) {
-        // omitted
-    }
-
-**[備考]**
-
-開発ガイドラインでは取り上げていませんが、認証イベント以外のイベントも `@EventListener` アノテーションの属性値に指定することが可能です。
-
-ただし、アノテーションの属性値にはクラスリテラルのみ指定可能なため、ジェネリクスを指定することができません。
-イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
-
-
-[Step X] JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Dozer 6.4.1 で発生していたJSR-310の日付・時刻オブジェクトから文字列への変換において\ `JSR-310で使用できるはずの日時パターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_\が、Dozer 6.5.0で解消されました。
-
-文字列とJSR-310の日付・時刻オブジェクトのマッピングにおいて、マッピング定義XMLファイルの\ `date-format` \ に
-\ `java.time.format.DateTimeFormatter` \ ではなく\ `java.text.SimpleDateFormat` \ の日時パターン文字しか使用できなかった事象で、
-例えば以下のようなパターンが指定できませんでした。
-
-* \ `uuuu` \ ：西暦での年（代替として\ `yyyy` \ を利用すると、暦をつけた場合に年が変わってしまう）
-* \ `D` \ ：その年の何日目か（別の方法で計算する必要が生じる）
-
-それぞれの日時パターン文字については以下を参照ください。
-
-* \ `DateTimeFormatterのJavadoc <https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html>`_\  (Dozer 6.5.0で利用可能なパターン)
-* \ `SimpleDateFormatのJavadoc <https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html>`_\  (Dozer 6.4.1で利用可能なパターン)
-
-**[手順が必要なケース]**
-
-この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
-
-* 上記の不具合を回避するために独自にカスタムコンバーターを作成していた場合
-
-**[修正方法]**
-
-開発ガイドラインの \ `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ \ で作成した
-カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
-
-Dozer標準のマッピングで意図した通りのマッピングができることを、テスト等実施してご確認ください。
-
-
-[Step X] Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 9] Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5.1.6より、Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなHTTPSサーバで管理されるようになりました。
 これに伴い、ブランクプロジェクトのBean定義ファイルで参照するURLを `https://～` に変更しました。
@@ -908,179 +884,8 @@ XMLスキーマをhttpsアドレスで参照します。
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#413 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/413>`_\及び\ `terasolunaorg/terasoluna-gfw-web-multi-blank#468 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/468>`_\を参考にしてください。
 
 
-[Step X] 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-TERASOLUNA Server Framework for Java 5.6.0より、共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージは共通ライブラリで提供されるようになりました。
-
-これにより、ブランクプロジェクトのValidationMessages.propertiesで定義していたデフォルトエラーメッセージは不要になります。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。ValidationMessages.propertiesで定義していたデフォルトエラーメッセージを **変更していない** 場合、必要に応じて修正を行ってください。
-
-**[修正方法]**
-
-ValidationMessages.propertiesから共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージを削除します。
-
-修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#412 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/412>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#467 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/467>`_\を参考にしてください。
-
-**[備考①]**
-
-共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージはHibernate Validatorの機能を利用して提供しております。
-
-このため、Hibernate Validator以外の実装を利用している場合、デフォルトメッセージが有効にならないことにご注意ください。
-
-**[備考②]**
-
-デフォルトエラーメッセージは以下のファイルで定義されております。
-
-* `terasoluna-gfw-common/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-common/src/main/resources/ContributorValidationMessages.properties>`_
-* `terasoluna-gfw-validator/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-validator/src/main/resources/ContributorValidationMessages.properties>`_
-* `terasoluna-gfw-codepoints/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-codepoints/src/main/resources/ContributorValidationMessages.properties>`_
-
-
-[Step X] BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-5.6.0より、共通ライブラリで\ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を管理するよう変更しました。
-
-これにより、パスワードをハッシュ化するために\ ``SCryptPasswordEncoder``\ や5.6.0からサポートする\ ``Argon2PasswordEncoder``\を使用する際に、\ ``bcprov-jdk15on``\ のバージョンをアプリケーションで独自に管理する必要がなくなりました。
-
-**[手順が必要なケース]**
-
-以下のケースに当てはまる場合、必要に応じて修正を行ってください。
-
-* \ ``bcprov-jdk15on``\ への依存関係をアプリケーションで管理している場合
-
-**[修正方法]**
-
-pom.xmlの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関係管理の定義を削除してください。
-ライブラリのバージョンを\ ``<properties>``\ で管理している場合、同様に削除してください。
-
-* pom.xml
-
-.. code-block:: xml
-
-    <dependencyManagement>
-        <dependencies>
-            <!-- ### 削除箇所開始 ### -->
-            <dependency>
-                <groupId>org.bouncycastle</groupId>
-                <artifactId>bcprov-jdk15on</artifactId>
-                <version>${bouncycastle.version}</version>
-            </dependency>
-            <!-- ### 削除箇所終了 ### -->
-        </dependencies>
-    </dependencyManagement>
-
-    <properties>
-        <!-- ### 削除箇所開始 ### -->
-        <bouncycastle.version>x.x.x</bouncycastle.version>
-        <!-- ### 削除箇所終了 ### -->
-    </properties>
-
-なお、共通ライブラリに定義された\ ``bcprov-jdk15on``\ のバージョンを変更したい場合、
-上記のコード例を参考にしつつ\ ``<properties>``\ に\ ``bouncycastle.version``\プロパティを定義し、任意のバージョンを指定してください。 
-5.6.0の共通ライブラリで管理するバージョンは1.64となります。
-
-
-[Step X] Apache POIバージョンアップに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-| 5.5.1で利用していたApache POIを3.17に \ `CVE-2019-12415 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-12415>`_\ の脆弱性が発見されたため、4.1.1にアップグレードしました。
-| ブランクプロジェクトを利用されている場合は、自動的にアップグレードが適用されます。
-
-これにより、主に開発ガイドラインの以下に準じて実装された機能が影響を受けます。
-
-* \ `4.10.2.2. Excelファイルのダウンロード <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#excel>`_\
-
-    Apache POIのアップグレードにより、一部の非推奨APIが削除されています。これにより、今まで正常に動作していたクラスがコンパイルエラーとなる可能性があります。
-
-* \ `10.2.2.1.1.2. Spring Test DBUnitを利用したテスト <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/UnitTest/ImplementsOfUnitTest/ImplementsOfTestByLayer.html#spring-test-dbunit>`_\
-
-    | 開発ガイドラインでは、Spring Test DBUnitを利用してExcel形式のデータ定義ファイルを利用した事前条件の構築やアサーションを解説しています。
-    | Spring Test DBUnit 1.3.0が利用するDBUnit 2.5.4は、Apache POI 3.xに依存しており、Apache POI 4.xを利用した場合は前述の非推奨APIの削除により実行時エラーとなることが確認されています。
-
-    なお、2020年6月現在最新のDBUnit 2.7.0はApache POI 3.xに依存しています。
-    DBUnit 2.7.1でApache POI 4.xに対応することが予定されておりますが、Spring Test DBUnitは個人開発のライブラリで既に開発を停止しているとみられることから、正式に対応される見通しはついていません。
-
-**[手順が必要なケース]**
-
-以下のケースに当てはまる場合、必要に応じて修正を行ってください。
-
-* Apache POIを利用した機能（Excelファイルのダウンロード等）を実装している場合
-
-以下のケースに当てはまる場合、修正を行ってください。
-
-* Spring Test DBUnitでExcel形式のデータ定義ファイルを利用している場合
-
-**[修正方法①] Apache POIを利用した機能（Excelファイルのダウンロード等）を実装している場合**
-
-| コンパイルエラーとなる箇所を特定し、別のAPIを利用するよう修正してください。
-| コンパイルエラーとならず動作に問題がない場合は必ずしも修正の必要はありませんが、Apache POI 4.2で削除される予定の非推奨APIもあるため、ご留意ください。
-
-非推奨APIについては以下を参考にしてください。
-
-* \ `Apache POI 3.17における非推奨API <https://poi.apache.org/apidocs/3.17/deprecated-list.html>`_\
-* \ `Apache POI 4.0における非推奨API <https://poi.apache.org/apidocs/4.0/deprecated-list.html>`_\
-* \ `Apache POI 4.1における非推奨API <https://poi.apache.org/apidocs/4.1/deprecated-list.html>`_\
-
-**[修正方法②] Spring Test DBUnitでExcel形式のデータ定義ファイルを利用している場合**
-
-以下の条件を考慮し、適切な対応を選択してください。
-
-* Spring Test DBUnit以外でApache POIを利用していない（する予定もない）場合
-
-    Apache POIを3.xにダウングレードしてください。
-    以下の例では、5.5.1で利用してるApache POI 3.17にダウングレードしています。
-
-    * pom.xml
-
-    .. code-block:: xml
-
-        <properties>
-            <!-- ### 追加箇所開始 ### -->
-            <poi.version>3.17</poi.version>
-            <!-- ### 追加箇所終了 ### -->
-        </properties>
-
-    なお、前述の通りApache POI 3.17は脆弱性を含むため、テスト以外では使用しないよう留意してください。
-
-* Spring Test DBUnit以外でApache POIを利用している（する予定がある）場合
-
-    | Excel形式のデータ定義ファイルを利用することをやめ、CSV形式など他の形式の利用を検討してください。
-    | または、\ `10.2.2.1.1.1. Spring Test標準機能のみを利用したテスト <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/UnitTest/ImplementsOfUnitTest/ImplementsOfTestByLayer.html#spring-test>`_\ への変更をご検討ください。
-
-
-[Step X] <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-共通ライブラリが提供する `<t:pagination>` タグは、 \ `4.4.1.3.2.2. ページネーションリンクのHTML構造 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-page-display-paginationlink-htmlstructure>`_\のようなHTML構造をとります。
-
-「Inner Element」のスタイルクラスを指定するための「Inner Element Class」は、 \ `Note：「Inner Element Class」の設定値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-paginationlink-innerelementclass>`_\のように、現在のページ位置によって3つの値（ `disabled` 、 `active` 、指定なし）のいずれかになります。
-
-TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」及び「 `active` 」については `<t:pagination>` タグのパラメータに値を指定することで任意の値に変更することが可能でしたが、「指定なし」については変更することが出来なかったため、スタイルクラスの指定は出来ませんでした。
-
-「指定なし」の「Inner Element Class」にスタイルクラスを指定するため、5.6.0より  `innerElementClass` パラメータを追加しました。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
-
-* 「指定なし」の「Inner Element Class」に値を指定するために独自の実装を行っている。
-
-なお、  `innerElementClass` パラメータを利用しない場合、従来通りスタイルクラスは付与されないため、既存の実装に影響はございません。
-
-**[修正方法]**
-
-独自に行った実装を削除し、 `innerElementClass` パラメータを利用します。
-
-5.6.0の開発ガイドライン \ `4.4.1.3.2.3. JSPタブライブラリのパラメータについて <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#jsp>`_\を参考に修正してください。
-
-
-[Step X] Oracle JDBC DriverがMavenセントラルリポジトリで公開されたことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 10] Oracle JDBC DriverがMavenセントラルリポジトリで公開されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 \ `Oracle Developers : Oracle JDBC drivers on Maven Central <https://medium.com/oracledevs/oracle-jdbc-drivers-on-maven-central-64fcf724d8b>`_\でアナウンスされているように、Oracle JDBC DriverがMavenセントラルリポジトリで公開されました。
 Mavenセントラルリポジトリでの公開に伴い、MavenのグループIDが変更されています。
@@ -1163,8 +968,8 @@ Mavenセントラルリポジトリで公開されているOracle JDBC Driverの
 ブランクプロジェクトおよび本Migration Guideでは開発期間の都合上１世代前のグループIDを使用しますが、最新に合わせることを推奨します。
 
 
-[Step X] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 11] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、TERASOLUNA Server Framework for Java 5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
 
@@ -1181,55 +986,7 @@ bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追�
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#425 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/425>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#477 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/477>`_\を参考にしてください。
 
 
-[Step X] Hamcrestバージョンアップに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Spring Bootのバージョンアップに伴い、利用するHamcrestが1.3から2.1にバージョンアップしました。
-
-Hamcrest 2.xでは、\ `従来のブランクプロジェクトや開発ガイドラインで利用していたhamcrest-core及びhamcrest-libraryにあたるモジュールがhamcrestに統合 <http://hamcrest.org/JavaHamcrest/distributables.html#previous-versions-of-hamcrest>`_\されました。
-
-後方互換性のためhamcrest-core及びhamcrest-libraryも引き続き利用することが出来ますが、これらのライブラリにはクラスは含まれておらず、実態としてはすべてhamcrestを参照する形となっております。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。以下のケースに当てはまる場合は、修正をご検討ください。
-
-* pomファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している。
-
-**[修正方法]**
-
-フレームワークスタックに従いテスティングフレームワークとしてJUnit4を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除します。
-JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりhamcrestが解決されます。
-
-* pom.xml
-
-.. code-block:: xml
-
-    <dependencies>
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-        </dependency>
-        <!-- ### 削除箇所開始 ### -->
-        <dependency>
-            <groupId>org.hamcrest</groupId>
-            <artifactId>hamcrest-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.hamcrest</groupId>
-            <artifactId>hamcrest-library</artifactId>
-        </dependency>
-        <!-- ### 削除箇所終了 ### -->
-
-        <!- omitted -->
-
-    </dependencies>
-
-独自にテスティングフレームワークとしてJUnit4以外を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除してhamcrestに置き換えます。
-JUnit4以外はサポートしていないため、コード例は省略します。
-
-
-[Step X] リクエストマッピング情報のログレベル変更に伴う対応
+[Step 12] リクエストマッピング情報のログレベル変更に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.com/spring-projects/spring-framework/issues/21437>`_\に伴い、アプリケーション起動時にログに出力されるリクエストマッピング情報が改善されました。
@@ -1250,26 +1007,207 @@ Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.co
 なお、多くのリクエストマッピングを設定している場合は出力されるログも多くなりますので、本番環境向けにはログレベルをDEBUG以上に変更することを推奨します。
 
 
-[Step X] JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う修正
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 13] JavaMailからJakarta Mailにアップグレードされたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.5.1までの開発ガイドラインにおける\ `8.1.4.2. JavaMailでマルチバイト文字を使用する際の注意点 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/MessagingDetail/Email.html#email-note-of-when-sending>`_\ で解説していた不具合が解消されていたことを確認しました。
-
-送信するメールの本文の終端がマルチバイト文字で終わっていると、終端に余計な文字（「?」や「w)」等）が出力される不具合があり、
-終端に半角文字や改行コード（CRLF）を追加することで回避するよう解説していましたが、この事象はJavaMail 1.4.4で既に解消されていました。
+Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサポートされます。
 
 **[手順が必要なケース]**
 
-この手順は以下の場合に該当しますが、手順を実施するかどうかは任意です。
+以下のケースと一致する場合は、次の修正を行ってください。
 
-* メール本文の終端に、意図的に半角文字や改行コード（CRLF）を追加している場合
+* アプリケーションでJavaMailを利用して、メールの送受信を行っている場合
 
 **[修正方法]**
 
-メール本文の終端に半角文字や改行コード（CRLF）を追加しているロジックを削除します。
+アプリケーションのpomの\ ``<dependency>``\ のJavaMailへの依存関係を以下のように変更してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencies>
+        <dependency>
+            <groupId>com.sun.mail</groupId>
+            <!-- ### 削除箇所開始 ### -->
+            <artifactId>javax.mail</artifactId>
+            <!-- ### 削除箇所終了 ### -->
+            <!-- ### 追加箇所開始 ### -->
+            <artifactId>jakarta.mail</artifactId>
+            <!-- ### 追加箇所終了 ### -->
+        </dependency>
+
+        <!- omitted -->
+
+    </dependencies>
+
+なお、フェイクサーバとしてGreenMailを利用している場合、GreenMailはJavaMailに依存しています。
+
+クラスパス内にJakarta MailとJavaMailが存在するとバージョン違いによる不整合が発生することが懸念されるため、JavaMailへの依存関係を除外することを推奨します。
+詳細は開発ガイドラインの\ `8.1.4.5. GreenMailを利用したテスト <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/MessagingDetail/Email.html#greenmail>`_\ を参照してください。
 
 
-[Step X] Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
+[Step 14] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Data 2.2より、ページネーションに関わるクラスから非推奨APIが削除されました。
+
+なお、TERASOLUNA Server Framework for Javaのガイドラインでは利用していませんが、ページネーションに関わるクラス以外からも、従来非推奨であったクラスやAPIが削除されています。
+
+詳細は、\ `DATACMNS-1496 <https://jira.spring.io/browse/DATACMNS-1496>`_\及びspring-data-commonsプロジェクトの\ `commit <https://github.com/spring-projects/spring-data-commons/commit/0bf160eb971819ea64bed92c5bc1fa323fd5f2b7>`_\を参照してください。
+
+**[手順が必要なケース]**
+
+以下の例のように、削除されたAPIを利用している場合は対応が必要です。
+
+* 5.5.1の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\に従い、 `fallbackPageable` や `fallbackSort` プロパティでパラメータの初期値を指定している場合
+* 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合
+
+**[修正方法]**
+
+5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドによりBeanを生成するように変更します。
+
+独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
+
+
+[Step 15] セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Security 5.2.1より、ControllerやViewで書き込まれたヘッダが、Spring Securityによって上書き（追加）されないよう変更されました。なお、Cache-Controlヘッダは従来から上書き（追加）されないよう実装されており、今回の変更はCache-Controlヘッダ以外に影響します。
+
+従来はController等とSpring Securityで書き込むヘッダが重複している場合、ブラウザによってどちらか、もしくは両方が有効になっていました。
+現バージョンより重複しなくなったため、ブラウザによってはヘッダ重複時から挙動が変わる可能性があります。
+
+[手順が必要なケース]
+
+Spring Securityがサポートするセキュリティヘッダ（Cache-Controlヘッダ以外）で以下の条件をすべて満たす場合、修正が必要です。
+
+* Spring Securityによるヘッダ書き込みを有効にしている
+* ControllerやView等で独自に同じヘッダを書き込んでいる
+* 従来のバージョンでは、ブラウザでの挙動としてSpring Securityで書き込まれたヘッダが有効となっていた
+
+[修正方法]
+
+ControllerやView等で独自に同じヘッダを書き込んでいるコードを削除してください。
+
+
+[Step 16] AsyncRestTemplateにスレッドプールを設定する方法の修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
+
+5.5.1までの開発ガイドラインでは\ ``ThreadPoolTaskExecutor``\の\ ``maxPoolSize``\プロパティに\ ``100``\を指定することで、同時実行可能な最大スレッド数が100になると説明していましたが、
+実際には\ ``maxPoolSize``\プロパティを設定しただけでは１スレッドのままとなり、並列処理が行われないことが分かりました。
+非同期リクエストが実行中の場合、後続のリクエストはキューイングされ待ち状態となります。
+
+詳細はNote「AsyncRestTemplateのカスタマイズ方法」をご確認ください。
+
+**[手順が必要なケース]**
+
+以下のケースと一致する場合は、次の修正を行ってください。
+
+* 開発ガイドラインを参考にして、\ ``ThreadPoolTaskExecutor``\に\ ``maxPoolSize``\プロパティのみ指定している場合。
+
+**[修正方法]**
+
+5.6.0の開発ガイドライン \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」を参考に適切なプロパティを設定してください。
+
+
+[Step 17] イベントリスナクラスを格納するパッケージの明示に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、イベントリスナクラスを格納するパッケージを明示するように変更を行いました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。イベントリスナクラスを実装・利用している場合、必要に応じて修正を行ってください。
+
+**[修正方法]**
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\を参考に、イベントリスナクラスを格納するパッケージを見直してください。
+
+なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
+
+
+[Step 18] @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法が改善されました。
+
+従来、 `@EventListener` が処理する認証イベントは引数で指定していましたが、 `@ExceptionHandler` が処理する例外クラスの指定方法と合わせ、属性値で指定するように変更を行いました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* イベントリスナについて、開発ガイドラインに準拠した実装を行っている。
+
+なお、属性値で指定する場合、複数のイベントを一つのイベントリスナで処理することが可能になります。
+これにより、同一の処理内容にも関わらず、イベントごとに複数のイベントリスナを実装していた場合、一つのイベントリスナで実装することが可能になります。
+
+**[修正方法]**
+
+以下の例を参考に `@EventListener` アノテーションの属性値に認証イベントクラスを指定します。
+
+【修正前】
+
+.. code-block:: java
+
+    @EventListener
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @EventListener(AuthenticationFailureBadCredentialsEvent.class)
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+複数のイベントを一つのイベントリスナで処理する場合、以下のように修正します。
+
+引数には、認証イベントの親クラス `AbstractAuthenticationEvent` か `AbstractAuthenticationFailureEvent` を指定します。
+
+【修正前】
+
+.. code-block:: java
+
+    @EventListener
+    public void handleBadCredentials(
+        AuthenticationFailureBadCredentialsEvent event) {
+        // omitted
+    }
+
+    @EventListener
+    public void handleDisabled(
+        AuthenticationFailureDisabledEvent event) {
+        // omitted
+    }
+
+【修正後】
+
+.. code-block:: java
+
+    @EventListener({AuthenticationFailureBadCredentialsEvent.class, AuthenticationFailureDisabledEvent.class})
+    public void handleAuthenticationFailureEvents(
+        AbstractAuthenticationFailureEvent event) {
+        // omitted
+    }
+
+**[備考]**
+
+開発ガイドラインでは取り上げていませんが、認証イベント以外のイベントも `@EventListener` アノテーションの属性値に指定することが可能です。
+
+ただし、アノテーションの属性値にはクラスリテラルのみ指定可能なため、ジェネリクスを指定することができません。
+イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
+
+
+[Step 19] Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 \ `CVE-2020-5408 <https://tanzu.vmware.com/security/cve-2020-5408>`_\ によりSpring Securityの `org.springframework.security.crypto.encrypt.Encryptors#queryableText` メソッドが非推奨となるため、
@@ -1301,4 +1239,54 @@ Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.co
     アプリケーション内に保持する場合であっても、可能な限りメモリ上に残さないこと、外部（ユーザや他システム）から参照できないことを考慮し、必要最小限の箇所のみで保持することを検討してください。
 
     特に暗号化したテキストを外部と共有する場合は、必ず `Encryptors#text` メソッドを利用した暗号化に変更することを推奨いたします。
+
+
+[Step 20] JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dozer 6.4.1 で発生していたJSR-310の日付・時刻オブジェクトから文字列への変換において\ `JSR-310で使用できるはずの日時パターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_\が、Dozer 6.5.0で解消されました。
+
+文字列とJSR-310の日付・時刻オブジェクトのマッピングにおいて、マッピング定義XMLファイルの\ `date-format` \ に
+\ `java.time.format.DateTimeFormatter` \ ではなく\ `java.text.SimpleDateFormat` \ の日時パターン文字しか使用できなかった事象で、
+例えば以下のようなパターンが指定できませんでした。
+
+* \ `uuuu` \ ：西暦での年（代替として\ `yyyy` \ を利用すると、暦をつけた場合に年が変わってしまう）
+* \ `D` \ ：その年の何日目か（別の方法で計算する必要が生じる）
+
+それぞれの日時パターン文字については以下を参照ください。
+
+* \ `DateTimeFormatterのJavadoc <https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html>`_\  (Dozer 6.5.0で利用可能なパターン)
+* \ `SimpleDateFormatのJavadoc <https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html>`_\  (Dozer 6.4.1で利用可能なパターン)
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、以下のケースに当てはまる場合は、次の修正を行うことを推奨します。
+
+* 上記の不具合を回避するために独自にカスタムコンバーターを作成していた場合
+
+**[修正方法]**
+
+開発ガイドラインの \ `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ \ で作成した
+カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
+
+Dozer標準のマッピングで意図した通りのマッピングができることを、テスト等実施してご確認ください。
+
+
+[Step 21] JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う修正
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.5.1までの開発ガイドラインにおける\ `8.1.4.2. JavaMailでマルチバイト文字を使用する際の注意点 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/MessagingDetail/Email.html#email-note-of-when-sending>`_\ で解説していた不具合が解消されていたことを確認しました。
+
+送信するメールの本文の終端がマルチバイト文字で終わっていると、終端に余計な文字（「?」や「w)」等）が出力される不具合があり、
+終端に半角文字や改行コード（CRLF）を追加することで回避するよう解説していましたが、この事象はJavaMail 1.4.4で既に解消されていました。
+
+**[手順が必要なケース]**
+
+この手順は以下の場合に該当しますが、手順を実施するかどうかは任意です。
+
+* メール本文の終端に、意図的に半角文字や改行コード（CRLF）を追加している場合
+
+**[修正方法]**
+
+メール本文の終端に半角文字や改行コード（CRLF）を追加しているロジックを削除します。
 
