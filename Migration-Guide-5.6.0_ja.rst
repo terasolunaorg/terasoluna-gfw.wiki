@@ -13,13 +13,13 @@
 5.6.0での主な変更点は以下の通りです。
 
 
-* spring-boot-dependenciesを2.2.0へ更新
-* Spring Frameworkを5.2.0へ更新
-* Spring Securityを5.2.0へ更新
-* MyBatisを3.5.Xへ更新
-* Hibernate ORMを5.X.Xへ更新
-* Hibernate Validatorを6.X.Xへ更新
-* Dozerを6.X.Xへ更新
+* spring-boot-dependenciesを2.2.4へ更新
+* Spring Frameworkを5.2.4へ更新
+* Spring Securityを5.2.1へ更新
+* MyBatisを3.5.3へ更新
+* Hibernate ORMを5.4.10へ更新
+* Hibernate Validatorを6.0.18へ更新
+* Dozerを6.5.0へ更新
 * 共通ライブラリの仕様を一部変更
 * ブランクプロジェクトの変更
 
@@ -38,50 +38,50 @@
 
 .. _migration_overview_5.6.0_spring_boot:
 
-spring-boot-dependenciesを2.2.0へ更新
+spring-boot-dependenciesを2.2.4へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、spring-boot-dependencies 2.2.0.RELEASEへ更新しました。
+5.6.0から、spring-boot-dependencies 2.2.4.RELEASEへ更新しました。
 
 .. _migration_overview_5.6.0_spring_fw:
 
-Spring Frameworkを5.2.0へ更新
+Spring Frameworkを5.2.4へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Spring Framework 5.2.0.RELEASEへ更新しました。
+5.6.0から、Spring Framework 5.2.4.RELEASEへ更新しました。
 
 
 .. _migration_overview_5.6.0_spring_security:
 
-Spring Securityを5.2.0へ更新
+Spring Securityを5.2.1へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Spring Security 5.2.0.RELEASEへ更新しました。
+5.6.0から、Spring Security 5.2.1.RELEASEへ更新しました。
 
 
 .. _migration_overview_5.6.0_mybatis:
 
-MyBatisを3.5.Xへ更新
+MyBatisを3.5.3へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、MyBatis 3.5.Xへ更新しました。この更新にあわせて、MyBatis Springを2.0.Xへ更新しました。
+5.6.0から、MyBatis 3.5.3へ更新しました。この更新にあわせて、MyBatis Springを2.0.3へ更新しました。
 
 
 .. _migration_overview_5.6.0_hibernate:
 
-Hibernate ORMを5.X.Xへ更新
+Hibernate ORMを5.4.10へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Hibernate ORM 5.X.Xへ更新しました。
+5.6.0から、Hibernate ORM 5.4.10へ更新しました。
 
 
 .. _migration_overview_5.6.0_hibernate_validator:
 
-Hibernate Validatorを6.0.Xへ更新
+Hibernate Validatorを6.0.18へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Hibernate Validator 6.0.Xへ更新しました。
+5.6.0から、Hibernate Validator 6.0.18へ更新しました。
 
 
 .. _migration_overview_5.6.0_dozer:
 
-Dozerを6.X.Xへ更新
+Dozerを6.5.0へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Dozer 6.X.Xへ更新しました。
+5.6.0から、Dozer 6.5.0へ更新しました。
 
 
 .. _migration_overview_5.6.0_gfw_function:
@@ -97,6 +97,9 @@ Dozerを6.X.Xへ更新
 * [\ `#933 <https://github.com/terasolunaorg/terasoluna-gfw/issues/933>`_\] Updating self defined libraries
 * [\ `#928 <https://github.com/terasolunaorg/terasoluna-gfw/issues/928>`_\] Enable to set default class attribute to page item (inner element).
 * [\ `#950 <https://github.com/terasolunaorg/terasoluna-gfw/issues/950>`_\] Upgrade to hamcrest 2.x
+* [\ `#975 <https://github.com/terasolunaorg/terasoluna-gfw/issues/975>`_\] use the jakarta.mail library.
+* [\ `#979 <https://github.com/terasolunaorg/terasoluna-gfw/issues/979>`_\] No need to exclude xml-apis from hibernate-core.
+* [\ `#980 <https://github.com/terasolunaorg/terasoluna-gfw/issues/980>`_\] hibernate-core duplicate references to activation-api.
 
 
 .. _migration_overview_5.6.0_blank:
@@ -111,6 +114,8 @@ Dozerを6.X.Xへ更新
   [\ `multi#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/454>`_\ ] Schema location for Spring can be replaced from `http` to `https`.
 * [\ `single#411 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/411>`_\ ]
   [\ `multi#466 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/466>`_\ ] Provide default validation message in ContributorValidationMessages.properties
+* [\ `single#420 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/420>`_\ ]
+  [\ `multi#472 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/472>`_\ ] [Spring Security 5.2] Add Argon2PasswordEncoder
 * [\ `single#424 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/424>`_\ ]
   [\ `multi#476 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/476>`_\ ] Prepare xml namespace "util" for using SimpleMapCodeList
 * [\ `single#429 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/429>`_\ ]
@@ -208,12 +213,12 @@ Dozerを6.X.Xへ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 8.
-      - log4jdbc-remixのサポートを終了したことに伴う修正
+      - log4jdbc-remixのサポートを終了することに伴う修正
       - **Required**
       - **Required**
       - **Required**
     * - 9.
-      - Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
+      - Spring Frameworkが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
       - **Required**
       - **Required**
       - **Required**
@@ -223,7 +228,7 @@ Dozerを6.X.Xへ更新
       - **Required by case**
       - **Required by case**
     * - 11.
-      - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+      - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
       - **Optional**
       - **Optional**
       - **Optional**
@@ -615,7 +620,7 @@ pom.xmlの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関
 [Step 5] 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TERASOLUNA Server Framework for Java 5.6.0より、共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージは共通ライブラリで提供されるようになりました。
+5.6.0より、共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージは共通ライブラリで提供されるようになりました。
 
 これにより、ブランクプロジェクトのValidationMessages.propertiesで定義していたデフォルトエラーメッセージは不要になります。
 
@@ -651,7 +656,7 @@ ValidationMessages.propertiesから共通ライブラリが提供するBean Vali
 
 「Inner Element」のスタイルクラスを指定するための「Inner Element Class」は、 \ `Note：「Inner Element Class」の設定値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-paginationlink-innerelementclass>`_\のように、現在のページ位置によって3つの値（ `disabled` 、 `active` 、指定なし）のいずれかになります。
 
-TERASOLUNA Server Framework for Java 5.5.1までは、「 `disabled` 」及び「 `active` 」については `<t:pagination>` タグのパラメータに値を指定することで任意の値に変更することが可能でしたが、「指定なし」については変更することが出来なかったため、スタイルクラスの指定は出来ませんでした。
+5.5.1までは、「 `disabled` 」及び「 `active` 」については `<t:pagination>` タグのパラメータに値を指定することで任意の値に変更することが可能でしたが、「指定なし」については変更することが出来なかったため、スタイルクラスの指定は出来ませんでした。
 
 「指定なし」の「Inner Element Class」にスタイルクラスを指定するため、5.6.0より  `innerElementClass` パラメータを追加しました。
 
@@ -718,7 +723,7 @@ JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりh
 JUnit4以外はサポートしていないため、コード例は省略します。
 
 
-[Step 8] log4jdbc-remixのサポートを終了したことに伴う修正
+[Step 8] log4jdbc-remixのサポートを終了することに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0よりlog4jdbc-remixのサポートを終了し、ブランクプロジェクトから設定を削除し、開発ガイドラインから解説を削除いたしました。
@@ -771,7 +776,7 @@ log4jdbc-remixはJDBC 4.2に準拠しておらず、また既にメンテナン�
 
 2. `[projectName]-env.xml` からlog4jdbcの設定を削除し、Bean IDを変更してください。
 
-    .. code-block:: xml
+    .. code-block:: text
 
         <!-- ### 削除箇所 開始 ### -->
         <bean id="realDataSource"
@@ -857,10 +862,10 @@ log4jdbc-remixはJDBC 4.2に準拠しておらず、また既にメンテナン�
         <!-- ### 追加箇所 終了 ### -->
 
 
-[Step 9] Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 9] Spring Frameworkが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Framework 5.1.6より、Springが提供するBean定義のXMLスキーマ定義ファイルがセキュアなHTTPSサーバで管理されるようになりました。
+Spring Framework 5.1.6より、Spring Frameworkが提供するBean定義のXMLスキーマ定義ファイルがセキュアなHTTPSサーバで管理されるようになりました。
 これに伴い、ブランクプロジェクトのBean定義ファイルで参照するURLを `https://～` に変更しました。
 
 なお、XMLスキーマ定義ファイルは通常Webで公開されているファイルを参照しますが、
@@ -968,10 +973,10 @@ Mavenセントラルリポジトリで公開されているOracle JDBC Driverの
 ブランクプロジェクトおよび本Migration Guideでは開発期間の都合上１世代前のグループIDを使用しますが、最新に合わせることを推奨します。
 
 
-[Step 11] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加したことに伴う対応
+[Step 11] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、TERASOLUNA Server Framework for Java 5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
+開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
 
 5.6.0よりBean定義しやすいように、ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)に `util` ネームスペースをあらかじめ宣言しておくよう修正しました。
 
@@ -1052,7 +1057,7 @@ Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサ�
 
 Spring Data 2.2より、ページネーションに関わるクラスから非推奨APIが削除されました。
 
-なお、TERASOLUNA Server Framework for Javaのガイドラインでは利用していませんが、ページネーションに関わるクラス以外からも、従来非推奨であったクラスやAPIが削除されています。
+なお、TERASOLUNA Server Framework for Javaの開発ガイドラインでは利用していませんが、ページネーションに関わるクラス以外からも、従来非推奨であったクラスやAPIが削除されています。
 
 詳細は、\ `DATACMNS-1496 <https://jira.spring.io/browse/DATACMNS-1496>`_\及びspring-data-commonsプロジェクトの\ `commit <https://github.com/spring-projects/spring-data-commons/commit/0bf160eb971819ea64bed92c5bc1fa323fd5f2b7>`_\を参照してください。
 
@@ -1060,12 +1065,12 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 
 以下の例のように、削除されたAPIを利用している場合は対応が必要です。
 
-* 5.5.1の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\に従い、 `fallbackPageable` や `fallbackSort` プロパティでパラメータの初期値を指定している場合
+* 5.5.1の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`__\に従い、 `fallbackPageable` や `fallbackSort` プロパティでパラメータの初期値を指定している場合
 * 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合
 
 **[修正方法]**
 
-5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`_\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドによりBeanを生成するように変更します。
+5.6.0の開発ガイドライン \ `4.4.3.1. PageableHandlerMethodArgumentResolver のプロパティ値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pageablehandlermethodargumentresolver>`__\を参考に、factory-methodを利用してstaticな `PageRequest#of` や `Sort#by` メソッドによりBeanを生成するように変更します。
 
 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
 
