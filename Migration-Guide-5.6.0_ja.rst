@@ -18,8 +18,6 @@
 * Spring Securityを5.2.1へ更新
 * MyBatisを3.5.3へ更新
 * Hibernate ORMを5.4.10へ更新
-* Hibernate Validatorを6.0.18へ更新
-* Dozerを6.5.0へ更新
 * 共通ライブラリの仕様を一部変更
 * ブランクプロジェクトの変更
 
@@ -29,8 +27,6 @@
 .. migration_overview_5.6.0_spring_security:
 .. migration_overview_5.6.0_mybatis:
 .. migration_overview_5.6.0_hibernate:
-.. migration_overview_5.6.0_hibernate_validator:
-.. migration_overview_5.6.0_dozer:
 .. migration_overview_5.6.0_gfw_function:
 .. migration_overview_5.6.0_blank:
 
@@ -68,20 +64,6 @@ MyBatisを3.5.3へ更新
 Hibernate ORMを5.4.10へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.6.0から、Hibernate ORM 5.4.10へ更新しました。
-
-
-.. _migration_overview_5.6.0_hibernate_validator:
-
-Hibernate Validatorを6.0.18へ更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Hibernate Validator 6.0.18へ更新しました。
-
-
-.. _migration_overview_5.6.0_dozer:
-
-Dozerを6.5.0へ更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Dozer 6.5.0へ更新しました。
 
 
 .. _migration_overview_5.6.0_gfw_function:
