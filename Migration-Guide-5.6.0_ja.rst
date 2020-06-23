@@ -72,17 +72,19 @@ Hibernate ORMを5.4.10へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.6.0から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
-* [\ `#947 <https://github.com/terasolunaorg/terasoluna-gfw/issues/947>`_\] Remove log4jdbc-remix
-* [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
 * [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
-* [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
-* [\ `#933 <https://github.com/terasolunaorg/terasoluna-gfw/issues/933>`_\] Updating self defined libraries
 * [\ `#928 <https://github.com/terasolunaorg/terasoluna-gfw/issues/928>`_\] Enable to set default class attribute to page item (inner element).
+* [\ `#933 <https://github.com/terasolunaorg/terasoluna-gfw/issues/933>`_\] Updating self defined libraries
+* [\ `#947 <https://github.com/terasolunaorg/terasoluna-gfw/issues/947>`_\] Remove log4jdbc-remix
 * [\ `#950 <https://github.com/terasolunaorg/terasoluna-gfw/issues/950>`_\] Upgrade to hamcrest 2.x
+* [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
 * [\ `#975 <https://github.com/terasolunaorg/terasoluna-gfw/issues/975>`_\] use the jakarta.mail library.
-* [\ `#979 <https://github.com/terasolunaorg/terasoluna-gfw/issues/979>`_\] No need to exclude xml-apis from hibernate-core.
 * [\ `#980 <https://github.com/terasolunaorg/terasoluna-gfw/issues/980>`_\] hibernate-core duplicate references to activation-api.
 
+5.5.1から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
+
+* [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
+* [\ `#979 <https://github.com/terasolunaorg/terasoluna-gfw/issues/979>`_\] No need to exclude xml-apis from hibernate-core.
 
 .. _migration_overview_5.6.0_blank:
 
@@ -90,22 +92,22 @@ Hibernate ORMを5.4.10へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.6.0から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
-* [\ `single#417 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/417>`_\ ]
-  [\ `multi#469 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/469>`_\ ] Reflect: Remove log4jdbc-remix
 * [\ `single#402 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/402>`_\ ]
   [\ `multi#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/454>`_\ ] Schema location for Spring can be replaced from `http` to `https`.
 * [\ `single#411 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/411>`_\ ]
   [\ `multi#466 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/466>`_\ ] Provide default validation message in ContributorValidationMessages.properties
+* [\ `single#414 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/414>`_\ ]
+  [\ `multi#478 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/478>`_\ ] Provide trace logs about mapped handler method
+* [\ `single#417 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/417>`_\ ]
+  [\ `multi#469 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/469>`_\ ] Reflect: Remove log4jdbc-remix
+* [\ `single#418 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/418>`_\ ]
+  [\ `multi#470 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/470>`_\ ] JDBC Driver version up
 * [\ `single#420 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/420>`_\ ]
   [\ `multi#472 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/472>`_\ ] [Spring Security 5.2] Add Argon2PasswordEncoder
 * [\ `single#424 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/424>`_\ ]
   [\ `multi#476 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/476>`_\ ] Prepare xml namespace "util" for using SimpleMapCodeList
 * [\ `single#429 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/429>`_\ ]
   [\ `multi#480 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/480>`_\ ] Upgrade to hamcrest 2.x
-* [\ `single#414 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/414>`_\ ]
-  [\ `multi#478 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/478>`_\ ] Provide trace logs about mapped handler method
-* [\ `single#418 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/418>`_\ ]
-  [\ `multi#470 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/470>`_\ ] JDBC Driver version up
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
