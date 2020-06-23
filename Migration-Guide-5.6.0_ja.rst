@@ -13,7 +13,7 @@
 5.6.0での主な変更点は以下の通りです。
 
 
-* spring-boot-dependenciesを2.2.4へ更新
+* Spring Boot Dependenciesを2.2.4へ更新
 * Spring Frameworkを5.2.4へ更新
 * Spring Securityを5.2.1へ更新
 * MyBatisを3.5.3へ更新
@@ -38,9 +38,9 @@
 
 .. _migration_overview_5.6.0_spring_boot:
 
-spring-boot-dependenciesを2.2.4へ更新
+Spring Boot Dependenciesを2.2.4へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、spring-boot-dependencies 2.2.4.RELEASEへ更新しました。
+5.6.0から、Spring Boot Dependencies 2.2.4.RELEASEへ更新しました。
 
 .. _migration_overview_5.6.0_spring_fw:
 
