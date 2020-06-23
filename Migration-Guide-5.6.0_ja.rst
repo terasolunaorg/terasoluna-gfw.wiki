@@ -91,6 +91,8 @@ Hibernate ORMを5.4.10へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 5.6.0から、ブランクプロジェクトの一部設定ファイルを変更しました。
 
+* [\ `single#357 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/357>`_\ ]
+  [\ `multi#457 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/457>`_\ ] Remove A Definition referring to Sonatype Nexus Snapshots
 * [\ `single#402 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/402>`_\ ]
   [\ `multi#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/454>`_\ ] Schema location for Spring can be replaced from `http` to `https`.
 * [\ `single#411 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/411>`_\ ]
@@ -107,6 +109,7 @@ Hibernate ORMを5.4.10へ更新
   [\ `multi#476 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/476>`_\ ] Prepare xml namespace "util" for using SimpleMapCodeList
 * [\ `single#429 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/429>`_\ ]
   [\ `multi#480 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/480>`_\ ] Upgrade to hamcrest 2.x
+
 
 5.5.1から5.6.0への移行手順
 --------------------------------------------------------------------------------
@@ -215,6 +218,11 @@ Hibernate ORMを5.4.10へ更新
       - **Optional**
       - **Optional**
       - **Optional**
+    * - 12.
+      - Sonartype Nexusスナップショットリポジトリの参照をやめたことに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Spring Boot]**
@@ -229,12 +237,12 @@ Hibernate ORMを5.4.10へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 12.
+    * - 13.
       - JavaMailからJakarta Mailにバージョンアップされたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 13.
+    * - 14.
       - Hamcrestバージョンアップに伴う対応
       - **Optional**
       - **Optional**
@@ -253,12 +261,12 @@ Hibernate ORMを5.4.10へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 14.
+    * - 15.
       - Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 15.
+    * - 16.
       - AsyncRestTemplateにスレッドプールを設定する方法の修正
       - **Required by case**
       - **Required by case**
@@ -277,22 +285,22 @@ Hibernate ORMを5.4.10へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 16.
+    * - 17.
       - セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 17.
+    * - 18.
       - イベントリスナクラスを格納するパッケージの明示に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 18.
+    * - 19.
       - @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 19.
+    * - 20.
       - Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
       - **Optional**
       - **Optional**
@@ -311,7 +319,7 @@ Hibernate ORMを5.4.10へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 20.
+    * - 21.
       - JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
       - **Optional**
       - **Optional**
@@ -330,7 +338,7 @@ Hibernate ORMを5.4.10へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 21.
+    * - 22.
       - JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う修正
       - **Optional**
       - **Optional**
@@ -947,7 +955,46 @@ Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.co
 なお、多くのリクエストマッピングを設定している場合は出力されるログも多くなりますので、本番環境向けにはログレベルをDEBUG以上に変更することを推奨します。
 
 
-[Step 12] JavaMailからJakarta Mailにアップグレードされたことに伴う修正
+[Step 12] Sonartype Nexusスナップショットリポジトリの参照をやめたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sonartype Nexusスナップショットリポジトリは、Mavenセントラルリポジトリで管理されるライブラリのスナップショット（開発中）のバージョンを管理するリポジトリです。
+
+ブランクプロジェクトにおいては、MavenSingle Projectでは5.4.1まで、MavenMultiple Projectsでは5.5.1まではスナップショットリポジトリを参照できるよう定義していましたが、
+開発中のライブラリを利用してしまうことによるトラブルを防止するため、参照の定義を削除いたしました。
+
+開発プロジェクトで必要と判断する場合のみ、スナップショットリポジトリへの参照を定義し直してください。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意ですが、前述のトラブル防止のために実施することを推奨します。
+
+**[修正方法]**
+
+利用しているブランクプロジェクトごとに、以下のpom.xmlから以下の定義を削除します。
+
+* (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``) ※5.5.1
+* (``$YOUR_SINGLE_PROJECT/pom.xml``) ※5.4.1
+
+.. code-block:: xml
+
+    <!-- omitted -->
+    <repositories>
+        <repository>
+            <id>sonatype-nexus-snapshots</id>
+            <name>Sonatype Nexus Snapshots</name>
+            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+
+[Step 13] JavaMailからJakarta Mailにアップグレードされたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサポートされます。
@@ -987,7 +1034,7 @@ Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサ�
 詳細は開発ガイドラインの\ `8.1.4.5. GreenMailを利用したテスト <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/MessagingDetail/Email.html#greenmail>`_\ を参照してください。
 
 
-[Step 13] Hamcrestバージョンアップに伴う対応
+[Step 14] Hamcrestバージョンアップに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Bootのバージョンアップに伴い、利用するHamcrestが1.3から2.1にバージョンアップしました。
@@ -1035,7 +1082,7 @@ JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりh
 JUnit4以外はサポートしていないため、コード例は省略します。
 
 
-[Step 14] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
+[Step 15] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Data 2.2より、ページネーションに関わるクラスから非推奨APIが削除されました。
@@ -1058,7 +1105,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
 
 
-[Step 15] AsyncRestTemplateにスレッドプールを設定する方法の修正
+[Step 16] AsyncRestTemplateにスレッドプールを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
@@ -1080,7 +1127,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 5.6.0の開発ガイドライン \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」を参考に適切なプロパティを設定してください。
 
 
-[Step 16] セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
+[Step 17] セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Security 5.2.1より、ControllerやViewで書き込まれたヘッダが、Spring Securityによって上書き（追加）されないよう変更されました。なお、Cache-Controlヘッダは従来から上書き（追加）されないよう実装されており、今回の変更はCache-Controlヘッダ以外に影響します。
@@ -1101,7 +1148,7 @@ Spring Securityがサポートするセキュリティヘッダ（Cache-Control�
 ControllerやView等で独自に同じヘッダを書き込んでいるコードを削除してください。
 
 
-[Step 17] イベントリスナクラスを格納するパッケージの明示に伴う修正
+[Step 18] イベントリスナクラスを格納するパッケージの明示に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、イベントリスナクラスを格納するパッケージを明示するように変更を行いました。
@@ -1117,7 +1164,7 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
 
 
-[Step 18] @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
+[Step 19] @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法が改善されました。
@@ -1195,7 +1242,7 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
 
 
-[Step 19] Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
+[Step 20] Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 \ `CVE-2020-5408 <https://tanzu.vmware.com/security/cve-2020-5408>`_\ によりSpring Securityの `org.springframework.security.crypto.encrypt.Encryptors#queryableText` メソッドが非推奨となるため、
@@ -1229,7 +1276,7 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
     特に暗号化したテキストを外部と共有する場合は、必ず `Encryptors#text` メソッドを利用した暗号化に変更することを推奨いたします。
 
 
-[Step 20] JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
+[Step 21] JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Dozer 6.4.1 で発生していたJSR-310の日付・時刻オブジェクトから文字列への変換において\ `JSR-310で使用できるはずの日時パターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_\が、Dozer 6.5.0で解消されました。
@@ -1260,7 +1307,7 @@ Dozer 6.4.1 で発生していたJSR-310の日付・時刻オブジェクトか�
 Dozer標準のマッピングで意図した通りのマッピングができることを、テスト等実施してご確認ください。
 
 
-[Step 21] JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う修正
+[Step 22] JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.5.1までの開発ガイドラインにおける\ `8.1.4.2. JavaMailでマルチバイト文字を使用する際の注意点 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/MessagingDetail/Email.html#email-note-of-when-sending>`_\ で解説していた不具合が解消されていたことを確認しました。
@@ -1277,4 +1324,5 @@ Dozer標準のマッピングで意図した通りのマッピングができる
 **[修正方法]**
 
 メール本文の終端に半角文字や改行コード（CRLF）を追加しているロジックを削除します。
+
 
