@@ -176,11 +176,6 @@ Hibernate ORMを5.4.10へ更新
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 7.
-      - Hamcrestバージョンアップに伴う対応
-      - **Optional**
-      - **Optional**
-      - **Optional**
 
 
 **[Blank project]**
@@ -195,27 +190,27 @@ Hibernate ORMを5.4.10へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 8.
+    * - 7.
       - log4jdbc-remixのサポートを終了することに伴う修正
       - **Required**
       - **Required**
       - **Required**
-    * - 9.
+    * - 8.
       - Spring Frameworkが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
       - **Required**
       - **Required**
       - **Required**
-    * - 10.
+    * - 9.
       - Oracle JDBC DriverがMavenセントラルリポジトリで公開されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
-    * - 11.
+    * - 10.
       - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
       - **Optional**
       - **Optional**
       - **Optional**
-    * - 12.
+    * - 11.
       - リクエストマッピング情報のログレベル変更に伴う対応
       - **Optional**
       - **Optional**
@@ -234,11 +229,16 @@ Hibernate ORMを5.4.10へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
-    * - 13.
+    * - 12.
       - JavaMailからJakarta Mailにバージョンアップされたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
+    * - 13.
+      - Hamcrestバージョンアップに伴う対応
+      - **Optional**
+      - **Optional**
+      - **Optional**
 
 
 **[Spring Framework]**
@@ -259,11 +259,6 @@ Hibernate ORMを5.4.10へ更新
       - **Required by case**
       - **Required by case**
     * - 15.
-      - セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
-      - **Required by case**
-      - **Required by case**
-      - **Required by case**
-    * - 16.
       - AsyncRestTemplateにスレッドプールを設定する方法の修正
       - **Required by case**
       - **Required by case**
@@ -282,6 +277,11 @@ Hibernate ORMを5.4.10へ更新
       - MavenMultiple Projects
       - MavenSingle Project
       - EclipseWTP Project
+    * - 16.
+      - セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
+      - **Required by case**
+      - **Required by case**
+      - **Required by case**
     * - 17.
       - イベントリスナクラスを格納するパッケージの明示に伴う修正
       - **Optional**
@@ -658,55 +658,7 @@ ValidationMessages.propertiesから共通ライブラリが提供するBean Vali
 5.6.0の開発ガイドライン \ `4.4.1.3.2.3. JSPタブライブラリのパラメータについて <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#jsp>`_\を参考に修正してください。
 
 
-[Step 7] Hamcrestバージョンアップに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Spring Bootのバージョンアップに伴い、利用するHamcrestが1.3から2.1にバージョンアップしました。
-
-Hamcrest 2.xでは、\ `従来のブランクプロジェクトや開発ガイドラインで利用していたhamcrest-core及びhamcrest-libraryにあたるモジュールがhamcrestに統合 <http://hamcrest.org/JavaHamcrest/distributables.html#previous-versions-of-hamcrest>`_\されました。
-
-後方互換性のためhamcrest-core及びhamcrest-libraryも引き続き利用することが出来ますが、これらのライブラリにはクラスは含まれておらず、実態としてはすべてhamcrestを参照する形となっております。
-
-**[手順が必要なケース]**
-
-この手順の適用は任意です。以下のケースに当てはまる場合は、修正をご検討ください。
-
-* pomファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している。
-
-**[修正方法]**
-
-フレームワークスタックに従いテスティングフレームワークとしてJUnit4を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除します。
-JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりhamcrestが解決されます。
-
-* pom.xml
-
-.. code-block:: xml
-
-    <dependencies>
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-        </dependency>
-        <!-- ### 削除箇所開始 ### -->
-        <dependency>
-            <groupId>org.hamcrest</groupId>
-            <artifactId>hamcrest-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.hamcrest</groupId>
-            <artifactId>hamcrest-library</artifactId>
-        </dependency>
-        <!-- ### 削除箇所終了 ### -->
-
-        <!- omitted -->
-
-    </dependencies>
-
-独自にテスティングフレームワークとしてJUnit4以外を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除してhamcrestに置き換えます。
-JUnit4以外はサポートしていないため、コード例は省略します。
-
-
-[Step 8] log4jdbc-remixのサポートを終了することに伴う修正
+[Step 7] log4jdbc-remixのサポートを終了することに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0よりlog4jdbc-remixのサポートを終了し、ブランクプロジェクトから設定を削除し、開発ガイドラインから解説を削除いたしました。
@@ -845,7 +797,7 @@ log4jdbc-remixはJDBC 4.2に準拠しておらず、また既にメンテナン�
         <!-- ### 追加箇所 終了 ### -->
 
 
-[Step 9] Spring Frameworkが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
+[Step 8] Spring Frameworkが提供するBean定義のXMLスキーマ定義ファイルがセキュアなhttpsアドレスで管理されるようになったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5.1.6より、Spring Frameworkが提供するBean定義のXMLスキーマ定義ファイルがセキュアなHTTPSサーバで管理されるようになりました。
@@ -872,7 +824,7 @@ XMLスキーマをhttpsアドレスで参照します。
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#413 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/413>`_\及び\ `terasolunaorg/terasoluna-gfw-web-multi-blank#468 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/468>`_\を参考にしてください。
 
 
-[Step 10] Oracle JDBC DriverがMavenセントラルリポジトリで公開されたことに伴う対応
+[Step 9] Oracle JDBC DriverがMavenセントラルリポジトリで公開されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 \ `Oracle Developers : Oracle JDBC drivers on Maven Central <https://medium.com/oracledevs/oracle-jdbc-drivers-on-maven-central-64fcf724d8b>`_\でアナウンスされているように、Oracle JDBC DriverがMavenセントラルリポジトリで公開されました。
@@ -956,7 +908,7 @@ Mavenセントラルリポジトリで公開されているOracle JDBC Driverの
 ブランクプロジェクトおよび本Migration Guideでは開発期間の都合上１世代前のグループIDを使用しますが、最新に合わせることを推奨します。
 
 
-[Step 11] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
+[Step 10] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
@@ -974,7 +926,7 @@ bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追�
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#425 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/425>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#477 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/477>`_\を参考にしてください。
 
 
-[Step 12] リクエストマッピング情報のログレベル変更に伴う対応
+[Step 11] リクエストマッピング情報のログレベル変更に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.com/spring-projects/spring-framework/issues/21437>`_\に伴い、アプリケーション起動時にログに出力されるリクエストマッピング情報が改善されました。
@@ -995,7 +947,7 @@ Spring Framework 5.1.0における\ `ログ出力の見直し <https://github.co
 なお、多くのリクエストマッピングを設定している場合は出力されるログも多くなりますので、本番環境向けにはログレベルをDEBUG以上に変更することを推奨します。
 
 
-[Step 13] JavaMailからJakarta Mailにアップグレードされたことに伴う修正
+[Step 12] JavaMailからJakarta Mailにアップグレードされたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサポートされます。
@@ -1035,6 +987,54 @@ Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサ�
 詳細は開発ガイドラインの\ `8.1.4.5. GreenMailを利用したテスト <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/MessagingDetail/Email.html#greenmail>`_\ を参照してください。
 
 
+[Step 13] Hamcrestバージョンアップに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Bootのバージョンアップに伴い、利用するHamcrestが1.3から2.1にバージョンアップしました。
+
+Hamcrest 2.xでは、\ `従来のブランクプロジェクトや開発ガイドラインで利用していたhamcrest-core及びhamcrest-libraryにあたるモジュールがhamcrestに統合 <http://hamcrest.org/JavaHamcrest/distributables.html#previous-versions-of-hamcrest>`_\されました。
+
+後方互換性のためhamcrest-core及びhamcrest-libraryも引き続き利用することが出来ますが、これらのライブラリにはクラスは含まれておらず、実態としてはすべてhamcrestを参照する形となっております。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合は、修正をご検討ください。
+
+* pomファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している。
+
+**[修正方法]**
+
+フレームワークスタックに従いテスティングフレームワークとしてJUnit4を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除します。
+JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりhamcrestが解決されます。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+        </dependency>
+        <!-- ### 削除箇所開始 ### -->
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-library</artifactId>
+        </dependency>
+        <!-- ### 削除箇所終了 ### -->
+
+        <!- omitted -->
+
+    </dependencies>
+
+独自にテスティングフレームワークとしてJUnit4以外を利用している場合、hamcrest-core及びhamcrest-libraryの依存関係を削除してhamcrestに置き換えます。
+JUnit4以外はサポートしていないため、コード例は省略します。
+
+
 [Step 14] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1058,28 +1058,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
 
 
-[Step 15] セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Spring Security 5.2.1より、ControllerやViewで書き込まれたヘッダが、Spring Securityによって上書き（追加）されないよう変更されました。なお、Cache-Controlヘッダは従来から上書き（追加）されないよう実装されており、今回の変更はCache-Controlヘッダ以外に影響します。
-
-従来はController等とSpring Securityで書き込むヘッダが重複している場合、ブラウザによってどちらか、もしくは両方が有効になっていました。
-現バージョンより重複しなくなったため、ブラウザによってはヘッダ重複時から挙動が変わる可能性があります。
-
-[手順が必要なケース]
-
-Spring Securityがサポートするセキュリティヘッダ（Cache-Controlヘッダ以外）で以下の条件をすべて満たす場合、修正が必要です。
-
-* Spring Securityによるヘッダ書き込みを有効にしている
-* ControllerやView等で独自に同じヘッダを書き込んでいる
-* 従来のバージョンでは、ブラウザでの挙動としてSpring Securityで書き込まれたヘッダが有効となっていた
-
-[修正方法]
-
-ControllerやView等で独自に同じヘッダを書き込んでいるコードを削除してください。
-
-
-[Step 16] AsyncRestTemplateにスレッドプールを設定する方法の修正
+[Step 15] AsyncRestTemplateにスレッドプールを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
@@ -1099,6 +1078,27 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 **[修正方法]**
 
 5.6.0の開発ガイドライン \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」を参考に適切なプロパティを設定してください。
+
+
+[Step 16] セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Security 5.2.1より、ControllerやViewで書き込まれたヘッダが、Spring Securityによって上書き（追加）されないよう変更されました。なお、Cache-Controlヘッダは従来から上書き（追加）されないよう実装されており、今回の変更はCache-Controlヘッダ以外に影響します。
+
+従来はController等とSpring Securityで書き込むヘッダが重複している場合、ブラウザによってどちらか、もしくは両方が有効になっていました。
+現バージョンより重複しなくなったため、ブラウザによってはヘッダ重複時から挙動が変わる可能性があります。
+
+[手順が必要なケース]
+
+Spring Securityがサポートするセキュリティヘッダ（Cache-Controlヘッダ以外）で以下の条件をすべて満たす場合、修正が必要です。
+
+* Spring Securityによるヘッダ書き込みを有効にしている
+* ControllerやView等で独自に同じヘッダを書き込んでいる
+* 従来のバージョンでは、ブラウザでの挙動としてSpring Securityで書き込まれたヘッダが有効となっていた
+
+[修正方法]
+
+ControllerやView等で独自に同じヘッダを書き込んでいるコードを削除してください。
 
 
 [Step 17] イベントリスナクラスを格納するパッケージの明示に伴う修正
