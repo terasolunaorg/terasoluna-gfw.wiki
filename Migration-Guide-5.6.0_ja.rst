@@ -510,7 +510,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 **[修正方法]**
 
-pom.xmlの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関係管理の定義を削除してください。
+pomファイルの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関係管理の定義を削除してください。
 ライブラリのバージョンを\ ``<properties>``\ で管理している場合、同様に削除してください。
 
 * pom.xml
@@ -851,7 +851,7 @@ Mavenセントラルリポジトリでの公開に伴い、MavenのグループI
 
 **[修正方法]**
 
-アプリケーションのルートpom.xmlの `<dependencyManagement>` 配下を以下のように変更する。
+アプリケーションのルートpomファイルの `<dependencyManagement>` 配下を以下のように変更する。
 
 * pom.xml
 
@@ -872,7 +872,7 @@ Mavenセントラルリポジトリでの公開に伴い、MavenのグループI
         </dependencies>
     </dependencyManagement>
 
-アプリケーションの各モジュールpom.xmlの `<dependencies>` 配下を以下のように変更する。
+アプリケーションの各モジュールpomファイルの `<dependencies>` 配下を以下のように変更する。
 
 * pom.xml
 
@@ -891,7 +891,7 @@ Mavenセントラルリポジトリでの公開に伴い、MavenのグループI
     </dependencies>
 
 なお、これまでOracle JDBC Driverを開発プロジェクトのNexusにデプロイしていた場合や、
-アプリケーションのpom.xmlにApache Maven Install Pluginの設定を行いローカル環境にインストールしていた場合は、
+アプリケーションのpomファイルにApache Maven Install Pluginの設定を行いローカル環境にインストールしていた場合は、
 任意で削除等を行ってください。
 
 **[補足①] ojdbc8とojdbc10について**
@@ -971,7 +971,7 @@ Sonartype Nexusスナップショットリポジトリは、Mavenセントラル
 
 **[修正方法]**
 
-利用しているブランクプロジェクトごとに、以下のpom.xmlから以下の定義を削除します。
+利用しているブランクプロジェクトごとに、以下のpomファイルから以下の定義を削除します。
 
 * (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``) ※5.5.1
 * (``$YOUR_SINGLE_PROJECT/pom.xml``) ※5.4.1
@@ -1007,7 +1007,7 @@ Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサ�
 
 **[修正方法]**
 
-アプリケーションのpomの\ ``<dependency>``\ のJavaMailへの依存関係を以下のように変更してください。
+アプリケーションのpomファイルの\ ``<dependency>``\ のJavaMailへの依存関係を以下のように変更してください。
 
 * pom.xml
 
