@@ -235,7 +235,7 @@ Hibernate ORMを5.4.10へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 13.
-      - JavaMailからJakarta Mailにアップグレードされたことに伴う修正
+      - JavaMailからJakarta Mailにバージョンアップされたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
