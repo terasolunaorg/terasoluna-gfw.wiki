@@ -167,7 +167,7 @@ Hibernate ORMを5.4.10へ更新
       - **Required by case**
       - **Required by case**
     * - 5.
-      - 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
+      - 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージを共通ライブラリで提供することに伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
