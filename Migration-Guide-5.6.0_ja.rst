@@ -98,7 +98,7 @@ Hibernate ORMを5.4.10へ更新
 * [\ `single#414 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/414>`_\ ]
   [\ `multi#478 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/478>`_\ ] Provide trace logs about mapped handler method
 * [\ `single#417 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/417>`_\ ]
-  [\ `multi#469 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/469>`_\ ] Reflect: Remove log4jdbc-remix
+  [\ `multi#469 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/469>`_\ ] Remove log4jdbc-remix
 * [\ `single#418 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/418>`_\ ]
   [\ `multi#470 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/470>`_\ ] JDBC Driver version up
 * [\ `single#420 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/420>`_\ ]
