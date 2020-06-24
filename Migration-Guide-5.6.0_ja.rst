@@ -994,7 +994,7 @@ Sonartype Nexusスナップショットリポジトリは、Mavenセントラル
     </repositories>
 
 
-[Step 13] JavaMailからJakarta Mailにアップグレードされたことに伴う修正
+[Step 13] JavaMailからJakarta Mailにバージョンアップされたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサポートされます。
