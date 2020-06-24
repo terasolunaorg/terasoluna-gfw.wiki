@@ -152,7 +152,7 @@ Hibernate ORMを5.4.10へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 2.
-      - `f:query()` でクエリ文字列に変換したBoolean型の値が意図しない値にバインディングされるバグの修正
+      - `f:query()` でクエリ文字列に変換したBoolean型の値が意図しない値にバインディングされるバグの改善
       - **Required by case**
       - **Required by case**
       - **Required by case**
