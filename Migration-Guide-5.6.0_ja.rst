@@ -76,7 +76,6 @@ Hibernate ORMを5.4.10へ更新
 * [\ `#928 <https://github.com/terasolunaorg/terasoluna-gfw/issues/928>`_\] Enable to set default class attribute to page item (inner element).
 * [\ `#933 <https://github.com/terasolunaorg/terasoluna-gfw/issues/933>`_\] Updating self defined libraries
 * [\ `#947 <https://github.com/terasolunaorg/terasoluna-gfw/issues/947>`_\] Remove log4jdbc-remix
-* [\ `#950 <https://github.com/terasolunaorg/terasoluna-gfw/issues/950>`_\] Upgrade to hamcrest 2.x
 * [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
 * [\ `#975 <https://github.com/terasolunaorg/terasoluna-gfw/issues/975>`_\] use the jakarta.mail library.
 * [\ `#980 <https://github.com/terasolunaorg/terasoluna-gfw/issues/980>`_\] hibernate-core duplicate references to activation-api.
