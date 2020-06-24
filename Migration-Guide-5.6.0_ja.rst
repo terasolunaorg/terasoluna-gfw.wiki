@@ -74,7 +74,7 @@ Hibernate ORMを5.4.10へ更新
 
 * [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
 * [\ `#928 <https://github.com/terasolunaorg/terasoluna-gfw/issues/928>`_\] Enable to set default class attribute to page item (inner element).
-* [\ `#933 <https://github.com/terasolunaorg/terasoluna-gfw/issues/933>`_\] Version up of mybatis, dozer and other.
+* [\ `#933 <https://github.com/terasolunaorg/terasoluna-gfw/issues/933>`_\] Upgrade of spring-security-oauth2, mybatis3, dozer and other.
 * [\ `#947 <https://github.com/terasolunaorg/terasoluna-gfw/issues/947>`_\] Remove log4jdbc-remix
 * [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
 * [\ `#975 <https://github.com/terasolunaorg/terasoluna-gfw/issues/975>`_\] use the jakarta.mail library.
