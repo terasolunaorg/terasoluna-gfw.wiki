@@ -655,7 +655,7 @@ ValidationMessages.propertiesから共通ライブラリが提供するBean Vali
 
 この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
 
-* 「指定なし」の「Inner Element Class」に値を指定するために独自の実装を行っている。
+* 「指定なし」の「Inner Element Class」に値を指定するために独自の実装を行っている
 
 なお、  `innerElementClass` パラメータを利用しない場合、従来通りスタイルクラスは付与されないため、既存の実装に影響はございません。
 
@@ -715,9 +715,9 @@ log4jdbc-remixはJDBC 4.2に準拠しておらず、また既にメンテナン�
 
 アプリケーションからlog4jdbc-remixの設定を排除するため、以下を実施してください。
 
-1. `log4jdbc.properties` を削除してください。
+1. `log4jdbc.properties` を削除してください
 
-2. `[projectName]-env.xml` からlog4jdbcの設定を削除し、Bean IDを変更してください。
+2. `[projectName]-env.xml` からlog4jdbcの設定を削除し、Bean IDを変更してください
 
     .. code-block:: text
 
@@ -745,7 +745,7 @@ log4jdbc-remixはJDBC 4.2に準拠しておらず、また既にメンテナン�
         </bean>
         <!-- ### 削除箇所 終了 ### -->
 
-3. `logback.xml` からlog4jdbc-remixのログ出力設定を削除してください。
+3. `logback.xml` からlog4jdbc-remixのログ出力設定を削除してください
 
     .. code-block:: xml
 
@@ -1047,7 +1047,7 @@ Hamcrest 2.xでは、\ `従来のブランクプロジェクトや開発ガイ�
 
 この手順の適用は任意です。以下のケースに当てはまる場合は、修正をご検討ください。
 
-* pomファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している。
+* pomファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している
 
 **[修正方法]**
 
@@ -1120,7 +1120,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 
 以下のケースと一致する場合は、次の修正を行ってください。
 
-* 開発ガイドラインを参考にして、\ ``ThreadPoolTaskExecutor``\に\ ``maxPoolSize``\プロパティのみ指定している場合。
+* 開発ガイドラインを参考にして、\ ``ThreadPoolTaskExecutor``\に\ ``maxPoolSize``\プロパティのみ指定している場合
 
 **[修正方法]**
 
