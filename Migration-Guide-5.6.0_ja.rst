@@ -423,7 +423,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 この更新手順は、`mvn archetype <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank>`__
 を使用して作成したプロジェクト向けです。
 
-親プロジェクトのpomファイルの ``version`` を ``5.6.0.RELEASE`` に修正してください。
+親プロジェクトのPOMファイルの ``version`` を ``5.6.0.RELEASE`` に修正してください。
 
 * (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
 
@@ -445,7 +445,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 を使用して作成したプロジェクト、又は `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 からダウンロードしたプロジェクト向けです。
 
-プロジェクトのpomファイルの ``version`` を ``5.6.0.RELEASE`` にしてください。
+プロジェクトのPOMファイルの ``version`` を ``5.6.0.RELEASE`` にしてください。
 
 *  (``$YOUR_SINGLE_PROJECT/pom.xml``)
 
@@ -510,7 +510,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 **[修正方法]**
 
-pomファイルの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関係管理の定義を削除してください。
+POMファイルの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の依存関係管理の定義を削除してください。
 ライブラリのバージョンを\ ``<properties>``\ で管理している場合、同様に削除してください。
 
 * pom.xml
@@ -851,7 +851,7 @@ Mavenセントラルリポジトリでの公開に伴い、MavenのグループI
 
 **[修正方法]**
 
-アプリケーションのルートpomファイルの `<dependencyManagement>` 配下を以下のように変更する。
+アプリケーションのルートPOMファイルの `<dependencyManagement>` 配下を以下のように変更する。
 
 * pom.xml
 
@@ -872,7 +872,7 @@ Mavenセントラルリポジトリでの公開に伴い、MavenのグループI
         </dependencies>
     </dependencyManagement>
 
-アプリケーションの各モジュールpomファイルの `<dependencies>` 配下を以下のように変更する。
+アプリケーションの各モジュールPOMファイルの `<dependencies>` 配下を以下のように変更する。
 
 * pom.xml
 
@@ -891,7 +891,7 @@ Mavenセントラルリポジトリでの公開に伴い、MavenのグループI
     </dependencies>
 
 なお、これまでOracle JDBC Driverを開発プロジェクトのNexusにデプロイしていた場合や、
-アプリケーションのpomファイルにApache Maven Install Pluginの設定を行いローカル環境にインストールしていた場合は、
+アプリケーションのPOMファイルにApache Maven Install Pluginの設定を行いローカル環境にインストールしていた場合は、
 任意で削除等を行ってください。
 
 **[補足①] ojdbc8とojdbc10について**
@@ -971,7 +971,7 @@ Sonartype Nexusスナップショットリポジトリは、Mavenセントラル
 
 **[修正方法]**
 
-利用しているブランクプロジェクトごとに、以下のpomファイルから以下の定義を削除します。
+利用しているブランクプロジェクトごとに、以下のPOMファイルから以下の定義を削除します。
 
 * (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``) ※5.5.1
 * (``$YOUR_SINGLE_PROJECT/pom.xml``) ※5.4.1
@@ -1007,7 +1007,7 @@ Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサ�
 
 **[修正方法]**
 
-アプリケーションのpomファイルの\ ``<dependency>``\ のJavaMailへの依存関係を以下のように変更してください。
+アプリケーションのPOMファイルの\ ``<dependency>``\ のJavaMailへの依存関係を以下のように変更してください。
 
 * pom.xml
 
@@ -1047,7 +1047,7 @@ Hamcrest 2.xでは、\ `従来のブランクプロジェクトや開発ガイ�
 
 この手順の適用は任意です。以下のケースに当てはまる場合は、修正をご検討ください。
 
-* pomファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している
+* POMファイルの依存関係にhamcrest-xxx（hamcrest-core、hamcrest-libraryなど）を定義している
 
 **[修正方法]**
 
