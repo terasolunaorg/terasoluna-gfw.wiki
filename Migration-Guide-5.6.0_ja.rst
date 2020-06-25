@@ -2271,12 +2271,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - Byte Buddy
-      - byte-buddy-1.9.7-sources.jar
-      - byte-buddy-1.10.6-sources.jar
-      - \
-      - \
-      - \*
     * - Javax
       - javax.activation-api-1.2.0-sources.jar
       - \-
@@ -2360,7 +2354,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - byte-buddy-1.10.6-sources.jar
       - \*
       - \*
-      - \
+      - \*
     * - 
       - byte-buddy-agent-1.9.7-sources.jar
       - byte-buddy-agent-1.10.6-sources.jar
@@ -2819,12 +2813,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - Byte Buddy
-      - byte-buddy-1.9.7
-      - byte-buddy-1.10.6
-      - \
-      - \
-      - \*
     * - Spring TestContext Framework
       - spring-test-5.1.4.RELEASE
       - spring-test-5.2.3.RELEASE
@@ -2848,7 +2836,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - byte-buddy-1.10.6
       - \*
       - \*
-      - \
+      - \*
     * - 
       - byte-buddy-agent-1.9.7
       - byte-buddy-agent-1.10.6
