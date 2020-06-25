@@ -160,7 +160,7 @@ Hibernate ORMを5.4.10へ更新
       - **Required by case**
       - **Required by case**
     * - 3.
-      - BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
+      - BouncyCastleへの依存関係を共通ライブラリで管理することに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -194,7 +194,7 @@ Hibernate ORMを5.4.10へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 7.
-      - log4jdbc-remixのサポートを終了することに伴う修正
+      - log4jdbc-remixのサポートを終了することに伴う対応
       - **Required**
       - **Required**
       - **Required**
@@ -262,7 +262,7 @@ Hibernate ORMを5.4.10へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 15.
-      - Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
+      - Spring Data 2.2 で非推奨APIが削除されたことに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -291,12 +291,12 @@ Hibernate ORMを5.4.10へ更新
       - **Required by case**
       - **Required by case**
     * - 18.
-      - イベントリスナクラスを格納するパッケージの明示に伴う修正
+      - イベントリスナクラスを格納するパッケージの明示に伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
     * - 19.
-      - @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
+      - @EventListenerが処理する認証イベントの指定方法の変更に伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -320,7 +320,7 @@ Hibernate ORMを5.4.10へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 21.
-      - JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
+      - JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -339,7 +339,7 @@ Hibernate ORMを5.4.10へ更新
       - MavenSingle Project
       - EclipseWTP Project
     * - 22.
-      - JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う修正
+      - JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -495,7 +495,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 * Boolean型のプロパティが `null` を持つ可能性がある
 
 
-[Step 3] BouncyCastleへの依存関係を共通ライブラリで管理することに伴う修正
+[Step 3] BouncyCastleへの依存関係を共通ライブラリで管理することに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0より、共通ライブラリで\ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を管理するよう変更しました。
@@ -666,7 +666,7 @@ ValidationMessages.propertiesから共通ライブラリが提供するBean Vali
 5.6.0の開発ガイドライン \ `4.4.1.3.2.3. JSPタブライブラリのパラメータについて <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#jsp>`_\を参考に修正してください。
 
 
-[Step 7] log4jdbc-remixのサポートを終了することに伴う修正
+[Step 7] log4jdbc-remixのサポートを終了することに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0よりlog4jdbc-remixのサポートを終了し、ブランクプロジェクトから設定を削除し、開発ガイドラインから解説を削除いたしました。
@@ -1082,7 +1082,7 @@ JUnit4はhamcrest-coreに依存しており、前述の後方互換性によりh
 JUnit4以外はサポートしていないため、コード例は省略します。
 
 
-[Step 15] Spring Data 2.2 で非推奨APIが削除されたことに伴う修正
+[Step 15] Spring Data 2.2 で非推奨APIが削除されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring Data 2.2より、ページネーションに関わるクラスから非推奨APIが削除されました。
@@ -1148,7 +1148,7 @@ Spring Securityがサポートするセキュリティヘッダ（Cache-Control�
 ControllerやView等で独自に同じヘッダを書き込んでいるコードを削除してください。
 
 
-[Step 18] イベントリスナクラスを格納するパッケージの明示に伴う修正
+[Step 18] イベントリスナクラスを格納するパッケージの明示に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、イベントリスナクラスを格納するパッケージを明示するように変更を行いました。
@@ -1164,7 +1164,7 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
 
 
-[Step 19] @EventListenerが処理する認証イベントの指定方法の変更に伴う修正
+[Step 19] @EventListenerが処理する認証イベントの指定方法の変更に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法が改善されました。
@@ -1276,7 +1276,7 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
     特に暗号化したテキストを外部と共有する場合は、必ず `Encryptors#text` メソッドを利用した暗号化に変更することを推奨いたします。
 
 
-[Step 21] JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う修正
+[Step 21] JSR-310 Date and Time APIで使用できるはずの日時パターン文字が使用できない不具合が解消したことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Dozer 6.4.1 で発生していたJSR-310の日付・時刻オブジェクトから文字列への変換において\ `JSR-310で使用できるはずの日時パターン文字が使用できない不具合 <https://github.com/DozerMapper/dozer/issues/747>`_\が、Dozer 6.5.0で解消されました。
@@ -1307,7 +1307,7 @@ Dozer 6.4.1 で発生していたJSR-310の日付・時刻オブジェクトか�
 Dozer標準のマッピングで意図した通りのマッピングができることを、テスト等実施してご確認ください。
 
 
-[Step 22] JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う修正
+[Step 22] JavaMailでマルチバイト文字を使用する際の不具合が解消されたことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.5.1までの開発ガイドラインにおける\ `8.1.4.2. JavaMailでマルチバイト文字を使用する際の注意点 <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/MessagingDetail/Email.html#email-note-of-when-sending>`_\ で解説していた不具合が解消されていたことを確認しました。
