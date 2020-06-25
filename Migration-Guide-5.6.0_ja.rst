@@ -608,10 +608,10 @@ pomファイルの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の�
     | または、\ `10.2.2.1.1.1. Spring Test標準機能のみを利用したテスト <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/UnitTest/ImplementsOfUnitTest/ImplementsOfTestByLayer.html#spring-test>`_\ への変更をご検討ください。
 
 
-[Step 5] 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージが共通ライブラリで提供されるようになったことに伴う対応
+[Step 5] 共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージを共通ライブラリで提供するようになったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.6.0より、共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージは共通ライブラリで提供されるようになりました。
+5.6.0より、共通ライブラリが提供するBean Validation制約アノテーションのデフォルトエラーメッセージは共通ライブラリで提供するようになりました。
 
 これにより、ブランクプロジェクトのValidationMessages.propertiesで定義していたデフォルトエラーメッセージは不要になります。
 
@@ -1037,7 +1037,7 @@ Spring Boot 2.2.4.RELEASEでは、JavaMailの後継としてJakarta Mailがサ�
 [Step 14] Hamcrestバージョンアップに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Spring Bootのバージョンアップに伴い、利用するHamcrestが1.3から2.1にバージョンアップしました。
+Spring Bootのバージョンアップに伴い、利用するHamcrestが1.3から2.1にバージョンアップされました。
 
 Hamcrest 2.xでは、\ `従来のブランクプロジェクトや開発ガイドラインで利用していたhamcrest-core及びhamcrest-libraryにあたるモジュールがhamcrestに統合 <http://hamcrest.org/JavaHamcrest/distributables.html#previous-versions-of-hamcrest>`_\されました。
 
@@ -1167,7 +1167,7 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 [Step 19] @EventListenerが処理する認証イベントの指定方法の変更に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法が改善されました。
+開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法を改善いたしました。
 
 従来、 `@EventListener` が処理する認証イベントは引数で指定していましたが、 `@ExceptionHandler` が処理する例外クラスの指定方法と合わせ、属性値で指定するように変更を行いました。
 
