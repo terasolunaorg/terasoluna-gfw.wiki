@@ -543,14 +543,14 @@ POMファイルの\ ``<dependencyManagement>``\ から\ ``bcprov-jdk15on``\ の�
 [Step 4] Apache POIバージョンアップに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-| 5.5.1で利用していたApache POIを3.17に \ `CVE-2019-12415 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-12415>`_\ の脆弱性が発見されたため、4.1.1にアップグレードしました。
-| ブランクプロジェクトを利用されている場合は、自動的にアップグレードが適用されます。
+| 5.5.1で利用していたApache POIを3.17に \ `CVE-2019-12415 <https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-12415>`_\ の脆弱性が発見されたため、4.1.1にバージョンアップしました。
+| ブランクプロジェクトを利用されている場合は、自動的にバージョンアップが適用されます。
 
 これにより、主に開発ガイドラインの以下に準じて実装された機能が影響を受けます。
 
 * \ `4.10.2.2. Excelファイルのダウンロード <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#excel>`_\
 
-    Apache POIのアップグレードにより、一部の非推奨APIが削除されています。これにより、今まで正常に動作していたクラスがコンパイルエラーとなる可能性があります。
+    Apache POIのバージョンアップにより、一部の非推奨APIが削除されています。これにより、今まで正常に動作していたクラスがコンパイルエラーとなる可能性があります。
 
 * \ `10.2.2.1.1.2. Spring Test DBUnitを利用したテスト <http://terasolunaorg.github.io/guideline/5.5.1.RELEASE/ja/UnitTest/ImplementsOfUnitTest/ImplementsOfTestByLayer.html#spring-test-dbunit>`_\
 
