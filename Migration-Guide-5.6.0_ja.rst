@@ -1487,6 +1487,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - Spring Data JPA
+      - spring-data-jpa-2.1.4.RELEASE.jar
+      - spring-data-jpa-2.2.4.RELEASE.jar
+      - \
+      - \
+      - \*
     * - Spring Security
       - spring-security-acl-5.1.3.RELEASE.jar
       - spring-security-acl-5.2.1.RELEASE.jar
@@ -2049,6 +2055,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
+    * - Spring Data JPA
+      - spring-data-jpa-2.1.4.RELEASE-sources.jar
+      - spring-data-jpa-2.2.4.RELEASE-sources.jar
+      - \
+      - \
+      - \*
     * - Spring Security
       - spring-security-acl-5.1.3.RELEASE-sources.jar
       - spring-security-acl-5.2.1.RELEASE-sources.jar
@@ -2596,6 +2608,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - spring-data-commons-2.2.4.RELEASE
       - \*
       - \*
+      - \*
+    * - Spring Data JPA
+      - spring-data-jpa-2.1.4.RELEASE
+      - spring-data-jpa-2.2.4.RELEASE
+      - \
+      - \
       - \*
     * - Spring Security
       - spring-security-acl-5.1.3.RELEASE
