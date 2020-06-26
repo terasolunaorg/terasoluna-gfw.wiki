@@ -14,7 +14,7 @@
 
 
 * Spring Boot Dependenciesを2.2.4へ更新
-* Spring Frameworkを5.2.4へ更新
+* Spring Frameworkを5.2.3へ更新
 * Spring Securityを5.2.1へ更新
 * MyBatisを3.5.3へ更新
 * Hibernate ORMを5.4.10へ更新
@@ -40,9 +40,9 @@ Spring Boot Dependenciesを2.2.4へ更新
 
 .. _migration_overview_5.6.0_spring_fw:
 
-Spring Frameworkを5.2.4へ更新
+Spring Frameworkを5.2.3へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Spring Framework 5.2.4.RELEASEへ更新しました。
+5.6.0から、Spring Framework 5.2.3.RELEASEへ更新しました。
 
 
 .. _migration_overview_5.6.0_spring_security:
@@ -365,7 +365,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       -
     * - Spring Framework
       - 5.1.4.RELEASE
-      - **5.2.4.RELEASE**
+      - **5.2.3.RELEASE**
       -
     * - Spring Data
       - 2.1.4.RELEASE
