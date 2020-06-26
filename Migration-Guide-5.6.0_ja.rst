@@ -77,8 +77,6 @@ Hibernate ORMを5.4.10へ更新
 * [\ `#933 <https://github.com/terasolunaorg/terasoluna-gfw/issues/933>`_\] Upgrade of spring-security-oauth2, mybatis3, dozer and other.
 * [\ `#947 <https://github.com/terasolunaorg/terasoluna-gfw/issues/947>`_\] Remove log4jdbc-remix
 * [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
-* [\ `#975 <https://github.com/terasolunaorg/terasoluna-gfw/issues/975>`_\] use the jakarta.mail library.
-* [\ `#980 <https://github.com/terasolunaorg/terasoluna-gfw/issues/980>`_\] hibernate-core duplicate references to activation-api.
 
 5.5.1から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
