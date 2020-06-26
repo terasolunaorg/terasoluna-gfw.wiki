@@ -1054,7 +1054,7 @@ Apache POIを利用し、かつ、3.17で削除されたAPIを利用している
 **[修正方法]**
 
 代替APIを利用するように修正してください。
-修正方法は、Apache POI 3.16-beta2の `Deprecated List (POI API Documentation) <https://jar-download.com/javaDoc/org.apache.poi/poi/3.16-beta2/deprecated-list.html>`_ をご参照ください。
+修正方法は、\ `Apache POI 3.16のJavadoc <https://repo1.maven.org/maven2/org/apache/poi/poi/3.16/poi-3.16-javadoc.jar>`_\をダウンロード・解凍し、「Deprecated API」（deprecated-list.html）をご参照ください。
 
 
 [Step 9] Guavaのバージョンアップに伴う対応
