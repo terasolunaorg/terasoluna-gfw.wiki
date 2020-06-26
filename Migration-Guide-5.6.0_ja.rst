@@ -14,7 +14,7 @@
 
 
 * Spring Boot Dependenciesを2.2.4へ更新
-* Spring Frameworkを5.2.4へ更新
+* Spring Frameworkを5.2.3へ更新
 * Spring Securityを5.2.1へ更新
 * MyBatisを3.5.3へ更新
 * Hibernate ORMを5.4.10へ更新
@@ -40,9 +40,9 @@ Spring Boot Dependenciesを2.2.4へ更新
 
 .. _migration_overview_5.6.0_spring_fw:
 
-Spring Frameworkを5.2.4へ更新
+Spring Frameworkを5.2.3へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Spring Framework 5.2.4.RELEASEへ更新しました。
+5.6.0から、Spring Framework 5.2.3.RELEASEへ更新しました。
 
 
 .. _migration_overview_5.6.0_spring_security:
@@ -73,11 +73,13 @@ Hibernate ORMを5.4.10へ更新
 5.6.0から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
 * [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
+* [\ `#926 <https://github.com/terasolunaorg/terasoluna-gfw/issues/926>`_\] [Spring Data Commons 2.2] Remove deprecations introduced in Lovelace
 * [\ `#928 <https://github.com/terasolunaorg/terasoluna-gfw/issues/928>`_\] Enable to set default class attribute to page item (inner element).
 * [\ `#933 <https://github.com/terasolunaorg/terasoluna-gfw/issues/933>`_\] Upgrade of spring-security-oauth2, mybatis3, dozer and other.
 * [\ `#947 <https://github.com/terasolunaorg/terasoluna-gfw/issues/947>`_\] Remove log4jdbc-remix
 * [\ `#953 <https://github.com/terasolunaorg/terasoluna-gfw/issues/953>`_\] Manage dependency Bouncy Castle Provider.
-* [\ `#975 <https://github.com/terasolunaorg/terasoluna-gfw/issues/975>`_\] use the jakarta.mail library.
+* [\ `#963 <https://github.com/terasolunaorg/terasoluna-gfw/issues/963>`_\] Upgrade to Spring Boot 2.2.4.RELEASE
+* [\ `#965 <https://github.com/terasolunaorg/terasoluna-gfw/issues/965>`_\] Fixed warning about using deprecated methods of JDK11
 * [\ `#980 <https://github.com/terasolunaorg/terasoluna-gfw/issues/980>`_\] hibernate-core duplicate references to activation-api.
 
 5.5.1から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
@@ -365,7 +367,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       -
     * - Spring Framework
       - 5.1.4.RELEASE
-      - **5.2.4.RELEASE**
+      - **5.2.3.RELEASE**
       -
     * - Spring Data
       - 2.1.4.RELEASE
