@@ -36,41 +36,41 @@
 
 Spring Boot Dependenciesを2.2.4へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Spring Boot Dependencies 2.2.4.RELEASEへ更新しました。
+Spring Boot Dependencies 2.2.4.RELEASEへ更新しました。
 
 .. _migration_overview_5.6.0_spring_fw:
 
 Spring Frameworkを5.2.3へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Spring Framework 5.2.3.RELEASEへ更新しました。
+Spring Framework 5.2.3.RELEASEへ更新しました。
 
 
 .. _migration_overview_5.6.0_spring_security:
 
 Spring Securityを5.2.1へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Spring Security 5.2.1.RELEASEへ更新しました。
+Spring Security 5.2.1.RELEASEへ更新しました。
 
 
 .. _migration_overview_5.6.0_mybatis:
 
 MyBatisを3.5.3へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、MyBatis 3.5.3へ更新しました。この更新にあわせて、MyBatis Springを2.0.3へ更新しました。
+MyBatis 3.5.3へ更新しました。この更新にあわせて、MyBatis Springを2.0.3へ更新しました。
 
 
 .. _migration_overview_5.6.0_hibernate:
 
 Hibernate ORMを5.4.10へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、Hibernate ORM 5.4.10へ更新しました。
+Hibernate ORM 5.4.10へ更新しました。
 
 
 .. _migration_overview_5.6.0_gfw_function:
 
 共通ライブラリの仕様を一部変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、共通ライブラリの一部仕様の変更と機能の追加を行いました。
+共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
 * [\ `#920 <https://github.com/terasolunaorg/terasoluna-gfw/issues/920>`_\] Provide default validation message in ContributorValidationMessages.properties
 * [\ `#926 <https://github.com/terasolunaorg/terasoluna-gfw/issues/926>`_\] [Spring Data Commons 2.2] Remove deprecations introduced in Lovelace
@@ -82,7 +82,7 @@ Hibernate ORMを5.4.10へ更新
 * [\ `#965 <https://github.com/terasolunaorg/terasoluna-gfw/issues/965>`_\] Fixed warning about using deprecated methods of JDK11
 * [\ `#980 <https://github.com/terasolunaorg/terasoluna-gfw/issues/980>`_\] hibernate-core duplicate references to activation-api.
 
-5.6.0から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
+バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
 * [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
 * [\ `#979 <https://github.com/terasolunaorg/terasoluna-gfw/issues/979>`_\] No need to exclude xml-apis from hibernate-core.
@@ -91,7 +91,7 @@ Hibernate ORMを5.4.10へ更新
 
 ブランクプロジェクトの変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5.6.0から、ブランクプロジェクトの一部設定ファイルを変更しました。
+ブランクプロジェクトの一部設定ファイルを変更しました。
 
 * [\ `single#357 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/357>`_\ ]
   [\ `multi#457 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/457>`_\ ] Remove A Definition referring to Sonatype Nexus Snapshots
