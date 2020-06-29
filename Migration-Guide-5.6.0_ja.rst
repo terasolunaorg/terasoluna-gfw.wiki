@@ -1808,12 +1808,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - tomcat-embed-el-9.0.10.jar
-      - tomcat-embed-el-9.0.30.jar
-      - \*
-      - \*
-      - \*
-    * - 
       - \-
       - tomcat-jsp-api-9.0.30.jar
       - \*
@@ -1822,6 +1816,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - 
       - \-
       - tomcat-servlet-api-9.0.30.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El
+      - tomcat-embed-el-9.0.10.jar
+      - tomcat-embed-el-9.0.30.jar
       - \*
       - \*
       - \*
@@ -2353,12 +2353,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
     * - 
-      - tomcat-embed-el-9.0.10-sources.jar
-      - tomcat-embed-el-9.0.30-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
       - tomcat-jsp-api-9.0.10-sources.jar
       - tomcat-jsp-api-9.0.30-sources.jar
       - \*
@@ -2367,6 +2361,12 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - 
       - tomcat-servlet-api-9.0.10-sources.jar
       - tomcat-servlet-api-9.0.30-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El	
+      - tomcat-embed-el-9.0.10-sources.jar
+      - tomcat-embed-el-9.0.30-sources.jar
       - \*
       - \*
       - \*
