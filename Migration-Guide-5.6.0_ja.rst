@@ -82,7 +82,7 @@ Hibernate ORMを5.4.10へ更新
 * [\ `#965 <https://github.com/terasolunaorg/terasoluna-gfw/issues/965>`_\] Fixed warning about using deprecated methods of JDK11
 * [\ `#980 <https://github.com/terasolunaorg/terasoluna-gfw/issues/980>`_\] hibernate-core duplicate references to activation-api.
 
-5.5.1から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
+5.6.0から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
 * [\ `#846 <https://github.com/terasolunaorg/terasoluna-gfw/issues/846>`_\] f:query can not successfully take over properties of type Boolean
 * [\ `#979 <https://github.com/terasolunaorg/terasoluna-gfw/issues/979>`_\] No need to exclude xml-apis from hibernate-core.
