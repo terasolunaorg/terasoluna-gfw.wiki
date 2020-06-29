@@ -111,6 +111,7 @@ Hibernate ORMを5.4.10へ更新
   [\ `multi#476 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/476>`_\ ] Prepare xml namespace "util" for using SimpleMapCodeList
 * [\ `single#429 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/429>`_\ ]
   [\ `multi#480 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/480>`_\ ] Upgrade to hamcrest 2.x
+* [\ `single#437 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/437>`_\ ] Blank eclipse project (WTP) puts runtime scoped libraries in wrong directory.
 
 
 5.5.1から5.6.0への移行手順
@@ -1555,6 +1556,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \
       - \*
+    * - H2 Database Engine
+      - \-
+      - h2-1.4.200.jar
+      - \
+      - \*
+      - \*
     * - 
       - jandex-2.0.5.Final.jar
       - jandex-2.1.1.Final.jar
@@ -1689,19 +1696,19 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
     * - Tomcat
       - tomcat-el-api-9.0.10.jar
-      - tomcat-el-api-9.0.30.jar
+      - \-
       - \*
       - \*
       - \*
     * - 
       - tomcat-jsp-api-9.0.10.jar
-      - tomcat-jsp-api-9.0.30.jar
+      - \-
       - \*
       - \*
       - \*
     * - 
       - tomcat-servlet-api-9.0.10.jar
-      - tomcat-servlet-api-9.0.30.jar
+      - \-
       - \*
       - \*
       - \*
@@ -1791,6 +1798,24 @@ Eclipseが起動している場合、Eclipseを終了します。
     * - Apache Commons Codec
       - commons-codec-1.11.jar
       - \-
+      - \*
+      - \*
+      - \*
+    * - Tomcat
+      - \-
+      - tomcat-el-api-9.0.30.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - \-
+      - tomcat-jsp-api-9.0.30.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - \-
+      - tomcat-servlet-api-9.0.30.jar
       - \*
       - \*
       - \*
@@ -1906,12 +1931,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - selenium-support-3.14.0.jar
       - selenium-support-3.141.59.jar
       - \*
-      - \*
-      - \*
-    * - H2 Database Engine
-      - h2-1.4.197.jar
-      - h2-1.4.200.jar
-      - \
       - \*
       - \*
     * - Squareup
@@ -2135,6 +2154,12 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \
       - \*
+    * - H2 Database Engine
+      - h2-1.4.197-sources.jar
+      - h2-1.4.200-sources.jar
+      - \
+      - \*
+      - \*
     * - AspectJ
       - aspectjrt-1.9.2-sources.jar
       - aspectjrt-1.9.5-sources.jar
@@ -2255,24 +2280,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - Tomcat
-      - tomcat-el-api-9.0.10-sources.jar
-      - tomcat-el-api-9.0.30-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - tomcat-jsp-api-9.0.10-sources.jar
-      - tomcat-jsp-api-9.0.30-sources.jar
-      - \*
-      - \*
-      - \*
-    * - 
-      - tomcat-servlet-api-9.0.10-sources.jar
-      - tomcat-servlet-api-9.0.30-sources.jar
-      - \*
-      - \*
-      - \*
     * - Javax
       - javax.activation-api-1.2.0-sources.jar
       - \-
@@ -2339,7 +2346,25 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - Tomcat Embed El
+    * - Tomcat
+      - tomcat-el-api-9.0.10-sources.jar
+      - tomcat-el-api-9.0.30-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-jsp-api-9.0.10-sources.jar
+      - tomcat-jsp-api-9.0.30-sources.jar
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-servlet-api-9.0.10-sources.jar
+      - tomcat-servlet-api-9.0.30-sources.jar
+      - \*
+      - \*
+      - \*
+    * - Tomcat Embed El	
       - tomcat-embed-el-9.0.10-sources.jar
       - tomcat-embed-el-9.0.30-sources.jar
       - \*
@@ -2451,12 +2476,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - selenium-support-3.14.0-sources.jar
       - selenium-support-3.141.59-sources.jar
       - \*
-      - \*
-      - \*
-    * - H2 Database Engine
-      - h2-1.4.197-sources.jar
-      - h2-1.4.200-sources.jar
-      - \
       - \*
       - \*
     * - Squareup
@@ -2797,24 +2816,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - Tomcat
-      - tomcat-el-api-9.0.10
-      - tomcat-el-api-9.0.30
-      - \*
-      - \*
-      - \*
-    * - 
-      - tomcat-jsp-api-9.0.10
-      - tomcat-jsp-api-9.0.30
-      - \*
-      - \*
-      - \*
-    * - 
-      - tomcat-servlet-api-9.0.10
-      - tomcat-servlet-api-9.0.30
-      - \*
-      - \*
-      - \*
     * - Spring TestContext Framework
       - spring-test-5.1.4.RELEASE
       - spring-test-5.2.3.RELEASE
@@ -2911,12 +2912,6 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \*
       - \*
       - \*
-    * - H2 Database Engine
-      - h2-1.4.197
-      - h2-1.4.200
-      - \
-      - \*
-      - \*
     * - Squareup
       - okhttp-3.10.0
       - okhttp-3.14.6
@@ -2963,9 +2958,29 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
       - \*
       - \*
       - \*
+    * - Tomcat
+      - tomcat-el-api-9.0.10
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-jsp-api-9.0.10
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-servlet-api-9.0.10
+      - \*
+      - \*
+      - \*
     * - Apache Commons Codec
       - commons-codec-1.11
       - \*
+      - \*
+      - \*
+    * - H2 Database Engine
+      - h2-1.4.197
+      - \
       - \*
       - \*
     * - Hamcrest
@@ -3007,8 +3022,24 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
         sourcepath="libsrc/jaxb-api-2.3.1-sources.jar" />
 
     <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/tomcat-el-api-9.0.10.jar"
+        sourcepath="libsrc/tomcat-el-api-9.0.10-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/tomcat-jsp-api-9.0.10.jar"
+        sourcepath="libsrc/tomcat-jsp-api-9.0.10-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/tomcat-servlet-api-9.0.10.jar"
+        sourcepath="libsrc/tomcat-servlet-api-9.0.10-sources.jar" />
+
+    <classpathentry kind="lib"
         path="testlib/commons-codec-1.11.jar"
         sourcepath="libsrc/commons-codec-1.11-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/h2-1.4.197.jar"
+        sourcepath="libsrc/h2-1.4.197-sources.jar" />
 
     <classpathentry kind="lib"
         path="testlib/hamcrest-library-1.3.jar"
@@ -3035,12 +3066,16 @@ Eclipse WTPプロジェクトの設定から参照ライブラリ(以下のjar�
         <pathelement location="${lib.dir}/log4jdbc-remix-0.2.7.jar"/>
         <pathelement location="${lib.dir}/javax.activation-api-1.2.0.jar"/>
         <pathelement location="${lib.dir}/jaxb-api-2.3.1.jar"/>
+        <pathelement location="${lib.dir}/tomcat-el-api-9.0.10.jar"/>
+        <pathelement location="${lib.dir}/tomcat-jsp-api-9.0.10.jar"/>
+        <pathelement location="${lib.dir}/tomcat-servlet-api-9.0.10.jar"/>
         <!-- omitted -->
     </path>
 
     <path id="build.test.classpath">
         <!-- omitted -->
         <pathelement location="${testlib.dir}/commons-codec-1.11.jar"/>
+        <pathelement location="${testlib.dir}/h2-1.4.197.jar"/>
         <pathelement location="${testlib.dir}/hamcrest-library-1.3.jar"/>
         <pathelement location="${testlib.dir}/httpclient-4.5.6.jar"/>
         <pathelement location="${testlib.dir}/httpcore-4.4.10.jar"/>
@@ -3066,6 +3101,11 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
       - Non
       - MB3
       - JPA
+    * - H2 Database Engine
+      - h2-1.4.200
+      - \
+      - \*
+      - \*
     * - Jakarta
       - jakarta.activation-api-1.2.1
       - \
@@ -3106,6 +3146,21 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
       - \*
       - \*
       - \*
+    * - Tomcat
+      - tomcat-el-api-9.0.30
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-jsp-api-9.0.30
+      - \*
+      - \*
+      - \*
+    * - 
+      - tomcat-servlet-api-9.0.30
+      - \*
+      - \*
+      - \*
 
 
 **[修正方法]**
@@ -3117,6 +3172,10 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
     <!-- ### 以下のクラスパスエントリーの追加が必要 ### -->
 
     <!-- omitted -->
+    <classpathentry kind="lib"
+        path="src/main/webapp/WEB-INF/lib/h2-1.4.200.jar"
+        sourcepath="libsrc/h2-1.4.200-sources.jar" />
+
     <classpathentry kind="lib"
         path="src/main/webapp/WEB-INF/lib/jakarta.activation-api-1.2.1.jar"
         sourcepath="libsrc/jakarta.activation-api-1.2.1-sources.jar" />
@@ -3149,6 +3208,18 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
         path="testlib/hamcrest-2.1.jar"
         sourcepath="libsrc/hamcrest-2.1-sources.jar" />
 
+    <classpathentry kind="lib"
+        path="testlib/tomcat-el-api-9.0.30.jar"
+        sourcepath="libsrc/tomcat-el-api-9.0.30-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/tomcat-jsp-api-9.0.30.jar"
+        sourcepath="libsrc/tomcat-jsp-api-9.0.30-sources.jar" />
+
+    <classpathentry kind="lib"
+        path="testlib/tomcat-servlet-api-9.0.30.jar"
+        sourcepath="libsrc/tomcat-servlet-api-9.0.30-sources.jar" />
+
     <!-- omitted -->
 
 ``build.xml``
@@ -3159,6 +3230,7 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
 
     <path id="build.classpath">
         <!-- omitted -->
+        <pathelement location="${lib.dir}/h2-1.4.200.jar"/>
         <pathelement location="${lib.dir}/jakarta.activation-api-1.2.1.jar"/>
         <pathelement location="${lib.dir}/jakarta.xml.bind-api-2.3.2.jar"/>
         <pathelement location="${lib.dir}/jaxb-runtime-2.3.2.jar"/>
@@ -3172,5 +3244,8 @@ Eclipse WTPプロジェクトの設定に参照ライブラリ(jarファイル�
     <path id="build.test.classpath">
         <!-- omitted -->
         <pathelement location="${testlib.dir}/hamcrest-2.1.jar"/>
+        <pathelement location="${testlib.dir}/tomcat-el-api-9.0.30.jar"/>
+        <pathelement location="${testlib.dir}/tomcat-jsp-api-9.0.30.jar"/>
+        <pathelement location="${testlib.dir}/tomcat-servlet-api-9.0.30.jar"/>
         <!-- omitted -->
     </path>
