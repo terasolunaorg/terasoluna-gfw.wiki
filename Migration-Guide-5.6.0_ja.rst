@@ -163,7 +163,7 @@ Hibernate ORM 5.4.10へ更新しました。
       - **Required by case**
       - **Required by case**
     * - 3.
-      - BouncyCastleへの依存関係を共通ライブラリで管理することに伴う対応
+      - Bouncy Castleへの依存関係を共通ライブラリで管理することに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -178,7 +178,7 @@ Hibernate ORM 5.4.10へ更新しました。
       - **Optional**
       - **Optional**
     * - 6.
-      - <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
+      - ページネーションタグ(`<t:pagination>`)の改善（レイアウトを制御するためのパラメータの追加）に伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -212,7 +212,7 @@ Hibernate ORM 5.4.10へ更新しました。
       - **Required by case**
       - **Required by case**
     * - 10.
-      - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
+      - Bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
       - **Optional**
       - **Optional**
       - **Optional**
@@ -270,7 +270,7 @@ Hibernate ORM 5.4.10へ更新しました。
       - **Required by case**
       - **Required by case**
     * - 16.
-      - AsyncRestTemplateにスレッドプールを設定する方法の修正
+      - `AsyncRestTemplate` にスレッドプールを設定する方法の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -299,12 +299,12 @@ Hibernate ORM 5.4.10へ更新しました。
       - **Optional**
       - **Optional**
     * - 19.
-      - @EventListenerが処理する認証イベントの指定方法の変更に伴う対応
+      - `@EventListener` が処理する認証イベントの指定方法の変更に伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
     * - 20.
-      - Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
+      - `Encryptors#queryableText` メソッドが非推奨になったことに伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -498,7 +498,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 * Boolean型のプロパティが `null` を持つ可能性がある
 
 
-[Step 3] BouncyCastleへの依存関係を共通ライブラリで管理することに伴う対応
+[Step 3] Bouncy Castleへの依存関係を共通ライブラリで管理することに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0より、共通ライブラリで\ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を管理するよう変更しました。
@@ -643,14 +643,14 @@ ValidationMessages.propertiesから共通ライブラリが提供するBean Vali
 * `terasoluna-gfw-codepoints/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-codepoints/src/main/resources/ContributorValidationMessages.properties>`_
 
 
-[Step 6] <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 6] ページネーションタグ(`<t:pagination>`)の改善（レイアウトを制御するためのパラメータの追加）に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-共通ライブラリが提供する `<t:pagination>` タグは、 \ `4.4.1.3.2.2. ページネーションリンクのHTML構造 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-page-display-paginationlink-htmlstructure>`_\のようなHTML構造をとります。
+共通ライブラリが提供するページネーションタグは、 \ `4.4.1.3.2.2. ページネーションリンクのHTML構造 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-page-display-paginationlink-htmlstructure>`_\のようなHTML構造をとります。
 
 「Inner Element」のスタイルクラスを指定するための「Inner Element Class」は、 \ `Note：「Inner Element Class」の設定値について <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-paginationlink-innerelementclass>`_\のように、現在のページ位置によって3つの値（ `disabled` 、 `active` 、指定なし）のいずれかになります。
 
-5.5.1までは、「 `disabled` 」及び「 `active` 」については `<t:pagination>` タグのパラメータに値を指定することで任意の値に変更することが可能でしたが、「指定なし」については変更することが出来なかったため、スタイルクラスの指定は出来ませんでした。
+5.5.1までは、「 `disabled` 」及び「 `active` 」についてはページネーションタグのパラメータに値を指定することで任意の値に変更することが可能でしたが、「指定なし」については変更することが出来なかったため、スタイルクラスの指定は出来ませんでした。
 
 「指定なし」の「Inner Element Class」にスタイルクラスを指定するため、5.6.0より  `innerElementClass` パラメータを追加しました。
 
@@ -919,12 +919,12 @@ Mavenセントラルリポジトリで公開されているOracle JDBC Driverの
 ブランクプロジェクトおよび本Migration Guideでは開発期間の都合上１世代前のグループIDを使用しますが、最新に合わせることを推奨します。
 
 
-[Step 10] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
+[Step 10] Bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
+開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、5.5.1以前のブランクプロジェクトのBean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
 
-5.6.0よりBean定義しやすいように、ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)に `util` ネームスペースをあらかじめ宣言しておくよう修正しました。
+5.6.0よりBean定義しやすいように、ブランクプロジェクトのBean定義ファイル(xxx-codelist.xml)に `util` ネームスペースをあらかじめ宣言しておくよう修正しました。
 
 **[手順が必要なケース]**
 
@@ -932,7 +932,7 @@ Mavenセントラルリポジトリで公開されているOracle JDBC Driverの
 
 **[修正方法]**
 
-bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追加します。
+Bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追加します。
 
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#425 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/425>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#477 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/477>`_\を参考にしてください。
 
@@ -1108,7 +1108,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
 
 
-[Step 16] AsyncRestTemplateにスレッドプールを設定する方法の修正
+[Step 16] `AsyncRestTemplate` にスレッドプールを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
@@ -1164,10 +1164,10 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\を参考に、イベントリスナクラスを格納するパッケージを見直してください。
 
-なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
+なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずBean定義していた場合、Bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
 
 
-[Step 19] @EventListenerが処理する認証イベントの指定方法の変更に伴う対応
+[Step 19] `@EventListener` が処理する認証イベントの指定方法の変更に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法を改善いたしました。
@@ -1245,7 +1245,7 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
 
 
-[Step 20] Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
+[Step 20] `Encryptors#queryableText` メソッドが非推奨になったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 \ `CVE-2020-5408 <https://tanzu.vmware.com/security/cve-2020-5408>`_\ によりSpring Securityの `org.springframework.security.crypto.encrypt.Encryptors#queryableText` メソッドが非推奨となるため、
@@ -1304,7 +1304,7 @@ Dozer 6.4.1 で発生していたJSR-310の日付・時刻オブジェクトか�
 
 **[修正方法]**
 
-開発ガイドラインの \ `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ \ で作成した
+開発ガイドラインの \ `7.7.3.1. カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ \ で作成した
 カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
 
 Dozer標準のマッピングで意図した通りのマッピングができることを、テスト等実施してご確認ください。
@@ -1538,7 +1538,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
-    * - Hibernate
+    * - Hibernate ORM
       - hibernate-commons-annotations-5.0.4.Final.jar
       - hibernate-commons-annotations-5.1.0.Final.jar
       - \
@@ -2124,7 +2124,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
-    * - Hibernate
+    * - Hibernate ORM
       - hibernate-commons-annotations-5.0.4.Final-sources.jar
       - hibernate-commons-annotations-5.1.0.Final-sources.jar
       - \
@@ -2672,7 +2672,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
-    * - Hibernate
+    * - Hibernate ORM
       - hibernate-commons-annotations-5.0.4.Final
       - hibernate-commons-annotations-5.1.0.Final
       - \
