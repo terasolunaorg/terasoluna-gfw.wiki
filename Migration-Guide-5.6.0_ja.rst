@@ -163,7 +163,7 @@ Hibernate ORM 5.4.10へ更新しました。
       - **Required by case**
       - **Required by case**
     * - 3.
-      - BouncyCastleへの依存関係を共通ライブラリで管理することに伴う対応
+      - Bouncy Castleへの依存関係を共通ライブラリで管理することに伴う対応
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -498,7 +498,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 * Boolean型のプロパティが `null` を持つ可能性がある
 
 
-[Step 3] BouncyCastleへの依存関係を共通ライブラリで管理することに伴う対応
+[Step 3] Bouncy Castleへの依存関係を共通ライブラリで管理することに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0より、共通ライブラリで\ ``org.bouncycastle:bcprov-jdk15on``\ への依存関係を管理するよう変更しました。
