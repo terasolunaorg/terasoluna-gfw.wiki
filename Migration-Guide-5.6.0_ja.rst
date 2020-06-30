@@ -212,7 +212,7 @@ Hibernate ORM 5.4.10へ更新しました。
       - **Required by case**
       - **Required by case**
     * - 10.
-      - bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
+      - Bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
       - **Optional**
       - **Optional**
       - **Optional**
@@ -919,12 +919,12 @@ Mavenセントラルリポジトリで公開されているOracle JDBC Driverの
 ブランクプロジェクトおよび本Migration Guideでは開発期間の都合上１世代前のグループIDを使用しますが、最新に合わせることを推奨します。
 
 
-[Step 10] bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
+[Step 10] Bean定義ファイル(xxx-codelist.xml)にutilネームスペースを追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、5.5.1以前のブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
+開発ガイドラインのBean定義例に則って `SimpleMapCodeList` 等のBeanを定義しようとすると、5.5.1以前のブランクプロジェクトのBean定義ファイル(xxx-codelist.xml)には `util` ネームスペースの宣言がないため、文法エラーや起動時エラーとなっていました。
 
-5.6.0よりBean定義しやすいように、ブランクプロジェクトのbean定義ファイル(xxx-codelist.xml)に `util` ネームスペースをあらかじめ宣言しておくよう修正しました。
+5.6.0よりBean定義しやすいように、ブランクプロジェクトのBean定義ファイル(xxx-codelist.xml)に `util` ネームスペースをあらかじめ宣言しておくよう修正しました。
 
 **[手順が必要なケース]**
 
@@ -932,7 +932,7 @@ Mavenセントラルリポジトリで公開されているOracle JDBC Driverの
 
 **[修正方法]**
 
-bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追加します。
+Bean定義ファイル(xxx-codelist.xml)に `util` ネームスペースを追加します。
 
 修正方法は、\ `terasolunaorg/terasoluna-gfw-web-blank#425 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/pull/425>`_\もしくは\ `terasolunaorg/terasoluna-gfw-web-multi-blank#477 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/pull/477>`_\を参考にしてください。
 
@@ -1111,7 +1111,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 [Step 16] `AsyncRestTemplate` にスレッドプールを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
+5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのBean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
 
 5.5.1までの開発ガイドラインでは\ ``ThreadPoolTaskExecutor``\の\ ``maxPoolSize``\プロパティに\ ``100``\を指定することで、同時実行可能な最大スレッド数が100になると説明していましたが、
 実際には\ ``maxPoolSize``\プロパティを設定しただけでは１スレッドのままとなり、並列処理が行われないことが分かりました。
@@ -1127,7 +1127,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 
 **[修正方法]**
 
-5.6.0の開発ガイドライン \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」を参考に適切なプロパティを設定してください。
+5.6.0の開発ガイドライン \ `5.2.3.3.1. AsyncRestTemplateのBean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」を参考に適切なプロパティを設定してください。
 
 
 [Step 17] セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
@@ -1164,7 +1164,7 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\を参考に、イベントリスナクラスを格納するパッケージを見直してください。
 
-なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
+なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずBean定義していた場合、Bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
 
 
 [Step 19] `@EventListener` が処理する認証イベントの指定方法の変更に伴う対応
