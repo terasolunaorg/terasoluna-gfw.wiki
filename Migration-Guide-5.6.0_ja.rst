@@ -1304,7 +1304,7 @@ Dozer 6.4.1 で発生していたJSR-310の日付・時刻オブジェクトか�
 
 **[修正方法]**
 
-開発ガイドラインの \ `カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ \ で作成した
+開発ガイドラインの \ `7.7.3.1. カスタムコンバーターの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Dozer.html#how-to-make-customconverter-label>`_ \ で作成した
 カスタムコンバーター、及び作成したカスタムコンバーターをマッピングに利用するための定義を削除してください。
 
 Dozer標準のマッピングで意図した通りのマッピングができることを、テスト等実施してご確認ください。
