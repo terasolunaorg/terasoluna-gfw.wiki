@@ -1538,7 +1538,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
-    * - Hibernate
+    * - Hibernate ORM
       - hibernate-commons-annotations-5.0.4.Final.jar
       - hibernate-commons-annotations-5.1.0.Final.jar
       - \
@@ -2124,7 +2124,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
-    * - Hibernate
+    * - Hibernate ORM
       - hibernate-commons-annotations-5.0.4.Final-sources.jar
       - hibernate-commons-annotations-5.1.0.Final-sources.jar
       - \
@@ -2672,7 +2672,7 @@ Eclipseが起動している場合、Eclipseを終了します。
       - \
       - \*
       - \
-    * - Hibernate
+    * - Hibernate ORM
       - hibernate-commons-annotations-5.0.4.Final
       - hibernate-commons-annotations-5.1.0.Final
       - \
