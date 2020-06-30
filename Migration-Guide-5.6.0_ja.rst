@@ -178,7 +178,7 @@ Hibernate ORM 5.4.10へ更新しました。
       - **Optional**
       - **Optional**
     * - 6.
-      - <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
+      - ページネーションタグ(`<t:pagination>`)の改善（レイアウトを制御するためのパラメータの追加）に伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -270,7 +270,7 @@ Hibernate ORM 5.4.10へ更新しました。
       - **Required by case**
       - **Required by case**
     * - 16.
-      - AsyncRestTemplateにスレッドプールを設定する方法の修正
+      - `AsyncRestTemplate` にスレッドプールを設定する方法の修正
       - **Required by case**
       - **Required by case**
       - **Required by case**
@@ -299,12 +299,12 @@ Hibernate ORM 5.4.10へ更新しました。
       - **Optional**
       - **Optional**
     * - 19.
-      - @EventListenerが処理する認証イベントの指定方法の変更に伴う対応
+      - `@EventListener` が処理する認証イベントの指定方法の変更に伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
     * - 20.
-      - Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
+      - `Encryptors#queryableText` メソッドが非推奨になったことに伴う対応
       - **Optional**
       - **Optional**
       - **Optional**
@@ -643,8 +643,8 @@ ValidationMessages.propertiesから共通ライブラリが提供するBean Vali
 * `terasoluna-gfw-codepoints/src/main/resources/ContributorValidationMessages.properties <https://github.com/terasolunaorg/terasoluna-gfw/tree/5.6.0.RELEASE/terasoluna-gfw-common-libraries/terasoluna-gfw-codepoints/src/main/resources/ContributorValidationMessages.properties>`_
 
 
-[Step 6] <t:pagination>タグの改善（レイアウトを制御するためのパラメータの追加）に伴う対応
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[Step 6] ページネーションタグ(`<t:pagination>`)の改善（レイアウトを制御するためのパラメータの追加）に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 共通ライブラリが提供する `<t:pagination>` タグは、 \ `4.4.1.3.2.2. ページネーションリンクのHTML構造 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Pagination.html#pagination-overview-page-display-paginationlink-htmlstructure>`_\のようなHTML構造をとります。
 
@@ -1108,7 +1108,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 独自に `PageRequest` や `Sort` クラスのコンストラクタを使用している場合も同様です。
 
 
-[Step 16] AsyncRestTemplateにスレッドプールを設定する方法の修正
+[Step 16] `AsyncRestTemplate` にスレッドプールを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
@@ -1167,7 +1167,7 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 なお、イベントリスナクラスを格納するパッケージの変更に当たっては、従来、コンポーネントスキャン機能を利用せずbean定義していた場合、bean定義ファイルからの削除や `@Component` アノテーションの付与が必要になるためご注意ください。
 
 
-[Step 19] @EventListenerが処理する認証イベントの指定方法の変更に伴う対応
+[Step 19] `@EventListener` が処理する認証イベントの指定方法の変更に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 開発ガイドラインの\ `9.2.2.6.3. イベントリスナの作成 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationeventlistener>`_\にて、認証イベントの指定方法を改善いたしました。
@@ -1245,7 +1245,7 @@ ControllerやView等で独自に同じヘッダを書き込んでいるコード
 イベントオブジェクトにジェネリクスを利用する場合、今まで通りメソッド引数のみで指定してください。
 
 
-[Step 20] Encryptors#queryableTextメソッドが非推奨になったことに伴う対応
+[Step 20] `Encryptors#queryableText` メソッドが非推奨になったことに伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 \ `CVE-2020-5408 <https://tanzu.vmware.com/security/cve-2020-5408>`_\ によりSpring Securityの `org.springframework.security.crypto.encrypt.Encryptors#queryableText` メソッドが非推奨となるため、
