@@ -1111,7 +1111,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 [Step 16] `AsyncRestTemplate` にスレッドプールを設定する方法の修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのBean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
+5.6.0の開発ガイドラインより、 \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」の実装例を修正しました。
 
 5.5.1までの開発ガイドラインでは\ ``ThreadPoolTaskExecutor``\の\ ``maxPoolSize``\プロパティに\ ``100``\を指定することで、同時実行可能な最大スレッド数が100になると説明していましたが、
 実際には\ ``maxPoolSize``\プロパティを設定しただけでは１スレッドのままとなり、並列処理が行われないことが分かりました。
@@ -1127,7 +1127,7 @@ Spring Data 2.2より、ページネーションに関わるクラスから非�
 
 **[修正方法]**
 
-5.6.0の開発ガイドライン \ `5.2.3.3.1. AsyncRestTemplateのBean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」を参考に適切なプロパティを設定してください。
+5.6.0の開発ガイドライン \ `5.2.3.3.1. AsyncRestTemplateのbean定義 <http://terasolunaorg.github.io/guideline/5.6.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#asyncresttemplatebean>`_\ のNote「AsyncRestTemplateのカスタマイズ方法」を参考に適切なプロパティを設定してください。
 
 
 [Step 17] セキュリティヘッダが上書き（追加）される問題が修正されたことに伴う対応
