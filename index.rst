@@ -8,6 +8,7 @@ Contents:
     :numbered:
 
     Migration-Guide-5.6.1_ja
+    Migration-Guide-5.5.2_ja
     Migration-Guide-5.6.0_ja
     Migration-Guide-5.5.1_ja
     Migration-Guide-5.4.2_ja
