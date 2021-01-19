@@ -4,6 +4,7 @@ Migrating Guide
 5.x
 --------------------------------------------------------------------------------
 
+* `5.6.1 to 5.7.0 <Migration-Guide-5.7.0_ja>`_
 * `5.6.0 to 5.6.1 <Migration-Guide-5.6.1_ja>`_
 * `5.5.1 to 5.5.2 <Migration-Guide-5.5.2_ja>`_
 * `5.5.1 to 5.6.0 <Migration-Guide-5.6.0_ja>`_
