@@ -36,20 +36,20 @@
 
 Spring Boot Dependenciesを2.4.1へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Spring Boot Dependencies 2.4.1.RELEASEへ更新しました。
+Spring Boot Dependencies 2.4.1へ更新しました。
 
 .. _migration_overview_5.7.0_spring_fw:
 
 Spring Frameworkを5.3.2へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Spring Framework 5.3.2.RELEASEへ更新しました。
+Spring Framework 5.3.2へ更新しました。
 
 
 .. _migration_overview_5.7.0_spring_security:
 
 Spring Securityを5.4.2へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Spring Security 5.4.2.RELEASEへ更新しました。
+Spring Security 5.4.2へ更新しました。
 
 
 .. _migration_overview_5.7.0_spring_security_oauth:
@@ -297,15 +297,15 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       -
     * - Spring Framework
       - 5.2.3.RELEASE
-      - **5.3.2.RELEASE**
+      - **5.3.2**
       -
     * - Spring Data
       - 2.2.4.RELEASE
-      - **2.4.2.RELEASE**
+      - **2.4.2**
       -
     * - Spring Security
       - 5.2.1.RELEASE
-      - **5.4.2.RELEASE**
+      - **5.4.2**
       -
     * - Spring Security OAuth2
       - 2.4.0.RELEASE
