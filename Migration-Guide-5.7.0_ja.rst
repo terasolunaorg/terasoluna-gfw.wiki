@@ -125,154 +125,134 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
 
 **[全般]**
 
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
-    :widths: 10 45 15 15 15
+    :widths: 10 45 15 15
 
     * - ステップ
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-      - EclipseWTP Project
     * - 1.
       - 依存ライブラリを更新
-      - **Required**
       - **Required**
       - **Required**
 
 
 **[共通ライブラリ]**
 
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
-    :widths: 10 45 15 15 15
+    :widths: 10 45 15 15
 
     * - ステップ
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-      - EclipseWTP Project
     * - 2.
       - 共通ライブラリが提供する入力チェック制約アノテーションのデフォルトエラーメッセージに日本語を追加したことに伴う対応
-      - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 3.
       - 共通ライブラリから非推奨APIを削除したことに伴う対応
       - **Required by case**
       - **Required by case**
-      - **Required by case**
     * - 4.
       - 共通ライブラリの依存関係をJava EEからJakarta EEへ変更したことに伴う対応
-      - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 5.
       - 共通ライブラリが管理するMavenプラグインの最新化に伴う対応
       - **Required by case**
       - **Required by case**
-      - **Required by case**
     * - 6.
       - 共通ライブラリが提供する入力チェック制約アノテーション `@Compare` のBean Validation 2.0対応に伴う対応
-      - **Optional**
       - **Optional**
       - **Optional**
 
 
 **[Blank project]**
 
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
-    :widths: 10 45 15 15 15
+    :widths: 10 45 15 15
 
     * - ステップ
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-      - EclipseWTP Project
     * - 7.
       - アプリケーション終了時のログが一部出力されないことへの対応
-      - **Required**
       - **Required**
       - **Required**
     * - 8.
       - taglibs-standard-jstlelの依存スコープを変更
       - **Optional**
       - **Optional**
-      - **Optional**
     * - 9.
       - Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
-      - **Optional**
       - **Optional**
       - **Optional**
 
 
 **[Spring Framework]**
 
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
-    :widths: 10 45 15 15 15
+    :widths: 10 45 15 15
 
     * - ステップ
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-      - EclipseWTP Project
     * - 10.
       - Spring 5.3からSpring MVCのパスマッチングにおけるワイルドカードの記述方法が厳格化されたことへの対応
-      - **Required by case**
       - **Required by case**
       - **Required by case**
     * - 11.
       - Spring 5.3から `@PathVariable` における拡張子の扱いが変更されたことへの対応
       - **Required by case**
       - **Required by case**
-      - **Required by case**
     * - 12.
       - Spring 5.3から非推奨となったAPIへの対応
-      - **Required by case**
       - **Required by case**
       - **Required by case**
 
 
 **[Spring Security]**
 
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
-    :widths: 10 45 15 15 15
+    :widths: 10 45 15 15
 
     * - ステップ
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-      - EclipseWTP Project
     * - 13.
       - Spring Security OAuth 2.5.0から `DefaultUserAuthenticationConverter#getAuthorities` の可視性が変更されたことへの対応
-      - **Required by case**
       - **Required by case**
       - **Required by case**
 
 
 **[JUnit]**
 
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
-    :widths: 10 45 15 15 15
+    :widths: 10 45 15 15
 
     * - ステップ
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-      - EclipseWTP Project
     * - 14.
       - JUnit 4.13から非推奨となったAPIへの対応
-      - **Required by case**
       - **Required by case**
       - **Required by case**
 
