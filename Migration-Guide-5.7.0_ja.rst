@@ -14,11 +14,10 @@
 
 
 * Spring Boot Dependenciesを2.4.1へ更新
-* Spring Frameworkを5.3.3へ更新
+* Spring Frameworkを5.3.2へ更新
 * Spring Securityを5.4.2へ更新
 * Spring Security OAuthを2.5.0へ更新
 * MyBatisを3.5.6へ更新
-* Hibernate ORMを5.4.27へ更新
 * 共通ライブラリの仕様を一部変更
 * ブランクプロジェクトの変更
 
@@ -28,7 +27,6 @@
 .. migration_overview_5.7.0_spring_security:
 .. migration_overview_5.7.0_spring_security_oauth:
 .. migration_overview_5.7.0_mybatis:
-.. migration_overview_5.7.0_hibernate:
 .. migration_overview_5.7.0_gfw_function:
 .. migration_overview_5.7.0_blank:
 
@@ -42,9 +40,9 @@ Spring Boot Dependencies 2.4.1.RELEASEへ更新しました。
 
 .. _migration_overview_5.7.0_spring_fw:
 
-Spring Frameworkを5.3.3へ更新
+Spring Frameworkを5.3.2へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Spring Framework 5.3.3.RELEASEへ更新しました。
+Spring Framework 5.3.2.RELEASEへ更新しました。
 
 
 .. _migration_overview_5.7.0_spring_security:
@@ -68,13 +66,6 @@ MyBatisを3.5.6へ更新
 MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Springを2.0.6へ更新しました。
 
 
-.. _migration_overview_5.7.0_hibernate:
-
-Hibernate ORMを5.4.27へ更新
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Hibernate ORM 5.4.27へ更新しました。
-
-
 .. _migration_overview_5.7.0_gfw_function:
 
 共通ライブラリの仕様を一部変更
@@ -83,13 +74,15 @@ Hibernate ORM 5.4.27へ更新しました。
 
 * [\ `#996 <https://github.com/terasolunaorg/terasoluna-gfw/issues/996>`_\] Provide ContributorValidationMessages.properties for Japanese locale
 * [\ `#1008 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1008>`_\] Make the tag library compatible with Bootstrap v4
-* [\ `#1010 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1010>`_\] Update all of Maven plugins managed on terasoluna-gfw
+* [\ `#1010 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1010>`_\] Update the version of maven-plugin
 * [\ `#1013 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1013>`_\] @Compare does not support Bean Validation 2.0
 * [\ `#1038 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1038>`_\] Switch from Java EE to Jakarta EE.
+* [\ `#1042 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1042>`_\] Apply Spring Boot 2.4.1
 
 バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
 * [\ `#984 <https://github.com/terasolunaorg/terasoluna-gfw/issues/984>`_\] Jadira usertype.core depends on deprecated hibernate-entitymanager.
+* [\ `#1061 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1061>`_\] Javadoc generation fails when building with JDK 11
 
 以前から非推奨となっていたAPIを削除しました。
 
@@ -106,12 +99,16 @@ Hibernate ORM 5.4.27へ更新しました。
   [\ `multi#494 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/494>`_\ ] scope of taglibs-standard-jstlel has been omitted
 * [\ `single#436 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/436>`_\ ]
   [\ `multi#489 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/489>`_\ ] groupId of Oracle JDBC Driver in Maven Central Repository has bean changed.
-* [\ `single#443 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/443>`_\ ]
-  [\ `multi#496 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/496>`_\ ] Warning about accessing `java.util.TreeMap.comparator` is displayed.
 * [\ `single#452 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/452>`_\ ]
-  [\ `multi# <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/>`_\ ] Cannot output some logs at destroying time
-* [\ `single#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/>`_\ ]
+  [\ `multi#522 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/522>`_\ ] Cannot output some logs at destroying time
+* [\ `single#454 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/454>`_\ ]
   [\ `multi#501 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/501>`_\ ] Switch from Java EE to Jakarta EE.
+* [\ `single#466 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/466>`_\ ]
+  [\ `multi#514 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/514>`_\ ] Update the version of maven-plugin
+* [\ `single#471 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/471>`_\ ]
+  [\ `multi#521 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/521>`_\ ] EntityManager settings for Hibernate
+* [\ `single#476 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/476>`_\ ]
+  [\ `multi#493 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/493>`_\ ] Javadoc generation fails when building with JDK 11
 
 
 5.6.1から5.7.0への移行手順
@@ -300,11 +297,11 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       -
     * - Spring Framework
       - 5.2.3.RELEASE
-      - **5.3.3.RELEASE**
+      - **5.3.2.RELEASE**
       -
     * - Spring Data
       - 2.2.4.RELEASE
-      - **2.4.3.RELEASE**
+      - **2.4.2.RELEASE**
       -
     * - Spring Security
       - 5.2.1.RELEASE
@@ -322,21 +319,17 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
       - 2.0.3
       - **2.0.6**
       -
-    * - Hibernate ORM
-      - 5.4.25.Final
-      - **5.4.27.Final**
-      -
     * - Hibernate Validator
       - 6.0.18.Final
-      - **6.1.7.Final**
+      - **6.1.6.Final**
       -
     * - Jackson
       - 2.10.2
-      - **2.11.4**
+      - **2.11.3**
       -
     * - Joda Time
       - 2.10.5
-      - **2.10.6**
+      - **2.10.9**
       -
 
 **[手順が必要なケース]**
@@ -485,8 +478,6 @@ APサーバのライブラリとの競合については、開発ガイドライ
 [Step 5] 共通ライブラリが管理するMavenプラグインの最新化に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**TODO まだ実施していない変更**
-
 5.6.1までの共通ライブラリで管理していたMavenプラグインが全体的に古く、Java 11での動作でエラーになる等の不具合があったため、最新化を行ないました。
 
 アプリケーションで独自にプラグインのバージョンを指定していない場合、自動的にアップグレードされビルドの挙動に変更が生じる可能性があります。
@@ -494,7 +485,7 @@ APサーバのライブラリとの競合については、開発ガイドライ
 最新化されたプラグインのバージョンについては、以下を参照してください。
 
 * \ `変更前：terasoluna-gfw-parent 5.6.1.RELEASEのpom.xml <https://github.com/terasolunaorg/terasoluna-gfw/blob/5.6.1.RELEASE/terasoluna-gfw-parent/pom.xml#L513-L527>`_\
-* \ `変更後：terasoluna-gfw-parent 5.7.0.RELEASEのpom.xml <https://github.com/terasolunaorg/terasoluna-gfw/blob/5.7.0.RELEASE/terasoluna-gfw-parent/pom.xml#L512-L526>`_\
+* \ `変更後：terasoluna-gfw-parent 5.7.0.RELEASEのpom.xml <https://github.com/terasolunaorg/terasoluna-gfw/blob/5.7.0.RELEASE/terasoluna-gfw-parent/pom.xml#L513-L527>`_\
 
 **[手順が必要なケース]**
 
@@ -535,8 +526,6 @@ APサーバのライブラリとの競合については、開発ガイドライ
 
 [Step 7] アプリケーション終了時のログが一部出力されないことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-**TODO まだ実施していない変更**
 
 ブランクプロジェクトベースのアプリケーションでは、アプリケーション終了時に一部のログが出力されないことが分かりました。
 
@@ -702,9 +691,9 @@ Spring 5.3からいくつかのAPIが非推奨となりました。本フレー�
 * Spring Core : `StringUtils#isEmpty` メソッド
 * Spring JDBC : `JdbcTemplate#queryForObject` 等のうち、SQLパラメータを `Object[]` 引数で取っているメソッドの一部
 
-Spring 5.3.3の非推奨APIについては、以下を参照してください。
+Spring 5.3.2の非推奨APIについては、以下を参照してください。
 
-* \ `Spring 5.3.3のDeprecated API <https://docs.spring.io/spring-framework/docs/5.3.3/javadoc-api/deprecated-list.html>`_\
+* \ `Spring 5.3.2のDeprecated API <https://docs.spring.io/spring-framework/docs/5.3.2/javadoc-api/deprecated-list.html>`_\
 
 **[手順が必要なケース]**
 
@@ -716,9 +705,9 @@ Spring 5.3.3の非推奨APIについては、以下を参照してください�
 
 Javadocを参考に、非推奨APIを代替APIに置き換えてください。
 
-* \ `HandlerInterceptorAdapter インタフェース <https://docs.spring.io/spring-framework/docs/5.3.3/javadoc-api/org/springframework/web/servlet/handler/HandlerInterceptorAdapter.html>`_\
-* \ `StringUtils#isEmpty メソッド <https://docs.spring.io/spring-framework/docs/5.3.3/javadoc-api/org/springframework/util/StringUtils.html#isEmpty-java.lang.Object->`_\
-* \ `JdbcTemplate#queryForObject メソッド <https://docs.spring.io/spring-framework/docs/5.3.3/javadoc-api/org/springframework/jdbc/core/JdbcOperations.html#queryForObject-java.lang.String-java.lang.Object:A-org.springframework.jdbc.core.RowMapper->`_\ （一例）
+* \ `HandlerInterceptorAdapter インタフェース <https://docs.spring.io/spring-framework/docs/5.3.2/javadoc-api/org/springframework/web/servlet/handler/HandlerInterceptorAdapter.html>`_\
+* \ `StringUtils#isEmpty メソッド <https://docs.spring.io/spring-framework/docs/5.3.2/javadoc-api/org/springframework/util/StringUtils.html#isEmpty-java.lang.Object->`_\
+* \ `JdbcTemplate#queryForObject メソッド <https://docs.spring.io/spring-framework/docs/5.3.2/javadoc-api/org/springframework/jdbc/core/JdbcOperations.html#queryForObject-java.lang.String-java.lang.Object:A-org.springframework.jdbc.core.RowMapper->`_\ （一例）
 
 
 [Step 13] Spring Security OAuth 2.5から `DefaultUserAuthenticationConverter#getAuthorities` の可視性が変更されたことへの対応
