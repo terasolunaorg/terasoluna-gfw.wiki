@@ -606,7 +606,7 @@ Oracle JDBCドライバのグループIDを変更します。
 
 ブランクプロジェクトにデフォルトで定義しているHibernate ORMのEntityManagerの設定を、開発ガイドラインに準拠するように変更しました。
 
-設定内容の詳細は開発ガイドラインの\ `EntityManagerの設定 <https://terasolunaorg.github.io/guideline/5.7.0.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#entitymanager>`_\参照してください。
+設定内容の詳細は開発ガイドラインの\ `EntityManagerの設定 <https://terasolunaorg.github.io/guideline/5.7.0.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#entitymanager>`_\を参照してください。
 
 **[手順が必要なケース]**
 
