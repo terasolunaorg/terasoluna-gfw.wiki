@@ -627,11 +627,12 @@ EntityManagerのBean定義を変更します。
     </bean>
 
     <bean id="entityManagerFactory"
+        class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
         <!-- omitted -->
         <property name="jpaPropertyMap">
             <util:map>
                 <entry key="hibernate.hbm2ddl.auto" value="" />               <!-- ### 削除箇所 ### -->
-                <entry key="hibernate.ejb.naming_strategy"                    <!-- ### 削除箇所 ### -->
+                <entry key="hibernate.ejb.naming_strategy"
                     value="org.hibernate.cfg.ImprovedNamingStrategy" />       <!-- ### 削除箇所 ### -->
                 <entry key="hibernate.connection.charSet" value="UTF-8" />
                 <entry key="hibernate.show_sql" value="false" />              <!-- ### 削除箇所 ### -->
