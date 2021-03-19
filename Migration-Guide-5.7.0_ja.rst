@@ -196,6 +196,10 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
       - **Optional**
       - **Optional**
+    * - 10.
+      - EntityManagerの設定の変更
+      - **Optional**
+      - **Optional**
 
 
 **[Spring Framework]**
@@ -595,6 +599,49 @@ Oracle JDBCドライバのグループIDを変更します。
         <version>${ojdbc.version}</version>
         <scope>runtime</scope>
     </dependency>
+
+
+[Step 10] EntityManagerの設定の変更
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ブランクプロジェクトにデフォルトで定義しているHibernate ORMのEntityManagerの設定を、開発ガイドラインに準拠するように変更しました。
+
+設定内容の詳細は開発ガイドラインの\ `EntityManagerの設定 <https://terasolunaorg.github.io/guideline/5.7.0.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#entitymanager>`_\参照してください。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。JPA用のブランクプロジェクトを利用している場合は、必要に応じて修正を行ってください。
+
+**[修正方法]**
+
+EntityManagerのBean定義を変更します。
+
+* [projectName]-infra.xml
+
+.. code-block:: xml
+
+    <bean id="jpaVendorAdapter"
+        class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
+        <property name="showSql" value="false" />                             <!-- ### 削除箇所 ### -->
+        <property name="database" value="${database}" />
+    </bean>
+
+    <bean id="entityManagerFactory"
+        <!-- omitted -->
+        <property name="jpaPropertyMap">
+            <util:map>
+                <entry key="hibernate.hbm2ddl.auto" value="" />               <!-- ### 削除箇所 ### -->
+                <entry key="hibernate.ejb.naming_strategy"                    <!-- ### 削除箇所 ### -->
+                    value="org.hibernate.cfg.ImprovedNamingStrategy" />       <!-- ### 削除箇所 ### -->
+                <entry key="hibernate.connection.charSet" value="UTF-8" />
+                <entry key="hibernate.show_sql" value="false" />              <!-- ### 削除箇所 ### -->
+                <entry key="hibernate.format_sql" value="false" />
+                <entry key="hibernate.use_sql_comments" value="true" />
+                <entry key="hibernate.jdbc.batch_size" value="30" />
+                <entry key="hibernate.jdbc.fetch_size" value="100" />
+            </util:map>
+        </property>
+    </bean>
 
 
 [Step 10] Spring 5.3からSpring MVCのパスマッチングにおけるワイルドカードの記述方法が厳格化されたことへの対応
