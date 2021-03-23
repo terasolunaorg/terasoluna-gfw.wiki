@@ -168,6 +168,10 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - **Required by case**
       - **Required by case**
     * - 6.
+      - 共通ライブラリが管理するJavadocプラグインの設定変更に伴う対応
+      - **Optional**
+      - **Optional**
+    * - 6.
       - 共通ライブラリが提供する入力チェック制約アノテーション `@Compare` のBean Validation 2.0対応に伴う対応
       - **Optional**
       - **Optional**
@@ -188,6 +192,10 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - アプリケーション終了時のログが一部出力されないことへの対応
       - **Required**
       - **Required**
+    * - 8.
+      - Javadoc生成時にエラーが発生する事象への対応
+      - **Optional**
+      - **Optional**
     * - 8.
       - taglibs-standard-jstlelの依存スコープを変更
       - **Optional**
@@ -494,6 +502,43 @@ APサーバのライブラリとの競合については、開発ガイドライ
     </properties>
 
 
+[Step 6] 共通ライブラリが管理するJavadocプラグインの設定変更に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.7.0より\ ``maven-javadoc-plugin``\の設定を変更し、doclint機能を無効にしました。
+
+doclint機能はJavadocツールが提供する、一般的なJavadocのエラーを検出する機能です。
+詳細は\ `javadocのツール・リファレンス <https://docs.oracle.com/javase/jp/11/tools/javadoc.html>`_\を参照してください。
+
+doclint機能が有効な場合、Javadocコメントに問題があるとエラーが発生します。
+doclint機能が無効な場合、問題はWarningで報告されます。
+
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* \ ``maven-javadoc-plugin``\を用いてJavadocを生成している
+* doclint機能を用いてエラー検出を行っている
+
+**[修正方法]**
+
+プロジェクトの\ ``maven-javadoc-plugin``\の定義に以下の設定を追加して、doclint機能を有効にしてください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <configuration>
+            <!--omitted-->
+            <doclint>all</doclint>  <!-- ### 追加箇所 ### -->
+        </configuration>
+    </plugin>
+
+
 [Step 6] 共通ライブラリが提供する入力チェック制約アノテーション `@Compare` のBean Validation 2.0対応に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -544,6 +589,42 @@ Logbackによる `LogbackServletContextListener` 自動登録を無効化し、 
     <listener>
         <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
     </listener>
+
+
+[Step ] Javadoc生成時にエラーが発生する事象への対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+JDK 11と\ ``maven-javadoc-plugin``\を用いてJavadocを生成すると、エラーが発生する可能性があります。
+
+このエラーは\ ``maven-javadoc-plugin``\にソースコードのJavaバージョンを指定することで解決するため、ブランクプロジェクトのデフォルトの定義を変更しました。
+
+
+**[手順が必要なケース]**
+
+この手順は任意ですが、ブランクプロジェクトに準拠するため修正することを推奨します。
+
+**[修正方法]**
+
+プロジェクトの\ ``pom.xml``\に、\ ``maven-javadoc-plugin``\の設定を追加してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    </pluginManagement>
+        <plugins>
+            <!--omitted-->
+            <!-- ### 追加箇所 開始 ### -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <source>${java-version}</source>
+                </configuration>
+            </plugin>
+            <!-- ### 追加箇所 終了 ### -->
+        </plugins>
+    </pluginManagement>
 
 
 [Step 8] taglibs-standard-jstlelの依存スコープを変更
