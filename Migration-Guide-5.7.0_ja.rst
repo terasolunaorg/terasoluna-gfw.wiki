@@ -357,7 +357,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 を使用して作成したプロジェクト、又は `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 からダウンロードしたプロジェクト向けです。
 
-プロジェクトのPOMファイルの ``version`` を ``5.7.0.RELEASE`` にしてください。
+プロジェクトのPOMファイルの ``version`` を ``5.7.0.RELEASE`` に修正してください。
 
 *  (``$YOUR_SINGLE_PROJECT/pom.xml``)
 
@@ -548,7 +548,7 @@ doclint機能が無効な場合、問題はWarningで報告されます。
 これに伴い、同一クラスに `@Compare` を複数付与する場合に `@List` で囲む必要がなくなりました。
 これまで通りに `@List` で囲んでも正常に動作します。
 
-詳細は、5.5.1の移行ガイドを参照ください。
+詳細は、5.5.1の移行ガイドを参照してください。
 
 * \ `[Step 36] Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.5.1_ja#step-36-bean-validation-20%E3%82%88%E3%82%8A%E6%A8%99%E6%BA%96%E3%81%A7%E4%B8%80%E3%81%A4%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%83%89%E3%81%AB%E5%90%8C%E3%81%98%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%92%E8%A4%87%E6%95%B0%E6%8C%87%E5%AE%9A%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8%E3%81%B8%E3%81%AE%E5%AF%BE%E5%BF%9C>`_\
 
