@@ -36,7 +36,7 @@ Spring Boot Dependencies 2.2.12.RELEASEへ更新しました。
 
 .. _migration_overview_5.6.2_spring_fw:
 
-Spring Frameworkを5.3.12へ更新
+Spring Frameworkを5.2.12へ更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring Framework 5.2.12.RELEASEへ更新しました。
 
