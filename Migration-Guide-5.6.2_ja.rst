@@ -59,7 +59,7 @@ Spring Security 5.2.8.RELEASEへ更新しました。
 
 バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
-* [\ `#1061 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1061>`_\] Javadoc generation fails when building with JDK 11
+* [\ `#1063 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1063>`_\] Javadoc generation fails when building with JDK 11
 
 
 .. _migration_overview_5.6.2_blank:
