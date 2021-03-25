@@ -168,6 +168,10 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - **Required by case**
       - **Required by case**
     * - 6.
+      - 共通ライブラリが管理するJavadocプラグインの設定変更に伴う対応
+      - **Optional**
+      - **Optional**
+    * - 7.
       - 共通ライブラリが提供する入力チェック制約アノテーション `@Compare` のBean Validation 2.0対応に伴う対応
       - **Optional**
       - **Optional**
@@ -184,19 +188,23 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-    * - 7.
+    * - 8.
       - アプリケーション終了時のログが一部出力されないことへの対応
       - **Required**
       - **Required**
-    * - 8.
-      - taglibs-standard-jstlelの依存スコープを変更
-      - **Optional**
-      - **Optional**
     * - 9.
-      - Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
+      - Javadoc生成時にエラーが発生する事象への対応
       - **Optional**
       - **Optional**
     * - 10.
+      - taglibs-standard-jstlelの依存スコープを変更
+      - **Optional**
+      - **Optional**
+    * - 11.
+      - Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
+      - **Optional**
+      - **Optional**
+    * - 12.
       - EntityManagerの設定の変更
       - **Optional**
       - **Optional**
@@ -213,15 +221,15 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-    * - 10.
+    * - 13.
       - Spring 5.3からSpring MVCのパスマッチングにおけるワイルドカードの記述方法が厳格化されたことへの対応
       - **Required by case**
       - **Required by case**
-    * - 11.
+    * - 14.
       - Spring 5.3から `@PathVariable` における拡張子の扱いが変更されたことへの対応
       - **Required by case**
       - **Required by case**
-    * - 12.
+    * - 15.
       - Spring 5.3から非推奨となったAPIへの対応
       - **Required by case**
       - **Required by case**
@@ -238,7 +246,7 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-    * - 13.
+    * - 16.
       - Spring Security OAuth 2.5.0から `DefaultUserAuthenticationConverter#getAuthorities` の可視性が変更されたことへの対応
       - **Required by case**
       - **Required by case**
@@ -255,7 +263,7 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-    * - 14.
+    * - 17.
       - JUnit 4.13から非推奨となったAPIへの対応
       - **Required by case**
       - **Required by case**
@@ -349,7 +357,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 を使用して作成したプロジェクト、又は `release site <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/>`_
 からダウンロードしたプロジェクト向けです。
 
-プロジェクトのPOMファイルの ``version`` を ``5.7.0.RELEASE`` にしてください。
+プロジェクトのPOMファイルの ``version`` を ``5.7.0.RELEASE`` に修正してください。
 
 *  (``$YOUR_SINGLE_PROJECT/pom.xml``)
 
@@ -494,7 +502,44 @@ APサーバのライブラリとの競合については、開発ガイドライ
     </properties>
 
 
-[Step 6] 共通ライブラリが提供する入力チェック制約アノテーション `@Compare` のBean Validation 2.0対応に伴う対応
+[Step 6] 共通ライブラリが管理するJavadocプラグインの設定変更に伴う対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.7.0より\ ``maven-javadoc-plugin``\の設定を変更し、doclint機能を無効にしました。
+
+doclint機能はJavadocツールが提供する、一般的なJavadocのエラーを検出する機能です。
+詳細は\ `javadocのツール・リファレンス <https://docs.oracle.com/javase/jp/11/tools/javadoc.html>`_\を参照してください。
+
+doclint機能が有効な場合、Javadocコメントに問題があるとエラーが発生します。
+doclint機能が無効な場合、問題はWarningで報告されます。
+
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* \ ``maven-javadoc-plugin``\を用いてJavadocを生成している
+* doclint機能を用いてエラー検出を行っている
+
+**[修正方法]**
+
+プロジェクトの\ ``maven-javadoc-plugin``\の定義に以下の設定を追加して、doclint機能を有効にしてください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <configuration>
+            <!--omitted-->
+            <doclint>all</doclint>  <!-- ### 追加箇所 ### -->
+        </configuration>
+    </plugin>
+
+
+[Step 7] 共通ライブラリが提供する入力チェック制約アノテーション `@Compare` のBean Validation 2.0対応に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 5.5.1から共通ライブラリが提供する入力チェック制約アノテーションはBean Validation 2.0に準拠していますが、
@@ -503,12 +548,12 @@ APサーバのライブラリとの競合については、開発ガイドライ
 これに伴い、同一クラスに `@Compare` を複数付与する場合に `@List` で囲む必要がなくなりました。
 これまで通りに `@List` で囲んでも正常に動作します。
 
-詳細は、5.5.1の移行ガイドを参照ください。
+詳細は、5.5.1の移行ガイドを参照してください。
 
 * \ `[Step 36] Bean Validation 2.0より標準で一つのフィールドに同じアノテーションを複数指定できるようになったことへの対応 <https://github.com/terasolunaorg/terasoluna-gfw/wiki/Migration-Guide-5.5.1_ja#step-36-bean-validation-20%E3%82%88%E3%82%8A%E6%A8%99%E6%BA%96%E3%81%A7%E4%B8%80%E3%81%A4%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%83%89%E3%81%AB%E5%90%8C%E3%81%98%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%92%E8%A4%87%E6%95%B0%E6%8C%87%E5%AE%9A%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8%E3%81%B8%E3%81%AE%E5%AF%BE%E5%BF%9C>`_\
 
 
-[Step 7] アプリケーション終了時のログが一部出力されないことへの対応
+[Step 8] アプリケーション終了時のログが一部出力されないことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブランクプロジェクトベースのアプリケーションでは、アプリケーション終了時に一部のログが出力されないことが分かりました。
@@ -546,7 +591,43 @@ Logbackによる `LogbackServletContextListener` 自動登録を無効化し、 
     </listener>
 
 
-[Step 8] taglibs-standard-jstlelの依存スコープを変更
+[Step 9] Javadoc生成時にエラーが発生する事象への対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ソースコードのJavaバージョンと異なるJavaバージョンを使用してJavadocを生成した場合、エラーが発生する可能性があります。
+
+このエラーは\ ``maven-javadoc-plugin``\にソースコードのJavaバージョンを指定することで解決するため、ブランクプロジェクトのデフォルトの定義を変更しました。
+
+
+**[手順が必要なケース]**
+
+この手順は任意ですが、ブランクプロジェクトに準拠するため修正することを推奨します。
+
+**[修正方法]**
+
+プロジェクトの\ ``pom.xml``\に、\ ``maven-javadoc-plugin``\の設定を追加してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    </pluginManagement>
+        <plugins>
+            <!--omitted-->
+            <!-- ### 追加箇所 開始 ### -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <source>${java-version}</source>
+                </configuration>
+            </plugin>
+            <!-- ### 追加箇所 終了 ### -->
+        </plugins>
+    </pluginManagement>
+
+
+[Step 10] taglibs-standard-jstlelの依存スコープを変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブランクプロジェクトにデフォルトで定義している依存関係 `taglibs-standard-jstlel` は実行時に必要なライブラリですが、
@@ -573,7 +654,7 @@ Logbackによる `LogbackServletContextListener` 自動登録を無効化し、 
     </dependency>
 
 
-[Step 9] Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
+[Step 11] Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Mavenセントラルリポジトリで公開されているOracle提供ライブラリのグループ体系が再整理され、 JDBCドライバのグループIDが変更されました。
@@ -601,7 +682,7 @@ Oracle JDBCドライバのグループIDを変更します。
     </dependency>
 
 
-[Step 10] EntityManagerの設定の変更
+[Step 12] EntityManagerの設定の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブランクプロジェクトにデフォルトで定義しているHibernate ORMのEntityManagerの設定を、開発ガイドラインに準拠するように変更しました。
@@ -645,7 +726,7 @@ EntityManagerのBean定義を変更します。
     </bean>
 
 
-[Step 10] Spring 5.3からSpring MVCのパスマッチングにおけるワイルドカードの記述方法が厳格化されたことへの対応
+[Step 13] Spring 5.3からSpring MVCのパスマッチングにおけるワイルドカードの記述方法が厳格化されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring 5.3から、Spring MVCのパスマッチングを効率化するため、従来の `AntPathMatcher` の代わりに `PathPatternParser` を利用するよう変更されました。
@@ -681,7 +762,7 @@ Spring 5.3から、Spring MVCのパスマッチングを効率化するため、
     </mvc:interceptor>
 
 
-[Step 11] Spring 5.3から `@PathVariable` における拡張子の扱いが変更されたことへの対応
+[Step 14] Spring 5.3から `@PathVariable` における拡張子の扱いが変更されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring MVCのリクエストマッピングにおいて、従来は拡張子を利用してコンテンツタイプごとにハンドラメソッドを切り替えることができました。
@@ -710,7 +791,7 @@ Spring 5.2.4からリクエストマッピングに拡張子を使うことが�
 Warning「Spring Framework 5.3.0より、パスの最後をパス変数にする場合、バインドされる値に拡張子が含まれるように変更された。」を参照してください。
 
 
-[Step 12] Spring 5.3から非推奨となったAPIへの対応
+[Step 15] Spring 5.3から非推奨となったAPIへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring 5.3からいくつかのAPIが非推奨となりました。本フレームワークで利用するものは以下の通りです。
@@ -738,7 +819,7 @@ Javadocを参考に、非推奨APIを代替APIに置き換えてください。
 * \ `JdbcTemplate#queryForObject メソッド <https://docs.spring.io/spring-framework/docs/5.3.2/javadoc-api/org/springframework/jdbc/core/JdbcOperations.html#queryForObject-java.lang.String-java.lang.Object:A-org.springframework.jdbc.core.RowMapper->`_\ （一例）
 
 
-[Step 13] Spring Security OAuth 2.5から `DefaultUserAuthenticationConverter#getAuthorities` の可視性が変更されたことへの対応
+[Step 16] Spring Security OAuth 2.5から `DefaultUserAuthenticationConverter#getAuthorities` の可視性が変更されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 \ `9.9.3.2.3. リソースサーバへの独自項目連携方法 <http://terasolunaorg.github.io/guideline/5.6.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverhowtogetotherthanusername>`_\ のリソースサーバの実装において、
@@ -761,7 +842,7 @@ Spring Security OAuth 2.5から、拡張を容易にするため `DefaultUserAut
 * \ `変更後（5.7.0） <http://terasolunaorg.github.io/guideline/5.7.0.RELEASE/ja/Security/OAuth.html#id84>`_\
 
 
-[Step 14] JUnit 4.13から非推奨となったAPIへの対応
+[Step 17] JUnit 4.13から非推奨となったAPIへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 JUnit 4.13からいくつかのAPIが非推奨となりました。本フレームワークで利用するものは以下の通りです。
