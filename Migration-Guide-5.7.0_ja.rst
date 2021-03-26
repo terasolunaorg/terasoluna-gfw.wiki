@@ -78,11 +78,11 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
 * [\ `#1013 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1013>`_\] @Compare does not support Bean Validation 2.0
 * [\ `#1038 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1038>`_\] Switch from Java EE to Jakarta EE.
 * [\ `#1042 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1042>`_\] Apply Spring Boot 2.4.1
+* [\ `#1061 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1061>`_\] Javadoc generation fails when building with JDK 11
 
 バグ修正に伴い共通ライブラリの一部仕様を変更しました。
 
 * [\ `#984 <https://github.com/terasolunaorg/terasoluna-gfw/issues/984>`_\] Jadira usertype.core depends on deprecated hibernate-entitymanager.
-* [\ `#1061 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1061>`_\] Javadoc generation fails when building with JDK 11
 
 以前から非推奨となっていたAPIを削除しました。
 
