@@ -144,18 +144,22 @@ Spring Security 5.2.8.RELEASEへ更新しました。
       - **Required**
       - **Required**
     * - 5.
+      - warファイル作成時にWarningが発生する事象への対応
+      - **Required**
+      - **Required**
+    * - 6.
       - Javadoc生成時にエラーが発生する事象への対応
       - **Optional**
       - **Optional**
-    * - 6.
+    * - 7.
       - taglibs-standard-jstlelの依存スコープを変更
       - **Optional**
       - **Optional**
-    * - 7.
+    * - 8.
       - Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
       - **Optional**
       - **Optional**
-    * - 8.
+    * - 9.
       - EntityManagerの設定の変更
       - **Optional**
       - **Optional**
@@ -357,7 +361,33 @@ Logbackによる `LogbackServletContextListener` 自動登録を無効化し、 
     </listener>
 
 
-[Step 5] Javadoc生成時にエラーが発生する事象への対応
+[Step 5] warファイル作成時にWarningが発生する事象への対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Java 11を使用してwarファイルの作成を行うとWarningが発生する事象を確認したため、WARプラグインの最新化を行いました。
+
+ブランクプロジェクトで管理するWARプラグインは古いバージョンであるため、更新を行うことを推奨します。
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+\ ``pom.xml``\に定義されたプロパティを修正してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <properties>
+        <!-- == Maven Plugin Versions == -->
+        <maven-war-plugin.version>3.3.1</maven-war-plugin.version>  <!-- ### 変更箇所 ### -->
+        <!--omitted-->
+    </properties>
+
+
+[Step 6] Javadoc生成時にエラーが発生する事象への対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ソースコードのjavaバージョンと異なるjavaバージョンを使用してjavadocを生成した場合、エラーが発生する可能性があります。
@@ -393,7 +423,7 @@ Logbackによる `LogbackServletContextListener` 自動登録を無効化し、 
     </pluginManagement>
 
 
-[Step 6] taglibs-standard-jstlelの依存スコープを変更
+[Step 7] taglibs-standard-jstlelの依存スコープを変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブランクプロジェクトにデフォルトで定義している依存関係 `taglibs-standard-jstlel` は実行時に必要なライブラリですが、
@@ -420,7 +450,7 @@ Logbackによる `LogbackServletContextListener` 自動登録を無効化し、 
     </dependency>
 
 
-[Step 7] Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
+[Step 8] Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Mavenセントラルリポジトリで公開されているOracle提供ライブラリのグループ体系が再整理され、 JDBCドライバのグループIDが変更されました。
@@ -448,7 +478,7 @@ Oracle JDBCドライバのグループIDを変更します。
     </dependency>
 
 
-[Step 8] EntityManagerの設定の変更
+[Step 9] EntityManagerの設定の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブランクプロジェクトにデフォルトで定義しているHibernate ORMのEntityManagerの設定を、開発ガイドラインに準拠するように変更しました。
