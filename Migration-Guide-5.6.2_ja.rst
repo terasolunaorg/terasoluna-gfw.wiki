@@ -56,9 +56,6 @@ Spring Security 5.2.8.RELEASEへ更新しました。
 
 * [\ `#1044 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1044>`_\] @Compare does not support Bean Validation 2.0
 * [\ `#1046 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1046>`_\] Apply Spring Boot 2.2.12
-
-バグ修正に伴い共通ライブラリの一部仕様を変更しました。
-
 * [\ `#1063 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1063>`_\] Javadoc generation fails when building with JDK 11
 
 
@@ -123,8 +120,8 @@ Spring Security 5.2.8.RELEASEへ更新しました。
       - MavenSingle Project
     * - 2.
       - 共通ライブラリが管理するJavadocプラグインの設定変更に伴う対応
-      - **Optional**
-      - **Optional**
+      - **Required by case**
+      - **Required by case**
     * - 3.
       - 共通ライブラリが提供する入力チェック制約アノテーション `@Compare` のBean Validation 2.0対応に伴う対応
       - **Optional**
@@ -251,10 +248,14 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <!-- omitted -->
 
 
-[Step 2] 共通ライブラリが管理するJavadocプラグインの設定変更に伴う対応
+[Step 2] 共通ライブラリが管理するJavadocプラグインの更新に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.6.2より\ ``maven-javadoc-plugin``\の設定を変更し、doclint機能を無効にしました。
+5.6.2より共通ライブラリで管理する\ ``maven-javadoc-plugin``\の最新化を行いました。
+
+アプリケーションで独自に\ ``maven-javadoc-plugin``\のバージョンを指定していない場合、自動的にアップグレードされJavadocに変更が生じる可能性があります。
+
+また、上記の更新に加えて\ ``maven-javadoc-plugin``\の設定を変更し、doclint機能を無効にしました。
 
 doclint機能はJavadocツールが提供する、一般的なJavadocのエラーを検出する機能です。
 詳細は\ `javadocのツール・リファレンス <https://docs.oracle.com/javase/jp/11/tools/javadoc.html>`_\を参照してください。
@@ -265,14 +266,30 @@ doclint機能が無効な場合、問題はWarningで報告されます。
 
 **[手順が必要なケース]**
 
-この手順の適用は任意です。以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+以下のいずれかのケースに当てはまる場合、Javadocを確認して必要に応じて修正を行ってください。
 
 * \ ``maven-javadoc-plugin``\を用いてJavadocを生成している
+* アプリケーションで独自にプラグインのバージョンを指定していない
 * doclint機能を用いてエラー検出を行っている
 
 **[修正方法]**
 
-プロジェクトの\ ``maven-javadoc-plugin``\の定義に以下の設定を追加して、doclint機能を有効にしてください。
+プロジェクトの\ ``maven-javadoc-plugin``\の定義に設定を追加してください。
+
+\ ``maven-javadoc-plugin``\を5.6.1までのバージョンを戻す場合は、以下のようにterasoluna-gfw-parentのpom.xmlに定義されたプロパティを上書きします。
+この設定によりdoclint機能についても5.6.1までの動作に戻ります。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <properties>
+        <!-- omitted -->
+        <maven-javadoc-plugin.version>2.10.1</maven-javadoc-plugin.version>  <!-- ### 追加箇所 ### -->
+    </properties>
+
+
+\ ``maven-javadoc-plugin``\を5.7.0のバージョンから変更せず、doclint機能を有効にする場合は以下の設定を追加します。
 
 * pom.xml
 
