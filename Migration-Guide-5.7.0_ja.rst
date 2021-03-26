@@ -193,18 +193,22 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - **Required**
       - **Required**
     * - 9.
+      - warファイル作成時にWarningが発生する事象への対応
+      - **Required**
+      - **Required**
+    * - 10.
       - Javadoc生成時にエラーが発生する事象への対応
       - **Optional**
       - **Optional**
-    * - 10.
+    * - 11.
       - taglibs-standard-jstlelの依存スコープを変更
       - **Optional**
       - **Optional**
-    * - 11.
+    * - 12.
       - Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
       - **Optional**
       - **Optional**
-    * - 12.
+    * - 13.
       - EntityManagerの設定の変更
       - **Optional**
       - **Optional**
@@ -221,15 +225,15 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-    * - 13.
+    * - 14.
       - Spring 5.3からSpring MVCのパスマッチングにおけるワイルドカードの記述方法が厳格化されたことへの対応
       - **Required by case**
       - **Required by case**
-    * - 14.
+    * - 15.
       - Spring 5.3から `@PathVariable` における拡張子の扱いが変更されたことへの対応
       - **Required by case**
       - **Required by case**
-    * - 15.
+    * - 16.
       - Spring 5.3から非推奨となったAPIへの対応
       - **Required by case**
       - **Required by case**
@@ -246,7 +250,7 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-    * - 16.
+    * - 17.
       - Spring Security OAuth 2.5.0から `DefaultUserAuthenticationConverter#getAuthorities` の可視性が変更されたことへの対応
       - **Required by case**
       - **Required by case**
@@ -263,7 +267,7 @@ MyBatis 3.5.6へ更新しました。この更新にあわせて、MyBatis Sprin
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-    * - 17.
+    * - 18.
       - JUnit 4.13から非推奨となったAPIへの対応
       - **Required by case**
       - **Required by case**
@@ -591,7 +595,33 @@ Logbackによる `LogbackServletContextListener` 自動登録を無効化し、 
     </listener>
 
 
-[Step 9] Javadoc生成時にエラーが発生する事象への対応
+[Step 9] warファイル作成時にWarningが発生する事象への対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Java 11を使用してwarファイルの作成を行うとWarningが発生する事象を確認したため、WARプラグインの最新化を行いました。
+
+ブランクプロジェクトで管理するWARプラグインは古いバージョンであるため、更新を行うことを推奨します。
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+\ ``pom.xml``\に定義されたプロパティを修正してください。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <properties>
+        <!-- == Maven Plugin Versions == -->
+        <maven-war-plugin.version>3.3.1</maven-war-plugin.version>  <!-- ### 変更箇所 ### -->
+        <!--omitted-->
+    </properties>
+
+
+[Step 10] Javadoc生成時にエラーが発生する事象への対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ソースコードのJavaバージョンと異なるJavaバージョンを使用してJavadocを生成した場合、エラーが発生する可能性があります。
@@ -627,7 +657,7 @@ Logbackによる `LogbackServletContextListener` 自動登録を無効化し、 
     </pluginManagement>
 
 
-[Step 10] taglibs-standard-jstlelの依存スコープを変更
+[Step 11] taglibs-standard-jstlelの依存スコープを変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブランクプロジェクトにデフォルトで定義している依存関係 `taglibs-standard-jstlel` は実行時に必要なライブラリですが、
@@ -654,7 +684,7 @@ Logbackによる `LogbackServletContextListener` 自動登録を無効化し、 
     </dependency>
 
 
-[Step 11] Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
+[Step 12] Mavenセントラルリポジトリから取得するOracle JDBCドライバのグループIDを変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Mavenセントラルリポジトリで公開されているOracle提供ライブラリのグループ体系が再整理され、 JDBCドライバのグループIDが変更されました。
@@ -682,7 +712,7 @@ Oracle JDBCドライバのグループIDを変更します。
     </dependency>
 
 
-[Step 12] EntityManagerの設定の変更
+[Step 13] EntityManagerの設定の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブランクプロジェクトにデフォルトで定義しているHibernate ORMのEntityManagerの設定を、開発ガイドラインに準拠するように変更しました。
@@ -726,7 +756,7 @@ EntityManagerのBean定義を変更します。
     </bean>
 
 
-[Step 13] Spring 5.3からSpring MVCのパスマッチングにおけるワイルドカードの記述方法が厳格化されたことへの対応
+[Step 14] Spring 5.3からSpring MVCのパスマッチングにおけるワイルドカードの記述方法が厳格化されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring 5.3から、Spring MVCのパスマッチングを効率化するため、従来の `AntPathMatcher` の代わりに `PathPatternParser` を利用するよう変更されました。
@@ -762,7 +792,7 @@ Spring 5.3から、Spring MVCのパスマッチングを効率化するため、
     </mvc:interceptor>
 
 
-[Step 14] Spring 5.3から `@PathVariable` における拡張子の扱いが変更されたことへの対応
+[Step 15] Spring 5.3から `@PathVariable` における拡張子の扱いが変更されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring MVCのリクエストマッピングにおいて、従来は拡張子を利用してコンテンツタイプごとにハンドラメソッドを切り替えることができました。
@@ -791,7 +821,7 @@ Spring 5.2.4からリクエストマッピングに拡張子を使うことが�
 Warning「Spring Framework 5.3.0より、パスの最後をパス変数にする場合、バインドされる値に拡張子が含まれるように変更された。」を参照してください。
 
 
-[Step 15] Spring 5.3から非推奨となったAPIへの対応
+[Step 16] Spring 5.3から非推奨となったAPIへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Spring 5.3からいくつかのAPIが非推奨となりました。本フレームワークで利用するものは以下の通りです。
@@ -819,7 +849,7 @@ Javadocを参考に、非推奨APIを代替APIに置き換えてください。
 * \ `JdbcTemplate#queryForObject メソッド <https://docs.spring.io/spring-framework/docs/5.3.2/javadoc-api/org/springframework/jdbc/core/JdbcOperations.html#queryForObject-java.lang.String-java.lang.Object:A-org.springframework.jdbc.core.RowMapper->`_\ （一例）
 
 
-[Step 16] Spring Security OAuth 2.5から `DefaultUserAuthenticationConverter#getAuthorities` の可視性が変更されたことへの対応
+[Step 17] Spring Security OAuth 2.5から `DefaultUserAuthenticationConverter#getAuthorities` の可視性が変更されたことへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 \ `9.9.3.2.3. リソースサーバへの独自項目連携方法 <http://terasolunaorg.github.io/guideline/5.6.1.RELEASE/ja/Security/OAuth.html#oauthauthorizationserverhowtogetotherthanusername>`_\ のリソースサーバの実装において、
@@ -842,7 +872,7 @@ Spring Security OAuth 2.5から、拡張を容易にするため `DefaultUserAut
 * \ `変更後（5.7.0） <http://terasolunaorg.github.io/guideline/5.7.0.RELEASE/ja/Security/OAuth.html#id84>`_\
 
 
-[Step 17] JUnit 4.13から非推奨となったAPIへの対応
+[Step 18] JUnit 4.13から非推奨となったAPIへの対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 JUnit 4.13からいくつかのAPIが非推奨となりました。本フレームワークで利用するものは以下の通りです。
