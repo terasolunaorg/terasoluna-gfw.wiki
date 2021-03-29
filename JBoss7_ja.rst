@@ -13,14 +13,14 @@ JBoss EAP 7を利用する際の注意点
       - Browser
       - Mail Server
       - Message Queue
-    * - 5.6.0.RELEASE
-      - Red Hat Enterprise Linux 7.6
-      - Red Hat OpenJDK 11.0.5
-      - JBoss EAP 7.2.0
-      - PostgreSQL 11.5
-      - Firefox ESR 68 (68.2.0esr)
-      - Postfix 3.4.7 + Dovecot 2.3.7
-      - ActiveMQ 5.15.11
+    * - 5.7.0.RELEASE
+      - Red Hat Enterprise Linux 8.2
+      - Red Hat OpenJDK 11.0.9
+      - JBoss EAP 7.3.0
+      - PostgreSQL 12.4
+      - Firefox ESR 78 (78.4.0esr)
+      - Postfix 3.5.7 + Dovecot 2.3.11.3
+      - ActiveMQ 5.16.0
 
 はじめに
 ====================================================================================================================

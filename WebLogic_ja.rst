@@ -1,4 +1,4 @@
-WebLogic 12cを利用する際の注意点
+WebLogic 14cを利用する際の注意点
 ********************************************************************************
 
 .. list-table:: 確認環境のバージョン情報
@@ -13,14 +13,16 @@ WebLogic 12cを利用する際の注意点
       - Browser
       - Mail Server
       - Message Queue
-    * - 5.6.0.RELEASE
-      - Red Hat Enterprise Linux 7.6
-      - OracleJDK 8u231
-      - WebLogic 12.2.1.4
+    * - 5.7.0.RELEASE
+      - Red Hat Enterprise Linux 8.2
+      - Oracle JDK 11.0.9
+      - WebLogic 14.1.1.0 (※1)
       - Oracle 19.3.0.0.0
-      - Firefox ESR 68 (68.2.0esr)
-      - Postfix 3.4.7 + Dovecot 2.3.7
-      - ActiveMQ 5.15.11
+      - Firefox ESR 78 (78.4.0esr)
+      - Postfix 3.5.7 + Dovecot 2.3.11.3
+      - ActiveMQ 5.16.0
+
+* (※1):ヘッダ取得時に返却されるページがバッファサイズを超えるとNullPointerExceptionが発生する不具合を回避するため、「My Oracle Support」で提供されているパッチ32133880を適用。
 
 weblogic.xmlの追加
 ================================================================================
