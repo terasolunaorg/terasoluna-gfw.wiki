@@ -133,10 +133,9 @@ jboss-deployment-structure.xmlの作成と設定
 Undertowにおいて発生するNullPointerExceptionについて
 ====================================================================================================================
 | JBoss EAP 7より、JBossWebの代わりにUndertowがWebサーバ実装として使用されるようになった。
-| Spring Framwork 5.3から追加された実装により、Undertowの実装バグが顕在化したため、@ControllerAdviceアノテーションを用いた場合、NullpointerExceptionが発生することが確認されている。
+| Spring Framwork 5.3から追加された実装によりUndertowの実装バグが顕在化し、@ControllerAdviceアノテーションを用いた場合、NullpointerExceptionが発生することが確認されている。
 | 上記により、実装によっては正常に動作しない可能性があるため注意されたい。
 
 | なお、Undertow側のバグは既に下記で修正されており、最新のスナップショットバージョンを用いた場合、当事象が発生しないことを確認している。
 * https://github.com/undertow-io/undertow/pull/1038
-
 
