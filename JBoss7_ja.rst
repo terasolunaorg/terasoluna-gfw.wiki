@@ -137,6 +137,6 @@ Undertowにおいて発生するNullPointerExceptionについて
 | 上記により、実装によっては正常に動作しない可能性があるため注意されたい。
 
 | 当事象はJboss 7.3で提供されるUndertow 2.0.28で発生することが確認されている。
-| なお、2.2.6-SNAPSHOTにおいて、下記修正により当事象が解消されたことを確認した。
+| なお、Undertow 2.2.6-SNAPSHOTにおいて、下記修正により当事象が解消されたことを確認した。
 * https://github.com/undertow-io/undertow/pull/1038
 
