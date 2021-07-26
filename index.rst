@@ -7,6 +7,7 @@ Contents:
     :maxdepth: 1
     :numbered:
 
+    Migration-Guide-5.7.1_ja
     Migration-Guide-5.7.0_ja
     Migration-Guide-5.6.2_ja
     Migration-Guide-5.6.1_ja
