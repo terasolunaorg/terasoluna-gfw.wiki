@@ -72,7 +72,7 @@ MyBatis 3.X.Xへ更新しました。この更新にあわせて、MyBatis Sprin
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 共通ライブラリの一部仕様の変更と機能の追加を行いました。
 
-* [\ `#XXX <https://github.com/terasolunaorg/terasoluna-gfw/issues/XXX>`_\] XXX
+* [\ `#1086 <https://github.com/terasolunaorg/terasoluna-gfw/issues/1086>`_\] Update the version of maven-plugin
 
 .. _migration_overview_5.7.1_blank:
 
@@ -80,8 +80,8 @@ MyBatis 3.X.Xへ更新しました。この更新にあわせて、MyBatis Sprin
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ブランクプロジェクトの一部設定ファイルを変更しました。
 
-* [\ `single#XXX <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/XXX>`_\ ]
-  [\ `multi#XXX <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/XXX>`_\ ] XXX
+* [\ `single#498 <https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/498>`_\ ]
+  [\ `multi#548 <https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/548>`_\ ] Update the version of maven-plugin
 
 
 5.7.0から5.7.1への移行手順
@@ -124,10 +124,10 @@ MyBatis 3.X.Xへ更新しました。この更新にあわせて、MyBatis Sprin
       - 手順
       - MavenMultiple Projects
       - MavenSingle Project
-    * - X.
-      - XXX
-      - **Required**
-      - **Required**
+    * - 2.
+      - 共通ライブラリが管理するMavenプラグインの最新化に伴う対応
+      - **Required by case**
+      - **Required by case**
 
 
 **[Blank project]**
@@ -301,6 +301,46 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
     <!-- omitted -->
 
 
-[Step X] XXX
+[Step 2] 共通ライブラリが管理するMavenプラグインの最新化に伴う対応
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+共通ライブラリが管理するMavenプラグインの最新化を行いました。
+
+バージョンの更新以外に下記の変更を行いました。
+
+* プラグインのバージョンを指定するプロパティ名を\ ``groupId.artifactId.pugin.version``\に変更しました。
+* \ ``cargo-maven2-plugin``\の名称を\ ``cargo-maven3-plugin``\に変更しました。
+* mvn site コマンド実行時にWarningが発生するため、reporting要素内に\ ``maven-project-info-reports-plugin``\を追加しました。
+
+アプリケーションで独自にプラグインのバージョンを指定していない場合、自動的にアップグレードされビルドの挙動に変更が生じる可能性があります。
+
+最新化されたプラグインのバージョンについては、以下を参照してください。
+
+* \ `変更前：terasoluna-gfw-parent 5.7.0.RELEASEのpom.xml <https://github.com/terasolunaorg/terasoluna-gfw/blob/5.7.0.RELEASE/terasoluna-gfw-parent/pom.xml#L513-L527>`_\
+* \ `変更後：terasoluna-gfw-parent 5.7.1.RELEASEのpom.xml <https://github.com/terasolunaorg/terasoluna-gfw/blob/5.7.1.RELEASE/terasoluna-gfw-parent/pom.xml#L513-L527>`_\
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、ビルドの挙動を確認して必要に応じて修正を行ってください。
+
+* アプリケーションで独自にプラグインのバージョンを指定していない
+
+**[修正方法]**
+
+プラグインごとに対応方法が異なるため、各公式リファレンスを参照して対応してください。
+
+なお、プラグインを5.7.0までのバージョンに戻す場合はterasoluna-gfw-parentのpom.xmlに定義されたプロパティを上書きします。
+例えば Maven Dependency Plugin のバージョンを戻す場合は以下のように定義します。
+
+* pom.xml
+
+.. code-block:: xml
+
+    <properties>
+        <!-- omitted -->
+        <org.apache.maven.plugins.maven-dependency-plugin.version>3.1.2</org.apache.maven.plugins.maven-dependency-plugin.version>  <!-- ### 追加箇所 ### -->
+    </properties>
+
+[Step X] XXX
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    
