@@ -365,7 +365,6 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 Spring Data 2.5.0からいくつかのAPIが非推奨となりました。本フレームワークで利用するものは以下の通りです。
 
 * `JpaRepository#deleteInBatch(Iterable)` メソッド
-* `JpaRepository#getOne(ID)` メソッド
 
 Spring Data 2.5.3の非推奨APIについては、以下を参照してください。
 
@@ -382,6 +381,5 @@ Spring Data 2.5.3の非推奨APIについては、以下を参照してくださ
 Javadocを参考に、非推奨APIを代替APIに置き換えてください。
 
 * \ `JpaRepository#deleteInBatch(Iterable) メソッド <https://spring.pleiades.io/spring-data/jpa/docs/2.5.3/api/org/springframework/data/jpa/repository/JpaRepository.html#deleteInBatch-java.lang.Iterable->`_\
-* \ `JpaRepository#getOne(ID) メソッド <https://spring.pleiades.io/spring-data/jpa/docs/2.5.3/api/org/springframework/data/jpa/repository/JpaRepository.html#getOne-ID->`_\
 
 
