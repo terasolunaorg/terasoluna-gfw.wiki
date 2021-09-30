@@ -181,6 +181,23 @@ MyBatis 3.X.Xへ更新しました。この更新にあわせて、MyBatis Sprin
       - **Required**
 
 
+**[Spring Data]**
+
+.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
+.. list-table::
+    :header-rows: 1
+    :widths: 10 45 15 15
+
+    * - ステップ
+      - 手順
+      - MavenMultiple Projects
+      - MavenSingle Project
+    * - X.
+      - Spring Data 2.5.0から非推奨となったAPIへの対応
+      - **Required by case**
+      - **Required by case**
+
+
 **[JUnit]**
 
 .. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
@@ -341,6 +358,30 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
         <org.apache.maven.plugins.maven-dependency-plugin.version>3.1.2</org.apache.maven.plugins.maven-dependency-plugin.version>  <!-- ### 追加箇所 ### -->
     </properties>
 
-[Step X] XXX
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    
+
+[Step X] Spring Data 2.5.0から非推奨となったAPIへの対応
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Spring Data 2.5.0からいくつかのAPIが非推奨となりました。本フレームワークで利用するものは以下の通りです。
+
+* `JpaRepository#deleteInBatch(Iterable)` メソッド
+* `JpaRepository#getOne(ID)` メソッド
+
+Spring Data 2.5.3の非推奨APIについては、以下を参照してください。
+
+* \ `Spring Data 2.5.3のDeprecated API <https://spring.pleiades.io/spring-data/jpa/docs/2.5.3/api/deprecated-list.html>`_\
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 上記の非推奨APIを利用している
+
+**[修正方法]**
+
+Javadocを参考に、非推奨APIを代替APIに置き換えてください。
+
+* \ `JpaRepository#deleteInBatch(Iterable) メソッド <https://spring.pleiades.io/spring-data/jpa/docs/2.5.3/api/org/springframework/data/jpa/repository/JpaRepository.html#deleteInBatch-java.lang.Iterable->`_\
+* \ `JpaRepository#getOne(ID) メソッド <https://spring.pleiades.io/spring-data/jpa/docs/2.5.3/api/org/springframework/data/jpa/repository/JpaRepository.html#getOne-ID->`_\
+
+
