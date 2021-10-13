@@ -387,4 +387,4 @@ Javadocを参考に、非推奨APIを代替APIに置き換えてください。
 * \ `JpaRepository#deleteInBatch(Iterable) メソッド <https://spring.pleiades.io/spring-data/jpa/docs/2.5.3/api/org/springframework/data/jpa/repository/JpaRepository.html#deleteInBatch-java.lang.Iterable->`_\
 * \ `JpaRepository#getOne(ID) メソッド <https://spring.pleiades.io/spring-data/jpa/docs/2.5.3/api/org/springframework/data/jpa/repository/JpaRepository.html#getOne-ID->`_\
 
-`JpaRepository#getOne(ID)` メソッドの代替APIである `JpaRepository#getById(ID)` メソッドの使用上の注意に関しては `Spring Data提供のインタフェースを継承する <https://terasolunaorg.github.io/guideline/current/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#spring-data>`_ を参照してください。
+`JpaRepository#getOne(ID)` メソッドの代替APIである `JpaRepository#getById(ID)` メソッドの使用上の注意に関しては `Spring Data提供のインタフェースを継承する <https://terasolunaorg.github.io/guideline/5.7.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#spring-data>`_ を参照してください。
