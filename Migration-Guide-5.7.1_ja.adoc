@@ -291,7 +291,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 [TIP]
 ====
-Apache Maven 3.8.1 以降では、 https://maven.apache.org/docs/3.8.1/release-notes.htm[Release Notes – Maven 3.8.1] で説明されている通り、外部の安全ではないHTTPのURLはブロックされます。
+Apache Maven 3.8.1 以降では、 https://maven.apache.org/docs/3.8.1/release-notes.html[Release Notes – Maven 3.8.1] で説明されている通り、外部の安全ではないHTTPのURLはブロックされます。
 ====
 
 最新化されたプラグインのバージョンについては、以下を参照してください。 +
