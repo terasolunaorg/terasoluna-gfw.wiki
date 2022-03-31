@@ -123,21 +123,14 @@ OAuth2について、Spring Security OAuth(``org.springframework.security.oauth`
 
 **[Spring Security]**
 
-[red]#**TODO** Required by caseにしているけど、Optionalの方がよい？#
-
 [cols="10d,45d,15s,15s"]
 |===
 | ステップ | 手順 | MavenMultiple Projects | MavenSingle Project
 
 | 5.
 | Spring Security OAuth(``org.springframework.security.oauth``)からSpring Security(``org.springframework.security``)への移行に伴う対応
-| Required by case
-| Required by case
-
-| 6.
-| アクセストークンの有効期限切れのデフォルト値変更に伴う対応
-| Required by case
-| Required by case
+| Optional
+| Optional
 
 |===
 
@@ -147,7 +140,7 @@ OAuth2について、Spring Security OAuth(``org.springframework.security.oauth`
 |===
 | ステップ | 手順 | MavenMultiple Projects | MavenSingle Project
 
-| 7.
+| 6.
 | Spring Data 2.5.0から非推奨となったAPIへの対応
 | Required by case
 | Required by case
@@ -160,10 +153,10 @@ OAuth2について、Spring Security OAuth(``org.springframework.security.oauth`
 |===
 | ステップ | 手順 | MavenMultiple Projects | MavenSingle Project
 
-| 8.
+| 7.
 | DBUnitのバージョンの変更に伴う対応
-| Optional
-| Optional
+| Required by case
+| Required by case
 
 |===
 
@@ -199,8 +192,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 | Spring Security OAuth2
 | 2.5.0.RELEASE
 | -
-| deleted
-
+| 削除しました。 +
+5.7.0までのガイドラインで説明していたSpring Security OAuthの記述に関しては https://terasolunaorg.github.io/guideline/5.7.1.RELEASE/ja/Appendix/OAuth.html[Appendix] に移動しています。
 | MyBatis3
 | 3.5.6
 | 3.5.7
@@ -335,16 +328,15 @@ Apache Maven 3.8.1 以降では、 https://maven.apache.org/docs/3.8.1/release-n
 
 **[手順が必要なケース]**
 
-この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
-
-* PostgreSQL 8.2以降のバージョンを使用している。
-* Oracle Database 11.1以降のバージョンを使用している。
-
-[red]#**TODO** 上記の記述が本当なのかは確認しないとダメ！！！# 
-
-以降では、 https://github.com/terasolunaorg/terasoluna-gfw-functionaltest/wiki/Tested-Environment#571release--2022-03-31[TERASOLUNA Batch 5.7.1.RELEASE] の動作検証環境に合わせる形での変更方法を示します。
+この手順の適用は任意ですが、修正を行うことを推奨します。 +
 
 ==== [Step 3-1] PostgreSQLを使用する場合
+
+以下の情報を参照し、適切なバージョンを設定してください。 +
+
+* https://jdbc.postgresql.org/download.html#supported[PostgreSQL supported] +
+
+以降では、 https://github.com/terasolunaorg/terasoluna-gfw-functionaltest/wiki/Tested-Environment#571release--2022-03-31[TERASOLUNA Server Framework for Java 5.7.1.RELEASE] の動作検証環境に合わせる形での変更方法を示します。
 
 **[修正方法]**
 
@@ -363,24 +355,12 @@ pomファイルのプロパティを修正してください。
 
 ==== [Step 3-2] Oracle Databaseを使用する場合
 
-**[修正方法]**
+以下の情報を参照し、適切なバージョンを設定してください。 +
 
-pomファイルのプロパティを修正してください。
+* https://www.oracle.com/jp/database/technologies/faq-jdbc.html#Q7[JDBCとRDBMSの相互運用性マトリックスまたは認証マトリックスとはどのようになっていますか。] +
+* https://www.oracle.com/jp/database/technologies/faq-jdbc.html#Q8[Oracle JDBCのリリースとJDKのバージョンの関連について教えてください。] +
 
-* pom.xml
-
-[source, xml]
-----
-<properties>
-    <!-- omitted -->
-    <ojdbc.version>21.3.0.0</ojdbc.version> <!-- ### 修正箇所 ### -->
-    <!-- omitted -->
-</properties>
-----
-
-[red]#**TODO** バッチのマイグレガイドに合わせるとoracle jdbcは以下の様に書いたほうがよいかも？#
-
-==== [Step 3-2] Oracle Databaseを使用する場合
+以降では、 https://github.com/terasolunaorg/terasoluna-gfw-functionaltest/wiki/Tested-Environment#571release--2022-03-31[TERASOLUNA Server Framework for Java 5.7.1.RELEASE] の動作検証環境に合わせる形での変更方法を示します。
 
 **[修正方法]**
 
@@ -422,7 +402,7 @@ pomファイルのプロパティを修正してください。
     <!-- omitted -->
         <dependency>
             <groupId>com.oracle.jdbc</groupId>
-            <artifactId>ojdbc10</artifactId>> <!-- ### 修正箇所 ### -->
+            <artifactId>ojdbc10</artifactId>
             <version>${ojdbc.version}</version>
         </dependency>
     <!- omitted -->
@@ -487,15 +467,15 @@ logback.xmlの<pattern>に設定されているログフォーマットを以下
 
 === [Step 5] Spring Security OAuth(``org.springframework.security.oauth``)からSpring Security(``org.springframework.security``)への移行に伴う対応
 
-Spring Security OAuthが https://spring.io/projects/spring-security-oauth#support[2022年5月にEOL] となるため、共通ライブラリの依存関係からSpring Security OAuthを削除しました。これにより、5.7.0まで開発ガイドラインで解説していた実装を変更する必要が生じます。 +
+Spring Security OAuthが https://spring.io/projects/spring-security-oauth#support[2022年5月28日にEOL] となるため、共通ライブラリの依存関係からSpring Security OAuthを削除しました。これにより、5.7.0まで開発ガイドラインで解説していた実装を変更する必要が生じます。 +
 
 **[手順が必要なケース]**
 
-この手順の適用は条件付きで必須です。
+この手順の適用は任意ですが、修正を行うことを推奨します。
 
 ==== [Step 5-1] Spring Security へ移行する場合
 
-以下のケースに当てはまる場合、Spring Securityへ移行することが出来ます。
+以下のすべてのケースに当てはまる場合、ガイドラインの実装を参考にSpring Securityへ移行することが出来ます。
 
 * 開発ガイドラインに準拠して、Spring Security OAuthを使用しクライアントまたはリソースサーバーの実装を行っている
 * 認可コードグラントを実装している
@@ -509,9 +489,9 @@ http://terasolunaorg.github.io/guideline/5.7.1.RELEASE/ja/Security/OAuth2.html[�
 
 ==== [Step 5-2] Spring Security へ移行しない場合
 
-プロジェクトのpom.xmlにSpring Security OAuthのライブラリを追加してください。また、Spring Security OAuthのバージョンは2.5.0.RELEASEから2.5.1.RELEASEに更新されます。なお、Spring Security OAuthは2022年5月にEOLとなるため、代替機能の検討を推奨します。 +
+プロジェクトのpom.xmlにSpring Security OAuthのライブラリを追加してください。また、Spring Security OAuthのバージョンは2.5.0.RELEASEから2.5.1.RELEASEに更新することを推奨します。なお、Spring Security OAuthは2022年5月にEOLとなるため、代替機能の検討を推奨します。 +
 
-**[修正方法]**
+=== [Step 5-2-1] Spring Security OAuthの追加
 
 プロジェクトのpom.xmlにSpring Security OAuthのライブラリを追加してください。
 
@@ -530,7 +510,7 @@ http://terasolunaorg.github.io/guideline/5.7.1.RELEASE/ja/Security/OAuth2.html[�
 </dependencies>
 ----
 
-=== [Step 6] アクセストークンの有効期限切れのデフォルト値変更に伴う対応
+=== [Step 5-2-2] アクセストークンの有効期限切れのデフォルト値変更に伴う対応
 
 Spring Security OAuth 2.5.1から、アクセストークンの有効期限切れの考慮に https://github.com/spring-projects/spring-security-oauth/blob/2.5.1.RELEASE/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/client/token/AccessTokenProviderChain.java#L54[30秒の遅延時間] が設定されました。これにより、Spring Security OAuth 2.5.0に比べ30秒早く有効期限が切れたと判断されるようになります。 +
 
@@ -538,14 +518,15 @@ Spring Security OAuth 2.5.1から、アクセストークンの有効期限切�
 
 以下のケースに当てはまる場合、必要に応じて修正を行ってください。
 
-* 開発ガイドラインに準拠して、Spring Security OAuthを使用し認可サーバーの実装を行っている
-* アクセストークンの有効期限が30秒未満または有効期限を厳密に求められる
+* 開発ガイドラインのAppendixに準拠して、Spring Security OAuthを使用しクライアント及び認可サーバーの実装を行っている
+* アクセストークンの有効期限が30秒未満または有効期限を厳密に求められる +
 
 **[修正方法]**
 
-``access_token_validity``及び``refresh_token_validity``の設定値を、30秒の遅延時間を考慮して設定してください。
+``access_token_validity``及び``refresh_token_validity``の設定値を、30秒の遅延時間を考慮して設定してください。 +
+例えば、60秒でアクセストークンの有効期限切れ、90秒でリフレッシュトークンの有効期限切れとしたい場合、認可サーバー側でアクセストークンの有効期限を90秒、リフレッシュトークンの有効期限を120秒に設定する必要があります。
 
-=== [Step 7] Spring Data 2.5.0から非推奨となったAPIへの対応
+=== [Step 6] Spring Data 2.5.0から非推奨となったAPIへの対応
 
 Spring Data 2.5.0からいくつかのAPIが非推奨となりました。本フレームワークで利用するものは以下の通りです。
 
@@ -574,16 +555,15 @@ Javadocを参考に、非推奨APIを代替APIに置き換えてください。
 
 ``JpaRepository#getOne(ID)``メソッドの代替APIである ``JpaRepository#getById(ID)``メソッドの使用上の注意に関しては https://terasolunaorg.github.io/guideline/5.7.1.RELEASE/ja/ArchitectureInDetail/DataAccessDetail/DataAccessJpa.html#spring-data[Spring Data提供のインタフェースを継承する] を参照してください。
 
-=== [Step 8] DBUnitのバージョンの変更に伴う対応
+=== [Step 7] DBUnitのバージョンの変更に伴う対応
 
-5.7.0までの開発ガイドラインにおける https://terasolunaorg.github.io/guideline/5.7.0.RELEASE/ja/UnitTest/UnitTestOverview.html#id11[10.1.2.2. 単体テストで利用するOSSライブラリのバージョン] のWarningに記載していたApach POIについて、DBUnitのバージョンを2.7.1 以上に更新することで解消されることを確認いたしました。ただし、DBUnit 2.7.1からApach POIの依存関係はoptionalとなったため、Apach POIを使用するためにはプロジェクトのpom.xmlに依存関係を追加する必要があります。
+5.7.0までの開発ガイドラインにおける https://terasolunaorg.github.io/guideline/5.7.0.RELEASE/ja/UnitTest/UnitTestOverview.html#id11[10.1.2.2. 単体テストで利用するOSSライブラリのバージョン] のWarningに記載していたApach POIについて、DBUnitのバージョンを2.7.1 以上に更新することで解消されることを確認しました。これにより、共通ライブラリで管理しているApache POIのバージョンを使用することが出来ます。ただし、DBUnit 2.7.1からApach POIの依存関係はoptionalとなったため、Apach POIを使用するためにはプロジェクトのpom.xmlに依存関係を追加する必要があります。
 
 **[手順が必要なケース]**
 
-この手順の適用は任意ですが、次のケースに当てはまる場合は、修正を行うことを推奨します。
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
 
-* 開発ガイドラインに準拠して、単体テストを実装している
-* Apach POIを単体テストで使用している
+* Apach POIのバージョンを https://terasolunaorg.github.io/guideline/5.7.0.RELEASE/ja/UnitTest/UnitTestOverview.html#id11[開発ガイドラインの単体テスト] に準拠して3.17で使用している
 
 **[修正方法]**
 
