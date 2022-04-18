@@ -1,0 +1,163 @@
+:toc:
+:sectnums:
+:toclevels: 2
+:toc-title: 目次
+
+= 5.7.0から5.7.0.SP1への移行ガイド
+
+== 5.7.0.SP1での主な変更点
+
+5.7.0.SP1での主な変更点は以下の通りです。
+
+* Spring Framework を5.3.18へ更新
+
+=== Spring Framework を5.3.18へ更新
+
+Spring Frameworkのバージョンを、Springの脆弱性( https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-22965[CVE-2022-22965] ) に対応したSpring Framework 5.3.18 へ更新しました。
+
+=== 共通ライブラリの変更
+
+* 共通ライブラリのライブラリのバージョンを変更
+
+** [https://github.com/terasolunaorg/terasoluna-gfw/issues/1163[#1163]] Update Spring Framework to 5.3.18 and 5.2.20.RELEASE
+
+== 5.7.0から5.7.0.SP1への移行手順
+
+移行手順は、以下の通りです。
+
+[NOTE]
+**凡例** +
+**Required** : 手順の適用は必須 +
+**Required by case** : 手順の適用は条件付きで必須 +
+**Optional** : 手順の適用を推奨 (必要に応じて手順の適用を実施) +
+**-** : 手順の適用は必要なし
+
+**[全般]**
+[cols="10d,45d,15s,15s"]
+|===
+| ステップ | 手順 | MavenMultiple Projects | MavenSingle Project
+
+| 1.
+| 依存ライブラリを更新
+| Required
+| Required
+
+|===
+
+=== [Step 1] 依存ライブラリを更新
+
+TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。 +
+以下に、この手順により更新される代表的な依存ライブラリを示します。 +
+
+[cols="30d,20d,20s,40d"]
+|===
+| ライブラリ名 | 更新前バージョン | 更新後バージョン | 備考
+
+| TERASOLUNA Server Framework for Java (5.x) Common Library
+| 5.7.0.RELEASE
+| 5.7.0.SP1.RELEASE
+|
+
+| Spring Framework
+| 5.3.2
+| 5.3.18
+|
+
+|===
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+[[STEP_1-1]]
+==== [Step 1-1] オンライン環境でバージョン更新を実施する場合
+
+この更新手順は、Mavenをオンライン環境で使用しているプロジェクト向けです。
+
+- Maven Multiple Projectsを利用している場合 +
+この更新手順は、 https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank[mvn archetype] を使用して作成したプロジェクト向けです。
++
+親プロジェクトのPOMファイルの``version``を``5.7.0.SP1.RELEASE``に修正してください。 +
++
+* (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
++
+[source, xml]
+----
+<!-- omitted -->
+<parent>
+    <groupId>org.terasoluna.gfw</groupId>
+    <artifactId>terasoluna-gfw-parent</artifactId>
+    <version>5.7.0.SP1.RELEASE</version>                    <!-- ### 修正箇所 ### -->
+</parent>
+<!-- omitted -->
+----
+
+- Maven Single Projectを利用している場合 +
+この更新手順は、 https://github.com/terasolunaorg/terasoluna-gfw-web-blank[mvn archetype] を使用して作成したプロジェクト向けです。
++
+プロジェクトのPOMファイルの``version``を``5.7.0.SP1.RELEASE``に修正してください。
++
+*  (``$YOUR_SINGLE_PROJECT/pom.xml``)
++
+[source, xml]
+----
+<!-- omitted -->
+<parent>
+    <groupId>org.terasoluna.gfw</groupId>
+    <artifactId>terasoluna-gfw-parent</artifactId>
+    <version>5.7.0.SP1.RELEASE</version>                    <!-- ### 修正箇所 ### -->
+</parent>
+<!-- omitted -->
+----
+
+==== [Step 1-2] オフライン環境でバージョン更新を実施する場合
+
+この更新手順は、依存ライブラリをインターネットにつながる環境でダウンロードし、ダウンロードした依存ライブラリをオフライン環境のプロジェクトに展開することで、Mavenをオフライン環境で使用しているプロジェクト向けです。
+
+以下に記載する手順を実施してください。
+
+. オンライン環境
+.. ブランクプロジェクトを作成 +
+https://terasolunaorg.github.io/guideline/5.7.0.SP1.RELEASE/ja/ImplementationAtEachLayer/CreateWebApplicationProject.html#createwebapplicationproject[ガイドラインの記述]を参考に、``archetype:generate``を実行し、5.7.0.SP1.RELEASEのブランクプロジェクトを作成してください。 +
+.. 依存関係の追加 +
+現行アプリの``pom.xml``を確認し、アプリ独自で設定しているdependencyをブランクプロジェクトの``pom.xml``に追加してください。 +
+アプリ独自で設定しているdependencyが不明な場合は、現行アプリで採用しているバージョンのブランクプロジェクトも作成して比較してください。 +
+.. ローカルリポジトリへのダウンロード +
+以下のコマンドを実行し、依存ライブラリおよびMavenビルドに必要となるライブラリやプラグイン等をローカルリポジトリ（repositoryディレクトリ）へダウンロードしてください。 +
++
+[source, bash]
+----
+mvn -P warpack clean install -Dmaven.repo.local=repository
+mvn dependency:go-offline -Dmaven.repo.local=repository
+----
++
+. オンライン環境⇒オフライン環境 +
+.. オフライン環境へのコピー +
+repositoryをオフライン環境の「ユーザのホームディレクトリ/.m2」へコピーしてください。
+. オフライン環境
+.. POMの修正 +
+オフライン環境のプロジェクトにて、<<STEP_1-1, [Step 1-1]>>に記載されている内容と同様に、``pom.xml``のバージョン表記を修正してください。
+.. ビルドの実行
+... envモジュールのjarファイルをwarファイルに含めない場合 +
+以下のコマンドを実行してください。 +
++
+[source, bash]
+----
+mvn -P warpack clean install
+----
++
+xxx-env配下に移動し以下のコマンドを実行してください。
++
+[source, bash]
+----
+mvn -P test-server clean package
+----
++
+... envモジュールのjarファイルをwarファイルに含める場合 +
+以下のコマンドを実行してください。 +
++
+[source, bash]
+----
+mvn -P warpack-with-env,test-server clean package
+----
++
