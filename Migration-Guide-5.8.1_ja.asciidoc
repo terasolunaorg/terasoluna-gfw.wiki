@@ -1091,7 +1091,7 @@ mavenでMapStructを扱えるようにするため、``maven-compiler-plugin``�
 ==== Mapperインタフェースを作成する
 
 MapStructはコンパイル時にMapperインタフェースから実装クラスを生成するコードジェネレータであるため、Mapperインタフェースの実装が必要になります。 +
-Mapperインタフェースの記載方法についてはガイドラインの http://terasolunaorg.github.io/guideline/5.7.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/BeanMapping.html[Beanマッピング(MapStruct)] を参照してください。
+Mapperインタフェースの記載方法についてはガイドラインの http://terasolunaorg.github.io/guideline/5.8.1.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/BeanMapping.html[Beanマッピング(MapStruct)] を参照してください。
 
 ==== Dozerを使用している業務ロジックの修正
 
