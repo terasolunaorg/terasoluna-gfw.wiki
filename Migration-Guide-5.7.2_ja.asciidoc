@@ -459,7 +459,7 @@ https://poi.apache.org/[Apache POI] は5.1.0以降のバージョンでは https
 
 以下の情報を参照し、適切なバージョンを設定してください。 +
 
-* https://jdbc.postgresql.org/download.html#supported[PostgreSQL supported] +
+* https://jdbc.postgresql.org/download/[PostgreSQL] +
 
 以降では、 https://github.com/terasolunaorg/terasoluna-gfw-functionaltest/wiki/Tested-Environment#572release--2023-03-31[TERASOLUNA Server Framework for Java 5.7.2.RELEASE] の動作検証環境に合わせる形での変更方法を示します。
 
