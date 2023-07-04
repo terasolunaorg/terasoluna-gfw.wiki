@@ -1504,7 +1504,7 @@ public class EchoController {
 
 * http://localhost:8080/helloworld/echo
 
-[[mvcuricomponentsbuilder]]
+[[mvcuricomponentsbuilder]] +
 なお、上記のEchoアプリケーションの様なハンドラメソッドの``path``が空であるメソッドに対し https://terasolunaorg.github.io/guideline/5.8.1.RELEASE/ja/ImplementationAtEachLayer/ApplicationLayer.html?highlight=mvcuricomponentsbuilder#view-jsp-requesturl-label[3.4.3.1.5. リクエストURLを生成する]で案内している``MvcUriComponentsBuilder``を使用してリクエストURLを生成すると、末尾に必ず``/``が付与されるバグが報告されています。（ https://github.com/spring-projects/spring-framework/issues/29897[Spring#29897] ）このバグによりアクセスに失敗する場合は、<<MvcUriComponentsBuilderのバグへの対応方法>>を参照してください。
 
 
