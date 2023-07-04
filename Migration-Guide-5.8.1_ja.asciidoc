@@ -211,6 +211,17 @@ Jakarta EE 10に変更したことに伴い、 https://tiles.apache.org/framewor
 | Required by case
 | Required by case
 
+| 17.
+| <<Step_17, Spring Data 3.0.0から非推奨となったAPIへの対応>>
+| Required by case
+| Required by case
+
+| 18.
+| <<Step_18, 末尾``/``がデフォルトで非許容となったことに伴う対応>>
+| Required by case
+| Required by case
+
+
 |===
 
 [[Step_1]]
@@ -883,7 +894,118 @@ AuthorizationFilterの脆弱性 https://spring.io/security/cve-2022-31692[CVE-20
 ====
 
 [[Step_12]]
-=== [Step 12] Tiles の削除
+=== [Step 12] PasswordEncorderのデフォルトコンストラクタ削除に伴う対応
+
+PasswordEncorder のサブクラスからデフォルトコンストラクタが削除されました。
+
+* https://docs.spring.io/spring-security/site/docs/6.0.1/api/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.html[Pbkdf2PasswordEncoder]
+* https://docs.spring.io/spring-security/site/docs/6.0.1/api/org/springframework/security/crypto/argon2/Argon2PasswordEncoder.html[Argon2PasswordEncoder]
+* https://docs.spring.io/spring-security/site/docs/6.0.1/api/org/springframework/security/crypto/scrypt/SCryptPasswordEncoder.html[SCryptPasswordEncoder]
+
+デフォルトコンストラクタの代わりにファクトリーメソッドが準備されたため、デフォルト設定で使用したい場合はファクトリーメソッドを使用してBean定義します。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、修正を行ってください。 +
+
+* アプリケーションでPasswordEncoderのサブクラスのデフォルトコンストラクタを使用している
+
+[NOTE]
+====
+Spring Security が提供するファクトリーメソッドは、デフォルトコンストラクタと同じ設定のものと、ハッシュ化アルゴリズムが見直しされたものが存在しており、デフォルトコンストラクタと同じ定義のファクトリーメソッドは非推奨となっています。 +
+ただし、ハッシュ化アルゴリズムが変更されているため、ハッシュ化された文字列が88桁から124桁となるため、databaseのカラム長変更が必要になります。
+====
+
+==== データ移行が不可能な場合
+
+データ移行が困難な場合は、デフォルトコンストラクタで設定していた値と同じ値を持つファクトリメソッドを使用します。 +
+ただし、これらのファクトリメソッドは非推奨であるため、将来的に削除される可能性がある点に注意してください。 +
+
+**[修正方法]**
+
+デフォルトコンストラクタの代わりに、``factory-method``を使用します。
+
+* ``applicationContext.xml``
+
++
+[source, xml]
+----
+<!-- omitted -->
+<bean id="passwordEncoder" class="org.springframework.security.crypto.password.DelegatingPasswordEncoder">
+    <constructor-arg name="idForEncode" value="pbkdf2" />
+    <constructor-arg name="idToPasswordEncoder">
+        <map>
+            <entry key="pbkdf2">
+                <bean class="org.springframework.security.crypto.password.Pbkdf2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_5" /> <!-- ### 修正箇所 ### -->
+            </entry>
+            <entry key="bcrypt">
+                <bean class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder" />
+            </entry>
+            <entry key="argon2">
+                <bean class="org.springframework.security.crypto.argon2.Argon2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_2" /> <!-- ### 修正箇所 ### -->
+            </entry>
+            <entry key="scrypt">
+                <bean class="org.springframework.security.crypto.scrypt.SCryptPasswordEncoder" factory-method="defaultsForSpringSecurity_v4_1" /> <!-- ### 修正箇所 ### -->
+            </entry>
+        </map>
+    </constructor-arg>
+</bean>
+<!-- omitted -->
+----
+
+==== データ移行が可能な場合
+
+既存の設定と新しい設定を併記することで、新規アカウント作成時もしくはパスワード変更時に新しい設定で値を作成することが可能となります。
+
+**[修正方法]**
+
+デフォルトコンストラクタの代わりに、``factory-method``を使用します。
+
+* ``applicationContext.xml``
+
++
+[source, xml]
+----
+<bean id="passwordEncoder" class="org.springframework.security.crypto.password.DelegatingPasswordEncoder">
+    <constructor-arg name="idForEncode" value="pbkdf2@SpringSecurity_v5_8" /> <!-- ### 修正箇所 ### -->
+    <constructor-arg name="idToPasswordEncoder">
+        <map>
+            <!-- ### 追加箇所 開始 ### -->
+            <entry key="pbkdf2@SpringSecurity_v5_8">
+                <bean class="org.springframework.security.crypto.password.Pbkdf2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_8" />
+            </entry>
+            <entry key="argon2@SpringSecurity_v5_8">
+                <bean class="org.springframework.security.crypto.argon2.Argon2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_8" />
+            </entry>
+            <entry key="scrypt@SpringSecurity_v5_8">
+                <bean class="org.springframework.security.crypto.scrypt.SCryptPasswordEncoder" factory-method="defaultsForSpringSecurity_v5_8" />
+            </entry>
+            <!-- ### 追加箇所 終了 ### -->
+            <entry key="pbkdf2">
+                <bean class="org.springframework.security.crypto.password.Pbkdf2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_5" /> <!-- ### 修正箇所 ### -->
+            </entry>
+            <entry key="bcrypt">
+                <bean class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder" />
+            </entry>
+            <entry key="argon2">
+                <bean class="org.springframework.security.crypto.argon2.Argon2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_2" /> <!-- ### 修正箇所 ### -->
+            </entry>
+            <entry key="scrypt">
+                <bean class="org.springframework.security.crypto.scrypt.SCryptPasswordEncoder" factory-method="defaultsForSpringSecurity_v4_1" /> <!-- ### 修正箇所 ### -->
+            </entry>
+        </map>
+    </constructor-arg>
+</bean>
+----
+
+[NOTE]
+====
+ハッシュ化されているため、自動的にデータ移行はできません。 +
+上記設定を行ったうえで、ユーザに対し案内を出す等の対応をお願いします。
+====
+
+[[Step_13]]
+=== [Step 13] Tiles の削除
 
 Jakarta EE 8 から Jakarta EE 10 に変更することに伴い、 https://tiles.apache.org/framework/index.html[Apache Tiles] が使用できなくなりました。 +
 https://tiles.apache.org/framework/index.html[Apache Tiles] は代替ライブラリが存在していないことから、設定の削除及びJSPの修正が必要になります。
@@ -982,8 +1104,8 @@ Tiles関連の設定を削除してください。 +
 
 ``template.jsp``を増やしている場合は、そちらも削除してください。
 
-[[Step_13]]
-=== [Step 13] Dozer から MapStruct への移行
+[[Step_14]]
+=== [Step 14] Dozer から MapStruct への移行
 
 Jakarta EE 8 から Jakarta EE 10 に変更することに伴い、 https://github.com/DozerMapper/dozer[Dozer] が使用できなくなりました。 +
 Dozerの代替ライブラリとして https://github.com/mapstruct/mapstruct[MapStruct] へ移行します。
@@ -1161,8 +1283,8 @@ public class TodoController {
 <!-- ### 削除箇所 終了 ### -->
 ----
 
-[[Step_14]]
-=== [Step 14] Joda Time から JSR-310 への移行
+[[Step_15]]
+=== [Step 15] Joda Time から JSR-310 への移行
 
 Jakarta EE 8 から Jakarta EE 10 に変更することに伴い、Joda Time の Tag Library が使用できなくなりました。また、Spring FrameworkからJoda Timeに関する機能が削除されたため、TERASOLUNAとしてもJoda Time関連の処理を非推奨とし、JSR-310を使用することを推奨します。
 
@@ -1253,117 +1375,6 @@ https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/tree/release/5.7
 [NOTE]
 ====
 Java 8 java.time JSP tags の詳しい使い方は、ガイドラインの http://terasolunaorg.github.io/guideline/current/ja/ArchitectureInDetail/GeneralFuncDetail/DateAndTime.html#jsp-tag-library[JSP Tag Library] を参照してください。
-====
-
-[[Step_15]]
-=== [Step 15] PasswordEncorderのデフォルトコンストラクタ削除に伴う対応
-
-PasswordEncorder のサブクラスからデフォルトコンストラクタが削除されました。
-
-* https://docs.spring.io/spring-security/site/docs/6.0.1/api/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.html[Pbkdf2PasswordEncoder]
-* https://docs.spring.io/spring-security/site/docs/6.0.1/api/org/springframework/security/crypto/argon2/Argon2PasswordEncoder.html[Argon2PasswordEncoder]
-* https://docs.spring.io/spring-security/site/docs/6.0.1/api/org/springframework/security/crypto/scrypt/SCryptPasswordEncoder.html[SCryptPasswordEncoder]
-
-デフォルトコンストラクタの代わりにファクトリーメソッドが準備されたため、デフォルト設定で使用したい場合はファクトリーメソッドを使用してBean定義します。
-
-**[手順が必要なケース]**
-
-以下のケースに当てはまる場合、修正を行ってください。 +
-
-* アプリケーションでPasswordEncoderのサブクラスのデフォルトコンストラクタを使用している
-
-[NOTE]
-====
-Spring Security が提供するファクトリーメソッドは、デフォルトコンストラクタと同じ設定のものと、ハッシュ化アルゴリズムが見直しされたものが存在しており、デフォルトコンストラクタと同じ定義のファクトリーメソッドは非推奨となっています。 +
-ただし、ハッシュ化アルゴリズムが変更されているため、ハッシュ化された文字列が88桁から124桁となるため、databaseのカラム長変更が必要になります。
-====
-
-==== データ移行が不可能な場合
-
-データ移行が困難な場合は、デフォルトコンストラクタで設定していた値と同じ値を持つファクトリメソッドを使用します。 +
-ただし、これらのファクトリメソッドは非推奨であるため、将来的に削除される可能性がある点に注意してください。 +
-
-**[修正方法]**
-
-デフォルトコンストラクタの代わりに、``factory-method``を使用します。
-
-* ``applicationContext.xml``
-
-+
-[source, xml]
-----
-<!-- omitted -->
-<bean id="passwordEncoder" class="org.springframework.security.crypto.password.DelegatingPasswordEncoder">
-    <constructor-arg name="idForEncode" value="pbkdf2" />
-    <constructor-arg name="idToPasswordEncoder">
-        <map>
-            <entry key="pbkdf2">
-                <bean class="org.springframework.security.crypto.password.Pbkdf2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_5" /> <!-- ### 修正箇所 ### -->
-            </entry>
-            <entry key="bcrypt">
-                <bean class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder" />
-            </entry>
-            <entry key="argon2">
-                <bean class="org.springframework.security.crypto.argon2.Argon2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_2" /> <!-- ### 修正箇所 ### -->
-            </entry>
-            <entry key="scrypt">
-                <bean class="org.springframework.security.crypto.scrypt.SCryptPasswordEncoder" factory-method="defaultsForSpringSecurity_v4_1" /> <!-- ### 修正箇所 ### -->
-            </entry>
-        </map>
-    </constructor-arg>
-</bean>
-<!-- omitted -->
-----
-
-==== データ移行が可能な場合
-
-既存の設定と新しい設定を併記することで、新規アカウント作成時もしくはパスワード変更時に新しい設定で値を作成することが可能となります。
-
-**[修正方法]**
-
-デフォルトコンストラクタの代わりに、``factory-method``を使用します。
-
-* ``applicationContext.xml``
-
-+
-[source, xml]
-----
-<bean id="passwordEncoder" class="org.springframework.security.crypto.password.DelegatingPasswordEncoder">
-    <constructor-arg name="idForEncode" value="pbkdf2@SpringSecurity_v5_8" /> <!-- ### 修正箇所 ### -->
-    <constructor-arg name="idToPasswordEncoder">
-        <map>
-            <!-- ### 追加箇所 開始 ### -->
-            <entry key="pbkdf2@SpringSecurity_v5_8">
-                <bean class="org.springframework.security.crypto.password.Pbkdf2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_8" />
-            </entry>
-            <entry key="argon2@SpringSecurity_v5_8">
-                <bean class="org.springframework.security.crypto.argon2.Argon2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_8" />
-            </entry>
-            <entry key="scrypt@SpringSecurity_v5_8">
-                <bean class="org.springframework.security.crypto.scrypt.SCryptPasswordEncoder" factory-method="defaultsForSpringSecurity_v5_8" />
-            </entry>
-            <!-- ### 追加箇所 終了 ### -->
-            <entry key="pbkdf2">
-                <bean class="org.springframework.security.crypto.password.Pbkdf2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_5" /> <!-- ### 修正箇所 ### -->
-            </entry>
-            <entry key="bcrypt">
-                <bean class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder" />
-            </entry>
-            <entry key="argon2">
-                <bean class="org.springframework.security.crypto.argon2.Argon2PasswordEncoder" factory-method="defaultsForSpringSecurity_v5_2" /> <!-- ### 修正箇所 ### -->
-            </entry>
-            <entry key="scrypt">
-                <bean class="org.springframework.security.crypto.scrypt.SCryptPasswordEncoder" factory-method="defaultsForSpringSecurity_v4_1" /> <!-- ### 修正箇所 ### -->
-            </entry>
-        </map>
-    </constructor-arg>
-</bean>
-----
-
-[NOTE]
-====
-ハッシュ化されているため、自動的にデータ移行はできません。 +
-上記設定を行ったうえで、ユーザに対し案内を出す等の対応をお願いします。
 ====
 
 [[Step_16]]
@@ -1459,3 +1470,123 @@ Spring Data 3.0.0の非推奨APIについては、以下を参照してくださ
 Javadocを参考に、非推奨APIを代替APIに置き換えてください。
 
 * https://docs.spring.io/spring-data/jpa/docs/3.0.0/api/org/springframework/data/jpa/repository/JpaRepository.html#getById(ID)[JpaRepository#getById(ID) メソッド]
+
+[[Step_18]]
+=== [Step 18] リクエストパスの末尾``/``がデフォルトで非許容となったことに伴う対応
+
+https://github.com/spring-projects/spring-framework/issues/29897[Spring#29897]の対応により、RequestMappingに対するアクセスが厳密化され、明示的に末尾に``/``がついていない限り末尾に``/``をつけてのアクセスができなくなりました。
+
+* 例 : https://terasolunaorg.github.io/guideline/5.8.1.RELEASE/ja/Overview/FirstApplication.html#controller[Echoアプリケーション]
+
+[source, java]
+----
+@Controller
+@RequestMapping("echo")
+public class EchoController {
+
+    // omitted
+
+    @GetMapping
+    public String index(Model model) {
+        return "echo/index";
+    }
+
+    // omitted
+}
+----
+
+このようなハンドラメソッドがある場合、バージョンアップ前は以下の2パターンでアクセス可能でした。
+
+* http://localhost:8080/helloworld/echo
+* http://localhost:8080/helloworld/echo/
+
+一方で、バージョンアップ後は以下の1パターンのみでアクセス可能です。
+
+* http://localhost:8080/helloworld/echo
+
+[[mvcuricomponentsbuilder]]
+なお、上記のEchoアプリケーションの様なハンドラメソッドの``path``が空であるメソッドに対し https://terasolunaorg.github.io/guideline/5.8.1.RELEASE/ja/ImplementationAtEachLayer/ApplicationLayer.html?highlight=mvcuricomponentsbuilder#view-jsp-requesturl-label[3.4.3.1.5. リクエストURLを生成する]で案内している``MvcUriComponentsBuilder``を使用してリクエストURLを生成すると、末尾に必ず``/``が付与されるバグが報告されています。（ https://github.com/spring-projects/spring-framework/issues/29897[Spring#29897] ）このバグによりアクセスに失敗する場合は、<<MvcUriComponentsBuilderのバグへの対応方法>>を参照してください。
+
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* ハンドラメソッド(``@RequestMapping``または``@GetMapping``など)で末尾に``/``をつけていないパスに対し末尾に``/``をつけてアクセスしている
+
+**[修正方法]**
+
+以下のパターンにより修正方法が異なります。
+
+1. 末尾``/``を許容しない
+2. 末尾``/``を許容する
+
+==== [Step 18-1] 末尾``/``を許容しない
+
+以下の方法で修正してください。
+
+* 末尾の``/``なしのリクエストを前提にリクエストパスの仕様を変更し、それに合わせてコントローラクラスのハンドラメソッドも修正する
+
+===== MvcUriComponentsBuilderのバグへの対応方法
+
+上記で案内している<<mvcuricomponentsbuilder, MvcUriComponentsBuilder>>のバグにより末尾``/``のパスが作られてアクセスに失敗する場合は、クラス単位で``@RequestMapping``の``path``を指定するのではなく、メソッド単位で``@RequestMapping``の``path``を指定することでバグによる挙動を回避することが出来ます。
+
+[source, java]
+----
+@Controller
+@RequestMapping
+public class EchoController {
+
+    // omitted
+
+    @GetMapping("echo")
+    public String index(Model model) {
+        return "echo/index";
+    }
+
+    // omitted
+}
+----
+
+==== [Step 18-2] 末尾``/``を許容する
+
+以下のいずれかで修正します。
+
+1. ハンドラメソッドを修正する
+2. ``trailing-slash``を``true``に設定する
+
+===== ハンドラメソッドを修正する
+
+以下の方法で修正してください。
+
+* 末尾の``/``ありのリクエストを前提にリクエストパスの仕様を変更し、それに合わせてコントローラクラスのハンドラメソッドを修正する
+
+===== ``trailing-slash``を``true``に設定する
+
+以下の方法で修正してください。
+
+* ``path-matching``に``trailing-slash="true"``を設定する
+
+``path-matching``に``trailing-slash="true"``を設定することで、
+``PathPatternParser#matchOptionalTrailingSeparator``が``true``に設定されます。これにより、末尾に``/``がつくリクエストパスを末尾に``/``がつかないリクエストパスに一致させるようになり、バージョンアップ前の挙動と一致するようになります。
+
+[CAUTION]
+====
+https://docs.spring.io/spring-framework/docs/6.0.3/javadoc-api/org/springframework/web/util/pattern/PathPatternParser.html#setMatchOptionalTrailingSeparator(boolean)[PathPatternParser#setMatchOptionalTrailingSeparator] は非推奨となっており、いずれ削除されることが明記されているため、暫定的な対応となる点に注意してください。
+====
+
+* spring-mvc.xml
+
++
+[source, xml]
+----
+<mvc:annotation-driven>
+    <mvc:argument-resolvers>
+        <bean
+            class="org.springframework.data.web.PageableHandlerMethodArgumentResolver" />
+        <bean
+            class="org.springframework.security.web.method.annotation.AuthenticationPrincipalArgumentResolver" />
+    </mvc:argument-resolvers>
+    <mvc:path-matching trailing-slash="true"/> <!-- ### 追加箇所 ### -->
+</mvc:annotation-driven>
+----
