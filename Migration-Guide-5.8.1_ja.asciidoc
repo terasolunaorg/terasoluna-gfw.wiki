@@ -1474,7 +1474,7 @@ Javadocを参考に、非推奨APIを代替APIに置き換えてください。
 [[Step_18]]
 === [Step 18] リクエストパスの末尾``/``がデフォルトで非許容となったことに伴う対応
 
-https://github.com/spring-projects/spring-framework/issues/29897[Spring#29897]の対応により、RequestMappingに対するアクセスが厳密化され、明示的に末尾に``/``がついていない限り末尾に``/``をつけてのアクセスができなくなりました。
+https://github.com/spring-projects/spring-framework/issues/28552[Spring#28552]の対応により、RequestMappingに対するアクセスが厳密化され、明示的に末尾に``/``がついていない限り末尾に``/``をつけてのアクセスができなくなりました。
 
 * 例 : https://terasolunaorg.github.io/guideline/5.8.1.RELEASE/ja/Overview/FirstApplication.html#controller[Echoアプリケーション]
 
