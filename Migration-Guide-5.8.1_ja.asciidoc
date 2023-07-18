@@ -224,9 +224,9 @@ Jakarta EE 10に変更したことに伴い、 https://tiles.apache.org/framewor
 
 |===
 
-=== [Step 1] 依存ライブラリを更新
+[[Step_1]] +
 
-[[Step_1]]
+=== [Step 1] 依存ライブラリを更新
 
 TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。 +
 以下に、この手順により更新される代表的な依存ライブラリを示します。 +
@@ -416,9 +416,9 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 この手順の適用は必須です。
 
-==== [Step 1-1] オンライン環境でバージョン更新を実施する場合
+[[STEP_1-1]] +
 
-[[STEP_1-1]]
+==== [Step 1-1] オンライン環境でバージョン更新を実施する場合
 
 この更新手順は、Mavenをオンライン環境で使用しているプロジェクト向けです。
 
@@ -457,6 +457,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 </parent>
 <!-- omitted -->
 ----
+
+[[STEP_1-2]] +
 
 ==== [Step 1-2] オフライン環境でバージョン更新を実施する場合
 
@@ -509,9 +511,9 @@ mvn -P test-server clean package
 mvn -P warpack-with-env,test-server clean package
 ----
 
-=== [Step 2] Jakarta パッケージの修正
+[[Step_2]] +
 
-[[Step_2]]
+=== [Step 2] Jakarta パッケージの修正
 
 Jakarta EE 8 から Jakarta EE 10に変更することに伴い、パッケージ名が変更されます。
 
@@ -537,9 +539,9 @@ import jakarta.servlet.http.HttpServletRequest; // ### 修正後 ###
 Java SEの中にも``javax.sql.DataSource``のように``javax``パッケージが含まれており、そちらのパッケージ名は変更されない点に注意してください。
 ====
 
-=== [Step 3] GroupIdまたはArtifactIdの変更に伴う対応
+[[Step_3]] +
 
-[[Step_3]]
+=== [Step 3] GroupIdまたはArtifactIdの変更に伴う対応
 
 共通ライブラリで取り込むライブラリを見直し、一部ライブラリのGroupIdまたはArtifactIdが変更されました。 +
 <<Step_1, 依存ライブラリを更新>>の備考欄にGroupIdまたはArtifactIdが変更されたことを記載しているライブラリは、依存関係を修正する必要があります。
@@ -568,9 +570,9 @@ Java SEの中にも``javax.sql.DataSource``のように``javax``パッケージ�
 </dependency>
 ----
 
-=== [Step 4] Logbackのバージョンアップに伴う対応
+[[Step_4]] +
 
-[[Step_4]]
+=== [Step 4] Logbackのバージョンアップに伴う対応
 
 https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-42550[CVE-2021-42550] に対応するため、Logback1.2.8以降のバージョンではモジュール構成が変更されDBAppenderに関する機能は別モジュールとなりました。 +
 ``logback-classic``や``logback-access``のDBAppenderを使用した機能を利用するためには、``pom.xml``に依存関係を追加する必要があります。
@@ -603,9 +605,9 @@ https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-42550[CVE-2021-42550] �
 </dependency>
 ----
 
-=== [Step 5] Apache POIのバージョンアップに伴う対応
+[[Step_5]] +
 
-[[Step_5]]
+=== [Step 5] Apache POIのバージョンアップに伴う対応
 
 https://poi.apache.org/[Apache POI] は5.1.0以降のバージョンでは https://logging.apache.org/log4j/2.x/[Apache Log4j v2] を依存関係に含むようになり、ロガーの優先順の関係によりSLF4JではなくLog4j2が使用されるようになります。そのため、Log4j2からSLF4Jに切り替える設定が必要となります。
 
@@ -635,9 +637,9 @@ https://poi.apache.org/[Apache POI] は5.1.0以降のバージョンでは https
 上記設定のversionはterasoluna-gfw-parentが依存するSpring Bootで管理されているため、versionを定義する必要はありません。
 ====
 
-=== [Step 6] 共通ライブラリが管理するMavenプラグインの最新化に伴う対応
+[[Step_6]] +
 
-[[Step_6]]
+=== [Step 6] 共通ライブラリが管理するMavenプラグインの最新化に伴う対応
 
 共通ライブラリが管理するMavenプラグインの最新化を行いました。
 
@@ -671,9 +673,9 @@ https://poi.apache.org/[Apache POI] は5.1.0以降のバージョンでは https
 </properties>
 ----
 
-=== [Step 7] サーブレットバージョンの変更
+[[Step_7]] +
 
-[[Step_7]]
+=== [Step 7] サーブレットバージョンの変更
 
 TERASOLUNAではサーブレットのバージョンを6.0前提とするため、Jakarta Servlet 6.0 へ変更します。
 
@@ -745,9 +747,9 @@ TERASOLUNAではサーブレットのバージョンを6.0前提とするため�
 <!-- ### 追加箇所 終了 ### -->
 ----
 
-=== [Step 8] 認可処理のデフォルト値が変更されたことに伴う対応
+[[Step_8]] +
 
-[[Step_8]]
+=== [Step 8] 認可処理のデフォルト値が変更されたことに伴う対応
 
 https://github.com/spring-projects/spring-security/issues/11958[Spring Security#11958] の変更により、認可処理のデフォルト挙動が``permitAll``から``denyAll``へ変更されました。これにより、``intercept-url``を設定していない認可処理はすべて非許容となりました。今まで暗黙的に``permitAll``として動作させていた場合、``intercept-url``の設定が必要となります。
 
@@ -781,9 +783,9 @@ Spring Securityでは、予期せぬパスに対し認可が通らないよう�
 上記例は説明の為に``permitAll``を追加していますが、業務要件に応じ適切に設定してください。
 ====
 
-=== [Step 9] Spring Security のパス解析のデフォルトがMVCパターンマッチに変わったことに伴う対応
+[[Step_9]] +
 
-[[Step_9]]
+=== [Step 9] Spring Security のパス解析のデフォルトがMVCパターンマッチに変わったことに伴う対応
 
 https://github.com/spring-projects/spring-security/issues/11899[Spring Security#11899] による変更により、Spring MVCとSpring Securityを同時に使用する場合、Spring Securityのパス解析のデフォルトがMVCパターンマッチを使用するよう修正されました。 http://terasolunaorg.github.io/guideline/5.8.1.RELEASE/ja/Security/SpringSecurity.html#securityfilterchain[パスパターンの解析に利用する仕組みの設定について] に記載されている通り、TERASOLUNAでは``AntPathRequestMatcher``を使用します。
 
@@ -806,9 +808,9 @@ https://github.com/spring-projects/spring-security/issues/11899[Spring Security#
     </sec:http>
 ----
 
-=== [Step 10] 認可処理フィルターがFilterSecurityInterceptorからAuthorizationFilterに変更されたことに伴う対応
+[[Step_10]] +
 
-[[Step_10]]
+=== [Step 10] 認可処理フィルターがFilterSecurityInterceptorからAuthorizationFilterに変更されたことに伴う対応
 
 認可処理フィルターのデフォルト設定が``FilterSecurityInterceptor``から``AuthorizationFilter``に変更されたことに伴い、設定を修正する必要があります。
 
@@ -869,9 +871,9 @@ AuthorizationFilterの脆弱性 https://spring.io/security/cve-2022-31692[CVE-20
 
 ガイドラインの http://terasolunaorg.github.io/guideline/5.8.1.RELEASE/ja/Security/SpringSecurity.html#security-filter[web.xmlの<filter-mapping>には業務要件に応じて適切なDispatcherTypeを設定すること] を参照し、業務要件に応じ適切なDispatcherTypeを設定してください。
 
-=== [Step 11] NestedServletExceptionの削除
+[[Step_11]] +
 
-[[Step_11]]
+=== [Step 11] NestedServletExceptionの削除
 
 ``NestedServletException``が非推奨となり、今まで``NestedServletException``としてスローされていた例外は``ServletException``にネストされるようになりました。この修正により、Spring Frameworkから``NestedServletException``がスローされなくなりました。
 
@@ -905,9 +907,9 @@ AuthorizationFilterの脆弱性 https://spring.io/security/cve-2022-31692[CVE-20
 詳しくは、ガイドラインの http://terasolunaorg.github.io/guideline/current/ja/ArchitectureInDetail/WebApplicationDetail/ExceptionHandling.html#exception-handling-exception-type-error-label[システム、またはアプリケーションが、正常な状態でない事を通知する場合] を参照してください。
 ====
 
-=== [Step 12] PasswordEncorderのデフォルトコンストラクタ削除に伴う対応
+[[Step_12]] +
 
-[[Step_12]]
+=== [Step 12] PasswordEncorderのデフォルトコンストラクタ削除に伴う対応
 
 PasswordEncorder のサブクラスからデフォルトコンストラクタが削除されました。
 
@@ -1017,9 +1019,9 @@ Spring Security が提供するファクトリーメソッドは、デフォル�
 上記設定を行ったうえで、ユーザに対し案内を出す等の対応をお願いします。
 ====
 
-=== [Step 13] Tiles の削除
+[[Step_13]] +
 
-[[Step_13]]
+=== [Step 13] Tiles の削除
 
 Jakarta EE 8 から Jakarta EE 10 に変更することに伴い、 https://tiles.apache.org/framework/index.html[Apache Tiles] が使用できなくなりました。 +
 https://tiles.apache.org/framework/index.html[Apache Tiles] は代替ライブラリが存在していないことから、設定の削除及びJSPの修正が必要になります。
@@ -1118,9 +1120,9 @@ Tiles関連の設定を削除してください。 +
 
 ``template.jsp``を増やしている場合は、そちらも削除してください。
 
-=== [Step 14] Dozer から MapStruct への移行
+[[Step_14]] +
 
-[[Step_14]]
+=== [Step 14] Dozer から MapStruct への移行
 
 Jakarta EE 8 から Jakarta EE 10 に変更することに伴い、 https://github.com/DozerMapper/dozer[Dozer] が使用できなくなりました。 +
 Dozerの代替ライブラリとして https://github.com/mapstruct/mapstruct[MapStruct] へ移行します。
@@ -1298,9 +1300,9 @@ public class TodoController {
 <!-- ### 削除箇所 終了 ### -->
 ----
 
-=== [Step 15] Joda Time から JSR-310 への移行
+[[Step_15]] +
 
-[[Step_15]]
+=== [Step 15] Joda Time から JSR-310 への移行
 
 Jakarta EE 8 から Jakarta EE 10 に変更することに伴い、Joda Time の Tag Library が使用できなくなりました。また、Spring FrameworkからJoda Timeに関する機能が削除されたため、TERASOLUNAとしてもJoda Time関連の処理を非推奨とし、JSR-310を使用することを推奨します。
 
@@ -1393,9 +1395,9 @@ https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/tree/release/5.7
 Java 8 java.time JSP tags の詳しい使い方は、ガイドラインの http://terasolunaorg.github.io/guideline/current/ja/ArchitectureInDetail/GeneralFuncDetail/DateAndTime.html#jsp-tag-library[JSP Tag Library] を参照してください。
 ====
 
-=== [Step 16] JDBCドライバーの変更
+[[Step_16]] +
 
-[[Step_16]]
+=== [Step 16] JDBCドライバーの変更
 
 ブランクプロジェクトのpomファイルで、 PostgreSQL JDBC Driver と Oracle JDBC のバージョン定義を更新しました。 +
 これらのJDBCドライバーは上位互換性が保障されているため、最新バージョンを使用することを推奨します。 +
@@ -1466,9 +1468,9 @@ Java のベースラインが17に変更されることに伴い、OJDBCの見�
 </properties>
 ----
 
-=== [Step 17] Spring Data 3.0.0から非推奨となったAPIへの対応
+[[Step_17]] +
 
-[[Step_17]]
+=== [Step 17] Spring Data 3.0.0から非推奨となったAPIへの対応
 
 Spring Data 3.0.0から下記のAPIが非推奨となりました。
 
@@ -1490,9 +1492,9 @@ Javadocを参考に、非推奨APIを代替APIに置き換えてください。
 
 * https://docs.spring.io/spring-data/jpa/docs/3.0.0/api/org/springframework/data/jpa/repository/JpaRepository.html#getById(ID)[JpaRepository#getById(ID) メソッド]
 
-=== [Step 18] リクエストパスの末尾``/``がデフォルトで非許容となったことに伴う対応
+[[Step_18]] +
 
-[[Step_18]]
+=== [Step 18] リクエストパスの末尾``/``がデフォルトで非許容となったことに伴う対応
 
 https://github.com/spring-projects/spring-framework/issues/28552[Spring#28552]の対応により、RequestMappingに対するアクセスが厳密化され、明示的に末尾に``/``がついていない限り末尾に``/``をつけてのアクセスができなくなりました。
 
