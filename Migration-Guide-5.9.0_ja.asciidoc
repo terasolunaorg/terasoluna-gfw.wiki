@@ -11,4 +11,1485 @@
 5.8.1.RELEASEから5.9.0.RELEASEの移行手順として説明します。
 ====
 
-TODO
+[NOTE]
+====
+当移行ガイドと合わせて
+
+* https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x#upgrading-to-version-61[Upgrading to Version 6.1]
+* https://docs.spring.io/spring-security/reference/migration/index.html[Migrating to 6.2]
+
+を一読し、Spring Framework及びSpring Securityの変更を把握することを推奨します。
+====
+
+// TODO Spring Securityのページが不安定になっているため、currentを設定しています。
+// Spring Security 6.3.0がリリースされたタイミングで/6.2/が作成されるはずなので、6.3.0がリリースされたら修正します。
+
+== 5.9.0での主な変更点
+
+5.9.0での主な変更点は以下の通りです。
+
+* 主要なライブラリのバージョンを更新
+* 共通ライブラリの仕様を一部変更
+* ブランクプロジェクトの変更
+* ViewにThymeleafを追加
+* ConfigrationにJavaConfigを追加
+
+=== 主要なライブラリのバージョンを更新
+
+* Spring Boot Dependenciesを3.2.2へ更新
+** Spring Frameworkを6.1.3へ更新
+** Spring Securityを6.2.1へ更新
+** Spring Dateを3.2.2へ更新
+** Hibernate ORMを6.4.1.Finalへ更新
+* MyBatisを3.5.15、MyBatis Springを3.0.3へ更新
+
+=== 共通ライブラリの変更
+
+* 共通ライブラリのライブラリ及びMavenプラグインのバージョンを変更
+** [https://github.com/terasolunaorg/terasoluna-gfw/issues/1246[#1246]] update cargo-maven3-plugin version
+** [https://github.com/terasolunaorg/terasoluna-gfw/issues/1272[#1272]] Update the library version
+** [https://github.com/terasolunaorg/terasoluna-gfw/issues/1275[#1275]] Apply Spring Boot 3.2.2
+** [https://github.com/terasolunaorg/terasoluna-gfw/issues/1287[#1287]] update JaCoCo Maven Plugin
+
+=== ブランクプロジェクトの変更
+
+* ブランクプロジェクトのライブラリ及びMavenプラグインのバージョンを変更
+** [https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/583[single#583]] [https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/637[multi#637]] update boot to 3.2.0
+** [https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/592[single#592]] [https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/648[multi#648]] Update the library version
+** [https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/594[single#594]] [https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/650[multi#650]] Set parameters to guess the parameter name
+
+* Thymeleafを使用したブランクプロジェクトを生成できるよう修正
+** [https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/553[single#553]] [https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/605[multi#605]] Added materials for Thymeleaf
+
+* JavaConfigを使用したブランクプロジェクトを生成できるよう修正
+** [https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/567[single#567]] [https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/619[multi#619]] HandlerExceptionResolverLoggingInterceptor does not work in JavaConfing
+** [https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/577[single#577]] [https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/632[multi#632]] The JavaConfig description method has been changed
+** [https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/585[single#585]] [https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/639[multi#639]] The JavaConfig description method has been unified
+** [https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/598[single#598]] [https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/654[multi#654]] Corrected withDefault settings
+
+ViewとConfigrationの追加に伴いアーキタイプを新規追加しました。 +
+詳しくは https://github.com/terasolunaorg/terasoluna-gfw-web-blank/blob/release/5.9.0.RELEASE/README.md[single blank]、 https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/blob/release/5.9.0.RELEASE/README.md[multi blank] を参照してください。
+
+=== ViewにThymeleafを追加
+
+TERASOLUNA 5.8.1.RELEASEからJakartaEEのバージョンが上がったことにより、Tilesが使用できなくなりました。その影響により、JSPでTilesによる画面レイアウトができなくなっています。画面レイアウトが可能なViewを提供する目的で、ThymeleafをViewに追加しています。
+
+JSPからThymeleafへの移行手順については<<JSP_to_Thymeleaf, JPSからThymeleafへの移行手順>>を参照してください。 +
+この手順はXMLConfigのJSPからXMLConfigのThymeleafへの移行手順となります。XMLConfigのJSPからJavaConfigのThymeleafへの移行を行いたい場合は、<<XMLConfig_to_JavaConfig, XMLConfigからJavaConfigへの移行手順>>よりも先に<<JSP_to_Thymeleaf, JPSからThymeleafへの移行手順>>を実施してください。
+
+=== ConfigrationにJavaConfigを追加
+
+Spring FrameworkがJavaConfigをメインで更新しており、徐々にXMLConfigがメンテナンスされなくなっています。TERASOLUNAにおいてもSpring Frameworkの開発動向に合わせJavaConfigに関するコンテンツを追加しました。 +
+5.9.0.RELEASEではJavaConfigとXMLConfigについて対応していますが、XMLConfigに関しては次版以降削除する可能性があります。 +
+
+XMLConfigからJavaConfigへの移行手順については<<XMLConfig_to_JavaConfig, XMLConfigからJavaConfigへの移行手順>>を参照してください。
+
+[[Migrat_5.8.1_to_5.9.0]]
+== 5.8.1から5.9.0への移行手順
+
+移行手順は、以下の通りです。
+
+[NOTE]
+====
+**凡例** +
+**必須** : 手順の適用は必須 +
+**条件付き必須** : 手順の適用は条件付きで必須 +
+**推奨** : 手順の適用を推奨 +
+**任意** : 必要に応じて手順の適用を実施 +
+**-** : 手順の適用は必要なし +
+====
+
+[cols="10d,45d,15s,15s"]
+|===
+| ステップ | 手順 | MavenMultiple Projects | MavenSingle Project
+
+| 1.
+| <<Step_1, 依存ライブラリを更新>>
+| 必須
+| 必須
+
+| 2.
+| <<Step_2, LocalVariableTableParameterNameDiscovererが削除されたことに伴う対応>>
+| 必須
+| 必須
+
+| 3.
+| <<Step_3, footer.jspの追加>>
+| 任意
+| 任意
+
+| 4.
+| <<Step_4,  aop:aspectj-autoproxyの追加>>
+| 任意
+| 任意
+
+| 5.
+| <<Step_5,  webdrivermanagerの追加>>
+| 任意
+| 任意
+
+| 6.
+| <<Step_6, SimpleClientHttpRequestFactoryのSetterがオーバーロードされたことに伴う対応>>
+| 条件付き必須
+| 条件付き必須
+
+| 7.
+| <<Step_7, 引数の数が同じコンストラクタが複数存在する場合の対応>>
+| 条件付き必須
+| 条件付き必須
+
+| 8.
+| <<Step_8, TomcatのRFC9239準拠>>
+| 条件付き必須
+| 条件付き必須
+
+| 9.
+| <<Step_9, RestTemplateがContent-lengthを出力しなくなった>>
+| 任意
+| 任意
+
+| 10.
+| <<Step_10, リクエストパラメータ誤り時にスローされる例外の変更>>
+| 任意
+| 任意
+
+| 11.
+| <<Step_11, Spring Framework 6.0から非推奨となったAPIへの対応>>
+| 推奨
+| 推奨
+
+| 12.
+| <<Step_12, Spring Security 6.2から非推奨となったAPIへの対応>>
+| 推奨
+| 推奨
+
+| 13.
+| <<Step_13, Apache Commons DBCP 2.9.0から非推奨となったAPIへの対応>>
+| 推奨
+| 推奨
+
+| 14.
+| <<Step_14, Hibernate ORM 6.3 から非推奨となったAPIへの対応>>
+| 推奨
+| 推奨
+
+|===
+
+[[Step_1]]
+=== [Step 1] 依存ライブラリを更新
+
+TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。 +
+以下に、この手順により更新される代表的な依存ライブラリを示します。 +
+
+[cols="30d,20d,20s,40d"]
+|===
+| ライブラリ名 | 更新前バージョン | 更新後バージョン | 備考
+
+| TERASOLUNA Server Framework for Java (5.x) Common Library
+| 5.8.1.RELEASE
+| 5.9.0.RELEASE
+|
+
+| Spring Framework
+| 6.0.3
+| 6.1.3
+|
+
+| Spring Data
+| 3.0.0
+| 3.2.2
+|
+
+| Spring Security
+| 6.0.1
+| 6.2.1
+|
+
+| Spring Test
+| 6.0.3
+| 6.1.3
+|
+
+| MyBatis3
+| 3.5.11
+| 3.5.15
+|
+
+| MyBatis3 Spring
+| 3.0.1
+| 3.0.3
+|
+
+| Hibernate ORM
+| 6.1.6.Final
+| 6.4.1.Final
+|
+
+| AOP
+| 1.9.19
+| 1.9.21
+|
+
+| Logback
+| 1.4.5
+| 1.4.14
+|
+
+| SLF4J
+| 2.0.6
+| 2.0.12
+|
+
+| Jackson
+| 2.14.1
+| 2.15.3
+|
+
+| Thymeleaf
+| -
+| 3.1.2.RELEASE
+|
+
+| Hibernate Validator
+| 8.0.0.Final
+| 8.0.1.Final
+|
+
+| MapStruct
+| 1.5.3.Final
+| 1.5.5.Final
+|
+
+| Apache Commons Lang
+| 3.12.0
+| 3.13.0
+|
+
+| Apache Commons DBCP
+| 2.9.0
+| 2.10.0
+|
+
+| OpenPDF
+| 1.3.30
+| 1.3.35
+|
+
+| Apache POI
+| 5.2.3
+| 5.2.5
+|
+
+| Angus Mail
+| 1.0.0
+| 2.0.2
+|
+
+| Apache HttpClient
+| 5.1.4
+| 5.2.3
+| 
+
+| Google Guava
+| 31.1-jre
+| 33.0.0-jre
+|
+
+| Apache Commons IO
+| 2.11.0
+| 2.15.1
+| 
+
+| Lombok
+| 1.18.24
+| 1.18.30
+|
+
+| Mockito
+| 4.8.1
+| 5.7.0
+|
+
+| Bouncy Castle Provider
+| 1.72
+| 1.77
+| 
+
+|===
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+[[STEP_1-1]]
+==== [Step 1-1] オンライン環境でバージョン更新を実施する場合
+
+この更新手順は、Mavenをオンライン環境で使用しているプロジェクト向けです。
+
+- Maven Multiple Projectsを利用している場合 +
+この更新手順は、 https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/blob/release/5.9.0.RELEASE/README.md[multi blank] を使用して作成したマルチプロジェクト向けです。
++
+親プロジェクトのPOMファイルの``version``を``5.9.0.RELEASE``に修正してください。 +
++
+* (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
++
+[source, xml]
+----
+<!-- omitted -->
+<parent>
+    <groupId>org.terasoluna.gfw</groupId>
+    <artifactId>terasoluna-gfw-parent</artifactId>
+    <version>5.9.0.RELEASE</version>                    <!-- ### 修正箇所 ### -->
+</parent>
+<!-- omitted -->
+----
+
+- Maven Single Projectを利用している場合 +
+この更新手順は、 https://github.com/terasolunaorg/terasoluna-gfw-web-blank/blob/release/5.9.0.RELEASE/README.md[single blank]  を使用して作成したシングルプロジェクト向けです。
++
+プロジェクトのPOMファイルの``version``を``5.9.0.RELEASE``に修正してください。
++
+*  (``$YOUR_SINGLE_PROJECT/pom.xml``)
++
+[source, xml]
+----
+<!-- omitted -->
+<parent>
+    <groupId>org.terasoluna.gfw</groupId>
+    <artifactId>terasoluna-gfw-parent</artifactId>
+    <version>5.9.0.RELEASE</version>                    <!-- ### 修正箇所 ### -->
+</parent>
+<!-- omitted -->
+----
+
+==== [Step 1-2] オフライン環境でバージョン更新を実施する場合
+
+この更新手順は、依存ライブラリをインターネットにつながる環境でダウンロードし、ダウンロードした依存ライブラリをオフライン環境のプロジェクトに展開することで、Mavenをオフライン環境で使用しているプロジェクト向けです。
+
+以下に記載する手順を実施してください。
+
+. オンライン環境
+.. ブランクプロジェクトを作成 +
+https://terasolunaorg.github.io/guideline/5.9.0.RELEASE/ja/ImplementationAtEachLayer/CreateWebApplicationProject.html#createwebapplicationproject[ガイドラインの記述]を参考に、``archetype:generate``を実行し、5.9.0.RELEASEのブランクプロジェクトを作成してください。 +
+.. 依存関係の追加 +
+現行アプリの``pom.xml``を確認し、アプリ独自で設定しているdependencyをブランクプロジェクトの``pom.xml``に追加してください。 +
+アプリ独自で設定しているdependencyが不明な場合は、現行アプリで採用しているバージョンのブランクプロジェクトも作成して比較してください。 +
+.. ローカルリポジトリへのダウンロード +
+以下のコマンドを実行し、依存ライブラリおよびMavenビルドに必要となるライブラリやプラグイン等をローカルリポジトリ（repositoryディレクトリ）へダウンロードしてください。 +
++
+[source, bash]
+----
+mvn -P warpack clean install -Dmaven.repo.local=repository
+mvn dependency:go-offline -Dmaven.repo.local=repository
+----
++
+. オンライン環境⇒オフライン環境 +
+.. オフライン環境へのコピー +
+repositoryをオフライン環境の「ユーザのホームディレクトリ/.m2」へコピーしてください。
+. オフライン環境
+.. POMの修正 +
+オフライン環境のプロジェクトにて、<<STEP_1-1, [Step 1-1]>>に記載されている内容と同様に、``pom.xml``のバージョン表記を修正してください。
+.. ビルドの実行
+... envモジュールのjarファイルをwarファイルに含めない場合 +
+以下のコマンドを実行してください。 +
++
+[source, bash]
+----
+mvn -P warpack clean install
+----
++
+xxx-env配下に移動し以下のコマンドを実行してください。
++
+[source, bash]
+----
+mvn -P test-server clean package
+----
++
+... envモジュールのjarファイルをwarファイルに含める場合 +
+以下のコマンドを実行してください。 +
++
+[source, bash]
+----
+mvn -P warpack-with-env,test-server clean package
+----
+
+[[Step_2]]
+=== [Step 2] LocalVariableTableParameterNameDiscovererが削除されたことに伴う対応
+
+https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x#upgrading-to-version-61[Parameter Name Retention] に記載されている通り、Spring Framewrok 6.1 からLocalVariableTableParameterNameDiscovererが削除されました。この影響によりバイトコードによるパラメータ名の推測がされなくなりましたが、Spring系の各機能は名前解決を前提とした作りとなっています。そのため、Java 8+のオプションである``-parameters``を使用しコンパイルする必要があります。 +
+``-parameters``を設定しない場合、 https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x#upgrading-to-version-61[Parameter Name Retention] に記載されている通り、パラメータ名に依存した様々なケースで問題が発生する可能性があるため、5.9.0.RELEASEのブランクプロジェクトではデフォルトで設定しています。
+
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+pom.xmlに記載しているApache Maven Compiler Pluginにオプションを設定します。
+
+* (``$YOUR_PROJECT_ROOT/pom.xml``)
+
++
+[source, xml]
+----
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <configuration>
+        <parameters>true</parameters> <!-- ### 追加箇所 ### -->
+        <annotationProcessorPaths>
+            <path>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapstruct.version}</version>
+            </path>
+            <!-- REMOVE THIS LINE IF YOU USE MapStruct AND Lombok
+            <path>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+            </path>
+            <path>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok-mapstruct-binding</artifactId>
+                <version>${lombok-mapstruct-binding.version}</version>
+            </path>
+            REMOVE THIS LINE IF YOU USE MapStruct AND Lombok -->
+        </annotationProcessorPaths>
+        <compilerArgs>
+            <arg>-Amapstruct.defaultComponentModel=spring</arg>
+        </compilerArgs>
+    </configuration>
+</plugin>
+----
+
+[[Step_3]]
+=== [Step 3] footer.jspの追加
+
+blankプロジェクトにfooter.jspを追加しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。
+
+**[修正方法]**
+
+https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/tree/release/5.8.1.RELEASE[マルチブランクプロジェクト] を例に説明します。
+
+1. ``footer.jsp``を作成
++
+https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/tree/release/5.8.1.RELEASE/parts/JSP/projectName-web/src/main/webapp/WEB-INF/views/layout[layout]フォルダ配下に``footer.jsp``を作成します。
++
+以下は https://terasolunaorg.github.io/guideline/5.9.0.RELEASE/ja/ImplementationAtEachLayer/CreateWebApplicationProject.html#createwebapplicationprojectcustomizecopyrightonscreenfooter[ガイドラインに記載のfooter.jspの例] となります。
++
+*  (``$YOUR_PROJECT/src/main/webapp/WEB-INF/views/layout/footer.jsp``)
++
+[source, jsp]
+----
+<p style="text-align: center; background: #e5eCf9;">Copyright &copy; 20XX CompanyName</p>
+----
+
++
+2. ``footer.jsp``の読み込み
++
+``footer.jsp``を読み込むJSPでincludeします。
++
+以下は https://terasolunaorg.github.io/guideline/5.9.0.RELEASE/ja/ImplementationAtEachLayer/CreateWebApplicationProject.html#createwebapplicationprojectcustomizecopyrightonscreenfooter[ガイドラインに記載のfooter.jspを読み込むJSPの例] となります。
++
+[source, jsp]
+----
+<jsp:include page="../layout/header.jsp" />
+<div id="wrapper">
+    <h1 id="title">Hello world!</h1>
+    <p>The time on the server is ${serverTime}.</p>
+</div>
+<!-- ### 追加箇所 開始 ### -->
+<hr>
+<jsp:include page="../layout/fotter.jsp" /> 
+<!-- ### 追加箇所 終了 ### -->
+----
+
+[[Step_4]]
+=== [Step 4] aop:aspectj-autoproxyの追加
+
+XMLConfigベースのブランクプロジェクトに``aop:aspectj-autoproxy``を追加しました。 +
+XMLConfigベースのブランクプロジェクトではアノテーションベースのAOPは必須ではありませんが、ConfigrationにJavaConfigを追加する対応の一環で、アノテーションベースのAOPを有効にするためweb層に``EnableAspectJAutoProxy``を追加しています。JavaConfigとXMLConfigの設定を統一する目的で、XMLConfigベースのブランクプロジェクトにも``aop:aspectj-autoproxy``を追加しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。
+
+**[修正方法]**
+
+``applicationContext.xml``および``spring-mvc.xml``に``aop:aspectj-autoproxy``を追加します。
+
+* (``$YOUR_PROJECT/src/main/resources/META-INF/spring/applicationContext.xml``)
+
++
+[source, xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:aop="http://www.springframework.org/schema/aop" <!-- ### 追加箇所 ### -->
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/aop https://www.springframework.org/schema/aop/spring-aop.xsd <!-- ### 追加箇所 ### -->
+    ">
+
+    <!-- omitted -->
+
+    <aop:aspectj-autoproxy /> <!-- ### 追加箇所 ### -->
+
+    <!-- omitted -->
+
+</beans>
+----
+
+
+* (``$YOUR_PROJECT/src/main/resources/META-INF/spring/spring-mvc.xml``)
+
++
+[source, xml]
+----
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:mvc="http://www.springframework.org/schema/mvc"
+    xmlns:util="http://www.springframework.org/schema/util"
+    xmlns:aop="http://www.springframework.org/schema/aop"
+    xsi:schemaLocation="http://www.springframework.org/schema/mvc https://www.springframework.org/schema/mvc/spring-mvc.xsd
+        http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/util https://www.springframework.org/schema/util/spring-util.xsd
+        http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/aop https://www.springframework.org/schema/aop/spring-aop.xsd
+    ">
+
+    <!-- omitted -->
+
+    <aop:aspectj-autoproxy /> <!-- ### 追加箇所 ### -->
+
+    <!-- omitted -->
+
+</beans>
+----
+
+[[Step_5]]
+=== [Step 5] webdrivermanagerの追加
+
+blankプロジェクトのPOMに``webdrivermanager``の依存関係を追加しました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。 +
+seleniumを使用した試験を実施しない場合は適用する必要はありません。
+
+**[修正方法]**
+
+- Maven Multiple Projectsを利用している場合 +
+この更新手順は、 https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank[multi blank] を使用して作成したマルチプロジェクト向けです。
++
+親プロジェクトのPOMファイルに``webdrivermanager``を追加してください。
+
++
+* (``$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml``)
++
+[source, xml]
+----
+    <dependencyManagement>
+        <dependencies>
+            <!-- omitted -->
+            <!-- == Begin Unit Test == -->
+            <dependency>
+                <groupId>junit</groupId>
+                <artifactId>junit</artifactId>
+                <scope>test</scope>
+            </dependency>
+            <!-- ### 追加箇所 開始 ### -->
+            <dependency>
+                <groupId>io.github.bonigarcia</groupId>
+                <artifactId>webdrivermanager</artifactId>
+                <version>${webdrivermanager.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <!-- ### 追加箇所 終了 ### -->
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <scope>test</scope>
+            </dependency>
+            <!-- omitted -->
+        </dependencies>
+    </dependencyManagement>
+        
+    <properties>
+        <!-- omitted -->
+        <webdrivermanager.version>5.6.3</webdrivermanager.version> <!-- ### 追加箇所 ### -->
+        <!-- omitted -->
+    </properties>
+----
+
+- Maven Single Projectを利用している場合 +
+この更新手順は、 https://github.com/terasolunaorg/terasoluna-gfw-web-blank[single blank] を使用して作成したシングルプロジェクト向けです。
++
+プロジェクトのPOMファイルに``webdrivermanager``を追加してください。
+
++
+*  (``$YOUR_SINGLE_PROJECT/pom.xml``)
++
+[source, xml]
+----
+    <dependencies>
+        <!-- omitted -->
+        <!-- == Begin Unit Test == -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- ### 追加箇所 開始 ### -->
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>${webdrivermanager.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- ### 追加箇所 終了 ### -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- omitted -->
+    </dependencies>
+        
+    <properties>
+        <!-- omitted -->
+        <webdrivermanager.version>5.6.3</webdrivermanager.version> <!-- ### 追加箇所 ### -->
+        <!-- omitted -->
+    </properties>
+----
+
+[[Step_6]]
+=== [Step 6] SimpleClientHttpRequestFactoryのSetterがオーバーロードされたことに伴う対応
+
+Spring Framework 6.1 から https://docs.spring.io/spring-framework/docs/6.1.3/javadoc-api/org/springframework/http/client/SimpleClientHttpRequestFactory.html#setConnectTimeout(java.time.Duration)[SimpleClientHttpRequestFactory#setConnectTimeout(Duration)] や https://docs.spring.io/spring-framework/docs/6.1.3/javadoc-api/org/springframework/http/client/SimpleClientHttpRequestFactory.html#setReadTimeout(java.time.Duration)[SimpleClientHttpRequestFactory#setReadTimeout(Duration)] メソッドが追加されたことにより、XMLConfigでパラメータを設定する際に誤ったSetterにマッピングされてしまう事象が確認されています。なお、JavaConfigでは問題なく動作します。 +
+当問題については https://github.com/spring-projects/spring-framework/issues/31872[Spring#31872] がcloseされていますが問題は解消されておらず、Spring Framework 6.1.4 以降の https://github.com/spring-projects/spring-framework/issues/32159[Spring#32159] および  https://github.com/spring-projects/spring-framework/issues/32329[Spring#32329] で対応されています。当フレームワークが使用するSpring Frameworkのバージョンは6.1.3であり、想定外のSetterが使われる事象は解消されていないため、FactoryBeanを使用してJavaクラスでSetterを呼び出してください。
+
+[NOTE]
+====
+``SimpleClientHttpRequestFactory``に限らず、Setterがオーバーライドされている場合は同様の問題が発生する可能性があります。
+====
+
+**[手順が必要なケース]**
+
+この手順の適用は条件付き必須です。 +
+以下の両方のケースに当てはまる場合、修正を行ってください。
+
+* ``SimpleClientHttpRequestFactory``をXMLConfigでBean定義している
+* ``setConnectTimeout(int)``または``setReadTimeout(int)``を設定している
+
+[NOTE]
+====
+Spring Framework 6.1 から追加された``setConnectTimeout(Duration)``や``setReadTimeout(Duration)``を使用しても、誤って``setConnectTimeout(int)``や``setReadTimeout(int)``へマッピングされます。
+====
+
+**[修正方法]**
+
+``SimpleClientHttpRequestFactory``をFactoryBean経由でBean定義します。 +
+詳しくは https://terasolunaorg.github.io/guideline/5.9.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#restclienthowtousetimeoutsettings[通信タイムアウトの設定のXML Configタグ] を参照してください。
+
+[[Step_7]]
+=== [Step 7] 引数の数が同じコンストラクタが複数存在する場合の対応
+
+https://terasolunaorg.github.io/guideline/5.9.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#restclienthttpproxcy[「HTTP Proxyサーバの指定方法」のXML Configタグ] に記載のとおり、引数の数が等しいコンストラクタが存在する場合、想定していないコンストラクタが使用されるケースが存在しています。これは <<Step_8, LocalVariableTableParameterNameDiscovererが削除されたことに伴う対応>> に記載した通り、``-parameter``を設定していない場合に変数の名前を解決しなくなったことが原因ですが、HttpHostのように3rd-party製のライブラリが``-parameter``を設定せずにビルドしている場合は名前解決ができない状態のままとなっています。
+
+**[手順が必要なケース]**
+
+この手順の適用は条件付き必須です。 +
+以下のケースに当てはまる場合、修正を行ってください。
+
+* 3rd-party製のAPIで、オーバーロードされたコンストラクタを使用しており、誤ったコンストラクタが使用される場合
+
+**[修正方法]**
+
+コンストラクタ引数にtype属性を付与し、型を指定することで使用するコンストラクタを一意に特定できるようにします。 +
+修正例は https://terasolunaorg.github.io/guideline/5.9.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#restclienthttpproxcy[「HTTP Proxyサーバの指定方法」のXML Configタグ] を参照してください。
+
+[[Step_8]]
+=== [Step 8] TomcatのRFC9239準拠
+
+https://bz.apache.org/bugzilla/show_bug.cgi?id=65995#c4[Tomcat 10.1.8] から https://datatracker.ietf.org/doc/html/rfc9239[RFC9239] に準拠するよう変更されました。この影響により、``text/ecmascript``、``application/javascript``、``application/ecmascript``が非公開となり``text/javascript``が返却されるようになります。
+
+**[手順が必要なケース]**
+
+この手順の適用は条件付き必須です。 +
+以下のケースに当てはまる場合、修正を行ってください。
+
+* リクエストを受け取るアプリケーションサーバにTomcat 10.1.8以上のバージョンを使用している
+* Content-Typeヘッダに``text/ecmascript``、``application/javascript``、``application/ecmascript``のいずれかを指定している
+
+**[修正方法]**
+
+Content-Typeヘッダに指定する値を``text/javascript``に変更する。
+
+[[Step_9]]
+=== [Step 9] RestTemplateがContent-lengthを出力しなくなった
+
+https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x#web-applications[Web Applications] に記載されている通り、Spring Framewrok 6.1 からRestTemplateを使用した通信では``Content-Length``ヘッダが設定されないよう修正されました。 +
+``Content-Length``ヘッダを設定したい場合は、使用している``ClientHttpRequestFactory``を https://docs.spring.io/spring-framework/docs/6.1.3/javadoc-api/org/springframework/http/client/BufferingClientHttpRequestFactory.html[BufferingClientHttpRequestFactory] でラップする必要があります。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。
+
+**[修正方法]**
+
+``ClientHttpRequestFactory``を``BufferingClientHttpRequestFactory``でラップしてください。 +
+以下は、``SimpleClientHttpRequestFactory``を使用する場合の例となります。
+
+[source, xml]
+----
+<bean id="restTemplate" class="org.springframework.web.client.RestTemplate">
+    <constructor-arg>
+        <bean class="org.springframework.http.client.BufferingClientHttpRequestFactory">
+            <constructor-arg>
+                <bean class="org.springframework.http.client.SimpleClientHttpRequestFactory" />
+            </constructor-arg>
+        </bean>
+    </constructor-arg>
+</bean>
+----
+
+[[Step_10]]
+=== [Step 10] リクエストパラメータ誤り時にスローされる例外の変更
+
+リクエストパラメータが誤っている場合にスローされる例外が``BindException``から``MethodArgumentNotValidException``に変更されました。
+
+**[手順が必要なケース]**
+
+この手順の適用は任意です。
+
+**[修正方法]**
+
+``MethodArgumentNotValidException``は``BindException``のサブクラスであるため、``BindException``をハンドリングしていれば``MethodArgumentNotValidException``がスローされた際にもハンドリングはされますが、より厳密にハンドリングを実施するためには``BindException``から``MethodArgumentNotValidException``へ修正してください。
+
+[[Step_11]]
+=== [Step 11] Spring Framework 6.0から非推奨となったAPIへの対応
+
+Spring Framework 6.0 から下記のAPIが非推奨となりました。
+
+* ``CookieLocaleResolver#setCookieName(String)``メソッド
+* ``CookieLocaleResolver#setCookieMaxAge(Integer)``メソッド
+* ``CookieGenerator``クラス
+
+**[手順が必要なケース]**
+
+この手順の適用を推奨します。 +
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 上記の非推奨APIを利用している
+
+**[修正方法]**
+
+Javadocを参考に、非推奨APIを代替APIに置き換えてください。
+
+* https://docs.spring.io/spring-framework/docs/6.1.3/javadoc-api/org/springframework/web/servlet/i18n/CookieLocaleResolver.html#setCookieName(java.lang.String)[CookieLocaleResolver#dsetCookieName(String)] メソッド
+* https://docs.spring.io/spring-framework/docs/6.1.3/javadoc-api/org/springframework/web/servlet/i18n/CookieLocaleResolver.html#setCookieMaxAge(java.lang.Integer)[CookieLocaleResolver#setCookieMaxAge(Integer)] メソッド
+* https://docs.spring.io/spring-framework/docs/6.1.3/javadoc-api/org/springframework/web/util/CookieGenerator.html[CookieGenerator] クラス
+
+[[Step_12]]
+=== [Step 12] Spring Security 6.0 および 6.1 から非推奨となったAPIへの対応
+
+Spring Security 6.0 および 6.1 から下記のAPIが非推奨となりました。
+
+* ``Pbkdf2PasswordEncoder(CharSequence, int, int, int)``コンストラクタ
+* ``<global-method-security/>``タグ
+
+**[手順が必要なケース]**
+
+この手順の適用を推奨します。 +
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 上記の非推奨APIを利用している
+
+**[修正方法]**
+
+Spring Security DocumentやJavadocを参考に、非推奨APIを代替APIに置き換えてください。
+
+* https://docs.spring.io/spring-security/site/docs/6.2.1/api/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.html#%3Cinit%3E(java.lang.CharSequence,int,int,int)[Pbkdf2PasswordEncoder(CharSequence, int, int, int)] コンストラクタ
+* https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html#method-security-architecture[How Method Security Works]
+
+[[Step_13]]
+=== [Step 13] Apache Commons DBCP 2.10.0 から非推奨となったAPIへの対応
+
+Apache Commons DBCP 2.10.0 から下記のAPIが非推奨となりました。
+
+* ``BasicDataSource#setMaxWaitMillis(long)``メソッド
+
+**[手順が必要なケース]**
+
+この手順の適用を推奨します。 +
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 上記の非推奨APIを利用している
+
+**[修正方法]**
+
+Javadocを参考に、非推奨APIを代替APIに置き換えてください。
+
+* https://javadoc.io/static/org.apache.commons/commons-dbcp2/2.10.0/org/apache/commons/dbcp2/BasicDataSource.html#setMaxWaitMillis(long)[BasicDataSource#setMaxWaitMillis(long)] メソッド
+
+[[Step_14]]
+=== [Step 14] Hibernate ORM 6.3 から非推奨となったAPIへの対応
+
+Hibernate ORM 6.3 から下記のAPIが非推奨となりました。
+
+* ``@Where``アノテーション
+
+**[手順が必要なケース]**
+
+この手順の適用を推奨します。 +
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 上記の非推奨APIを利用している
+
+**[修正方法]**
+
+Javadocを参考に、非推奨APIを代替APIに置き換えてください。
+
+* https://docs.jboss.org/hibernate/orm/6.4/javadocs/org/hibernate/annotations/Where.html[Where] アノテーション
+
+[[JSP_to_Thymeleaf]]
+== JPSからThymeleafへの移行手順
+
+5.9.0.RELEASEから使用するViewにThymeleafを追加しました。 +
+本手順では、<<Migrat_5.8.1_to_5.9.0, 5.8.1から5.9.0への移行手順>>を適用した資材を、Thymeleafへ変更する手順を記載しています。 +
+5.9.0.RELEASEへの移行がまだの場合は、先に<<Migrat_5.8.1_to_5.9.0, 5.8.1から5.9.0への移行手順>>を参照してください。 +
+本手順はXMLConfigベースの移行手順となります。
+
+[NOTE]
+====
+本手順に記載しておらずガイドラインに記載されている内容に関しては、 https://terasolunaorg.github.io/guideline/5.9.0.RELEASE/ja/[ガイドライン] にJSPとThymeleafをタブで併記しているため、そちらを参照してください。
+====
+
+以下、blankプロジェクトのarchtypeを
+
+* groupId : com.example.todo
+* artifactId : todo
+
+として作成したblankプロジェクトを例に説明します。 +
+
+なお、本手順については https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank[multi blank] で説明します。 https://github.com/terasolunaorg/terasoluna-gfw-web-blank[single blank] に関しては``todo-web``を``tudo``に読み替えてください。
+
+=== 依存関係の修正
+
+JSP関連の依存関係を削除し、Thymeleaf関連の依存関係を追加します。
+
+* ``todo-web/pom.xml``
+
+[source, xml]
+----
+    <dependencies>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>todo-domain</artifactId>
+        </dependency>
+
+        <!-- == Begin TERASOLUNA == -->
+        <dependency>
+            <groupId>org.terasoluna.gfw</groupId>
+            <artifactId>terasoluna-gfw-web-dependencies</artifactId>
+            <type>pom</type>
+        </dependency>
+        <!-- ### 削除箇所 開始 ### -->
+        <dependency>
+            <groupId>org.terasoluna.gfw</groupId>
+            <artifactId>terasoluna-gfw-web-jsp-dependencies</artifactId>
+            <type>pom</type>
+        </dependency>
+        <!-- ### 削除箇所 終了 ### -->
+        <dependency>
+            <groupId>org.terasoluna.gfw</groupId>
+            <artifactId>terasoluna-gfw-security-web-dependencies</artifactId>
+            <type>pom</type>
+        </dependency>
+        <dependency>
+            <groupId>org.terasoluna.gfw</groupId>
+            <artifactId>terasoluna-gfw-recommended-web-dependencies</artifactId>
+            <type>pom</type>
+        </dependency>
+        <!-- == End TERASOLUNA == -->
+
+        <!-- ### 削除箇所 開始 ### -->
+        <!-- == Begin Tomcat == -->
+        <!-- Servlet API & JSP API -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.servlet.jsp</groupId>
+            <artifactId>jakarta.servlet.jsp-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.servlet.jsp.jstl</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.web</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- == End Tomcat == -->
+        <!-- ### 削除箇所 終了 ### -->
+
+        <!-- ### 追加箇所 開始 ### -->
+        <!-- == Begin Thymeleaf == -->
+        <dependency>
+            <groupId>org.thymeleaf</groupId>
+            <artifactId>thymeleaf</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.thymeleaf</groupId>
+            <artifactId>thymeleaf-spring6</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.thymeleaf.extras</groupId>
+            <artifactId>thymeleaf-extras-springsecurity6</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- == End Thymeleaf == -->
+        <!-- ### 追加箇所 終了 ### -->
+----
+
+=== Bean定義の修正
+
+* ``todo-web/src/main/resources/META-INF/spring/spring-mvc.xml``
+
++
+JSP関連の設定を削除し、Thymeleaf関連の設定を追加します。
+
+[source, xml]
+----
+    <!-- Settings View Resolver. -->
+    <mvc:view-resolvers>
+        <mvc:bean-name />
+        <!-- ### 削除箇所 開始 ### -->
+        <mvc:jsp prefix="/WEB-INF/views/" />
+        <!-- ### 削除箇所 終了 ### -->
+        <!-- ### 追加箇所 開始 ### -->
+        <bean class="org.thymeleaf.spring6.view.ThymeleafViewResolver">
+            <property name="templateEngine" ref="templateEngine" />
+            <property name="characterEncoding" value="UTF-8" />
+            <property name="forceContentType" value="true" />
+            <property name="contentType" value="text/html;charset=UTF-8" />
+        </bean>
+        <!-- ### 追加箇所 終了 ### -->
+    </mvc:view-resolvers>
+
+    <!-- ### 追加箇所 開始 ### -->
+    <!-- TemplateResolver. -->
+    <bean id="templateResolver"
+        class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".html" />
+        <property name="templateMode" value="HTML" />
+        <property name="characterEncoding" value="UTF-8" />
+    </bean>
+
+    <!-- TemplateEngine. -->
+    <bean id="templateEngine" class="org.thymeleaf.spring6.SpringTemplateEngine">
+        <property name="templateResolver" ref="templateResolver" />
+        <property name="enableSpringELCompiler" value="true" />
+        <property name="additionalDialects">
+            <set>
+                <bean class="org.thymeleaf.extras.springsecurity6.dialect.SpringSecurityDialect" />
+            </set>
+        </property>
+    </bean>
+    <!-- ### 追加箇所 終了 ### -->
+----
+
+* ``todo-web/src/main/resources/META-INF/spring/spring-security.xml``
+
++
+thymeleafでは直接viewファイルを参照させず、Controllerを経由させます。
+
+[source, xml]
+----
+    <!-- CSRF Protection -->
+    <bean id="accessDeniedHandler"
+        class="org.springframework.security.web.access.DelegatingAccessDeniedHandler">
+        <constructor-arg index="0">
+            <map>
+                <entry
+                    key="org.springframework.security.web.csrf.InvalidCsrfTokenException">
+                    <bean
+                        class="org.springframework.security.web.access.AccessDeniedHandlerImpl">
+                        <property name="errorPage"
+                            value="/WEB-INF/views/common/error/invalidCsrfTokenError" /> <!-- ### 修正箇所 ### -->
+                    </bean>
+                </entry>
+                <entry
+                    key="org.springframework.security.web.csrf.MissingCsrfTokenException">
+                    <bean
+                        class="org.springframework.security.web.access.AccessDeniedHandlerImpl">
+                        <property name="errorPage"
+                            value="/WEB-INF/views/common/error/missingCsrfTokenError" /> <!-- ### 修正箇所 ### -->
+                    </bean>
+                </entry>
+            </map>
+        </constructor-arg>
+        <constructor-arg index="1">
+            <bean
+                class="org.springframework.security.web.access.AccessDeniedHandlerImpl">
+                <property name="errorPage"
+                    value="/WEB-INF/views/common/error/accessDeniedError" /> <!-- ### 修正箇所 ### -->
+            </bean>
+        </constructor-arg>
+    </bean>
+----
+
+=== ErrorControllerの追加
+
+thymeleafでは直接viewファイルを参照させず、Controllerを経由させます。 +
+以下のクラスを追加します。
+
+* ``todo-web/src/main/java/com/example/todo/app/common/error/CommonErrorController.java``
+
+[source, java]
+----
+package com.example.todo.app.common.error;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+@RequestMapping("/common/error")
+public class CommonErrorController {
+
+    @RequestMapping("/accessDeniedError")
+    public String accessDeniedError() {
+        return "common/error/accessDeniedError";
+    }
+
+    @RequestMapping("/businessError")
+    public String businessError() {
+        return "common/error/businessError";
+    }
+
+    @RequestMapping("/dataAccessError")
+    public String dataAccessError() {
+        return "common/error/dataAccessError";
+    }
+
+    @RequestMapping("/invalidCsrfTokenError")
+    public String invalidCsrfTokenError() {
+        return "common/error/invalidCsrfTokenError";
+    }
+
+    @RequestMapping("/missingCsrfTokenError")
+    public String missingCsrfTokenError() {
+        return "common/error/missingCsrfTokenError";
+    }
+
+    @RequestMapping("/resourceNotFoundError")
+    public String resourceNotFoundError() {
+        return "common/error/resourceNotFoundError";
+    }
+
+    @RequestMapping("/systemError")
+    public String systemError() {
+        return "common/error/systemError";
+    }
+
+    @RequestMapping("/transactionTokenError")
+    public String transactionTokenError() {
+        return "common/error/transactionTokenError";
+    }
+
+}
+----
+
+=== web.xmlの修正
+
+thymeleafでは直接viewファイルを参照させず、Controllerを経由させます。
+
+* ``todo-web/src/main/webapp/WEB-INF/web.xml``
+
+[source, xml]
+----
+    <servlet>
+        <servlet-name>appServlet</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <init-param>
+            <param-name>contextConfigLocation</param-name>
+            <!-- ApplicationContext for Spring MVC -->
+            <param-value>classpath*:META-INF/spring/spring-mvc.xml</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>appServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <!-- ### 削除箇所 開始 ### -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <el-ignored>false</el-ignored>
+            <page-encoding>UTF-8</page-encoding>
+            <scripting-invalid>false</scripting-invalid>
+            <include-prelude>/WEB-INF/views/common/include.jsp</include-prelude>
+        </jsp-property-group>
+    </jsp-config>
+    <!-- ### 削除箇所 終了 ### -->
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/common/error/systemError</location> <!-- ### 修正箇所 ### -->
+    </error-page>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/common/error/resourceNotFoundError</location> <!-- ### 修正箇所 ### -->
+    </error-page>
+
+    <error-page>
+        <exception-type>java.lang.Exception</exception-type>
+        <location>/WEB-INF/views/common/error/unhandledSystemError.html</location>
+    </error-page>
+----
+
+``unhandledSystemError.html``はテンプレートHTMLではなく静的HTMLのため、直接参照させて問題ありません。
+
+=== Viewの修正
+
+https://terasolunaorg.github.io/guideline/5.9.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/Thymeleaf.html[テンプレートエンジン(Thymeleaf)] や https://terasolunaorg.github.io/guideline/5.9.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/TemplateLayout.html[Thymeleafにおける画面レイアウト] 、関連機能を参考にJSPファイルをテンプレートHTMLへ修正してください。
+
+[[XMLConfig_to_JavaConfig]]
+== XMLConfigからJavaConfigへの移行手順
+
+5.9.0.RELEASEからconfigrationにJavaConfigを追加しました。 +
+本手順では、<<Migrat_5.8.1_to_5.9.0, 5.8.1から5.9.0への移行手順>>を適用した資材を、JavaConfigへ変更する手順を記載しています。 +
+5.9.0.RELEASEへの移行がまだの場合は、先に<<Migrat_5.8.1_to_5.9.0, 5.8.1から5.9.0への移行手順>>を参照してください。
+
+[NOTE]
+====
+本手順に記載しておらずガイドラインに記載されている内容に関しては、 https://terasolunaorg.github.io/guideline/5.9.0.RELEASE/ja/[ガイドライン] にXMLConfigとJavaConfigをタブで併記しているため、そちらを参照してください。
+====
+
+以下、blankプロジェクトのarchtypeを
+
+* groupId : com.example.todo
+* artifactId : todo
+
+として作成したblankプロジェクトを例に説明します。 +
+
+=== Maven Multiple Projectsを利用している場合
+
+この更新手順は、 https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank[multi blank] を使用して作成したマルチプロジェクト向けです。
+
+==== Configrationの変更
+
+``resource/META-INF``配下の各定義ファイルをJavaのソースコードへ変更します。 +
+配置先は以下のようになります。
+
+* todo-web
+
+image::images\5.8.1_to_5.9.0\multi_XMLConfig_to_JavaConfig_web.png[width="75%",align="center"]
+
+* todo-domain
+
+image::images\5.8.1_to_5.9.0\multi_XMLConfig_to_JavaConfig_domain.png[width="75%",align="center"]
+
+* todo-env
+
+image::images\5.8.1_to_5.9.0\multi_XMLConfig_to_JavaConfig_env.png[width="75%",align="center"]
+
+* todo-selenium
+
+image::images\5.8.1_to_5.9.0\multi_XMLConfig_to_JavaConfig_selenium.png[width="75%",align="center"]
+
+ブランクプロジェクトで設定している各Configrationクラスを使用したい場合は、自身が使用しているアーキタイプと同様のJavaConfig用のアーキタイプを作成し、クラスをコピーしてご使用ください。
+
+[NOTE]
+====
+JavaConfig用のアーキタイプは以下となります。
+
+* Mybatis3を使用している場合
+** terasoluna-gfw-multi-web-blank-jsp-mybatis3-archetype
+** terasoluna-gfw-multi-web-blank-thymeleaf-mybatis3-archetype
+* JPAを使用している場合
+** terasoluna-gfw-multi-web-blank-jsp-jpa-archetype
+** terasoluna-gfw-multi-web-blank-jsp-thymeleaf-archetype
+====
+
+===== アプリケーション層のConfigration
+
+``todo-web/com/example/todo/config/app``配下にApplicationContextを配置します。
+
+* ApplicationContextConfig.java
+
+``todo-web/com/example/todo/config/web``配下にSpring MVC及びSpring SecurityのConfigrationを配置します。
+
+* SpringMvcConfig.java
+* SpringSecurityConfig.java
+
+
+===== ドメイン層のConfigration
+
+``todo-domain/com/example/todo/config/app``配下にドメイン層のConfigrationを配置します。
+
+* TodoDomainConfig.java
+* TodoCodeListConfig.java
+
+===== インフラストラクチャ層のConfigration
+
+[NOTE]
+====
+データベースにMybatis3を使用している場合の例となります。
+====
+
+``todo-domain/com/example/todo/config/app``配下にインフラストラクチャ層のConfigrationを配置します。
+
+* TodoInfraConfig.java
+
+``todo-domain/com/example/todo/config/app/mybatis``配下にMybatis3用のConfigrationを配置します。
+
+* MybatisConfig.java
+
+===== EnvのConfigration
+
+``todo-env/com/example/todo/config/app``配下にEnv用のConfigrationを配置します。
+
+* TodoEnvConfig.java
+
+===== seleniumのConfigration
+
+``todo-selenium/com/example/todo/config/app``配下にEnv用のConfigrationを配置します。
+
+* SeleniumContextConfig.java
+
+==== web.xmlの修正
+
+Javaクラスへ変更したConfigrationを読み込めるよう修正します。
+
+* ``todo-web/src/main/webapp/WEB-INF/web.xml``
+
+[source, xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+    version="6.0">
+
+    <context-param>
+        <param-name>logbackDisableServletContainerInitializer</param-name>
+        <param-value>true</param-value>
+    </context-param>
+
+    <!-- ### 追加箇所 開始 ### -->
+    <context-param>
+        <param-name>contextClass</param-name>
+        <param-value>
+            org.springframework.web.context.support.AnnotationConfigWebApplicationContext
+        </param-value>
+    </context-param>
+    <!-- ### 追加箇所 終了 ### -->
+
+    <listener>
+        <listener-class>ch.qos.logback.classic.servlet.LogbackServletContextListener</listener-class>
+    </listener>
+
+    <listener>
+        <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+    </listener>
+    <context-param>
+        <param-name>contextConfigLocation</param-name>
+        <!-- Root ApplicationContext -->
+        <param-value>
+            com.example.todo.config.app.ApplicationContextConfig <!-- ### 修正箇所 ### -->
+            com.example.todo.config.web.SpringSecurityConfig <!-- ### 修正箇所 ### -->
+        </param-value>
+    </context-param>
+
+    <!-- omitted -->
+
+    <servlet>
+        <servlet-name>appServlet</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <!-- ### 追加箇所 開始 ### -->
+        <init-param>
+            <param-name>contextClass</param-name>
+            <param-value>
+                org.springframework.web.context.support.AnnotationConfigWebApplicationContext
+            </param-value>
+        </init-param>
+        <!-- ### 追加箇所 終了 ### -->
+        <init-param>
+            <param-name>contextConfigLocation</param-name>
+            <!-- ApplicationContext for Spring MVC -->
+            <param-value>com.example.todo.config.web.SpringMvcConfig</param-value> <!-- ### 修正箇所 ### -->
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>appServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <!-- omitted -->
+----
+
+=== Maven Single Projectを利用している場合
+
+この更新手順は、 https://github.com/terasolunaorg/terasoluna-gfw-web-blank[single blank] を使用して作成したシングルプロジェクト向けです。
+
+==== Configrationの変更
+
+``resource/META-INF``配下の各定義ファイルをJavaのソースコードへ変更します。 +
+配置先は以下のようになります。
+
+image::images\5.8.1_to_5.9.0\single_XMLConfig_to_JavaConfig.png[width="75%",align="center"]
+
+ブランクプロジェクトで設定している各Configrationクラスを使用したい場合は、自身が使用しているアーキタイプと同様のJavaConfig用のアーキタイプを作成し、クラスをコピーしてご使用ください。
+
+[NOTE]
+====
+JavaConfig用のアーキタイプは以下となります。
+
+* ormを使用していない場合
+** terasoluna-gfw-web-blank-jsp-archetype
+** terasoluna-gfw-web-blank-thymeleaf-archetype
+* Mybatis3を使用している場合
+** terasoluna-gfw-web-blank-jsp-mybatis3-archetype
+** terasoluna-gfw-web-blank-thymeleaf-mybatis3-archetype
+* JPAを使用している場合
+** terasoluna-gfw-web-blank-jsp-jpa-archetype
+** terasoluna-gfw-web-blank-jsp-thymeleaf-archetype
+====
+
+===== アプリケーション層のConfigration
+
+``todo/com/example/todo/config/app``配下にApplicationContextを配置します。
+
+* ApplicationContextConfig.java
+
+``todo/com/example/todo/config/web``配下にSpring MVC及びSpring SecurityのConfigrationを配置します。
+
+* SpringMvcConfig.java
+* SpringSecurityConfig.java
+
+===== ドメイン層のConfigration
+
+``todo/com/example/todo/config/app``配下にドメイン層のConfigrationを配置します。
+
+* TodoDomainConfig.java
+
+===== インフラストラクチャ層のConfigration
+
+[NOTE]
+====
+データベースにMybatis3を使用している場合の例となります。
+====
+
+``todo/com/example/todo/config/app``配下にインフラストラクチャ層のConfigrationを配置します。
+
+* TodoInfraConfig.java
+
+``todo/com/example/todo/config/app/mybatis``配下にMybatis3用のConfigrationを配置します。
+
+* MybatisConfig.java
+
+===== EnvのConfigration
+
+``todo/com/example/todo/config/app``配下にEnv用のConfigrationを配置します。
+
+* TodoEnvConfig.java
+
+==== web.xmlの修正
+
+Javaクラスへ変更したConfigrationを読み込めるよう修正します。
+
+* ``todo/src/main/webapp/WEB-INF/web.xml``
+
+[source, xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+    version="6.0">
+
+    <context-param>
+        <param-name>logbackDisableServletContainerInitializer</param-name>
+        <param-value>true</param-value>
+    </context-param>
+
+    <!-- ### 追加箇所 開始 ### -->
+    <context-param>
+        <param-name>contextClass</param-name>
+        <param-value>
+            org.springframework.web.context.support.AnnotationConfigWebApplicationContext
+        </param-value>
+    </context-param>
+    <!-- ### 追加箇所 終了 ### -->
+
+    <listener>
+        <listener-class>ch.qos.logback.classic.servlet.LogbackServletContextListener</listener-class>
+    </listener>
+
+    <listener>
+        <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+    </listener>
+    <context-param>
+        <param-name>contextConfigLocation</param-name>
+        <!-- Root ApplicationContext -->
+        <param-value>
+            com.example.todo.config.app.ApplicationContextConfig <!-- ### 修正箇所 ### -->
+            com.example.todo.config.web.SpringSecurityConfig <!-- ### 修正箇所 ### -->
+        </param-value>
+    </context-param>
+
+    <!-- omitted -->
+
+    <servlet>
+        <servlet-name>appServlet</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <!-- ### 追加箇所 開始 ### -->
+        <init-param>
+            <param-name>contextClass</param-name>
+            <param-value>
+                org.springframework.web.context.support.AnnotationConfigWebApplicationContext
+            </param-value>
+        </init-param>
+        <!-- ### 追加箇所 終了 ### -->
+        <init-param>
+            <param-name>contextConfigLocation</param-name>
+            <!-- ApplicationContext for Spring MVC -->
+            <param-value>com.example.todo.config.web.SpringMvcConfig</param-value> <!-- ### 修正箇所 ### -->
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>appServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <!-- omitted -->
+----
