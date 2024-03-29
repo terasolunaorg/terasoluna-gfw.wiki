@@ -1,0 +1,13 @@
+:toc:
+:sectnums:
+:toclevels: 2
+:toc-title: 目次
+
+= 5.7.2から5.7.3への移行ガイド
+
+[NOTE]
+====
+5.7.2.RELEASEから5.7.3.RELEASEの移行手順として説明します。
+====
+
+TODO
