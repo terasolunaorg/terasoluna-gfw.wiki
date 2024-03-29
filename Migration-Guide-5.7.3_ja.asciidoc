@@ -75,8 +75,8 @@
 
 | 4.
 | <<Step_4, Commons File Uploadの削除に伴う対応>>
-| 必須
-| 必須
+| 条件付き必須
+| 条件付き必須
 
 | 5.
 | <<Step_5,  webdrivermanagerの追加>>
@@ -368,13 +368,14 @@ Content-Typeヘッダに指定する値を``text/javascript``に変更する。
 === [Step 4] Commons FileUploadの削除に伴う対応
 
 Servletのファイルアップロード機能で問題が発生する場合の回避策としてCommons FileUploadを使用したファイルアップロードの方法を案内していましたが、現在対象としている動作検証環境ではServletのファイルアップロード機能における問題は発生しないため、ガイドラインからCommons FileUploadに関する記載を削除しました。
-これに伴い、terasoluna-gfw-parentからもCommons FileUploadの依存性を削除しました、
+これに伴い、terasoluna-gfw-parentからもCommons FileUploadの依存性を削除しました。
 
 **[手順が必要なケース]**
 
-この手順の適用は必須です。
+この手順の適用は条件付き必須です。 +
+以下のケースに当てはまる場合、修正を行ってください。
 
-==== [Step 4-1] Commons FileUploadを明示的に使用している場合
+* Commons FileUploadを明示的に使用している場合
 
 **[修正方法]**
 
@@ -388,26 +389,8 @@ https://commons.apache.org/proper/commons-fileupload/[Commons FileUpload] のバ
 <dependency>
     <groupId>commons-fileupload</groupId>
     <artifactId>commons-fileupload</artifactId>
-    <version>xxxx</version> <!-- ### 修正箇所 ### -->
+    <version>xxxx</version> <!-- ### 追加箇所 ### -->
 </dependency>
-----
-
-==== [Step 4-2] Commons FileUploadを明示的に使用していない場合
-
-**[修正方法]**
-
-https://commons.apache.org/proper/commons-fileupload/[Commons FileUpload] の依存関係を削除します。
-
-* xxx-web/pom.xml
-
-[source, xml]
-----
-<!-- ### 削除箇所 開始 ### -->
-<dependency>
-    <groupId>commons-fileupload</groupId>
-    <artifactId>commons-fileupload</artifactId>
-</dependency>
-<!-- ### 削除箇所 終了 ### -->
 ----
 
 [[Step_5]]
