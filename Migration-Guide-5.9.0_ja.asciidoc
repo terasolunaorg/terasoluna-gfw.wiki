@@ -16,7 +16,7 @@
 当移行ガイドと合わせて
 
 * https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x#upgrading-to-version-61[Upgrading to Version 6.1]
-* https://docs.spring.io/spring-security/reference/migration/index.html[Migrating to 6.2]
+* https://docs.spring.io/spring-security/reference/6.2/migration/index.html[Migrating to 6.2]
 
 を一読し、Spring Framework及びSpring Securityの変更を把握することを推奨します。
 ====
@@ -823,7 +823,7 @@ Spring Security 6.0 および 6.1 から下記のAPIが非推奨となりまし�
 Spring Security DocumentやJavadocを参考に、非推奨APIを代替APIに置き換えてください。
 
 * https://docs.spring.io/spring-security/site/docs/6.2.1/api/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.html#%3Cinit%3E(java.lang.CharSequence,int,int,int)[Pbkdf2PasswordEncoder(CharSequence, int, int, int)] コンストラクタ
-* https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html#method-security-architecture[How Method Security Works]
+* https://docs.spring.io/spring-security/reference/6.2/servlet/authorization/method-security.html#method-security-architecture[How Method Security Works]
 
 [[Step_13]]
 === [Step 13] Apache Commons DBCP 2.10.0 から非推奨となったAPIへの対応
