@@ -1,0 +1,210 @@
+:toc:
+:sectnums:
+:toclevels: 5
+:toc-title: 目次
+
+== 5.3.0から5.3.1への移行ガイド
+
+=== 5.3.1での主な変更点
+
+5.3.1での主な変更点は以下の通りです。
+
+* 共通ライブラリの仕様を一部変更
+
+==== 共通ライブラリの仕様を一部変更
+
+5.3.0から、バグ修正に伴い共通ライブラリの一部仕様を変更しました。
+
+* [https://github.com/terasolunaorg/terasoluna-gfw/issues/747[#747]] Wrong full width string in DefaultFullHalf
+
+=== 5.3.0から5.3.1への移行手順
+
+移行手順は、以下の通りです。
+
+____
+[NOTE]
+====
+*凡例*
+
+*Required* : 手順の適用は必須 +
+*Required by case* : 手順の適用は条件付きで必須 +
+*Optional* : 手順の適用を推奨 (必要に応じて手順の適用を実施) +
+*-* : 手順の適用は必要なし
+====
+____
+
+*[全般]*
+
+[width="100%",cols="10%,45%,15%,15%,15%",options="header",]
+|===
+|ステップ |手順 |MavenMultiple Projects |MavenSingle Project |EclipseWTP Project
+|1.. |依存ライブラリを更新 |*Required* |*Required* |*Required*
+|===
+
+==== [Step 1] 依存ライブラリを更新
+
+TERASOLUNA Server Framework for Java (5.x)の共通ライブラリを更新してください。
+
+[width="100%",cols="35%,25%,25%,15%",options="header",]
+|===
+|ライブラリ名 |更新前バージョン |更新後バージョン |備考
+|TERASOLUNA Server Framework for Java (5.x) Common Library |5.3.0.RELEASE |*5.3.1.RELEASE* |
+|===
+
+*[手順が必要なケース]*
+
+この手順の適用は必須です。
+
+===== [Step 1-1] Maven Multiple Projectsを利用している場合
+
+この更新手順は、
+https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank[mvn archetype] を使用して作成したプロジェクト向けです。
+
+親プロジェクトのpomファイルの `+version+` を `+5.3.1.RELEASE+` に修正してください。
+
+* (`+$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml+`)
+
+[source,xml]
+----
+<!-- omitted -->
+<parent>
+    <groupId>org.terasoluna.gfw</groupId>
+    <artifactId>terasoluna-gfw-parent</artifactId>
+    <version>5.3.1.RELEASE</version>                    <!-- ### 修正箇所 ### -->
+</parent>
+<!-- omitted -->
+----
+
+===== [Step 1-2] Maven Single Projectを利用している場合
+
+この更新手順は、
+https://github.com/terasolunaorg/terasoluna-gfw-web-blank[mvn archetype] を使用して作成したプロジェクト、又は
+https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/[release site] からダウンロードしたプロジェクト向けです。
+
+プロジェクトのpomファイルの `+version+` を `+5.3.1.RELEASE+` にしてください。
+
+* (`+$YOUR_SINGLE_PROJECT/pom.xml+`)
+
+[source,xml]
+----
+<!-- omitted -->
+<parent>
+    <groupId>org.terasoluna.gfw</groupId>
+    <artifactId>terasoluna-gfw-parent</artifactId>
+    <version>5.3.1.RELEASE</version>                    <!-- ### 修正箇所 ### -->
+</parent>
+<!-- omitted -->
+----
+
+===== [Step 1-3] Eclipse WTP Projectを利用している場合
+
+この更新手順は、
+https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/[release site] からダウンロードしたEclipse WTPプロジェクト向けです。
+
+更新手順は、link:#eclipse-wtp-project使用時のライブラリ更新[Eclipse WTP Project使用時のライブラリ更新] を参照してください。
+
+=== 5.3.1用のAppendix
+
+==== Eclipse WTP Project使用時のライブラリ更新
+
+この更新手順は、
+https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/[release site] からダウンロードしたEclipse WTPプロジェクト向けです。
+
+____
+[NOTE]
+====
+*凡例*
+
+*[テーブルヘッダ]*
+
+*Non* : O/R Mapperに非依存のブランクプロジェクト +
+*MB3* : MyBatis3用のブランクプロジェクト +
+*JPA* : JPA用のブランクプロジェクト
+
+*[備考欄]*
+
+{asterisk} : オペレーション対象
+====
+____
+
+===== [Step 1]
+
+https://github.com/terasolunaorg/terasoluna-gfw-web-blank/releases/tag/5.3.1.RELEASE[Eclipse WTP Project of 5.3.1.RELEASE] をダウンロードしてください。
+
+===== [Step 2]
+
+Eclipseが起動している場合、Eclipseを終了します。
+
+===== [Step 3]
+
+`+$YOUR_ECLIPSE_WTP_PROJECT/src/main/webapp/WEB-INF/lib+` のjarファイルを更新(削除して追加)してください。
+
+[width="100%",cols="30%,29%,29%,4%,4%,4%",options="header",]
+|===
+|ライブラリ名 |削除ファイル |追加ファイル |Non |MB3 |JPA
+|TERASOLUNA Server Framework for Java (5.x) Common Library
+|terasoluna-gfw-common-5.3.0.RELEASE.jar
+|terasoluna-gfw-common-5.3.1.RELEASE.jar |* |* |*
+
+| |terasoluna-gfw-jodatime-5.3.0.RELEASE.jar
+|terasoluna-gfw-jodatime-5.3.1.RELEASE.jar |* |* |*
+
+| |terasoluna-gfw-security-web-5.3.0.RELEASE.jar
+|terasoluna-gfw-security-web-5.3.1.RELEASE.jar |* |* |*
+
+| |terasoluna-gfw-web-5.3.0.RELEASE.jar
+|terasoluna-gfw-web-5.3.1.RELEASE.jar |* |* |*
+
+| |terasoluna-gfw-web-jsp-5.3.0.RELEASE.jar
+|terasoluna-gfw-web-jsp-5.3.1.RELEASE.jar |* |* |*
+|===
+
+===== [Step 5]
+
+`+$YOUR_ECLIPSE_WTP_PROJECT/libsrc+` のソース格納用jarファイルを更新(削除して追加)してください。
+
+[width="100%",cols="30%,29%,29%,4%,4%,4%",options="header",]
+|===
+|ライブラリ名 |削除ファイル |追加ファイル |Non |MB3 |JPA
+|TERASOLUNA Server Framework for Java (5.x) Common Library
+|terasoluna-gfw-common-5.3.0.RELEASE-sources.jar
+|terasoluna-gfw-common-5.3.1.RELEASE-sources.jar |* |* |*
+
+| |terasoluna-gfw-jodatime-5.3.0.RELEASE-sources.jar
+|terasoluna-gfw-jodatime-5.3.1.RELEASE-sources.jar |* |* |*
+
+| |terasoluna-gfw-security-web-5.3.0.RELEASE-sources.jar
+|terasoluna-gfw-security-web-5.3.1.RELEASE-sources.jar |* |* |*
+
+| |terasoluna-gfw-web-5.3.0.RELEASE-sources.jar
+|terasoluna-gfw-web-5.3.1.RELEASE-sources.jar |* |* |*
+
+| |terasoluna-gfw-web-jsp-5.3.0.RELEASE-sources.jar
+|terasoluna-gfw-web-jsp-5.3.1.RELEASE-sources.jar |* |* |*
+|===
+
+===== [Step 6]
+
+置換文字列を使用して、参照ライブラリを更新してください。
+
+* `+$YOUR_ECLIPSE_WTP_PROJECT/.classpath+`
+* `+$YOUR_ECLIPSE_WTP_PROJECT/build.xml+`
+
+[width="100%",cols="30%,29%,29%,4%,4%,4%",options="header",]
+|===
+|ライブラリ名 |置換対象文字 |置換文字 |Non |MB3 |JPA
+|TERASOLUNA Server Framework for Java (5.x) Common Library
+|terasoluna-gfw-common-5.3.0.RELEASE
+|terasoluna-gfw-common-5.3.1.RELEASE |* |* |*
+
+| |terasoluna-gfw-jodatime-5.3.0.RELEASE
+|terasoluna-gfw-jodatime-5.3.1.RELEASE |* |* |*
+
+| |terasoluna-gfw-security-web-5.3.0.RELEASE
+|terasoluna-gfw-security-web-5.3.1.RELEASE |* |* |*
+
+| |terasoluna-gfw-web-5.3.0.RELEASE |terasoluna-gfw-web-5.3.1.RELEASE |* |* |*
+
+| |terasoluna-gfw-web-jsp-5.3.0.RELEASE
+|terasoluna-gfw-web-jsp-5.3.1.RELEASE |* |* |*
+|===

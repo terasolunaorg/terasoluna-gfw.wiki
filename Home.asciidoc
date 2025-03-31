@@ -1,0 +1,65 @@
+:toc:
+:sectnums:
+:toclevels: 5
+:toc-title: 目次
+:sectnumlevels: 4
+
+== Migration Guide
+
+=== 5.x
+
+* link:Migration-Guide-5.10.0_ja[5.9.0 to 5.10.0]
+* link:Migration-Guide-5.7.4_ja[5.7.3 to 5.7.4]
+* link:Migration-Guide-5.9.0_ja[5.8.1 to 5.9.0]
+* link:Migration-Guide-5.7.3_ja[5.7.2 to 5.7.3]
+* link:Migration-Guide-5.8.1_ja[5.7.1(5.7.1.SP1) to 5.8.1]
+* link:Migration-Guide-5.7.2_ja[5.7.1(5.7.1.SP1) to 5.7.2]
+* link:Migration-Guide-5.7.1.SP1_ja[5.7.1 to 5.7.1.SP1]
+* link:Migration-Guide-5.7.0.SP1_ja[5.7.0 to 5.7.0.SP1]
+* link:Migration-Guide-5.6.2.SP1_ja[5.6.2 to 5.6.2.SP1]
+* link:Migration-Guide-5.6.1.SP1_ja[5.6.1 to 5.6.1.SP1]
+* link:Migration-Guide-5.6.0.SP1_ja[5.6.0 to 5.6.0.SP1]
+* link:Migration-Guide-5.7.1_ja[5.7.0 to 5.7.1]
+* link:Migration-Guide-5.7.0_ja[5.6.1 to 5.7.0]
+* link:Migration-Guide-5.6.2_ja[5.6.1 to 5.6.2]
+* link:Migration-Guide-5.6.1_ja[5.6.0 to 5.6.1]
+* link:Migration-Guide-5.5.2_ja[5.5.1 to 5.5.2]
+* link:Migration-Guide-5.6.0_ja[5.5.1 to 5.6.0]
+* link:Migration-Guide-5.5.1_ja[5.4.1 to 5.5.1]
+* link:Migration-Guide-5.4.2_ja[5.4.1 to 5.4.2]
+* 5.3.1 to 5.4.1 (link:Migration-Guide-5.4.1_en[English] /
+link:Migration-Guide-5.4.1_ja[Japanese])
+* link:link:Migration-Guide-5.3.2_ja[5.3.1 to 5.3.2]
+* 5.3.0 to 5.3.1 (link:Migration-Guide-5.3.1_en[English] /
+link:Migration-Guide-5.3.1_ja[Japanese])
+* 5.2.0 to 5.3.0 (link:Migration-Guide-5.3.0_en[English] /
+link:Migration-Guide-5.3.0_ja[Japanese])
+* 5.2.0 to 5.2.1 (link:Migration-Guide-5.2.1_en[English] /
+link:Migration-Guide-5.2.1_ja[Japanese])
+* 5.1.0 to 5.2.0 (link:Migration-Guide-5.2.0_en[English] /
+link:Migration-Guide-5.2.0_ja[Japanese])
+* 5.1.0 to 5.1.1 (link:Migration-Guide-5.1.1_en[English] /
+link:Migration-Guide-5.1.1_ja[Japanese])
+* 5.0.1 to 5.1.0 (link:Migration-Guide-5.1.0_en[English] /
+link:Migration-Guide-5.1.0_ja[Japanese])
+* 5.0.1 to 5.0.2 (link:Migration-Guide-5.0.2_en[English] /
+link:Migration-Guide-5.0.2_ja[Japanese])
+* 5.0.0 to 5.0.1 (link:Migration-Guide-5.0.1[English] /
+link:Migration-Guide-5.0.1_ja[Japanese])
+* 1.0.1 to 5.0.0 (link:Migration-Guide-5.0.0[English] /
+link:Migration-Guide-5.0.0_ja[Japanese])
+
+=== 1.x
+
+* link:Migration-Guide-1.0.6[1.0.5 to 1.0.6]
+* link:Migration-Guide-1.0.5[1.0.4 to 1.0.5]
+* link:Migration-Guide-1.0.4[1.0.3 to 1.0.4]
+* link:Migration-Guide-1.0.3[1.0.2 to 1.0.3]
+* link:Migration-Guide-1.0.2[1.0.1 to 1.0.2]
+* link:Migration-Guide-1.0.1[1.0.0 to 1.0.1]
+
+== Notes for each application server
+
+* WebLogic 12c (link:WebLogic_en[English] / link:WebLogic_ja[Japanese])
+* JBoss EAP 7 (link:JBoss7_en[English] / link:JBoss7_ja[Japanese])
+* JBoss EAP 6 (link:JBoss6_en[English] / link:JBoss6_ja[Japanese])

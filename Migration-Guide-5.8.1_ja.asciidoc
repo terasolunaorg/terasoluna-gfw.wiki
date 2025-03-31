@@ -221,6 +221,10 @@ Jakarta EE 10に変更したことに伴い、 https://tiles.apache.org/framewor
 | Required by case
 | Required by case
 
+| 19.
+| <<Step_19, HttpStatusからHttpStatusCodeへの変更>>
+| Required by case
+| Required by case
 
 |===
 
@@ -1612,3 +1616,25 @@ https://docs.spring.io/spring-framework/docs/6.0.3/javadoc-api/org/springframewo
     <mvc:path-matching trailing-slash="true"/> <!-- ### 追加箇所 ### -->
 </mvc:annotation-driven>
 ----
+
+[[Step_19]]
+=== [Step 19] HttpStatusからHttpStatusCodeへの変更
+
+HttpStatusで管理されていないHTTPステータスに対応するため、link:https://github.com/spring-projects/spring-framework/issues/28214[Spring Framework 6.0.0-M4#28214]でSpring Frameworkが提供する各APIで使用される型がHttpStatusからHttpStatusCodeへ変更されました。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、修正を行ってください。
+
+* ``HttpStatus``を引数に取るAPIを使用している
+
+**[修正方法]**
+
+link:https://docs.spring.io/spring-framework/docs/6.0.3/javadoc-api/[Spring FrameworkのJavaDoc]を参照し、``HttpStatus``から``HttpStatusCode``への変更を行ってください。
+
+[NOTE]
+====
+
+link:https://terasolunaorg.github.io/guideline/5.8.1.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/REST.html?highlight=httpstatus#body[TERASOLUNAガイドライン5.8.1.RELEASE]にHttpStatusのままとなっている箇所がありました。記載通りに実装するとビルドエラーとなりますので、link:https://docs.spring.io/spring-framework/docs/6.0.3/javadoc-api/org/springframework/web/servlet/mvc/method/annotation/ResponseEntityExceptionHandler.html#handleExceptionInternal(java.lang.Exception,java.lang.Object,org.springframework.http.HttpHeaders,org.springframework.http.HttpStatusCode,org.springframework.web.context.request.WebRequest)[ResponseEntityExceptionHandler.html#handleExceptionInternal]を参照し``HttpStatus``から``HttpStatusCode``を使用するように修正してください。
+
+====
