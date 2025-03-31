@@ -494,7 +494,7 @@ Oracle Databaseを使用している場合は、使用するJDKバージョン�
 * (__$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml__)
 * (__$YOUR_SINGLE_PROJECT/pom.xml__)
 
-以下のソースコード例は、**link:https://github.com/terasolunaorg/terasoluna-gfw-functionaltest/wiki/Tested-Environment#5100release-2025-03-31[TERASOLUNAの試験環境]で使用しているバージョンに合わせた例**です。使用するJDKバージョンとデータベースのバージョンに合わせ、適切に設定してください。
+以下のソースコード例は、**link:https://github.com/terasolunaorg/terasoluna-gfw-functionaltest/wiki/Tested-Environment#574release-2025-03-31[TERASOLUNAの試験環境]で使用しているバージョンに合わせた例**です。使用するJDKバージョンとデータベースのバージョンに合わせ、適切に設定してください。
 
 * JDK8、JDK11の場合
 
