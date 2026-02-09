@@ -29,7 +29,7 @@
 * link:Migration-Guide-5.4.2_ja[5.4.1 to 5.4.2]
 * 5.3.1 to 5.4.1 (link:Migration-Guide-5.4.1_en[English] /
 link:Migration-Guide-5.4.1_ja[Japanese])
-* link:link:Migration-Guide-5.3.2_ja[5.3.1 to 5.3.2]
+* link:Migration-Guide-5.3.2_ja[5.3.1 to 5.3.2]
 * 5.3.0 to 5.3.1 (link:Migration-Guide-5.3.1_en[English] /
 link:Migration-Guide-5.3.1_ja[Japanese])
 * 5.2.0 to 5.3.0 (link:Migration-Guide-5.3.0_en[English] /
