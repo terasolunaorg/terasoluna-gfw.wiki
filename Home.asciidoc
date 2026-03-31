@@ -6,7 +6,7 @@
 
 == plugin version
 
-* link:plugin/index[plugin version]
+* link:plugin-index[plugin version]
 
 == Migration Guide
 
