@@ -422,9 +422,9 @@ mvn -P warpack-with-env,test-server clean package
 
 最新化されたプラグインのバージョンについては、以下を参照してください。
 
-変更前 : link:https://github.com/terasolunaorg/terasoluna-gfw/wiki/plugin/5.10.0[5.10.0.RELEASEのプラグインバージョン]
+変更前 : link:https://github.com/terasolunaorg/terasoluna-gfw/wiki/plugin-5.10.0[5.10.0.RELEASEのプラグインバージョン]
 
-変更後 : link:https://github.com/terasolunaorg/terasoluna-gfw/wiki/plugin/5.11.0[5.11.0.RELEASEのプラグインバージョン]
+変更後 : link:https://github.com/terasolunaorg/terasoluna-gfw/wiki/plugin-5.11.0[5.11.0.RELEASEのプラグインバージョン]
 
 上記ページに記載のプラグインについては、バージョン指定なしに使用することが可能です。
 
