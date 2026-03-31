@@ -8,6 +8,6 @@
 
 === 5.x
 
-* link:plugin-5.11.1[5.11.1]
+* link:plugin-5.11.0[5.11.0]
 * link:plugin-5.10.1[5.10.1]
 * link:plugin-5.10.0[5.10.0]
