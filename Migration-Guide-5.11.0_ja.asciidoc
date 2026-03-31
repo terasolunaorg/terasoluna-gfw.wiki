@@ -372,7 +372,7 @@ POMファイルの``version``を``5.11.0.RELEASE``に修正してください。
 
 . オンライン環境
 .. ブランクプロジェクトを作成 +
-link:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ImplementationAtEachLayer/CreateWebApplicationProject.html#createwebapplicationproject[ガイドラインの記述]を参考に、``archetype:generate``を実行し、5.11.0.RELEASEのブランクプロジェクトを作成してください。 +
+link:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ImplementationAtEachLayer/BlankProject.html#blankprojectcreateblankproject[ガイドラインの記述]を参考に、``archetype:generate``を実行し、5.11.0.RELEASEのブランクプロジェクトを作成してください。 +
 .. 依存関係の追加 +
 現行アプリの__pom.xml__を確認し、アプリ独自で設定している``dependency``をブランクプロジェクトの__pom.xml__に追加してください。 +
 アプリ独自で設定しているdependencyが不明な場合は、現行アプリで採用しているバージョンのブランクプロジェクトも作成して比較してください。 +
