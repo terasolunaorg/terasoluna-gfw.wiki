@@ -4,10 +4,16 @@
 :toc-title: 目次
 :sectnumlevels: 4
 
+== plugin version
+
+* link:plugin/index[plugin version]
+
 == Migration Guide
 
 === 5.x
 
+* link:Migration-Guide-5.11.0_ja[5.10.0 to 5.11.0]
+* link:Migration-Guide-5.10.1_ja[5.10.0 to 5.10.1]
 * link:Migration-Guide-5.10.0_ja[5.9.0 to 5.10.0]
 * link:Migration-Guide-5.7.4_ja[5.7.3 to 5.7.4]
 * link:Migration-Guide-5.9.0_ja[5.8.1 to 5.9.0]

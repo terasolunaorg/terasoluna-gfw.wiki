@@ -1,0 +1,1615 @@
+:toc:
+:sectnums:
+:toclevels: 2
+:toc-title: 目次
+:sectnumlevels: 4
+
+= 5.10.0から5.11.0への移行ガイド
+
+[NOTE]
+====
+5.10.0.RELEASEから5.11.0.RELEASEの移行手順として説明します。
+====
+
+[NOTE]
+====
+当移行ガイドと合わせて
+
+* link:https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.0-Release-Notes[Upgrading to Version 7.0]
+* link:https://docs.spring.io/spring-security/reference/7.0.2/migration/index.html[Migrating to 7.0]
+
+を一読し、Spring Frameworkの変更を把握することを推奨します。
+====
+
+== 5.11.0での主な変更点
+
+5.11.0での主な変更点は以下の通りです。
+
+* 主要なライブラリのバージョンを更新
+* 共通ライブラリの変更
+* ブランクプロジェクトの変更
+* JUnit4からJUnit6への移行
+* Jackson2からJackson3への移行
+
+=== 主要なライブラリのバージョンを更新
+
+* Spring Boot Dependenciesを4.0.2へ更新
+** Spring Frameworkを7.0.3へ更新
+** Spring Securityを7.0.2へ更新
+** Spring Dataを4.0.2へ更新
+** Hibernate ORMを7.2.1.Finalへ更新
+* MyBatisを3.5.19、MyBatis Springを4.0.0へ更新
+
+=== 共通ライブラリの変更
+
+* 共通ライブラリのライブラリ及びMavenプラグインのバージョンを変更
+** [link:https://github.com/terasolunaorg/terasoluna-gfw/issues/1423[#1423]] Jackson2 to Jackson3
+** [link:https://github.com/terasolunaorg/terasoluna-gfw/issues/1430[#1430]] plugin versionup.
+
+=== ブランクプロジェクトの変更
+
+* ブランクプロジェクトのライブラリ及びMavenプラグインのバージョンを変更
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/708[single#708]] [link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/771[multi#771]] Update the defined library version
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/714[single#714]] [link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/777[multi#777]] Upgrading the JDBC driver
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/722[single#722]] [link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/785[multi#785]] Upgrade Oracle driver version
+
+* 機能改善
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/681[single#681]] [link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/741[multi#741]] Migrating from JUnit4 to Junit5
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/715[single#715]] [link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/778[multi#778]] Modify the data source settings for the application server
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/689[single#689]] [link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/753[multi#753]] RequestMatcher Changes.(Boot 4.0.0-M1)
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/695[single#695]] [link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/757[multi#757]] Removal of Access Module-related APIs and Support for JCL 1.3（Boot 4.0.0-M3）
+
+* logbackのフォーマット変更
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/712[single#712]] [link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/676[multi#676]] Vulnerability that may result in logs being output that exploit terminal (console) functionality
+
+* 軽微な修正
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/697[single#697]] [link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/775[multi#775]] Change from java.util.Date to java.time
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/298[single#298]] [link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/issues/738[multi#738]] </bean> is redundant in UserIdMDCPutFilter
+** [link:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/issues/738[single#738]] The fix for BeanNameViewResolver is incomplete
+
+
+[[Migrat_5.10.0_to_5.11.0]]
+== 5.10.0から5.11.0への移行手順
+
+移行手順は、以下の通りです。 +
+<<DependencyUpdate, 依存ライブラリを更新>>を実施後、必要に応じて手順を上から順に適用してください。
+
+[NOTE]
+====
+**凡例** +
+**必須** : 手順の適用は必須 +
+**条件付き必須** : 手順の適用は条件付きで必須 +
+**推奨** : 手順の適用を推奨 +
+**任意** : 必要に応じて手順の適用を実施 +
+**-** : 手順の適用は必要なし +
+====
+
+[cols="55d,15s,15s"]
+|===
+| 変更点 | MavenMultiple Projects | MavenSingle Project
+
+| <<DependencyUpdate, 依存ライブラリを更新>>
+| **必須**
+| **必須**
+
+| <<MavenPluginUpdate, 共通ライブラリが管理するMavenプラグインの最新化>>
+| **任意**
+| **任意**
+
+| <<JdbcDriverUpdate, JDBCドライバーのバージョンの変更>>
+| **任意**
+| **任意**
+
+| <<RequestMatcherUpdate, RequestMatcherのパス解析方法の変更>>
+| **必須**
+| **必須**
+
+| <<JUnitMigration, JUnit4からJUnit6への移行>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<JclMigration, JCL1.2からJCL1.3への移行>>
+| **推奨**
+| **推奨**
+
+| <<AccessApiModule, 画面認可処理に必要なAPIの別モジュールへの切り出し>>
+| **必須**
+| **必須**
+
+| <<SecurityFilterForward, 認証パスへのForward時に認証処理が動作しない場合について>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<LogFormatControlChar, 制御文字の出力抑止に対応したログフォーマットへの修正>>
+| **必須**
+| **必須**
+
+| <<DataSourceConfigUpdate, DataSourceの設定方法を変更>>
+| **任意**
+| **任意**
+
+| <<TomcatParameterUpdate, Tomcatのパラメータ変更>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<RestClientMigration, RestTemplateからRestClientへの移行>>
+| **推奨**
+| **推奨**
+
+| <<SslHandshakeTimeout, Apache HttpComponents HttpClientのSSL(TLS)ハンドシェイクタイムアウトの設定方法の変更>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<HttpRequestFactoryUpdate, RestTemplateに設定するHttpRequestFactoryの推奨設定の変更>>
+| **任意**
+| **任意**
+
+| <<Jackson3Migration, Jackson2からJackson3への移行>>
+| **推奨**
+| **推奨**
+
+| <<UrlPatternMatching, Trailing SlashおよびSuffix Pattern Matchingの削除>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<HttpHeadersApiChange, HttpHeadersのAPI変更>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<ResponseErrorHandlerChange, ResponseErrorHandler#handleError(ClientHttpResponse) の削除>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<DuplicateBeanName, @Configurationクラス内でのBean名の重複を許容しない>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<DaoAuthenticationProviderCtor, DaoAuthenticationProviderのデフォルトコンストラクタが削除された>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<HibernateValidatorDeprecatedApi, HibernateValidatorが提供する非推奨APIが削除された>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<SpringDeprecatedApi, Springの非推奨APIへの対応>>
+| **条件付き必須**
+| **条件付き必須**
+
+| <<CommonsLangDeprecatedApi, Apache Commons Langの非推奨APIへの対応>>
+| **条件付き必須**
+| **条件付き必須**
+
+|===
+
+[[DependencyUpdate]]
+=== 依存ライブラリを更新
+
+TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ライブラリを更新してください。 +
+以下に、この手順により更新される代表的な依存ライブラリを示します。 +
+
+[cols="30d,20d,20s,40d"]
+|===
+| ライブラリ名 | 更新前バージョン | 更新後バージョン | 備考
+
+| TERASOLUNA Server Framework for Java (5.x) Common Library
+| 5.10.0.RELEASE
+| 5.11.0.RELEASE
+|
+
+| Spring Framework
+| 6.2.1
+| 7.0.3
+|
+
+| Spring Data
+| 3.4.1
+| 4.0.2
+|
+
+| Spring Security
+| 6.4.2
+| 7.0.2
+|
+
+| Spring Test
+| 6.2.1
+| 7.0.3
+|
+
+| MyBatis3
+| 3.5.17
+| 3.5.19
+|
+
+| MyBatis3 Spring
+| 3.0.4
+| 4.0.0
+|
+
+| Hibernate ORM
+| 6.6.4.Final
+| 7.2.1.Final
+|
+
+| AOP
+| 1.9.22.1
+| 1.9.25.1
+|
+
+| Logback
+| 1.5.12
+| 1.5.22
+|
+
+| SLF4J
+| 2.0.16
+| 2.0.17
+|
+
+| Jackson2
+| 2.18.2
+| 2.20.1
+|
+
+| Jackson3
+| -
+| 3.0.4
+| 追加
+
+| Hibernate Validator
+| 8.0.2.Final
+| 9.1.0.Final
+|
+
+| Apache Commons Lang
+| 3.17.0
+| 3.19.0
+|
+
+| Apache Commons DBCP
+| 2.12.0
+| 2.13.0
+|
+
+| Open PDF
+| 1.3.35
+| -
+| 削除
+
+| Apache POI
+| 5.3.0
+| -
+| 削除
+
+| Apache HttpClient
+| 5.4.2
+| 5.5.2
+| 
+
+| Google Guava
+| 33.3.1-jre
+| 33.5.0-jre
+|
+
+| Apache Commons Collections
+| 4.4
+| 4.5.0
+| 
+
+| Apache Commons IO
+| 2.18.0
+| 2.20.0
+| 
+
+| Lombok
+| 1.18.36
+| 1.18.42
+|
+
+| JUnit4
+| 4.13.1
+| -
+| 削除
+
+| Hamcrest
+| 2.2
+| -
+| 削除
+
+| JUnit6
+| -
+| 6.0.2
+| 追加
+
+| AssertJ
+| -
+| 3.27.6
+| 追加
+
+| Mockito
+| 5.14.2
+| 5.20.0
+|
+
+| DBUnit
+| 2.8.0
+| 3.0.0
+|
+
+|===
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+[[OnlineDependencyUpdate]]
+==== オンライン環境でバージョン更新を実施する場合
+
+この更新手順は、Mavenをオンライン環境で使用しており、link:https://github.com/terasolunaorg/terasoluna-gfw-web-multi-blank/blob/release/5.10.0.RELEASE/README.md[multi blank]またはlink:https://github.com/terasolunaorg/terasoluna-gfw-web-blank/blob/release/5.10.0.RELEASE/README.md[single blank]を使用して作成したプロジェクト向けです。
+
+POMファイルの``version``を``5.11.0.RELEASE``に修正してください。
+
+* (__$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml__)
+* (__$YOUR_SINGLE_PROJECT/pom.xml__) 
+
+[source, xml]
+----
+<!-- omitted -->
+<parent>
+    <groupId>org.terasoluna.gfw</groupId>
+    <artifactId>terasoluna-gfw-parent</artifactId>
+    <version>5.11.0.RELEASE</version>                    <!-- ### 修正箇所 ### -->
+</parent>
+<!-- omitted -->
+----
+
+==== オフライン環境でバージョン更新を実施する場合
+
+この更新手順は、依存ライブラリをインターネットにつながる環境でダウンロードし、ダウンロードした依存ライブラリをオフライン環境のプロジェクトに展開することで、Mavenをオフライン環境で使用しているプロジェクト向けです。
+
+以下に記載する手順を実施してください。
+
+. オンライン環境
+.. ブランクプロジェクトを作成 +
+link:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ImplementationAtEachLayer/CreateWebApplicationProject.html#createwebapplicationproject[ガイドラインの記述]を参考に、``archetype:generate``を実行し、5.11.0.RELEASEのブランクプロジェクトを作成してください。 +
+.. 依存関係の追加 +
+現行アプリの__pom.xml__を確認し、アプリ独自で設定している``dependency``をブランクプロジェクトの__pom.xml__に追加してください。 +
+アプリ独自で設定しているdependencyが不明な場合は、現行アプリで採用しているバージョンのブランクプロジェクトも作成して比較してください。 +
+.. ローカルリポジトリへのダウンロード +
+以下のコマンドを実行し、依存ライブラリおよびMavenビルドに必要となるライブラリやプラグイン等をローカルリポジトリ（repositoryディレクトリ）へダウンロードしてください。 +
++
+[source, bash]
+----
+mvn -P warpack clean install -Dmaven.repo.local=repository
+mvn dependency:go-offline -Dmaven.repo.local=repository
+----
++
+. オンライン環境⇒オフライン環境 +
+.. オフライン環境へのコピー +
+repositoryをオフライン環境の「ユーザのホームディレクトリ/.m2」へコピーしてください。
+. オフライン環境
+.. POMの修正 +
+オフライン環境のプロジェクトにて、<<OnlineDependencyUpdate, オンライン環境でバージョン更新を実施する場合>>に記載されている内容と同様に、__pom.xml__のバージョン表記を修正してください。
+.. ビルドの実行
+... envモジュールのjarファイルをwarファイルに含めない場合 +
+以下のコマンドを実行してください。 +
++
+[source, bash]
+----
+mvn -P warpack clean install
+----
++
+xxx-env配下に移動し以下のコマンドを実行してください。
++
+[source, bash]
+----
+mvn -P test-server clean package
+----
++
+... envモジュールのjarファイルをwarファイルに含める場合 +
+以下のコマンドを実行してください。 +
++
+[source, bash]
+----
+mvn -P warpack-with-env,test-server clean package
+----
+
+[[MavenPluginUpdate]]
+=== 共通ライブラリが管理するMavenプラグインの最新化
+
+共通ライブラリが管理するMavenプラグインの最新化を行いました。
+
+最新化されたプラグインのバージョンについては、以下を参照してください。
+
+変更前 : link:https://github.com/terasolunaorg/terasoluna-gfw/wiki/plugin/5.10.0[5.10.0.RELEASEのプラグインバージョン]
+
+変更後 : link:https://github.com/terasolunaorg/terasoluna-gfw/wiki/plugin/5.11.0[5.11.0.RELEASEのプラグインバージョン]
+
+上記ページに記載のプラグインについては、バージョン指定なしに使用することが可能です。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、ビルドや実行に問題がないことを確認しながら、必要に応じて修正を行ってください。
+
+* 共通ライブラリが提供するプラグインのバージョンから変更したい場合
+
+**[修正方法]**
+
+プラグインごとに対応方法が異なるため、各公式リファレンスを参照して対応してください。 +
+なお、``terasoluna-gfw-parent``で定義しているプラグインのバージョンを変更したい場合は、``terasoluna-gfw-parent``の__pom.xml__に定義されたプロパティを自アプリの__pom.xml__で上書きします。 +
+例えば Maven Dependency Plugin のバージョンを指定したい場合は以下のように、``terasoluna-gfw-parent``で定義されたプロパティを上書きします。
+
+* (__$YOUR_PROJECT/pom.xml__) 
+
+[source, xml]
+----
+<properties>
+    <!-- omitted -->
+    <org.apache.maven.plugins.maven-dependency-plugin.version>3.8.1</org.apache.maven.plugins.maven-dependency-plugin.version>  <!-- ### 追加箇所 ### -->
+</properties>
+----
+
+[[JdbcDriverUpdate]]
+=== JDBCドライバーのバージョンの変更
+
+ブランクプロジェクトのpomファイルに記載している PostgreSQL JDBC Driver と Oracle JDBC のバージョン定義を更新しました。 +
+これらのJDBCドライバーは、利用するデータベースおよびJDKとの組み合わせを確認のうえ、適切なバージョンを選択してください。
+
+**[手順が必要なケース]**
+
+本手順は任意です。 +
+
+以降では、link:https://github.com/terasolunaorg/terasoluna-gfw-functionaltest/wiki/Tested-Environment#5110release-2026-03-31[TERASOLUNA Server Framework for Java 5.11.0.RELEASE]の動作検証環境に合わせる形での変更方法を示します。
+
+
+[[PostgreSQLDriverUpdate]]
+==== PostgreSQLを使用する場合
+
+以下の情報を参照し、適切なバージョンを設定してください。
+
+* link:https://jdbc.postgresql.org/download/#older-versions[PostgreSQL JDBC Driver - Older Versions]
+
+**[修正方法]**
+
+pomファイルのプロパティを修正してください。
+
+* (__$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml__)
+* (__$YOUR_SINGLE_PROJECT/pom.xml__)
+
+[source, xml]
+----
+<properties>
+    <!-- omitted -->
+    <postgresql.version>42.7.9</postgresql.version> <!-- ### 修正箇所 ### -->
+    <!-- omitted -->
+</properties>
+----
+
+[[OracleDriverUpdate]]
+==== Oracle Databaseを使用する場合
+
+以下の情報を参照し、適切なバージョンを設定してください。
+
+* link:https://www.oracle.com/database/technologies/faq-jdbc.html#Q7[What are the Oracle JDBC releases Vs JDK versions?]
+* link:https://www.oracle.com/database/technologies/faq-jdbc.html#Q8[What are the Oracle JDBC releases Vs JDBC specifications?]
+
+
+**[修正方法]**
+
+pomファイルのプロパティを修正してください。
+
+* (__$YOUR_MULTIPLE_PROJECT_ROOT/pom.xml__)
+* (__$YOUR_SINGLE_PROJECT/pom.xml__)
+
+[source, xml]
+----
+<properties>
+    <!-- omitted -->
+    <ojdbc.version>23.26.0.0.0</ojdbc.version> <!-- ### 修正箇所 ### -->
+    <!-- omitted -->
+</properties>
+----
+
+[[RequestMatcherUpdate]]
+=== RequestMatcherのパス解析方法の変更
+
+Spring Security 7以降では``AntPathRequestMatcher``と``MvcRequestMatcher``が削除され、デフォルトのRequestMatcherとして``PathPatternRequestMatcher``がパスを解析するようになりました。 +
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+``PathPatternRequestMatcher``(``PathPatternParser``）では、``AntPathRequestMatcher``で利用できていた一部のパスの書き方がサポートされていないため、どのようなパス指定を行っていたかによって修正方法が異なります。（対応できるパスについてはlink:https://docs.spring.io/spring-framework/reference/7.0.3/web/webmvc/mvc-controller/ann-requestmapping.html#mvc-ann-requestmapping-uri-templates[こちら]を参照してください。）基本的には``PathPatternRequestMatcher``の利用を検討し、業務上必要なパス指定が行えない場合に、``RegexRequestMatcher``の使用を検討してください。
+
+1. 【推奨】``PathPatternRequestMatcher``を使用する
+2. ``RegexRequestMatcher``を使用する
+
+==== PathPatternRequestMatcherを使用する
+
+===== JavaConfigを使用している場合
+
+ブランクプロジェクトの場合、以下のように修正します。
+
+* (__$YOUR_MULTIPLE_PROJECT_WEB/src/main/java/com/example/sample/config/web/SpringSecurityConfig.java__)
+* (__$YOUR_SINGLE_PROJECT/src/main/java/com/example/sample/config/web/SpringSecurityConfig.java__)
+
+[source, java]
+----
+
+import static org.springframework.security.web.util.matcher.AntPathRequestMatcher.antMatcher; // ### 削除 ###
+
+// omitted
+
+@Configuration
+@EnableWebSecurity
+public class SpringSecurityConfig {
+
+    // omitted
+
+    @Bean
+    public WebSecurityCustomizer webSecurityCustomizer() {
+        return web -> web.ignoring().requestMatchers(antMatcher("/resources/**")); // ### 修正前 ###
+        return web -> web.ignoring().requestMatchers("/resources/**");             // ### 修正後 ###
+    }
+
+    // omitted
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http.formLogin(Customizer.withDefaults());
+        http.logout(Customizer.withDefaults());
+        http.exceptionHandling(ex -> ex.accessDeniedHandler(accessDeniedHandler()));
+        http.addFilterAfter(userIdMDCPutFilter(), AnonymousAuthenticationFilter.class);
+        http.sessionManagement(Customizer.withDefaults());
+        http.authorizeHttpRequests(authz -> authz.requestMatchers(antMatcher("/**")).permitAll()); // ### 修正前 ###
+        http.authorizeHttpRequests(authz -> authz.requestMatchers("/**").permitAll());             // ### 修正後 ###
+
+        return http.build();
+    }
+
+    // omitted
+}
+----
+
+===== XMLConfigを使用している場合
+
+ブランクプロジェクトの場合、以下のように修正します。
+
+* (__$YOUR_MULTIPLE_PROJECT_WEB/src/main/resources/META-INF/spring/spring-security.xml__)
+* (__$YOUR_SINGLE_PROJECT/src/main/resources/META-INF/spring/spring-security.xml__)
+
+[source, xml]
+----
+<sec:http pattern="/resources/**" request-matcher="ant" security="none" /> <!-- ### 修正前 ### -->
+<sec:http pattern="/resources/**" security="none" />                       <!-- ### 修正後 ### -->
+<sec:http request-matcher="ant"> <!-- ### 修正前 ### -->
+<sec:http>                       <!-- ### 修正後 ### -->
+    <sec:form-login />
+    <sec:logout />
+    <sec:access-denied-handler ref="accessDeniedHandler" />
+    <sec:custom-filter ref="userIdMDCPutFilter" after="ANONYMOUS_FILTER" />
+    <sec:session-management />
+    <sec:intercept-url pattern="/**" access="permitAll" />
+</sec:http>
+----
+
+==== RegexRequestMatcherを使用する
+
+``PathPatternParser``が解釈できないAntパスを使用していた場合は、``RegexRequestMatcher``を使用するように修正してください。 +
+例えば、Antパスとして``/hoge/\**/foo``のようなパスを使用していた場合は、RegexRequestMatcherを使用して``/hoge/.*/foo``のように修正します。
+
+===== JavaConfigを使用している場合
+
+[source, java]
+----
+@Bean
+public SecurityFilterChain filterChain(HttpSecurity http) {
+    // omitted
+    http.authorizeHttpRequests(authz -> authz
+            .requestMatchers(new RegexRequestMatcher("/hoge/.*/foo", "GET")).hasRole("ACCOUNT_MANAGER")
+            );
+    // omitted
+}
+----
+
+===== XMLConfigを使用している場合
+
+[source, xml]
+----
+<sec:http request-matcher="regex" access="hasRole('ACCOUNT_MANAGER')" />
+<sec:http>
+    <sec:intercept-url pattern="/hoge/.*/foo" method="GET" access="hasRole('ACCOUNT_MANAGER')"/>
+    <!-- omitted -->
+</sec:http>
+----
+
+[[JUnitMigration]]
+=== JUnit4からJUnit6への移行
+
+Spring Framework 7以降ではSpring TestContext FrameworkのJUnit4向けの機能が非推奨となり、以降のバージョンでlink:https://github.com/spring-projects/spring-framework/issues/34794[サポートを終了する旨]が記載されたことを受け、ガイドラインで案内しているJUnitコードについては、JUnit6への移行を行いました。 +
+また、これに伴って、ガイドラインで例として使用するアサーションライブラリをAssertJに変更しました。 +
+フレームワークとしては、アサーションライブラリについて推奨等を定めておりませんので、任意のアサーションライブラリをご利用ください。以降ではAssertJを使用する場合と、Hamcrestを使用する場合の例を示しています。
+
+**[手順が必要なケース]**
+
+以下に当てはまる場合、必ず修正してください。
+
+* Spring TestContext FrameworkのJUnit4向けの機能を使用している
+
+[NOTE]
+====
+JUnit4の機能のみを使用している場合は、JUnit6への移行は必須ではありませんが、link:https://junit.org/junit4/[JUnit4はメンテナンスモード]であるため、JUnit6への移行を推奨します。
+====
+
+**[修正方法]**
+
+1. pomファイルの修正
+2. テストコードの修正
+
+==== pomファイルの修正
+
+__pom.xml__の設定を修正してください。 +
+
+==== AssertJを使用する場合
+
+[source, xml]
+----
+<!-- omitted -->
+
+<!-- ### 削除 - 開始 ### -->
+<dependency>
+    <groupId>junit</groupId>
+    <artifactId>junit</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.mockito</groupId>
+    <artifactId>mockito-core</artifactId>
+    <scope>test</scope>
+</dependency>
+<!-- ### 削除 - 終了 ### -->
+
+<!-- ### 追加 - 開始 ### -->
+<dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.assertj</groupId>
+    <artifactId>assertj-core</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.mockito</groupId>
+    <artifactId>mockito-junit-jupiter</artifactId>
+    <scope>test</scope>
+</dependency>
+<!-- ### 追加 - 終了 ### -->
+
+<!-- omitted -->
+----
+
+==== Hamcrestを使用する場合
+
+[source, xml]
+----
+<!-- omitted -->
+
+<!-- ### 削除 - 開始 ### -->
+<dependency>
+    <groupId>junit</groupId>
+    <artifactId>junit</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.mockito</groupId>
+    <artifactId>mockito-core</artifactId>
+    <scope>test</scope>
+</dependency>
+<!-- ### 削除 - 終了 ### -->
+
+<!-- ### 追加 - 開始 ### -->
+<dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.hamcrest</groupId>
+    <artifactId>hamcrest</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.mockito</groupId>
+    <artifactId>mockito-junit-jupiter</artifactId>
+    <scope>test</scope>
+</dependency>
+<!-- ### 追加 - 終了 ### -->
+
+<!-- omitted -->
+----
+
+==== テストコードの修正
+
+以下の対応が必要となります。
+
+* パッケージ名の変更
+* アノテーションの変更
+* アサーションの変更
+* ロジックの一部変更
+
+JUnitそのものの移行に関してはlink:https://docs.junit.org/6.0.2/migrating-from-junit4.html[Migrating from JUnit 4]を参照してください。
+
+ここでは、上記link:https://docs.junit.org/6.0.2/migrating-from-junit4.html[Migrating from JUnit 4]に記載されていないSpring Testに関する変更点を説明します。
+
+==== Spring Testに関する変更点
+
+TestContextフレームワークの機能をJUnitフレームワークに統合する方法が変更されました。 +
+
+JUnit4では、TestContextフレームワークの機能を使用するために、テストクラスで``@RunWith(SpringRunner.class)``を指定する必要がありましたが、JUnit6では、テストクラスで``@ExtendWith(SpringExtension.class)``を指定する必要があります。
+
+[source, java]
+----
+@RunWith(SpringJUnit4ClassRunner.class) // ### 修正前 ###
+@ExtendWith(SpringExtension.class)      // ### 修正後 ###
+@ContextConfiguration(classes = {MyConfig.class})
+public class MyTests {
+    // omitted
+}
+----
+
+``@ExtendWith``と``@ContextConfiguration``を統合し``@SpringJUnitConfig``を使用することもできます。
+
+[source, java]
+----
+@SpringJUnitConfig(classes = {MyConfig.class})
+public class MyTests {
+    // omitted
+}
+----
+
+[NOTE]
+====
+``@ContextHierarchy``を使用している場合は``@SpringJUnitConfig``への統合はできないため、``@ExtendWith``と``@ContextConfiguration``を使用してください。
+====
+
+[[JclMigration]]
+=== JCL1.2からJCL1.3への移行
+
+Springのログライブラリとして、Spring JCLが廃止され、Apache Commons Logging 1.3（JCL1.3）に移行されました。 +
+これに伴い、Log4j2を依存関係に含んでいる場合にLog4j2が優先して使用されるようになるため、SLF4Jを優先的に使用するための設定が必要となります。 +
+詳しくはlink:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ArchitectureInDetail/GeneralFuncDetail/Logging.html#jcl-apache-commons-logging[JCL(Apache Commons Logging)のログ出力について]を参照してください。
+
+**[手順が必要なケース]**
+
+本手順の適用を推奨します。
+
+**[修正方法]**
+
+__commons-logging.properties__を作成します。 +
+__commons-logging.properties__を作成することにより、Slf4jLogFactoryがLog4jApiLogFactoryより先に呼び出されるようになります。
+
+* (__$YOUR_MULTIPLE_PROJECT_WEB/src/main/resources/commons-logging.properties__)
+* (__$YOUR_SINGLE_PROJECT/src/main/resources/commons-logging.properties__)
+
+[source, properties]
+----
+# Force Slf4jLogFactory when JCL logs are invoked
+org.apache.commons.logging.LogFactory=org.apache.commons.logging.impl.Slf4jLogFactory
+----
+
+[[AccessApiModule]]
+=== 画面認可処理に必要なAPIの別モジュールへの切り出し
+
+画面認可用のDefaultWebSecurityExpressionHandlerなどのAccess系APIがlink:https://github.com/spring-projects/spring-security/issues/17847[別モジュール(spring-security-access)へ切り出されました]。
+
+**[手順が必要なケース]**
+
+この手順の適用は必須です。
+
+**[修正方法]**
+
+* JavaConfigを使用している場合は、DefaultWebSecurityExpressionHandlerを削除してください。
+* XMLConfigを使用している場合
+** 画面認可を使用している場合は、Accessモジュールの依存関係を追加してください。
+** 画面認可を使用していない場合は、DefaultWebSecurityExpressionHandlerの設定を削除してください。
+
+==== JavaConfigを使用している場合
+
+ブランクプロジェクトの設定からDefaultWebSecurityExpressionHandlerを削除します。なお、代替機能は``@EnableMethodSecurity``アノテーション(``@EnableWebSecurity``を設定していれば自動的に設定される)を使用することで自動的に必要なBeanが作成されるため、削除するのみで問題ありません。
+
+* (__$YOUR_MULTIPLE_PROJECT_WEB/src/main/java/com/example/sample/config/SecurityConfig.java__)
+* (__$YOUR_SINGLE_PROJECT/src/main/java/com/example/sample/config/SecurityConfig.java__) 
+
+[source, java]
+----
+@Configuration
+@EnableWebSecurity
+public class SpringSecurityConfig {
+
+// omitted
+
+    // ### 削除 - 開始 ###
+    /**
+     * Configure {@link DefaultWebSecurityExpressionHandler} bean.
+     * @return Bean of configured {@link DefaultWebSecurityExpressionHandler}
+     */
+    @Bean("webSecurityExpressionHandler")
+    public DefaultWebSecurityExpressionHandler webSecurityExpressionHandler() {
+        return new DefaultWebSecurityExpressionHandler();
+    }
+    // ### 削除 - 終了 ###
+
+// omitted
+}
+----
+
+==== XMLConfigを使用している場合
+
+[source, jsp]
+----
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+
+<sec:authorize access="hasRole('ADMIN')">
+    <h2>Admin Menu</h2>
+    <!-- omitted -->
+</sec:authorize>
+----
+
+上記のような画面認可の使用有無により対応が異なります。  
+
+===== 画面認可を使用している場合
+
+画面認可を使用している場合は、__pom.xml__にAccessモジュールの依存関係を追加してください。
+
+* (__$YOUR_MULTIPLE_PROJECT_WEB/pom.xml__)
+* (__$YOUR_SINGLE_PROJECT/pom.xml__) 
+
+[source, xml]
+----
+<dependency>
+    <groupId>org.springframework.security</groupId>
+    <artifactId>spring-security-access</artifactId>
+</dependency>
+----
+
+[NOTE]
+====
+``spring-security-access``はレガシーなAPIを集約したモジュールであり、今後のバージョンで使用できなくなる可能性があるため、JavaConfigへの移行を推奨します。
+====
+
+===== 画面認可を使用していない場合
+
+画面認可を使用していない場合は、以下の設定を削除してください。
+
+* (__$YOUR_MULTIPLE_PROJECT_WEB/src/main/resources/spring/spring-security.xml__)
+* (__$YOUR_SINGLE_PROJECT/src/main/resources/spring/spring-security.xml__)
+
+[source, xml]
+----
+<bean id="webSecurityExpressionHandler" class="org.springframework.security.web.access.expression.DefaultWebSecurityExpressionHandler" />
+----
+
+[[SecurityFilterForward]]
+=== 認証パスへのForward時に認証処理が動作しない場合について
+
+認証処理を行うSpring Security Filterの起動判定は、``PathPatternRequestMatcher``がキャッシュした``RequestPath``を用いて行われます。 +
+<<RequestMatcherUpdate, RequestMatcherのパス解析方法の変更>>では、RequestMatcherが``PathPatternRequestMatcher``へ変更されたことを記載しましたが、この影響によりForwardした先のリクエストパスが認証パスの場合に、``PathPatternRequestMatcher``にキャッシュされている``RequestPath``がForward前のままとなっており、認証処理が動かない(Spring Security Filterが起動しない)可能性があります。 +
+なお、本事象はXMLConfigだけで発生し、JavaConfigでは問題ありません。 +
+詳しくはlink:http://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/Security/Authentication.html#springsecurityauthenticationbeanvalidation[認証時の入力チェック]を参照してください。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必ず修正を行ってください。
+
+* XMLConfigを使用している
+* ハンドラメソッドから認証パスへForwardしている
+
+**[修正方法]**
+
+``org.springframework.web.filter.ServletRequestPathFilter``を``SpringSecurityFilterChain``の前に配置します。 +
+以下は``web.xml``でFilterを設定する例となります。
+
+* __web.xml__
+
+[source, xml]
+----
+<filter>
+    <filter-name>ServletRequestPathFilter</filter-name>
+    <filter-class>org.springframework.web.filter.ServletRequestPathFilter</filter-class>
+</filter>
+<filter-mapping>
+    <filter-name>ServletRequestPathFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+    <dispatcher>REQUEST</dispatcher>
+    <dispatcher>FORWARD</dispatcher>
+</filter-mapping>
+
+<filter>
+    <filter-name>springSecurityFilterChain</filter-name>
+    <!-- omitted -->
+----
+
+[NOTE]
+====
+SpringがJavaConfigをベースに開発を進めていることから、当問題のようにXMLConfigのみに問題が発生するケースが今後も出てくる可能性があるため、JavaConfigへの移行を推奨します。
+====
+
+
+[[LogFormatControlChar]]
+=== 制御文字の出力抑止に対応したログフォーマットへの修正
+
+ログフォーマットを変更することで、制御文字の出力抑止を行ってください。 +
+本手順を行うことで、ログをコンソール(ターミナル)で閲覧(表示)する際に、ユーザの悪意のある入力等によって、コンソール(ターミナル)が持つ特殊な機能が呼び出されることを防ぐことができるようになります。
+
+**[手順が必要なケース]**
+
+本手順の適用は必須です。
+
+**[修正方法]**
+
+__logback.xml__に設定されているログフォーマット上、外部からの入力値が埋め込まれる可能性がある部分に対し、一部(水平タブ, CR, LF)を除く制御文字(C0制御文字(ASCII制御文字)とC1制御文字(U+0080～U+009F))を別の文字(あるいは文字列)に置換するよう設定してください。制御文字の置換は、 +
+
+``%replace(…){'[\p{IsControl}&&[^\t\r\n]]','<CTRL>'}`` +
+※「…」は、外部からの入力値が埋め込まれる可能性がある部分(「%msg」等) +
+のような記法で設定できます。 +
+
+ブランクプロジェクトがデフォルトで提供している__logback.xml__では、
+
+* ``%X{X-Track}``
+* ``%msg``
+* ``%xEx``
+
+を置換の対象としています。これら以外に外部からの入力値が埋め込まれる可能性がある部分がある場合は、適宜修正してください。
+
+* (__$YOUR_MULTIPLE_PROJECT_ENV/src/main/resources/logback.xml__)
+* (__$YOUR_SINGLE_PROJECT/src/main/resources/logback.xml__)
+
+[source, xml]
+----
+<configuration>
+
+<!-- omitted -->
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern><![CDATA[date:%d{yyyy-MM-dd HH:mm:ss}\tthread:%thread\tX-Track:%X{X-Track}\tlevel:%-5level\tlogger:%-48logger{48}\tmessage:%replace(%msg){'(\r\n|\r|\n)','$1  '}%n%replace(%replace(%xEx){'(\r\n|\r|\n)','$1  '}){'  $',''}%nopex]]></pattern> <!-- ### 修正前 ### -->
+            <pattern><![CDATA[date:%d{yyyy-MM-dd HH:mm:ss}\tthread:%thread\tX-Track:%replace(%X{X-Track}){'[\p{IsControl}&&[^\t\r\n]]','<CTRL>'}\tlevel:%-5level\tlogger:%-48logger{48}\tmessage:%replace(%replace(%msg){'[\p{IsControl}&&[^\t\r\n]]','<CTRL>'}){'(\r\n|\r|\n)','$1  '}%n%replace(%replace(%replace(%xEx){'[\p{IsControl}&&[^\t\r\n]]','<CTRL>'}){'(\r\n|\r|\n)','$1  '}){'  $',''}%nopex]]></pattern> <!-- ### 修正後 ### -->
+        </encoder>
+    </appender>
+
+    <appender name="APPLICATION_LOG_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!-- omitted -->
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern><![CDATA[date:%d{yyyy-MM-dd HH:mm:ss}\tthread:%thread\tX-Track:%X{X-Track}\tlevel:%-5level\tlogger:%-48logger{48}\tmessage:%replace(%msg){'(\r\n|\r|\n)','$1  '}%n%replace(%replace(%xEx){'(\r\n|\r|\n)','$1  '}){'  $',''}%nopex]]></pattern> <!-- ### 修正前 ### -->
+            <pattern><![CDATA[date:%d{yyyy-MM-dd HH:mm:ss}\tthread:%thread\tX-Track:%replace(%X{X-Track}){'[\p{IsControl}&&[^\t\r\n]]','<CTRL>'}\tlevel:%-5level\tlogger:%-48logger{48}\tmessage:%replace(%replace(%msg){'[\p{IsControl}&&[^\t\r\n]]','<CTRL>'}){'(\r\n|\r|\n)','$1  '}%n%replace(%replace(%replace(%xEx){'[\p{IsControl}&&[^\t\r\n]]','<CTRL>'}){'(\r\n|\r|\n)','$1  '}){'  $',''}%nopex]]></pattern> <!-- ### 修正後 ### -->
+        </encoder>
+    </appender>
+
+    <appender name="MONITORING_LOG_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!-- omitted -->
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern><![CDATA[date:%d{yyyy-MM-dd HH:mm:ss}\tX-Track:%X{X-Track}\tlevel:%-5level\tmessage:%replace(%msg){'(\r\n|\r|\n)','$1  '}%n%replace(%replace(%xEx){'(\r\n|\r|\n)','$1  '}){'  $',''}%nopex]]></pattern> <!-- ### 修正前 ### -->
+            <pattern><![CDATA[date:%d{yyyy-MM-dd HH:mm:ss}\tX-Track:%replace(%X{X-Track}){'[\p{IsControl}&&[^\t\r\n]]','<CTRL>'}\tlevel:%-5level\tmessage:%replace(%replace(%msg){'[\p{IsControl}&&[^\t\r\n]]','<CTRL>'}){'(\r\n|\r|\n)','$1  '}%n%replace(%replace(%replace(%xEx){'[\p{IsControl}&&[^\t\r\n]]','<CTRL>'}){'(\r\n|\r|\n)','$1  '}){'  $',''}%nopex]]></pattern> <!-- ### 修正後 ### -->
+        </encoder>
+    </appender>
+
+<!-- omitted -->
+
+</configuration>
+----
+
+[[DataSourceConfigUpdate]]
+=== DataSourceの設定方法を変更
+
+``DataSourceInitializer``および``TransactionManager``に設定する``DataSource``をメソッド参照から``@Bean``メソッド引数による依存性注入へ変更しました。
+
+**[手順が必要なケース]**
+
+本手順の適用は任意です。
+
+**[修正方法]**
+
+以下のように修正してください。
+
+* (__$YOUR_MULTIPLE_PROJECT_ENV/src/main/java/com/example/sample/config/app/ProjectNameEnvConfig.java__)
+* (__$YOUR_SINGLE_PROJECT/src/main/java/com/example/sample/config/app/ProjectNameEnvConfig.java__)
+
+[source, java]
+----
+@Configuration
+public class ProjectNameEnvConfig {
+
+    // omitted
+
+    @Bean
+    public DataSourceInitializer dataSourceInitializer() {                      // ### 修正前 ###
+    public DataSourceInitializer dataSourceInitializer(DataSource dataSource) { // ### 修正後 ###
+        DataSourceInitializer bean = new DataSourceInitializer();
+        bean.setDataSource(dataSource()); // ### 修正前 ###
+        bean.setDataSource(dataSource);   // ### 修正後 ###
+
+        // omitted
+    }
+
+    // omitted
+
+    @Bean("transactionManager")
+    public TransactionManager transactionManager() {                      // ### 修正前 ###
+    public TransactionManager transactionManager(DataSource dataSource) { // ### 修正後 ###
+        DataSourceTransactionManager bean = new DataSourceTransactionManager();
+        bean.setDataSource(dataSource()); // ### 修正前 ###
+        bean.setDataSource(dataSource);   // ### 修正後 ###
+        bean.setRollbackOnCommitFailure(true);
+        return bean;
+    }
+
+    // omitted
+
+    @Bean("dataSource")
+    public DataSource dataSource() {
+        // omitted
+    }
+}
+----
+
+[[TomcatParameterUpdate]]
+=== Tomcatのパラメータ変更
+
+DoS攻撃への対応のため、マルチパート数の最大数及びヘッダサイズが段階的に調整されました。
+
+* link:https://tomcat.apache.org/tomcat-11.0-doc/changelog.html#Tomcat_11.0.0-M5_(markt)/Catalina[11.0.0-M5]
+** link:https://github.com/advisories/GHSA-cx6h-86xw-9x34[CVE-2023-28709]が対応されました。
+** ``maxParameterCount``のデフォルト値が10000から1000に変更されました。
+* link:https://tomcat.apache.org/tomcat-11.0-doc/changelog.html#Tomcat_11.0.8_(markt)/Coyote[Tomcat 11.0.8]
+** link:https://github.com/advisories/GHSA-cx6h-86xw-9x34[CVE-2025-48988]の対応で``maxPartCount``が追加されました。デフォルト値は10です。（次のTomcat11.0.9で変更されています。）
+** link:https://github.com/advisories/GHSA-vv7r-c36w-3prj[CVE-2025-48976]の対応で``maxPartHeaderSize``が追加されました。パラメータ追加前は10KB固定でしたが、デフォルト値は512Bとなりました。
+* link:https://tomcat.apache.org/tomcat-11.0-doc/changelog.html#Tomcat_11.0.9_(markt)/Coyote[Tomcat 11.0.9]
+** ``maxPartCount``のデフォルト値が10から50に変更されました
+
+また、これらのパラメータを制御するために``ParameterLimitValve``が追加されました。
+
+**[手順が必要なケース]**
+
+アプリケーションサーバーとしてTomcatを使用している場合は、上記のパラメータについて、必要に応じて見直しを行ってください。 +
+なお、使用するTomcatのバージョンに応じてデフォルト値が異なるため、使用するTomcatのデフォルト値を確認してください。
+
+**[修正方法]**
+
+``ParameterLimitValve``の設定を追加または``Connector``の設定を変更し、マルチパートリクエストに関する上限値を見直してください。
+
+link:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#parameterlimitvalve[ParameterLimitValveを利用した上限値の設定]またはlink:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileUpload.html#fileupload-connector-settings[server.xmlのConnector要素を利用したパラメータ指定]を参考に、Tomcatの設定を変更してください。
+
+[[RestClientMigration]]
+=== RestTemplateからRestClientへの移行
+
+``RestTemplate``はlink:https://spring.io/blog/2025/09/30/the-state-of-http-clients-in-spring#the-future-of-http-clients-in-spring[将来的に廃止される]ことが宣言されており、移行先としてはRestClientが案内されています。 +
+この案内を受け、TERASOLUNAでもRestClientへの移行を推奨します。 +
+
+**[手順が必要なケース]**
+
+本手順の適用を推奨します。
+
+**[修正方法]**
+
+移行に関しては、ガイドラインに``RestTemplate``と``RestClient``の設定の対比を記載しているため、link:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html[ガイドライン]を参照してください。 +
+なお、``RestClient``はBuilderパターンでの設定のみが提供されているため、ガイドラインではJavaConfigのみ設定例を示しています。XMLConfigの場合は引き続きRestTemplateを使用するか、JavaConfigへの移行を検討してください。
+
+[[SslHandshakeTimeout]]
+=== Apache HttpComponents HttpClientのSSL(TLS)ハンドシェイクタイムアウトの設定方法の変更
+
+Apache HttpComponents HttpClientのlink:https://issues.apache.org/jira/browse/HTTPCLIENT-2386[HTTPCLIENT-2386]の対応により、SSL(TLS)ハンドシェイクタイムアウトの設定方法が変更されました。 +
+この対応に伴い、``SocketConfig.Builder#setSoTimeout``を使用してSSL(TLS)ハンドシェイクタイムアウトを設定することができなくなりました。
+SSL(TLS)ハンドシェイクタイムアウトを設定するには、``TlsConfig.Builder#setHandshakeTimeout``を使用して設定する必要があります。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必ず修正を行ってください。
+
+* ``SocketConfig.Builder#setSoTimeout``を使用して、SSL(TLS)ハンドシェイクタイムアウトを設定している。
+
+**[修正方法]**
+
+``HttpComponentsClientHttpRequestFactory``を生成する際に設定する``PoolingHttpClientConnectionManager``の定義を修正します。 +
+``SocketConfig.Builder#setSoTimeout``に記載していた設定を、``TlsConfig.Builder#setHandshakeTimeout``に追加してください。 +
+なお、SoTimeoutはソケットタイムアウトとして引き続き設定する必要があります。(デフォルト値は3分です。)
+
+下記のコードはlink:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#ssl-tls[ガイドラインで案内している設定例]となります。業務要件に応じ適切な値を設定してください。
+
+[source, java]
+----
+PoolingHttpClientConnectionManager connectionManager = PoolingHttpClientConnectionManagerBuilder.create() 
+        .setTlsSocketStrategy(new DefaultClientTlsStrategy(sslContext)) 
+        .setDefaultTlsConfig( 
+                TlsConfig.custom()
+                .setSupportedProtocols(TLS.V_1_3, TLS.V_1_2)
+                .setHandshakeTimeout(Timeout.ofMilliseconds(1L))  // ### 追加箇所 ###
+                .build())
+        .setDefaultSocketConfig(
+                SocketConfig.custom()
+                .setSoTimeout(Timeout.ofMinutes(1L))              // ### 修正箇所 ###
+                .build())
+        .setMaxConnTotal(1) 
+        .setMaxConnPerRoute(1) 
+        .setPoolConcurrencyPolicy(PoolConcurrencyPolicy.STRICT) 
+        .setConnPoolPolicy(PoolReusePolicy.LIFO) 
+        .setDefaultConnectionConfig( 
+                ConnectionConfig.custom()
+                .setTimeToLive(TimeValue.ofMinutes(1L)) 
+                .setConnectTimeout(Timeout.ofSeconds(5L)) 
+                .build())
+        .build();
+----
+
+[[HttpRequestFactoryUpdate]]
+=== RestTemplateに設定するHttpRequestFactoryの推奨設定の変更
+
+``RestTemplate``の実装方法として``SimpleClientHttpRequestFactory``を利用した実装をガイドラインで紹介していましたが、他のClientHttpRequestFactoryの実装と比較すると機能が限定されているため、``HttpComponentsClientHttpRequestFactory``を推奨設定に変更しました。 +
+それに伴い、ガイドラインの実装例も``HttpComponentsClientHttpRequestFactory``を利用した実装に変更しています。
+
+**[手順が必要なケース]**
+
+この手順は任意です。 +
+現時点の実装で通信要件を満たせている場合は、本手順の適用は不要です。
+
+**[修正方法]**
+
+``RestTemplate``のコンストラクタに、``HttpComponentsClientHttpRequestFactory``を設定するように変更してください。 +
+``HttpComponentsClientHttpRequestFactory``を利用した通信設定に関しては、ガイドラインを参照してください。 +
+
+* link:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#restclienthowtousetimeoutsettings[通信タイムアウトの設定]
+* link:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ArchitectureInDetail/WebServiceDetail/RestClient.html#restclienthowtoextendclienthttprequestfactory[リクエスト生成処理のカスタマイズ方法（ClientHttpRequestFactory）]
+
+[source, java]
+----
+@Bean("restTemplate")
+public RestTemplate restTemplate() {
+	return new RestTemplate();                                               // ### 修正前 ###
+    return new RestTemplate(new HttpComponentsClientHttpRequestFactory());   // ### 修正後 ###
+}
+----
+
+[[Jackson3Migration]]
+=== Jackson2からJackson3への移行
+
+Jackson3がリリースされたことを受け、Spring Frameworkが提供するJackson2用のMessageConverterが非推奨となりました。 +
+これに伴い、Jackson3への移行を推奨します。 +
+なお、Jackson2からJackson3への移行に伴い、Jacksonにlink:https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md[数多くの変更]が発生しています。 +
+詳しくはlink:https://github.com/spring-projects/spring-framework/issues/33798[Spring#33798]およびlink:https://spring.io/blog/2025/10/07/introducing-jackson-3-support-in-spring[Introducing Jackson 3 support in Spring]を参照してください。
+
+**[手順が必要なケース]**
+
+本手順の適用を推奨します。
+
+**[修正方法]**
+
+以下の対応を行ってください。
+
+1. MessageConverterの設定(Springの提供するJackson3向けのMessageConverterの設定をデフォルトから変更する場合)
+2. Jackson3に対応したAPIを使用するようコードの修正(アプリケーション側で直接Jackson2に依存するコードを書いている場合)
+
+[NOTE]
+====
+Jackson3ではBuilderパターンのみが提供されているため、ガイドラインではJavaConfigでの定義例のみを示しています。 +
+これに伴い、XMLConfig側ではJackson2を利用する定義例をガイドラインに記載しています。このため、共通ライブラリではJackson2の依存関係を残していますが、将来的にJackson2用のMessageConverterが削除される可能性があるため、JavaConfigへの移行を推奨します。
+====
+
+==== MessageConverterの設定
+
+Jackson3用の依存関係を追加したことにより、Springが使用するデフォルトのMessageConverterがJackson3に対応したものに変更されました。 +
+このため、デフォルトで使用する場合は特に設定は必要ありませんが、独自のMessageConverterを定義している場合は、Jackson3用のMessageConverterを定義する必要があります。 +
+以下は、ガイドラインに記載していたJackson2用のMessageConverterの設定を修正する例となります。
+
+* 修正前
+
+[source, java]
+----
+@Bean("jsonMessageConverter")
+public MappingJackson2HttpMessageConverter jsonMessageConverter(
+        ObjectMapper objectMapper) {
+    MappingJackson2HttpMessageConverter bean = new MappingJackson2HttpMessageConverter();
+    bean.setObjectMapper(objectMapper);
+    return bean;
+}
+
+@Bean("objectMapper")
+public ObjectMapper objectMapper() {
+    Jackson2ObjectMapperFactoryBean bean = new Jackson2ObjectMapperFactoryBean();
+    bean.setDateFormat(stdDateFormat());
+    bean.afterPropertiesSet();
+    return bean.getObject();
+}
+
+@Bean
+public StdDateFormat stdDateFormat() {
+    return new StdDateFormat();
+}
+
+@Override
+public void configureMessageConverters(
+        List<HttpMessageConverter<?>> converters) {
+    converters.add(jsonMessageConverter(objectMapper()));
+}
+----
+
+* 修正後
+
+当修正例は、下記設定をデフォルトから変更する場合の例となります。
+デフォルトのMessageConverterを使用する場合は、下記設定はすべて不要となります。 +
+
+* MapperFeature.DEFAULT_VIEW_INCLUSION : enable（デフォルトdisable）
+** ``@JsonView``でグループ分けされていないプロパティも出力する
+* DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES : enable（デフォルトdisable）
+** 不明なプロパティが存在する場合に例外をスローする
+
+設定できるオプションに関してはlink:https://github.com/FasterXML/jackson-databind/wiki#reference-manual[Reference manual]を参照してください。
+
+[NOTE]
+====
+``Jackson2ObjectMapperFactoryBean``を用いて作成されるJackson2用の``ObjectMapper``とJackson3用の``JsonMapper``では、デフォルトの設定が異なるため注意してください。
+====
+
+なお、link:https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.0-Release-Notes#easier-message-converters-configuration-with-httpmessageconverters[Easier message converters configuration with HttpMessageConverters]に記載されている通り、``configureMessageConverters(List<HttpMessageConverter<?>>)``は非推奨となっているため、``configureMessageConverters(HttpMessageConverters.ServerBuilder)``を使用してください。
+
+[source, java]
+----
+@Override
+public void configureMessageConverters(HttpMessageConverters.ServerBuilder builder) {
+    builder.registerDefaults().withJsonConverter(jsonMessageConverter());
+}
+
+@Bean("jsonMessageConverter")
+public JacksonJsonHttpMessageConverter jsonMessageConverter() {
+    JacksonJsonHttpMessageConverter bean = new JacksonJsonHttpMessageConverter(jsonMapper());
+    return bean;
+}
+
+@Bean("jsonMapper")
+public JsonMapper jsonMapper() {
+    return JsonMapper.builder().enable(MapperFeature.DEFAULT_VIEW_INCLUSION)
+            .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+            .enable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS).build();
+}
+----
+
+
+==== Jackson3に対応したAPIを使用するようコードの修正
+
+パッケージ名の変更や発生する例外の変更など、修正は多岐にわたります。 +
+link:https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md[Jackson 3 Migration Guide]に従い修正してください。
+
+[[UrlPatternMatching]]
+=== Trailing SlashおよびSuffix Pattern Matchingの削除
+
+Trailing Slash（ハンドラメソッドのパターンが``hoge``に対し``hoge/``でアクセス可能とする）やSuffix Pattern Matching（ハンドラメソッドのパターンが``hoge``に対し``hoge.*``（任意の拡張子）でアクセス可能とする）に関する機能が削除されました。 +
+
+**[手順が必要なケース]**
+
+以下のケースのいずれかに当てはまる場合、必要に応じて修正を行ってください。
+
+* Trailing Slashを使用している
+* Suffix Pattern Matchingを使用している
+
+**[修正方法]**
+
+Trailing SlashやSuffix Pattern Matchingはlink:https://spring.io/blog/2020/06/30/url-matching-with-pathpattern-in-spring-mvc#suffix-pattern-matching[多くの問題を抱えていることが指摘されており]、``PathPatternParser``では機能が提供されていません。 +
+そのため、URLパターンを明示的に指定するように修正してください。 +
+
+例えば、``hoge``と``hoge/``の両方でアクセス可能にしたい場合は、以下のようになります。（Suffix Pattern Matchingも同様に、必要なパターンを明示的に指定してください。）
+
+[source, java]
+----
+@GetMapping({ "hoge", "hoge/" })
+public String sample() {
+    // omitted
+}
+----
+
+[[HttpHeadersApiChange]]
+=== HttpHeadersのAPI変更
+
+link:https://docs.spring.io/spring-framework/docs/7.0.3/javadoc-api/org/springframework/http/HttpHeaders.html[HttpHeaders]はMapやMultiValueMapとして処理することが可能でしたが、keyを大文字・小文字を区別してしまうため、link:https://github.com/spring-projects/spring-framework/issues/33823[重複ヘッダを生成してしまう]問題がありました。 +
+そのため、link:https://github.com/spring-projects/spring-framework/issues/33913[Spring#33913]の対応により、HttpHeadersをMapやMultiValueMapとして処理するのではなく、専用のAPIを使用するように変更されました。 +
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* HttpHeadersをMapやMultiValueMapとして処理している
+
+**[修正方法]**
+
+link:https://docs.spring.io/spring-framework/docs/7.0.3/javadoc-api/org/springframework/http/HttpHeaders.html[JavaDoc]を参照し、HttpHeadersのAPIを使用してヘッダを処理するように修正してください。 +
+
+
+[[ResponseErrorHandlerChange]]
+=== ResponseErrorHandler#handleError(ClientHttpResponse) の削除
+
+``ResponseErrorHandler#handleError(ClientHttpResponse)``が削除されました。 +
+
+**[手順が必要なケース]**
+
+以下のいずれかのケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* ``ResponseErrorHandler``を実装している
+* ``DefaultResponseErrorHandler``を継承している
+
+**[修正方法]**
+
+以下は、``DefaultResponseErrorHandler``を継承している場合の修正例となります。 +
+``ResponseErrorHandler#handleError(URI, HttpMethod, ClientHttpResponse)``をオーバーライドしてエラーハンドリングを行うように修正してください。（``ResponseErrorHandler``の場合も同様の修正となります。）
+
+[source, java]
+----
+public class CustomErrorHandler extends DefaultResponseErrorHandler {
+
+    // ### 削除 - 開始 ###
+    @Override
+    public void handleError(ClientHttpResponse response) throws IOException {
+        // omitted
+    }
+    // ### 削除 - 終了 ###
+
+    @Override
+    public void handleError(URI url, HttpMethod method, ClientHttpResponse response) throws IOException {
+        // Error Handling
+    }
+}
+----
+
+[[DuplicateBeanName]]
+=== @Configurationクラス内でのBean名の重複を許容しない
+
+Bean名の重複を許可するための設定（``enforceUniqueMethods``）はデフォルトで``false``でしたが、``@Configuration``クラス内でBean名が重複している場合はオーバーライドされていました。 +
+この挙動が変更され、``@Configuration``クラス内でもBean名の重複が許容されなくなりました。 +
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* @Configurationクラス内でBean名の重複が発生している
+
+**[修正方法]**
+
+@Configurationクラス内でBean名の重複が発生している場合は、Bean名を変更するなどして重複が発生しないように修正してください。
+
+[[DaoAuthenticationProviderCtor]]
+=== DaoAuthenticationProviderのデフォルトコンストラクタが削除された
+
+``DaoAuthenticationProvider``のデフォルトコンストラクタが削除されました。
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* ``DaoAuthenticationProvider``のデフォルトコンストラクタを使用している
+
+XMLConfigの場合は、``authentication-provider``を使用するため、本手順の対象外となります。
+
+**[修正方法]**
+
+``DaoAuthenticationProvider(UserDetailsService)``コンストラクタを使用するように修正してください。
+
+* (__$YOUR_MULTIPLE_PROJECT_WEB/src/main/java/com/example/sample/config/SpringSecurityConfig.java__)
+* (__$YOUR_SINGLE_PROJECT/src/main/java/com/example/sample/config/SpringSecurityConfig.java__) 
+
+* 修正前
+
+[source, java]
+----
+@Bean("authenticationProvider")
+public AuthenticationProvider authenticationProvider(
+    @Qualifier("passwordEncoder") PasswordEncoder passwordEncoder) {
+    DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
+    authProvider.setUserDetailsService(accountUserDetailsService());
+    authProvider.setPasswordEncoder(passwordEncoder);
+    return authProvider;
+}
+----
+
+* 修正後
+
+[source, java]
+----
+@Bean("authenticationProvider")
+public AuthenticationProvider authenticationProvider(
+    @Qualifier("passwordEncoder") PasswordEncoder passwordEncoder) {
+    DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(accountUserDetailsService());
+    authProvider.setPasswordEncoder(passwordEncoder);
+    return authProvider;
+}
+----
+
+[[HibernateValidatorDeprecatedApi]]
+=== HibernateValidatorが提供する非推奨APIが削除された
+
+``@Email``,``@NotBlank``,``@NotEmpty``など、link:https://hibernate.org/validator/documentation/migration-guide/#9-0-0-beta3[HibernateValidatorが提供する一部の非推奨APIが削除されました。]
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 上記の非推奨APIを利用している
+
+**[修正方法]**
+
+Jakarta Validationが提供する同等のAPIを使用するよう修正してください。 +
+
+例えば、``@Email``を使用している場合は、以下のようになります。
+
+[source, java]
+----
+import org.hibernate.validator.constraints.Email; // ### 修正前 ###
+import jakarta.validation.constraints.Email;      // ### 修正後 ###
+
+// omitted
+
+public class SampleForm {
+
+    @Email
+    private String email;
+
+    // omitted
+}
+----
+
+[[SpringDeprecatedApi]]
+=== Springの非推奨APIへの対応
+
+この移行ガイドラインで取り扱っていない、開発ガイドラインの記載の範囲外のSpringの非推奨APIについては、以下を参照してください。
+
+* link:https://docs.spring.io/spring-framework/docs/7.0.3/javadoc-api/deprecated-list.html[Spring Framework 7.0.3の非推奨API]
+* link:https://docs.spring.io/spring-security/reference/7.0.2/api/java/deprecated-list.html[Spring Security 7.0.2の非推奨API]
+* link:https://docs.spring.io/spring-data/commons/reference/4.0.3/api/java/deprecated-list.html[Spring Data 4.0.3の非推奨API]
+
+==== org.springframework.web.servlet.view.document パッケージの非推奨化
+
+ダウンロードのViewを提供する``org.springframework.web.servlet.view.document``パッケージが非推奨となりました。 +
+これに伴い、link:https://terasolunaorg.github.io/guideline/5.10.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#id4[ガイドライン]で案内している以下のダウンロードViewの実装例を、TERASOLUNAが提供するAPIを使用する実装例に変更しました。 +
+
+* ``org.springframework.web.servlet.view.document.AbstractPdfView``
+* ``org.springframework.web.servlet.view.document.AbstractXlsView``
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 上記の非推奨APIを利用している
+
+**[修正方法]**
+
+代替機能として、TERASOLUNA共通フレームワークが提供する``org.terasoluna.gfw.web.download.AbstractFileDownloadView``を使用するよう修正してください。
+
+``AbstractFileDownloadView``の使用方法については、link:https://terasolunaorg.github.io/guideline/5.11.0.RELEASE/ja/ArchitectureInDetail/WebApplicationDetail/FileDownload.html#id4[ガイドライン]を参照してください。
+
+
+[[CommonsLangDeprecatedApi]]
+
+=== Apache Commons Langの非推奨APIへの対応
+
+==== StringUtilsの非推奨となったAPIへの対応
+
+Apache Commons Lang 3.18.0 から下記のAPIが非推奨となりました。
+
+* ``StringUtils#startsWith(CharSequence, CharSequence...)``メソッド
+* ``StringUtils#endsWith(CharSequence, CharSequence)``メソッド
+* ``StringUtils#removeEnd(String, String)``メソッド
+* 他多数
+
+**[手順が必要なケース]**
+
+以下のケースに当てはまる場合、必要に応じて修正を行ってください。
+
+* 上記の非推奨APIを利用している
+
+**[修正方法]**
+
+link:https://javadoc.io/doc/org.apache.commons/commons-lang3/3.19.0/org/apache/commons/lang3/StringUtils.html[Javadoc]を参考に、非推奨APIを代替APIに置き換えてください。
+
+
+== ブランクプロジェクトの軽微な修正
+
+ブランクプロジェクトに軽微な修正を行いました。 +
+通常のアプリケーションプロジェクトではこれらの修正は必要ないと思われるため、移行ガイドラインの手順からは外していますが、必要に応じてご参照ください。
+
+=== org.springframework.web.servlet.view.BeanNameViewResolverの追加
+
+ViewResolverの設定がmulti blankとsingle blankで異なっていたため、BeanNameViewResolverを追加して統一しました。
+
+* __SpringMvcConfig.java__
+
+[source, java]
+----
+@EnableAspectJAutoProxy
+@EnableWebMvc
+@Configuration
+public class SpringMvcConfig implements WebMvcConfigurer {
+
+    // omitted
+
+    @Override
+    public void configureViewResolvers(ViewResolverRegistry registry) {
+        registry.beanName();
+        // omitted
+    }
+----
+
+* __spring-mvc.xml__
+
+[source, xml]
+----
+<mvc:view-resolvers>
+    <mvc:bean-name />
+    <!-- omitted -->
+</mvc:view-resolvers>
+----
+
+=== HelloController.javaの修正
+
+ブランクプロジェクトの``HelloController.java``で使用している日付関連のクラスを、``java.util.Date``から``java.time.LocalDateTime``へ変更しました。 +
+
+* __HelloController.java__
+
+[source, java]
+----
+@Controller
+public class HelloController {
+    // omitted
+
+    @GetMapping(value = "/")
+    public String home(Locale locale, Model model) {
+        logger.info("Welcome home! The client locale is {}.", locale);
+
+        // ### 修正前 ###
+        Date date = new Date();
+        DateFormat dateFormat =
+                DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.LONG, locale);
+        String formattedDate = dateFormat.format(date);
+        // ### 修正前 ###
+
+        // ### 修正後 ###
+        LocalDateTime dateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter
+                .ofLocalizedDateTime(FormatStyle.LONG, FormatStyle.MEDIUM).withLocale(locale);
+        String formattedDate = dateTime.format(formatter);
+        // ### 修正後 ###
+
+        model.addAttribute("serverTime", formattedDate);
+
+        return "welcome/home";
+    }
+----
+
+* __application-messages.properties__
+
+[source, properties]
+----
+### 修正前 ###
+typeMismatch.java.util.Date="{0}" is not a date.
+
+### 修正後 ###
+typeMismatch.java.time.LocalDateTime="{0}" is not a date.
+----
+
+=== UserIdMDCPutFilterの定義を修正
+
+冗長となっていた``</bean>``を修正しました。
+
+* __spring-security.xml__
+
+[source, xml]
+----
+<!-- ## 修正前 ## -->
+<bean id="userIdMDCPutFilter" class="org.terasoluna.gfw.security.web.logging.UserIdMDCPutFilter"> 
+</bean> 
+
+<!-- ## 修正後 ## -->
+<bean id="userIdMDCPutFilter" class="org.terasoluna.gfw.security.web.logging.UserIdMDCPutFilter" /> 
+----
+
