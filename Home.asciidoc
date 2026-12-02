@@ -4,6 +4,21 @@
 :toc-title: 目次
 :sectnumlevels: 4
 
+[WARNING]
+====
+現在、repo.terasoluna.org（Nexus）の提供を一時的に停止しております。
+昨今、さまざまなミドルウェアやソフトウェアに重大な脆弱性が複数見つかっていることを受けて、予防的な措置としてNexusを停止し、基盤のアップデートを進めております。
+これに伴い現在以下のバージョンの資材が取得できない状態となっています。
+
+- 1.0.0.RELEASE / 1.0.1.RELEASE / 1.0.2.RELEASE / 1.0.3.RELEASE / 1.0.4.RELEASE / 1.0.5.RELEASE / 1.0.6.RELEASE
+- 5.0.0.RELEASE / 5.0.1.RELEASE / 5.0.2.RELEASE
+- 5.1.0.RELEASE / 5.1.1.RELEASE
+- 5.2.0.RELEASE / 5.2.1.RELEASE
+
+復旧予定は未定です。
+====
+
+
 == plugin version
 
 * link:plugin-index[plugin version]
