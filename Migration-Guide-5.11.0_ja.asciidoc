@@ -238,8 +238,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 |
 
 | Logback
-| 1.5.12
 | 1.5.22
+| 1.5.25
 |
 
 | SLF4J
@@ -248,8 +248,8 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 |
 
 | Jackson2
-| 2.18.2
 | 2.20.1
+| 2.20.2
 |
 
 | Jackson3
