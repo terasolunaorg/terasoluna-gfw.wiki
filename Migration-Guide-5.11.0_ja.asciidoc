@@ -239,7 +239,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 | Logback
 | 1.5.12
-| 1.5.22
+| 1.5.25
 |
 
 | SLF4J
@@ -249,7 +249,7 @@ TERASOLUNA Server Framework for Java (5.x)の共通ライブラリと依存ラ�
 
 | Jackson2
 | 2.18.2
-| 2.20.1
+| 2.20.2
 |
 
 | Jackson3
@@ -1466,7 +1466,7 @@ public class SampleForm {
 
 * link:https://docs.spring.io/spring-framework/docs/7.0.3/javadoc-api/deprecated-list.html[Spring Framework 7.0.3の非推奨API]
 * link:https://docs.spring.io/spring-security/reference/7.0.2/api/java/deprecated-list.html[Spring Security 7.0.2の非推奨API]
-* link:https://docs.spring.io/spring-data/commons/reference/4.0.3/api/java/deprecated-list.html[Spring Data 4.0.3の非推奨API]
+* link:https://docs.spring.io/spring-data/commons/reference/4.0.2/api/java/deprecated-list.html[Spring Data 4.0.2の非推奨API]
 
 ==== org.springframework.web.servlet.view.document パッケージの非推奨化
 
